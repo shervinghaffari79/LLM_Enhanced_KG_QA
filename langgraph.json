@@ -1,0 +1,7 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "hdqa_hybrid": "./hybrid/chat_graph.py:graph"
+  },
+  "env": ".env"
+}

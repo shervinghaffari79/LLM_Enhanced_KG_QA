@@ -1,0 +1,280 @@
+Research Query,Recommended Papers,Generated Response,Generated Plan (decomposition),Cited_Triples
+List top 3 papers which focus on real-time music generation.,"Computational Creativity and Music Generation Systems: An Introduction to the State of the Art (2020, 143 cites) | MuseGAN: Multi-track Sequential Generative Adversarial Networks for Symbolic Music Generation and Accompaniment (2018, 424 cites) | Cultural evolution of music (2019, 97 cites)","I don’t have enough evidence in the provided context to identify **any** paper that explicitly focuses on **real-time** music generation. The only retrieved papers are:
+
+1) **“MuseGAN: Multi-track Sequential Generative Adversarial Networks for Symbolic Music Generation and Accompaniment”** (2018) — introduces a multi-track sequential GAN approach for symbolic music generation/accompaniment, but the provided abstract snippet does **not** mention real-time constraints or streaming generation.  
+   *Supported by:* “MuseGAN… Multi-track Sequential Generative Adversarial Networks for Symbolic Music Generation and Accompaniment” and the snippet describing time dependence and multi-track structure. (No “real-time” evidence present in the snippet.)
+
+2) **“Computational Creativity and Music Generation Systems: An Introduction to the State of the Art”** (2020) — a survey/introduction to music generation within computational creativity; the provided snippet does **not** mention real-time music generation.  
+   *Supported by:* the paper abstract snippet describing the field and “Music Generation” as a subfield (but no real-time detail in the provided text).
+
+**Could not verify:** the query asks for *top 3 papers* focused on *real-time* music generation. From the retrieved context, I can only return **2** papers, and neither contains evidence that it focuses on real-time generation.
+
+If you want, share more graph context (additional paper abstracts/triples), and I can filter specifically for real-time/online/streaming music generation.",Q1[entity_lookup]: Concept representing real-time music generation || Q2[relational_traversal] <-Q1: Retrieve papers (Works) that focus on real-time music generation via the HAS_CONCEPT relation,"PAPER Computational Creativity and Music Generation Systems: An Introduction to the State of the Art: Computational Creativity is a multidisciplinary field that tries to obtain creative behaviors from computers. One of its most prolific subfields is that of Music Generation (also called Algorithmic Composition or Musical Metacreation), that uses computational means to compose music. Due to the multidisciplinary nature of this research field, it is sometimes hard to define precise
+PAPER MuseGAN: Multi-track Sequential Generative Adversarial Networks for Symbolic Music Generation and Accompaniment: Generating music has a few notable differences from generating images and videos. First, music is an art of time, necessitating a temporal model. Second, music is usually composed of multiple instruments/tracks with their own temporal dynamics, but collectively they unfold over time interdependently. Lastly, musical notes are often grouped into chords, arpeggios or melodies in
+(Computational Creativity and Music Generation Systems: An Introduction to the State of the Art [2020, cited:143], HAS_CONCEPT, Music psychology)
+(Computational Creativity and Music Generation Systems: An Introduction to the State of the Art [2020, cited:143], HAS_CONCEPT, Subject (documents))
+(Computational Creativity and Music Generation Systems: An Introduction to the State of the Art [2020, cited:143], AUTHORED_BY, Antonio Rodà)
+(Computational Creativity and Music Generation Systems: An Introduction to the State of the Art [2020, cited:143], HAS_CONCEPT, Computer music)
+(Computational Creativity and Music Generation Systems: An Introduction to the State of the Art [2020, cited:143], AUTHORED_BY, Filippo Carnovalini)
+(Computational Creativity and Music Generation Systems: An Introduction to the State of the Art [2020, cited:143], HAS_CONCEPT, Cognitive science)
+(Computational Creativity and Music Generation Systems: An Introduction to the State of the Art [2020, cited:143], HAS_CONCEPT, Musical composition)
+(Computational Creativity and Music Generation Systems: An Introduction to the State of the Art [2020, cited:143], HAS_CONCEPT, Data science)
+(Computational Creativity and Music Generation Systems: An Introduction to the State of the Art [2020, cited:143], HAS_CONCEPT, Computer science)
+(Computational Creativity and Music Generation Systems: An Introduction to the State of the Art [2020, cited:143], HAS_CONCEPT, Musical)
+(Computational Creativity and Music Generation Systems: An Introduction to the State of the Art [2020, cited:143], HAS_CONCEPT, Sociology)
+(Computational Creativity and Music Generation Systems: An Introduction to the State of the Art [2020, cited:143], HAS_CONCEPT, Mathematics)
+(Computational Creativity and Music Generation Systems: An Introduction to the State of the Art [2020, cited:143], HAS_CONCEPT, Psychology)
+(Computational Creativity and Music Generation Systems: An Introduction to the State of the Art [2020, cited:143], HAS_CONCEPT, Engineering)
+(Computational Creativity and Music Generation Systems: An Introduction to the State of the Art [2020, cited:143], HAS_CONCEPT, Pure mathematics)
+(Computational Creativity and Music Generation Systems: An Introduction to the State of the Art [2020, cited:143], HAS_CONCEPT, State (computer science))
+(Computational Creativity and Music Generation Systems: An Introduction to the State of the Art [2020, cited:143], HAS_CONCEPT, Management science)
+(Computational Creativity and Music Generation Systems: An Introduction to the State of the Art [2020, cited:143], HAS_CONCEPT, Social psychology)
+(Computational Creativity and Music Generation Systems: An Introduction to the State of the Art [2020, cited:143], HAS_CONCEPT, Computational model)
+(Computational Creativity and Music Generation Systems: An Introduction to the State of the Art [2020, cited:143], HAS_CONCEPT, Social science)
+(Computational Creativity and Music Generation Systems: An Introduction to the State of the Art [2020, cited:143], HAS_CONCEPT, Visual arts)
+(Computational Creativity and Music Generation Systems: An Introduction to the State of the Art [2020, cited:143], HAS_CONCEPT, Artificial intelligence)
+(Computational Creativity and Music Generation Systems: An Introduction to the State of the Art [2020, cited:143], HAS_CONCEPT, Field (mathematics))
+(Computational Creativity and Music Generation Systems: An Introduction to the State of the Art [2020, cited:143], HAS_CONCEPT, Multidisciplinary approach)
+(Computational Creativity and Music Generation Systems: An Introduction to the State of the Art [2020, cited:143], HAS_CONCEPT, World Wide Web)
+(Computational Creativity and Music Generation Systems: An Introduction to the State of the Art [2020, cited:143], HAS_CONCEPT, Algorithm)
+(Computational Creativity and Music Generation Systems: An Introduction to the State of the Art [2020, cited:143], HAS_CONCEPT, Art)
+(Computational Creativity and Music Generation Systems: An Introduction to the State of the Art [2020, cited:143], HAS_CONCEPT, Computational creativity)
+(Computational Creativity and Music Generation Systems: An Introduction to the State of the Art [2020, cited:143], HAS_CONCEPT, Creativity)
+(Computational Creativity and Music Generation Systems: An Introduction to the State of the Art [2020, cited:143], HAS_CONCEPT, Creativity technique)
+(MuseGAN: Multi-track Sequential Generative Adversarial Networks for Symbolic Music Generation and Accompaniment [2018, cited:424], HAS_CONCEPT, Visual arts)
+(MuseGAN: Multi-track Sequential Generative Adversarial Networks for Symbolic Music Generation and Accompaniment [2018, cited:424], HAS_CONCEPT, Visual arts)
+(MuseGAN: Multi-track Sequential Generative Adversarial Networks for Symbolic Music Generation and Accompaniment [2018, cited:424], HAS_CONCEPT, Computer science)
+(MuseGAN: Multi-track Sequential Generative Adversarial Networks for Symbolic Music Generation and Accompaniment [2018, cited:424], HAS_CONCEPT, Computer science)
+PAPER Cultural evolution of music: Abstract The concept of cultural evolution was fundamental to the foundation of academic musicology and the subfield of comparative musicology, but largely disappeared from discussion after World War II despite a recent resurgence of interest in cultural evolution in other fields. I draw on recent advances in the scientific understanding of cultural evolution to clarify
+(MuseGAN: Multi-track Sequential Generative Adversarial Networks for Symbolic Music Generation and Accompaniment [2018, cited:424], HAS_CONCEPT, Artificial intelligence)
+(MuseGAN: Multi-track Sequential Generative Adversarial Networks for Symbolic Music Generation and Accompaniment [2018, cited:424], HAS_CONCEPT, Artificial intelligence)
+(MuseGAN: Multi-track Sequential Generative Adversarial Networks for Symbolic Music Generation and Accompaniment [2018, cited:424], HAS_CONCEPT, Code (set theory))
+(MuseGAN: Multi-track Sequential Generative Adversarial Networks for Symbolic Music Generation and Accompaniment [2018, cited:424], HAS_CONCEPT, Code (set theory))
+(MuseGAN: Multi-track Sequential Generative Adversarial Networks for Symbolic Music Generation and Accompaniment [2018, cited:424], HAS_CONCEPT, Physics)
+(MuseGAN: Multi-track Sequential Generative Adversarial Networks for Symbolic Music Generation and Accompaniment [2018, cited:424], HAS_CONCEPT, Physics)"
+"List me papers in ""AI + Music"" area from 2026 till now.","Proceedings of the 4th Workshop on NLP for Music and Audio (NLP4MusA 2026) (2026, 0 cites) | A systematic review of artificial intelligence-based music generation: Scope, applications, and future trends (2022, 146 cites) | AI Methods in Algorithmic Composition: A Comprehensive Survey (2013, 204 cites) | Garbage in, garbage out? How the monster of AI art reflects human fault, bias, and capitalism in contemporary culture (2026, 0 cites) | Generative AI (2023, 1188 cites)","From the provided knowledge-graph context, I can only identify **one** paper in the **AI + Music** area with a **2026** publication year (which fits “2026 till now”):
+
+1. **Proceedings of the 4th Workshop on NLP for Music and Audio (NLP4MusA 2026)** (2026) — *Workshop proceedings on NLP for music and audio.*  
+   - Evidence: **“Proceedings of the 4th Workshop on NLP for Music and Audio (NLP4MusA 2026)” [2026]** (context line)
+
+The other retrieved items in the context are either **not clearly “AI + Music”** (e.g., “AI art” cultural critique) or are **from earlier years** (e.g., 2022), and the **2026→present** constraint can’t be satisfied with the remaining context.",Q1[entity_lookup]: papers in the AI + Music area || Q2[temporal_filter] <-Q1: keep papers from 2026 onward || Q3[temporal_filter] <-Q2: keep papers up to the current year (2026),"PAPER Proceedings of the 4th Workshop on NLP for Music and Audio (NLP4MusA 2026): is associate professor of NLP and Explainable AI at the Institute for Logic, Language and Computation (ILLC) in Amsterdam.He has published widely on computational models of language, including comparisons with music, animal communication and explorations of their evolutionary origins.He has done pioneering work in deep learning for NLP and interpretability methods for LSTMs and Transformers.He
+(Proceedings of the 4th Workshop on NLP for Music and Audio (NLP4MusA 2026) [2026, cited:0], HAS_CONCEPT, Artificial intelligence)
+PAPER A systematic review of artificial intelligence-based music generation: Scope, applications, and future trends: Currently available reviews in the area of artificial intelligence-based music generation do not provide a wide range of publications and are usually centered around comparing very specific topics between a very limited range of solutions. Best surveys available in the field are bibliography sections of some papers and books which lack a systematic approach and
+(Proceedings of the 4th Workshop on NLP for Music and Audio (NLP4MusA 2026) [2026, cited:0], HAS_CONCEPT, Computational linguistics)
+(Proceedings of the 4th Workshop on NLP for Music and Audio (NLP4MusA 2026) [2026, cited:0], HAS_CONCEPT, Focus (optics))
+(Proceedings of the 4th Workshop on NLP for Music and Audio (NLP4MusA 2026) [2026, cited:0], HAS_CONCEPT, Linguistics)
+(Proceedings of the 4th Workshop on NLP for Music and Audio (NLP4MusA 2026) [2026, cited:0], HAS_CONCEPT, Computer science)
+(A systematic review of artificial intelligence-based music generation: Scope, applications, and future trends [2022, cited:146], HAS_CONCEPT, Computer science)
+(Proceedings of the 4th Workshop on NLP for Music and Audio (NLP4MusA 2026) [2026, cited:0], HAS_CONCEPT, Key (lock))
+(A systematic review of artificial intelligence-based music generation: Scope, applications, and future trends [2022, cited:146], AUTHORED_BY, Francisco Cuadrado)
+(Proceedings of the 4th Workshop on NLP for Music and Audio (NLP4MusA 2026) [2026, cited:0], HAS_CONCEPT, Feature (linguistics))
+(A systematic review of artificial intelligence-based music generation: Scope, applications, and future trends [2022, cited:146], HAS_CONCEPT, Scope (computer science))
+(A systematic review of artificial intelligence-based music generation: Scope, applications, and future trends [2022, cited:146], HAS_CONCEPT, Artificial intelligence)
+(A systematic review of artificial intelligence-based music generation: Scope, applications, and future trends [2022, cited:146], HAS_CONCEPT, Programming language)
+(Proceedings of the 4th Workshop on NLP for Music and Audio (NLP4MusA 2026) [2026, cited:0], HAS_CONCEPT, Natural language processing)
+(A systematic review of artificial intelligence-based music generation: Scope, applications, and future trends [2022, cited:146], HAS_CONCEPT, Data science)
+(Proceedings of the 4th Workshop on NLP for Music and Audio (NLP4MusA 2026) [2026, cited:0], HAS_CONCEPT, Training set)
+(A systematic review of artificial intelligence-based music generation: Scope, applications, and future trends [2022, cited:146], AUTHORED_BY, Javier Civit-Masot)
+(A systematic review of artificial intelligence-based music generation: Scope, applications, and future trends [2022, cited:146], AUTHORED_BY, Miguel Civit)
+(Proceedings of the 4th Workshop on NLP for Music and Audio (NLP4MusA 2026) [2026, cited:0], HAS_CONCEPT, Speech recognition)
+(A systematic review of artificial intelligence-based music generation: Scope, applications, and future trends [2022, cited:146], AUTHORED_BY, María José Escalona)
+PAPER AI Methods in Algorithmic Composition: A Comprehensive Survey: Algorithmic composition is the partial or total automation of the process of music composition by using computers. Since the 1950s, different computational techniques related to Artificial Intelligence have been used for algorithmic composition, including grammatical representations, probabilistic methods, neural networks, symbolic rule-based systems, constraint programming and evolutionary algorithms. This survey aims to be a comprehensive
+(Garbage in, garbage out? How the monster of AI art reflects human fault, bias, and capitalism in contemporary culture [2026, cited:0], HAS_CONCEPT, Performing arts)
+(Garbage in, garbage out? How the monster of AI art reflects human fault, bias, and capitalism in contemporary culture [2026, cited:0], HAS_CONCEPT, Situated)
+(Garbage in, garbage out? How the monster of AI art reflects human fault, bias, and capitalism in contemporary culture [2026, cited:0], AUTHORED_BY, Amber Coen Collins)
+(Garbage in, garbage out? How the monster of AI art reflects human fault, bias, and capitalism in contemporary culture [2026, cited:0], HAS_CONCEPT, Neoliberalism (international relations))
+(Garbage in, garbage out? How the monster of AI art reflects human fault, bias, and capitalism in contemporary culture [2026, cited:0], HAS_CONCEPT, Performative utterance)
+(Garbage in, garbage out? How the monster of AI art reflects human fault, bias, and capitalism in contemporary culture [2026, cited:0], HAS_CONCEPT, Competition (biology))
+(Garbage in, garbage out? How the monster of AI art reflects human fault, bias, and capitalism in contemporary culture [2026, cited:0], HAS_CONCEPT, Deskilling)
+(Garbage in, garbage out? How the monster of AI art reflects human fault, bias, and capitalism in contemporary culture [2026, cited:0], HAS_CONCEPT, Mediation)
+(Garbage in, garbage out? How the monster of AI art reflects human fault, bias, and capitalism in contemporary culture [2026, cited:0], HAS_CONCEPT, Citizen journalism)
+(Garbage in, garbage out? How the monster of AI art reflects human fault, bias, and capitalism in contemporary culture [2026, cited:0], HAS_CONCEPT, Visual arts)
+(Garbage in, garbage out? How the monster of AI art reflects human fault, bias, and capitalism in contemporary culture [2026, cited:0], HAS_CONCEPT, Object (grammar))
+(Garbage in, garbage out? How the monster of AI art reflects human fault, bias, and capitalism in contemporary culture [2026, cited:0], HAS_CONCEPT, Interactivity)
+(Garbage in, garbage out? How the monster of AI art reflects human fault, bias, and capitalism in contemporary culture [2026, cited:0], HAS_CONCEPT, Subversion)
+(Garbage in, garbage out? How the monster of AI art reflects human fault, bias, and capitalism in contemporary culture [2026, cited:0], HAS_CONCEPT, Intellectual property)
+(Garbage in, garbage out? How the monster of AI art reflects human fault, bias, and capitalism in contemporary culture [2026, cited:0], HAS_CONCEPT, Dialogic)
+(Garbage in, garbage out? How the monster of AI art reflects human fault, bias, and capitalism in contemporary culture [2026, cited:0], HAS_CONCEPT, Visual culture)
+(Generative AI [2023, cited:1188], HAS_CONCEPT, Engineering)
+(Generative AI [2023, cited:1188], HAS_CONCEPT, Physics)"
+"Does any paper work on music arrangement, where the input is a basic melody and the output is arranged by AI?","Collaborative AI in Music Composition: Human-AI Symbiosis in Creative Processes (2025, 2 cites) | PerformanceNet: Score-to-Audio Music Generation with Multi-Band Convolutional Residual Network (2019, 28 cites) | Harmonizing minds and machines: survey on transformative power of machine learning in music (2023, 4 cites) | Artificial intelligence in music: recent trends and challenges (2024, 19 cites) | AI Methods in Algorithmic Composition: A Comprehensive Survey (2013, 204 cites) | The creative performance of the AI agents ChatGPT and Google Magenta compared to human-based solutions in a standardized melody continuation task (2024, 5 cites) | Beyond the Algorithm. Ethical and aesthetic challenges of AI in music (2024, 2 cites) | Technical, Musical, and Legal Aspects of an AI-Aided Algorithmic Music Production System (2024, 6 cites)","From the provided context, I **cannot verify** a paper that explicitly describes **“input: a basic melody → output: an AI-produced arrangement (score) ”**.
+
+The closest matches are:
+
+1. **Collaborative AI in Music Composition: Human-AI Symbiosis in Creative Processes (PAPER, cited:2)**  
+   - It discusses collaborative AI as an aid to composers that can “**suggest ideas and creating motifs alongside enhancing musical arrangements**.”  
+   - However, the snippet does **not** specify that the input is specifically a **basic melody** (only that it supports composition/arrangement generally).  
+   - Supporting evidence: *PAPER “Collaborative AI in Music Composition: Human-AI Symbiosis in Creative Processes”*.
+
+2. **PerformanceNet: Score-to-Audio Music Generation with Multi-Band Convolutional Residual Network (PAPER)**  
+   - This is **score-to-audio** generation: it takes a **musical score** input and renders **realistic audio**.  
+   - But it’s not described as **producing an arrangement/score** from a basic melody—rather it focuses on audio rendering from a score.  
+   - Supporting evidence: *PAPER “PerformanceNet: Score-to-Audio Music Generation…”*.
+
+3. **The creative performance of the AI agents ChatGPT and Google Magenta compared to human-based solutions in a standardized melody continuation task (2024, cited:5)**  
+   - This involves a **melody continuation** task, which is adjacent to arranging/harmonizing, but the context does **not** say it outputs a full **arranged version** of the melody.  
+   - Supporting evidence: *PAPER title “The creative performance of the AI agents ChatGPT and Google Magenta compared to human-based solutions in a standardized melody continuation task”*.
+
+If you want, I can also interpret “arranged” more broadly (e.g., harmony/continuation) and check whether the “melody continuation” paper could plausibly fit your definition—your definition affects whether these qualify.","Q1[entity_lookup]: Works about AI-based music arrangement where input is a basic melody and output is an AI-generated arrangement (e.g., melody-to-arrangement). || Q2[entity_lookup]: Concept for music arrangement / arranging music. || Q3[relational_traversal] <-Q2: Works that have the music arrangement concept. || Q4[entity_lookup]: Concept for melody / basic melody input. || Q5[relational_traversal] <-Q4: Works that have the melody concept. || Q6[intersection] <-['Q3', 'Q5']: Works that cover both music arrangement and melody concepts. || Q7[entity_lookup]: Concept for AI-based music generation/arrangement (e.g., automatic music generation). || Q8[relational_traversal] <-Q7: Works that have the AI-based music generation concept. || Q9[intersection] <-['Q6', 'Q8']: Works that match (music arrangement + melody + AI music generation). || Q10[intersection] <-['Q9', 'Q1']: Final set: works from the initial relevance search that also satisfy the concept constraints.","PAPER Collaborative AI in Music Composition: Human-AI Symbiosis in Creative Processes: Artificial Intelligence (AI) has ushered in a revolutionary change that mixes creative abilities between human composers and computer-powered intelligence during musical composition. The investigation examines the musical application of collaborative AI which exists as an aid to composers by suggesting ideas and creating motifs alongside enhancing musical arrangements. OpenAI’s MuseNet alongside Google’s MusicLM brought about
+PAPER PerformanceNet: Score-to-Audio Music Generation with Multi-Band Convolutional Residual Network: Music creation is typically composed of two parts: composing the musical score, and then performing the score with instruments to make sounds. While recent work has made much progress in automatic music generation in the symbolic domain, few attempts have been made to build an AI model that can render realistic music audio from musical
+PAPER Harmonizing minds and machines: survey on transformative power of machine learning in music: This survey explores the symbiotic relationship between Machine Learning (ML) and music, focusing on the transformative role of Artificial Intelligence (AI) in the musical sphere. Beginning with a historical contextualization of the intertwined trajectories of music and technology, the paper discusses the progressive use of ML in music analysis and creation. Emphasis is placed on
+PAPER Artificial intelligence in music: recent trends and challenges: Abstract Music has always been an essential aspect of human culture, and the methods for its creation and analysis have evolved alongside the advancement of computational capabilities. With the emergence of artificial intelligence (AI) and one of its major goals referring to mimicking human creativity, the interest in music-related research has increased significantly. This review
+(AI Methods in Algorithmic Composition: A Comprehensive Survey [2013, cited:204], HAS_CONCEPT, Evolutionary music)
+(AI Methods in Algorithmic Composition: A Comprehensive Survey [2013, cited:204], HAS_CONCEPT, Evolutionary music)
+(The creative performance of the AI agents ChatGPT and Google Magenta compared to human-based solutions in a standardized melody continuation task [2024, cited:5], HAS_CONCEPT, Natural language processing)
+(Beyond the Algorithm. Ethical and aesthetic challenges of AI in music [2024, cited:2], HAS_CONCEPT, Musical)
+(Technical, Musical, and Legal Aspects of an AI-Aided Algorithmic Music Production System [2024, cited:6], HAS_CONCEPT, Musical)
+(Technical, Musical, and Legal Aspects of an AI-Aided Algorithmic Music Production System [2024, cited:6], HAS_CONCEPT, Musical)
+(Technical, Musical, and Legal Aspects of an AI-Aided Algorithmic Music Production System [2024, cited:6], HAS_CONCEPT, Art)
+(Technical, Musical, and Legal Aspects of an AI-Aided Algorithmic Music Production System [2024, cited:6], HAS_CONCEPT, Art)
+(The creative performance of the AI agents ChatGPT and Google Magenta compared to human-based solutions in a standardized melody continuation task [2024, cited:5], HAS_CONCEPT, Computer science)
+(The creative performance of the AI agents ChatGPT and Google Magenta compared to human-based solutions in a standardized melody continuation task [2024, cited:5], HAS_CONCEPT, Systems engineering)
+(The creative performance of the AI agents ChatGPT and Google Magenta compared to human-based solutions in a standardized melody continuation task [2024, cited:5], HAS_CONCEPT, Engineering)
+(The creative performance of the AI agents ChatGPT and Google Magenta compared to human-based solutions in a standardized melody continuation task [2024, cited:5], HAS_CONCEPT, Inkwell)
+(Technical, Musical, and Legal Aspects of an AI-Aided Algorithmic Music Production System [2024, cited:6], HAS_CONCEPT, Computer science)
+(Technical, Musical, and Legal Aspects of an AI-Aided Algorithmic Music Production System [2024, cited:6], HAS_CONCEPT, Computer science)
+(Technical, Musical, and Legal Aspects of an AI-Aided Algorithmic Music Production System [2024, cited:6], HAS_CONCEPT, Macroeconomics)
+(Technical, Musical, and Legal Aspects of an AI-Aided Algorithmic Music Production System [2024, cited:6], HAS_CONCEPT, Macroeconomics)
+(The creative performance of the AI agents ChatGPT and Google Magenta compared to human-based solutions in a standardized melody continuation task [2024, cited:5], HAS_CONCEPT, Information retrieval)
+(Technical, Musical, and Legal Aspects of an AI-Aided Algorithmic Music Production System [2024, cited:6], HAS_CONCEPT, Economics)
+(Technical, Musical, and Legal Aspects of an AI-Aided Algorithmic Music Production System [2024, cited:6], HAS_CONCEPT, Economics)
+(Technical, Musical, and Legal Aspects of an AI-Aided Algorithmic Music Production System [2024, cited:6], AUTHORED_BY, Wojciech Chmiel)
+(Technical, Musical, and Legal Aspects of an AI-Aided Algorithmic Music Production System [2024, cited:6], AUTHORED_BY, Wojciech Chmiel)
+(The creative performance of the AI agents ChatGPT and Google Magenta compared to human-based solutions in a standardized melody continuation task [2024, cited:5], AUTHORED_BY, A.T. Schreiber)
+(Beyond the Algorithm. Ethical and aesthetic challenges of AI in music [2024, cited:2], HAS_CONCEPT, Art)
+(The creative performance of the AI agents ChatGPT and Google Magenta compared to human-based solutions in a standardized melody continuation task [2024, cited:5], HAS_CONCEPT, Artificial intelligence)
+(The creative performance of the AI agents ChatGPT and Google Magenta compared to human-based solutions in a standardized melody continuation task [2024, cited:5], AUTHORED_BY, Kilian Sander)
+(Collaborative AI in Music Composition: Human-AI Symbiosis in Creative Processes [2025, cited:2], HAS_CONCEPT, Musical composition)
+(Beyond the Algorithm. Ethical and aesthetic challenges of AI in music [2024, cited:2], HAS_CONCEPT, Computer science)
+(Technical, Musical, and Legal Aspects of an AI-Aided Algorithmic Music Production System [2024, cited:6], HAS_CONCEPT, Visual arts)
+(Technical, Musical, and Legal Aspects of an AI-Aided Algorithmic Music Production System [2024, cited:6], HAS_CONCEPT, Visual arts)
+(Technical, Musical, and Legal Aspects of an AI-Aided Algorithmic Music Production System [2024, cited:6], AUTHORED_BY, Paweł Skrzyński)
+(Technical, Musical, and Legal Aspects of an AI-Aided Algorithmic Music Production System [2024, cited:6], AUTHORED_BY, Paweł Skrzyński)
+(The creative performance of the AI agents ChatGPT and Google Magenta compared to human-based solutions in a standardized melody continuation task [2024, cited:5], AUTHORED_BY, Reinhard Kopiez)
+(Technical, Musical, and Legal Aspects of an AI-Aided Algorithmic Music Production System [2024, cited:6], AUTHORED_BY, Andrzej Dąbrowski)
+(Technical, Musical, and Legal Aspects of an AI-Aided Algorithmic Music Production System [2024, cited:6], AUTHORED_BY, Andrzej Dąbrowski)
+(Technical, Musical, and Legal Aspects of an AI-Aided Algorithmic Music Production System [2024, cited:6], AUTHORED_BY, Joanna Kwiecień)
+(A Survey of AI Music Generation Tools and Models [2023, cited:4], HAS_CONCEPT, Computer science)"
+RNNs fail in generating coherent music; suggest a better architecture for real-time melody generation.,"Anticipation-RNN: enforcing unary constraints in sequence generation, with application to interactive music generation (2018, 55 cites) | T-WGAN: A Transformer-Wasserstein GAN Approach for Melody Generation with Structural and Rhythmic Fidelity (2026, 0 cites) | Melody-Guided Music Generation (2024, 0 cites) | Fusing memory and attention: A study on LSTM, transformer and hybrid architectures for symbolic music generation (2026, 0 cites)","If the concern is that **plain RNNs struggle to produce coherent music**, the context points to **Transformer-based melody generators** as a stronger alternative.
+
+## Best-grounded recommendation: Transformer + Wasserstein GAN (T-WGAN)
+**T-WGAN** (“A Transformer-Wasserstein GAN Approach for Melody Generation with Structural and Rhythmic Fidelity”) combines a **Transformer** with a **Wasserstein GAN with Gradient Penalty (WGAN-GP)** to improve melody quality. The abstract says it targets:
+- **Long-range dependencies** (a common failure mode for RNNs)  
+- **Structural and rhythmic fidelity**  
+- **Diversity** and **training stability**  
+(source: *PAPER T-WGAN: A Transformer-Wasserstein GAN Approach for Melody Generation with Structural and Rhythmic Fidelity*)
+
+**How this helps coherence:** coherence in melody typically depends on maintaining relationships across longer temporal spans; T-WGAN explicitly addresses this via its Transformer backbone and is trained with an adversarial objective designed for stability (WGAN-GP).  
+(source: *PAPER T-WGAN…*)
+
+### Real-time note
+The provided context **does not explicitly verify real-time generation latency or suitability for streaming/online control** for T-WGAN—only that it is a melody generation model with improved dependency/fidelity characteristics.  
+(source: *PAPER T-WGAN…*; no real-time claim in the snippet)
+
+## Practical alternative for interactive/constraint-driven generation: Anticipation-RNN
+If your real-time requirement is more about **interactive control** and enforcing constraints during generation, the context also includes:
+- **Anticipation-RNN** (“enforcing unary constraints in sequence generation, with application to interactive music generation [2018]”)  
+This suggests an RNN-based model can be made more reliable by **enforcing constraints** in the sequence generation process.  
+(source: *Anticipation-RNN: enforcing unary constraints in sequence generation, with application to interactive music generation [2018, cited:55]*)
+
+However, since you’re explicitly saying “RNNs fail,” the Transformer-based option above is the more direct “better architecture” swap.
+
+**Summary recommendation (from the retrieved papers):** Use **T-WGAN (Transformer + WGAN-GP)** for melody coherence/structure/rhythm, and only consider Anticipation-RNN if your priority is **interactive constraint satisfaction** rather than purely replacing RNNs.","Q1[entity_lookup]: Works discussing RNN-based music/melody generation producing incoherent or low-coherence outputs || Q2[entity_lookup]: Works on real-time or online melody generation architectures || Q3[entity_lookup]: The concept of Transformer / self-attention architectures || Q4[relational_traversal] <-Q3: Find works that use the Transformer concept || Q5[intersection] <-['Q2', 'Q4']: Real-time melody generation works that also use Transformer architectures || Q6[relational_traversal] <-Q1: Find works that cite the RNN incoherence/coherence-issue works (i.e., likely proposing improvements) || Q7[intersection] <-['Q5', 'Q6']: Works that both (a) address real-time melody generation and (b) cite RNN incoherence/coherence-issue works || Q8[temporal_filter] <-Q7: Prefer more recent architectures for real-time melody generation || Q9[relational_traversal] <-Q8: Extract architecture-related concepts from the selected works to identify the suggested better architecture","(Anticipation-RNN: enforcing unary constraints in sequence generation, with application to interactive music generation [2018, cited:55], HAS_CONCEPT, Melody)
+PAPER T-WGAN: A Transformer-Wasserstein GAN Approach for Melody Generation with Structural and Rhythmic Fidelity: To address the current challenges of deep learning music generation models in capturing long-range dependencies, ensuring generation diversity, and maintaining training stability, this study proposes an optimized music melody generation model—T-WGAN. The model deeply integrates Transformer and Wasserstein Generative Adversarial Network with Gradient Penalty (WGAN-GP). This study first preprocesses the large-scale Lakh MIDI dataset, extracts
+PAPER Melody-Guided Music Generation: We present the Melody-Guided Music Generation (MG2) model, a novel approach using melody to guide the text-to-music generation that, despite a simple method and limited resources, achieves excellent performance. Specifically, we first align the text with audio waveforms and their associated melodies using the newly proposed Contrastive Language-Music Pretraining, enabling the learned text representation fused
+(T-WGAN: A Transformer-Wasserstein GAN Approach for Melody Generation with Structural and Rhythmic Fidelity [2026, cited:0], HAS_CONCEPT, Artificial neural network)
+(T-WGAN: A Transformer-Wasserstein GAN Approach for Melody Generation with Structural and Rhythmic Fidelity [2026, cited:0], HAS_CONCEPT, Music information retrieval)
+(T-WGAN: A Transformer-Wasserstein GAN Approach for Melody Generation with Structural and Rhythmic Fidelity [2026, cited:0], HAS_CONCEPT, Artificial intelligence)
+(T-WGAN: A Transformer-Wasserstein GAN Approach for Melody Generation with Structural and Rhythmic Fidelity [2026, cited:0], HAS_CONCEPT, Generator (circuit theory))
+(Anticipation-RNN: enforcing unary constraints in sequence generation, with application to interactive music generation [2018, cited:55], HAS_CONCEPT, Musical)
+(T-WGAN: A Transformer-Wasserstein GAN Approach for Melody Generation with Structural and Rhythmic Fidelity [2026, cited:0], AUTHORED_BY, Chunxiao Zhao)
+(Anticipation-RNN: enforcing unary constraints in sequence generation, with application to interactive music generation [2018, cited:55], HAS_CONCEPT, Artificial neural network)
+(T-WGAN: A Transformer-Wasserstein GAN Approach for Melody Generation with Structural and Rhythmic Fidelity [2026, cited:0], HAS_CONCEPT, Encoding (memory))
+(T-WGAN: A Transformer-Wasserstein GAN Approach for Melody Generation with Structural and Rhythmic Fidelity [2026, cited:0], HAS_CONCEPT, Key (lock))
+(T-WGAN: A Transformer-Wasserstein GAN Approach for Melody Generation with Structural and Rhythmic Fidelity [2026, cited:0], HAS_CONCEPT, Autoencoder)
+(T-WGAN: A Transformer-Wasserstein GAN Approach for Melody Generation with Structural and Rhythmic Fidelity [2026, cited:0], HAS_CONCEPT, Computer science)
+(Anticipation-RNN: enforcing unary constraints in sequence generation, with application to interactive music generation [2018, cited:55], HAS_CONCEPT, Artificial intelligence)
+(Anticipation-RNN: enforcing unary constraints in sequence generation, with application to interactive music generation [2018, cited:55], HAS_CONCEPT, Computer science)
+(T-WGAN: A Transformer-Wasserstein GAN Approach for Melody Generation with Structural and Rhythmic Fidelity [2026, cited:0], HAS_CONCEPT, Encoder)
+(Anticipation-RNN: enforcing unary constraints in sequence generation, with application to interactive music generation [2018, cited:55], HAS_CONCEPT, Visual arts)
+(Anticipation-RNN: enforcing unary constraints in sequence generation, with application to interactive music generation [2018, cited:55], HAS_CONCEPT, Recurrent neural network)
+(T-WGAN: A Transformer-Wasserstein GAN Approach for Melody Generation with Structural and Rhythmic Fidelity [2026, cited:0], HAS_CONCEPT, High fidelity)
+(T-WGAN: A Transformer-Wasserstein GAN Approach for Melody Generation with Structural and Rhythmic Fidelity [2026, cited:0], HAS_CONCEPT, Discriminator)
+(T-WGAN: A Transformer-Wasserstein GAN Approach for Melody Generation with Structural and Rhythmic Fidelity [2026, cited:0], HAS_CONCEPT, Melody)
+(T-WGAN: A Transformer-Wasserstein GAN Approach for Melody Generation with Structural and Rhythmic Fidelity [2026, cited:0], HAS_CONCEPT, Discriminative model)
+(T-WGAN: A Transformer-Wasserstein GAN Approach for Melody Generation with Structural and Rhythmic Fidelity [2026, cited:0], HAS_CONCEPT, Adversarial system)
+(T-WGAN: A Transformer-Wasserstein GAN Approach for Melody Generation with Structural and Rhythmic Fidelity [2026, cited:0], HAS_CONCEPT, Deep learning)
+(Anticipation-RNN: enforcing unary constraints in sequence generation, with application to interactive music generation [2018, cited:55], AUTHORED_BY, Frank Nielsen)
+(Anticipation-RNN: enforcing unary constraints in sequence generation, with application to interactive music generation [2018, cited:55], HAS_CONCEPT, Combinatorics)
+(Anticipation-RNN: enforcing unary constraints in sequence generation, with application to interactive music generation [2018, cited:55], HAS_CONCEPT, Art)
+(Fusing memory and attention: A study on LSTM, transformer and hybrid architectures for symbolic music generation [2026, cited:0], HAS_CONCEPT, Melody)
+(Anticipation-RNN: enforcing unary constraints in sequence generation, with application to interactive music generation [2018, cited:55], HAS_CONCEPT, Machine learning)
+(T-WGAN: A Transformer-Wasserstein GAN Approach for Melody Generation with Structural and Rhythmic Fidelity [2026, cited:0], HAS_CONCEPT, MIDI)
+(T-WGAN: A Transformer-Wasserstein GAN Approach for Melody Generation with Structural and Rhythmic Fidelity [2026, cited:0], HAS_CONCEPT, Spectrogram)
+(Anticipation-RNN: enforcing unary constraints in sequence generation, with application to interactive music generation [2018, cited:55], AUTHORED_BY, Gaëtan Hadjeres)
+(Anticipation-RNN: enforcing unary constraints in sequence generation, with application to interactive music generation [2018, cited:55], HAS_CONCEPT, Mathematics)
+(T-WGAN: A Transformer-Wasserstein GAN Approach for Melody Generation with Structural and Rhythmic Fidelity [2026, cited:0], HAS_CONCEPT, Fidelity)
+(T-WGAN: A Transformer-Wasserstein GAN Approach for Melody Generation with Structural and Rhythmic Fidelity [2026, cited:0], HAS_CONCEPT, Swap (finance))
+(T-WGAN: A Transformer-Wasserstein GAN Approach for Melody Generation with Structural and Rhythmic Fidelity [2026, cited:0], HAS_CONCEPT, Transformer)
+(T-WGAN: A Transformer-Wasserstein GAN Approach for Melody Generation with Structural and Rhythmic Fidelity [2026, cited:0], HAS_CONCEPT, Speech recognition)
+(T-WGAN: A Transformer-Wasserstein GAN Approach for Melody Generation with Structural and Rhythmic Fidelity [2026, cited:0], HAS_CONCEPT, Feature learning)
+(T-WGAN: A Transformer-Wasserstein GAN Approach for Melody Generation with Structural and Rhythmic Fidelity [2026, cited:0], HAS_CONCEPT, Generative adversarial network)
+(Anticipation-RNN: enforcing unary constraints in sequence generation, with application to interactive music generation [2018, cited:55], HAS_CONCEPT, Biology)
+(T-WGAN: A Transformer-Wasserstein GAN Approach for Melody Generation with Structural and Rhythmic Fidelity [2026, cited:0], HAS_CONCEPT, Rhythm)
+(Anticipation-RNN: enforcing unary constraints in sequence generation, with application to interactive music generation [2018, cited:55], HAS_CONCEPT, Genetics)
+(Anticipation-RNN: enforcing unary constraints in sequence generation, with application to interactive music generation [2018, cited:55], HAS_CONCEPT, Unary operation)
+(Anticipation-RNN: enforcing unary constraints in sequence generation, with application to interactive music generation [2018, cited:55], HAS_CONCEPT, Anticipation (artificial intelligence))
+(Anticipation-RNN: enforcing unary constraints in sequence generation, with application to interactive music generation [2018, cited:55], HAS_CONCEPT, Generative grammar)
+(T-WGAN: A Transformer-Wasserstein GAN Approach for Melody Generation with Structural and Rhythmic Fidelity [2026, cited:0], HAS_CONCEPT, Feature (linguistics))"
+How can we convert waveform audio of music to MIDI files?,"Quantitative Analysis of a Common Audio Similarity Measure (2009, 58 cites) | Emotion recognition from MIDI musical file using Enhanced Residual Gated Recurrent Unit architecture (2023, 26 cites) | Learning to mix with neural audio effects in the waveform domain (2020, 4 cites) | Deep Music Information Dynamics Novel Framework for Reduced Neural-Network Music Representation with Applications to Midi and Audio Analysis and Improvisation (2022, 3 cites)","From the provided knowledge-graph context, **there isn’t an explicit, step-by-step method for converting waveform audio (e.g., recorded audio) into MIDI files**. None of the included paper abstracts describe a “waveform → MIDI transcription/conversion” pipeline.
+
+What the retrieved papers *do* cover that’s related:
+
+- **Neural representations that connect MIDI and audio**: *“Deep Music Information Dynamics Novel Framework for Reduced Neural-Network Music Representation with Applications to Midi and Audio Analysis and Improvisation”* discusses using a framework for **reduced neural-network representations** for **both MIDI and audio analysis/improvisation**, implying cross-domain modeling—but the snippet provided does **not** spell out how to output MIDI from a waveform.  
+  (Paper: *Deep Music Information Dynamics Novel Framework for Reduced Neural-Network Music Representation with Applications to Midi and Audio Analysis and Improvisation*)
+
+- **Waveform-domain audio modeling (not MIDI conversion)**: *“Learning to mix with neural audio effects in the waveform domain”* focuses on transforming recordings into mixtures using **neural audio effects in the waveform domain**, i.e., assistance for mixing—again **not waveform-to-MIDI conversion**.  
+  (Paper: *Learning to mix with neural audio effects in the waveform domain: The process of transforming a set of recordings into a musical mixture…*)
+
+- **MIDI used for analysis/recognition, and MIDI-based audio synthesis for evaluation**: *“Quantitative Analysis of a Common Audio Similarity Measure”* analyzes a timbre similarity measure using **synthesized MIDI files** (to generate data for the analysis), but it doesn’t describe converting real waveforms into MIDI.  
+  (Paper: *Quantitative Analysis of a Common Audio Similarity Measure*)
+
+### Bottom line
+**Based on the provided context alone, we can’t say how to convert waveform audio to MIDI**; the relevant papers mention **MIDI** and **waveform-domain modeling**, but do not provide a conversion/transcription procedure.
+
+If you share additional context (e.g., any papers mentioning “transcription,” “pitch tracking,” “MIDI output,” or “event extraction”), I can synthesize a concrete workflow strictly from that material.","Q1[entity_lookup]: music transcription from audio (waveform) to symbolic representation || Q2[entity_lookup]: MIDI (music instrument digital interface) symbolic representation || Q3[relational_traversal] <-Q1: retrieve works connected to the 'music transcription from audio' concept || Q4[relational_traversal] <-Q2: retrieve works connected to the 'MIDI' concept || Q5[intersection] <-['Q3', 'Q4']: works that address converting audio music to MIDI (via music transcription) || Q6[relational_traversal] <-Q5: key method component: onset detection used in audio-to-MIDI/music transcription approaches || Q7[relational_traversal] <-Q5: key method component: pitch tracking used in audio-to-MIDI/music transcription approaches || Q8[relational_traversal] <-Q5: key method component: source separation / polyphonic processing used for transcription to MIDI","PAPER Quantitative Analysis of a Common Audio Similarity Measure: For music information retrieval tasks, a nearest neighbor classifier using the Kullback-Leibler divergence between Gaussian mixture models of songs' melfrequency cepstral coefficients is commonly used to match songs by timbre. In this paper, we analyze this distance measure analytically and experimentally by the use of synthesized MIDI files, and we find that it is highly
+(Emotion recognition from MIDI musical file using Enhanced Residual Gated Recurrent Unit architecture [2023, cited:26], HAS_CONCEPT, Algorithm)
+(Emotion recognition from MIDI musical file using Enhanced Residual Gated Recurrent Unit architecture [2023, cited:26], HAS_CONCEPT, MIDI)
+(Emotion recognition from MIDI musical file using Enhanced Residual Gated Recurrent Unit architecture [2023, cited:26], HAS_CONCEPT, Computer science)
+(Emotion recognition from MIDI musical file using Enhanced Residual Gated Recurrent Unit architecture [2023, cited:26], HAS_CONCEPT, Operating system)
+(Emotion recognition from MIDI musical file using Enhanced Residual Gated Recurrent Unit architecture [2023, cited:26], HAS_CONCEPT, Visual arts)
+(Emotion recognition from MIDI musical file using Enhanced Residual Gated Recurrent Unit architecture [2023, cited:26], HAS_CONCEPT, Musical)
+PAPER Learning to mix with neural audio effects in the waveform domain: The process of transforming a set of recordings into a musical mixture encompasses a number of artistic and technical considerations. Due to this inherent complexity, a great deal of training and expertise on the part of the audio engineer is required. This complexity has also posed a challenge in modeling this task with an assistive
+(Emotion recognition from MIDI musical file using Enhanced Residual Gated Recurrent Unit architecture [2023, cited:26], AUTHORED_BY, V. Bhuvana Kumar)
+(Emotion recognition from MIDI musical file using Enhanced Residual Gated Recurrent Unit architecture [2023, cited:26], HAS_CONCEPT, Art)
+(Emotion recognition from MIDI musical file using Enhanced Residual Gated Recurrent Unit architecture [2023, cited:26], HAS_CONCEPT, Python (programming language))
+(Emotion recognition from MIDI musical file using Enhanced Residual Gated Recurrent Unit architecture [2023, cited:26], AUTHORED_BY, M. Kathiravan)
+(Emotion recognition from MIDI musical file using Enhanced Residual Gated Recurrent Unit architecture [2023, cited:26], HAS_CONCEPT, Artificial intelligence)
+(Emotion recognition from MIDI musical file using Enhanced Residual Gated Recurrent Unit architecture [2023, cited:26], HAS_CONCEPT, Residual)
+(Emotion recognition from MIDI musical file using Enhanced Residual Gated Recurrent Unit architecture [2023, cited:26], HAS_CONCEPT, Speech recognition)
+(Deep Music Information Dynamics Novel Framework for Reduced Neural-Network Music Representation with Applications to Midi and Audio Analysis and Improvisation [2022, cited:3], HAS_CONCEPT, Encoding (memory))
+(Deep Music Information Dynamics Novel Framework for Reduced Neural-Network Music Representation with Applications to Midi and Audio Analysis and Improvisation [2022, cited:3], HAS_CONCEPT, MIDI)
+(Deep Music Information Dynamics Novel Framework for Reduced Neural-Network Music Representation with Applications to Midi and Audio Analysis and Improvisation [2022, cited:3], HAS_CONCEPT, Musical composition)
+(Deep Music Information Dynamics Novel Framework for Reduced Neural-Network Music Representation with Applications to Midi and Audio Analysis and Improvisation [2022, cited:3], HAS_CONCEPT, Computer science)
+(Deep Music Information Dynamics Novel Framework for Reduced Neural-Network Music Representation with Applications to Midi and Audio Analysis and Improvisation [2022, cited:3], HAS_CONCEPT, Operating system)
+(Deep Music Information Dynamics Novel Framework for Reduced Neural-Network Music Representation with Applications to Midi and Audio Analysis and Improvisation [2022, cited:3], HAS_CONCEPT, Musical)
+(Deep Music Information Dynamics Novel Framework for Reduced Neural-Network Music Representation with Applications to Midi and Audio Analysis and Improvisation [2022, cited:3], AUTHORED_BY, Ke Chen)
+(Deep Music Information Dynamics Novel Framework for Reduced Neural-Network Music Representation with Applications to Midi and Audio Analysis and Improvisation [2022, cited:3], HAS_CONCEPT, Cognitive science)
+(Deep Music Information Dynamics Novel Framework for Reduced Neural-Network Music Representation with Applications to Midi and Audio Analysis and Improvisation [2022, cited:3], HAS_CONCEPT, Visual arts)
+(Deep Music Information Dynamics Novel Framework for Reduced Neural-Network Music Representation with Applications to Midi and Audio Analysis and Improvisation [2022, cited:3], AUTHORED_BY, Kevin Huang)
+(Deep Music Information Dynamics Novel Framework for Reduced Neural-Network Music Representation with Applications to Midi and Audio Analysis and Improvisation [2022, cited:3], HAS_CONCEPT, Art)
+(Deep Music Information Dynamics Novel Framework for Reduced Neural-Network Music Representation with Applications to Midi and Audio Analysis and Improvisation [2022, cited:3], HAS_CONCEPT, Artificial intelligence)
+(Deep Music Information Dynamics Novel Framework for Reduced Neural-Network Music Representation with Applications to Midi and Audio Analysis and Improvisation [2022, cited:3], HAS_CONCEPT, Law)
+(Deep Music Information Dynamics Novel Framework for Reduced Neural-Network Music Representation with Applications to Midi and Audio Analysis and Improvisation [2022, cited:3], HAS_CONCEPT, Political science)
+(Deep Music Information Dynamics Novel Framework for Reduced Neural-Network Music Representation with Applications to Midi and Audio Analysis and Improvisation [2022, cited:3], AUTHORED_BY, Shlomo Dubnov)
+(Deep Music Information Dynamics Novel Framework for Reduced Neural-Network Music Representation with Applications to Midi and Audio Analysis and Improvisation [2022, cited:3], HAS_CONCEPT, Politics)
+(Deep Music Information Dynamics Novel Framework for Reduced Neural-Network Music Representation with Applications to Midi and Audio Analysis and Improvisation [2022, cited:3], HAS_CONCEPT, Representation (politics))
+(Deep Music Information Dynamics Novel Framework for Reduced Neural-Network Music Representation with Applications to Midi and Audio Analysis and Improvisation [2022, cited:3], HAS_CONCEPT, Psychology)
+(Deep Music Information Dynamics Novel Framework for Reduced Neural-Network Music Representation with Applications to Midi and Audio Analysis and Improvisation [2022, cited:3], HAS_CONCEPT, Improvisation)
+PAPER Deep Music Information Dynamics Novel Framework for Reduced Neural-Network Music Representation with Applications to Midi and Audio Analysis and Improvisation: Generative musical models often comprise of multiple levels of structure, presuming that the process of composition moves between background to foreground, or between generating musical surface and some deeper and reduced representation that governs hidden or latent dimensions of music.&amp;nbsp; In this paper we are using a recently proposed framework called Deep Musical Information Dynamics
+(Deep Music Information Dynamics Novel Framework for Reduced Neural-Network Music Representation with Applications to Midi and Audio Analysis and Improvisation [2022, cited:3], HAS_CONCEPT, Speech recognition)"

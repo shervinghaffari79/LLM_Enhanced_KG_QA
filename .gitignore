@@ -1,0 +1,76 @@
+# ---------------------------------------------------------------------------
+# Secrets — never commit
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.modal.toml
+
+# ---------------------------------------------------------------------------
+# Caches and regenerable artifacts
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# LLM response cache — regenerable, and grows large
+results/llm_cache.sqlite*
+overleaf_cache/
+llm_caching/
+
+# Large graph dumps: data, not results. Rebuilt from OpenAlex / the benchmark
+# loaders on demand, and too big to be useful in history.
+data/graph_store.json
+results/hybrid_kg.json
+
+# Benchmark checkpoints are intermediate; the benchmark_*.json files that
+# supersede them are tracked.
+results/checkpoint_*.jsonl
+
+# Smoke-test outputs are quarantined non-results — see RUNBOOK.
+results/smoke_*
+
+# Raw run logs (verbose, regenerable). Reports and leaderboards ARE tracked.
+results/*.log
+
+# ---------------------------------------------------------------------------
+# Front-end trees (each is large and independently managed)
+# ---------------------------------------------------------------------------
+node_modules/
+.next/
+dist/
+build/
+.turbo/
+chat-frontend/
+agent-chat-ui/
+chatui/
+ui/
+.langgraph_api/
+
+# ---------------------------------------------------------------------------
+# LaTeX build products and vendored PDFs
+# ---------------------------------------------------------------------------
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.toc
+*.out
+Overleaf/Surveys/
+Overleaf/thesis-source/
+
+# ---------------------------------------------------------------------------
+# OS / editor
+# ---------------------------------------------------------------------------
+.DS_Store
+.idea/
+*.swp
+tmp/
+.sixth/

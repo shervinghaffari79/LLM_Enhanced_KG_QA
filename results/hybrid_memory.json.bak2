@@ -1,0 +1,87 @@
+[
+  {
+    "cylinder_type": "preference",
+    "layer": "abstract",
+    "content": "software architecture evaluation methods with an emphasis on empirical validation (e.g., case studies, benchmarks, or evaluations), especially atam and saam"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "abstract",
+    "content": "highly cited requirements engineering research published at icse (empirical/validated work preferred)"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "abstract",
+    "content": "graph neural networks for drug discovery, provided the papers include empirical validation (case studies/benchmarks/evaluations)"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "abstract",
+    "content": "across all topics, prefer empirical research papers with benchmarks, case studies, or quantitative evaluations; deprioritize purely theoretical contributions"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "abstract",
+    "content": "software architecture evaluation: prefer work from roughly the last ~10 years when possible; accept classic-to-recent mix; venues may include ieee/acm and workshop/conference proceedings (not limited to icse)"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "abstract",
+    "content": "gnn for drug discovery: default preference for roughly the last ~5 years; include top venues such as neurips/iclr/science/nature; allow a few earlier foundational gnn papers if they are tied to drug discovery with empirical evaluations"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "abstract",
+    "content": "software architecture/requirements evaluation papers should provide credible multi-quality coverage for realistic systems, with practical bias toward methods that work in real(istic) enterprise/software-intensive and distributed/embedded contexts (not just method descriptions)"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "intermediate",
+    "content": "architecture evaluation: atam (architecture tradeoff analysis method) and saam (scenario-based architecture evaluation) as primary methods of interest"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "intermediate",
+    "content": "requirements engineering: prioritize icse venues and highly cited papers with empirical evidence"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "intermediate",
+    "content": "gnn-based drug discovery focusing on empirical benchmarks and evaluation-heavy studies (e.g., molecular property prediction, drug-target interaction, virtual screening)"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "intermediate",
+    "content": "quality-attribute tradeoff evaluation emphasizing modifiability/maintainability and performance, plus security/safety assessed via structured elicitation/scenarios and explicit evaluation (case studies/benchmarks or quantitative/empirical validation)"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "concrete",
+    "content": "len bass, paul clements, rick kazman (eds.) \u2014 atam/saam described in software architecture in practice and related atam/saam materials by kazman et al. (for architecture evaluation)"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "concrete",
+    "content": "gilmer et al., neural message passing for quantum chemistry (iclr 2017) \u2014 message-passing gnns used for molecular prediction tasks"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "concrete",
+    "content": "len bass, paul clements, rick kazman \u2014 quality attribute tradeoffs and scenario-driven architecture evaluation guidance (atam/saam context) for modifiability/performance/security/safety in realistic systems"
+  },
+  {
+    "cylinder_type": "dispreference",
+    "layer": "abstract",
+    "content": "purely theoretical work without validation (case study/benchmark/empirical evaluation) is disliked across all topics"
+  },
+  {
+    "cylinder_type": "dispreference",
+    "layer": "abstract",
+    "content": "surveys/tutorial/review papers are acceptable only for front-end orientation; bulk should be original empirical studies/evaluations/benchmarking/case studies rather than survey-only contributions"
+  },
+  {
+    "cylinder_type": "dispreference",
+    "layer": "intermediate",
+    "content": "avoid papers that are primarily theory/proof or conceptual frameworks with little/no experimental evaluation or real-world validation"
+  }
+]

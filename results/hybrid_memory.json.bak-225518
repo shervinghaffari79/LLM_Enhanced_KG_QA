@@ -1,0 +1,162 @@
+[
+  {
+    "cylinder_type": "preference",
+    "layer": "abstract",
+    "content": "explainable ai (xai) as an area of interest"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "abstract",
+    "content": "interpretability methods that use visual saliency/attribution via class activation mapping (e.g., grad-cam) for explaining deep models"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "abstract",
+    "content": "trustworthy ai as the overarching application goal (using explainability/interpretability methods to build trust)"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "abstract",
+    "content": "efficient object detection (real-time/compute-efficient detection systems)"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "abstract",
+    "content": "software architecture evaluation methods (esp. evidence-based/empirical evaluations of architectural approaches)"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "abstract",
+    "content": "highly cited requirements engineering work from icse, focusing on empirical studies and real case studies/evaluations"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "abstract",
+    "content": "graph neural networks (gnns) for drug discovery with benchmarked/validated empirical results (molecule property prediction, virtual screening, affinity prediction)"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "abstract",
+    "content": "preference for empirical/validated papers with benchmarks or real case studies (evidence-based comparisons), rather than purely theoretical framing"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "abstract",
+    "content": "software architecture evaluation (atam/saam-style) focusing on evidence-based/empirical evaluations, with a preference for venue outlets such as icse / ieee tse / acm tosem / emse; prefer mostly 2016\u2013present but accept a few foundational earlier atam/saam-related empirical citation anchors if they remain the main references"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "abstract",
+    "content": "requirements engineering: prefer highly cited empirical work, with strong bias toward icse; prefer mostly 2010\u2013present but accept older classics if they drive the field"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "abstract",
+    "content": "gnns for drug discovery: prefer neurips/icml/iclr plus domain venues (e.g., jmlr; sometimes bioinformatics / nature machine intelligence when solid benchmarks exist), targeting mostly 2021\u2013present; focus on benchmarked/validated empirical work"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "abstract",
+    "content": "prefer evidence-bearing ml/se papers with solid empirical methodology (benchmarks, experiments, baselines/ablations, stats when appropriate), plus public artifacts (datasets and/or code) and clear protocols; strong bias toward peer-reviewed venues over preprints"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "abstract",
+    "content": "xai/trustworthy ai interpretability that is explicitly evaluated for trust calibration and decision support\u2014especially interpretations/metrics usable for software/re assurance and for trustworthy gnn drug-discovery models (requires strong benchmarks, ablations, robustness/fidelity checks, and reproducible setups)"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "intermediate",
+    "content": "model interpretability via post-hoc explanation methods (e.g., attribution/feature importance)"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "intermediate",
+    "content": "grad-cam (cam-style) explanations combined with attention mechanisms for highlighting relevant regions/parts in neural networks"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "intermediate",
+    "content": "yolo model compression via pruning (structured/unstructured channel/filter pruning for yolo family)"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "intermediate",
+    "content": "atam/saam-style architecture tradeoff analysis and scenario-based evaluation\u2014prefer empirical case studies and evidence-based comparisons, not purely theoretical framing"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "intermediate",
+    "content": "icse requirements engineering empirical evidence: evaluation/experiment papers (case studies, controlled studies, retrospective analyses) with clear datasets/case contexts"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "intermediate",
+    "content": "gnns for molecules: benchmarked datasets/evaluation protocols (e.g., moleculenet-style benchmarks) and evidence-based comparisons across architectures"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "intermediate",
+    "content": "atam/saam-style architecture tradeoff analysis evaluated empirically via scenarios, case studies, and evidence-based comparisons; prefer 2016\u2013present literature and major venues (icse/tse/tosem/emse), with occasional foundational older empirical atam/saam anchors"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "intermediate",
+    "content": "gnn-based molecular drug discovery focused on benchmark/evaluation protocols (e.g., moleculenet-style), with emphasis on 2021\u2013present neurips/icml/iclr and domain journals (jmlr; select bio/ml venues) and validated ablations/case studies"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "concrete",
+    "content": "ribeiro, singh, & guestrin (2016), why should i trust you? (lime)"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "concrete",
+    "content": "selvaraju et al. (2017), grad-cam: visual explanations from deep networks via gradient-based localization"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "concrete",
+    "content": "kazman et al. (1998), the architecture tradeoff analysis method (atam)"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "concrete",
+    "content": "wu et al. (2018), moleculenet: a benchmark for molecular machine learning"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "concrete",
+    "content": "adebayo, gilmer, muelly,tschopp, et al. (2018), sanity checks for saliency maps (evaluation protocol/sanity testing for attribution methods)"
+  },
+  {
+    "cylinder_type": "dispreference",
+    "layer": "abstract",
+    "content": "avoid non-evidence-bearing papers: purely theoretical/conceptual work with no evaluation, and papers that lack benchmarked experiments or verifiable results"
+  },
+  {
+    "cylinder_type": "dispreference",
+    "layer": "intermediate",
+    "content": "avoid low-signal surveys/reviews unless they systematically synthesize empirical evidence (quantitative comparisons, benchmark trends) rather than just overviewing concepts"
+  },
+  {
+    "cylinder_type": "dispreference",
+    "layer": "intermediate",
+    "content": "avoid non-reproducible papers: no public datasets/code or experimental setup that cannot be reasonably verified"
+  },
+  {
+    "cylinder_type": "dispreference",
+    "layer": "intermediate",
+    "content": "avoid weak/missing experimental methodology: missing baselines or ablations, no statistical testing when appropriate, or single-run/under-specified evaluations"
+  },
+  {
+    "cylinder_type": "dispreference",
+    "layer": "intermediate",
+    "content": "avoid unvalidated performance claims in gnn/drug-discovery when evaluation uses only a narrow split/protocol without clear benchmarks or validation"
+  },
+  {
+    "cylinder_type": "dispreference",
+    "layer": "intermediate",
+    "content": "preprints-only are dispreferred unless they are very strong early results"
+  }
+]

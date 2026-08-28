@@ -1,0 +1,143 @@
+[
+  {
+    "query": "Papers on graph neural networks for molecular property prediction",
+    "graph": {
+      "nodes": 700,
+      "edges": 1322,
+      "node_types": {
+        "Work": 50,
+        "Author": 249,
+        "Institution": 117,
+        "Concept": 284
+      },
+      "edge_types": {
+        "AUTHORED_BY": 255,
+        "HAS_CONCEPT": 760,
+        "AFFILIATED_WITH": 307
+      }
+    },
+    "fetch_s": 8.5,
+    "pipeline_s": 35.5,
+    "total_s": 43.9,
+    "decomposition": [
+      "entity_lookup"
+    ],
+    "pruning": {
+      "full_tokens": 3748,
+      "pruned_tokens": 595,
+      "token_savings": 0.841,
+      "n_total": 208,
+      "n_kept": 31,
+      "top_score": 4.2768,
+      "min_kept_score": 1.732
+    },
+    "input_tokens": 1061,
+    "output_tokens": 636,
+    "answer": "1) **\u201cAlgebraic graph-assisted bidirectional transformers for molecular property prediction\u201d (2021, cited:171)** \u2014 A strong fit for your request because it is explicitly about **molecular property prediction** using **graph-assisted bidirectional transformers**. The KG links this paper to the topic of **molecular property prediction** and places it in **artificial intelligence** research. [Algebraic graph-assisted bidirectional transformers for molecular property prediction [2021, cited:171], AUTHORED_BY, Guo\u2010Wei Wei], [Algebraic graph-assisted bidirectional transformers for molecular property prediction [2021, cited:171], AUTHORED_BY, Kaifu Gao], [Algebraic graph-assisted bidirectional transformers for molecular property prediction [2021, cited:171], HAS_CONCEPT, Artificial intelligence]  \n\n2) **\u201cLearning size-adaptive molecular substructures for explainable drug\u2013drug interaction prediction by substructure-aware graph neural network\u201d (2022, cited:111)** \u2014 Closely related to molecular graph learning, focusing on **graph neural networks** with **molecular substructures** for **(drug\u2013drug) interaction prediction**, which is a molecular-property-style predictive task. The KG supports the molecular/graph-learning framing via the paper title and associates it with **theoretical computer science**. [Learning size-adaptive molecular substructures for explainable drug\u2013drug interaction prediction by substructure-aware graph neural network [2022, cited:111], AUTHORED_BY, Calvin Yu\u2010Chian Chen], [Learning size-adaptive molecular substructures for explainable drug\u2013drug interaction prediction by substructure-aware graph neural network [2022, cited:111], AUTHORED_BY, Ziduo Yang], [Learning size-adaptive molecular substructures for explainable drug\u2013drug interaction prediction by substructure-aware graph neural network [2022, cited:111], HAS_CONCEPT, Theoretical computer science]  \n\n*Note:* The KG also contains **graph neural network**-adjacent work for **materials property prediction** (not explicitly molecular), so I did not include it as a top match for your molecular-focused query. [Atomistic Line Graph Neural Network for improved materials property predictions [2021, cited:691], HAS_CONCEPT, Graph]",
+    "triples_kept": [
+      "(Atomistic Line Graph Neural Network for improved materials property predictions [2021, cited:691], AUTHORED_BY, Kamal Choudhary)",
+      "(Atomistic Line Graph Neural Network for improved materials property predictions [2021, cited:691], AUTHORED_BY, Brian DeCost)",
+      "(Atomistic Line Graph Neural Network for improved materials property predictions [2021, cited:691], HAS_CONCEPT, Theoretical computer science)",
+      "(Atomistic Line Graph Neural Network for improved materials property predictions [2021, cited:691], HAS_CONCEPT, Combinatorics)",
+      "(Atomistic Line Graph Neural Network for improved materials property predictions [2021, cited:691], HAS_CONCEPT, Epistemology)",
+      "(Atomistic Line Graph Neural Network for improved materials property predictions [2021, cited:691], HAS_CONCEPT, Bond graph)",
+      "(Atomistic Line Graph Neural Network for improved materials property predictions [2021, cited:691], HAS_CONCEPT, Computer science)",
+      "(Atomistic Line Graph Neural Network for improved materials property predictions [2021, cited:691], HAS_CONCEPT, Geometry)"
+    ]
+  },
+  {
+    "query": "Recent work on contrastive learning for sentence embeddings",
+    "graph": {
+      "nodes": 632,
+      "edges": 1219,
+      "node_types": {
+        "Work": 50,
+        "Author": 216,
+        "Institution": 111,
+        "Concept": 255
+      },
+      "edge_types": {
+        "AUTHORED_BY": 222,
+        "HAS_CONCEPT": 711,
+        "AFFILIATED_WITH": 286
+      }
+    },
+    "fetch_s": 6.6,
+    "pipeline_s": 13.3,
+    "total_s": 19.9,
+    "decomposition": [
+      "entity_lookup",
+      "temporal_filter"
+    ],
+    "pruning": {
+      "full_tokens": 2674,
+      "pruned_tokens": 600,
+      "token_savings": 0.776,
+      "n_total": 163,
+      "n_kept": 40,
+      "top_score": 5.795,
+      "min_kept_score": 3.2098
+    },
+    "input_tokens": 1340,
+    "output_tokens": 953,
+    "answer": "**SimCSE (Simple Contrastive Learning of Sentence Embeddings, 2021)** \u2014 A highly cited approach for learning sentence embeddings via contrastive learning, with multiple listed authors (e.g., Danqi Chen; Xingcheng Yao; Tianyu Gao). It is also directly associated with core areas like natural language processing and sentence-level representation, making it a strong \u201crecent contrastive sentence embedding\u201d starting point. [ (SimCSE: Simple Contrastive Learning of Sentence Embeddings [2021, cited:2528], AUTHORED_BY, Danqi Chen), (SimCSE: Simple Contrastive Learning of Sentence Embeddings [2021, cited:2528], AUTHORED_BY, Xingcheng Yao), (SimCSE: Simple Contrastive Learning of Sentence Embeddings [2021, cited:2528], HAS_CONCEPT, Natural language processing), (SimCSE: Simple Contrastive Learning of Sentence Embeddings [2021, cited:2528], HAS_CONCEPT, Sentence) ]\n\n**DiffCSE (Difference-based Contrastive Learning for Sentence Embeddings, 2022)** \u2014 A newer contrastive variant specifically aimed at sentence embeddings (2022) and authored by a larger team (e.g., Marin Solja\u010di\u0107; James Glass; Yoon Kim; Scott Yih). The knowledge graph also places it in the context of natural language processing and sentence representation, aligning well with your request for recent contrastive work. [ (DiffCSE: Difference-based Contrastive Learning for Sentence Embeddings [2022, cited:164], AUTHORED_BY, Marin Solja\u010di\u0107), (DiffCSE: Difference-based Contrastive Learning for Sentence Embeddings [2022, cited:164], AUTHORED_BY, James Glass), (DiffCSE: Difference-based Contrastive Learning for Sentence Embeddings [2022, cited:164], AUTHORED_BY, Yoon Kim), (DiffCSE: Difference-based Contrastive Learning for Sentence Embeddings [2022, cited:164], HAS_CONCEPT, Natural language processing), (DiffCSE: Difference-based Contrastive Learning for Sentence Embeddings [2022, cited:164], HAS_CONCEPT, Sentence) ]",
+    "triples_kept": [
+      "(SimCSE: Simple Contrastive Learning of Sentence Embeddings [2021, cited:2528], AUTHORED_BY, Danqi Chen)",
+      "(DiffCSE: Difference-based Contrastive Learning for Sentence Embeddings [2022, cited:164], AUTHORED_BY, Marin Solja\u010di\u0107)",
+      "(SimCSE: Simple Contrastive Learning of Sentence Embeddings [2021, cited:2528], AUTHORED_BY, Xingcheng Yao)",
+      "(SimCSE: Simple Contrastive Learning of Sentence Embeddings [2021, cited:2528], AUTHORED_BY, Tianyu Gao)",
+      "(DiffCSE: Difference-based Contrastive Learning for Sentence Embeddings [2022, cited:164], AUTHORED_BY, James Glass)",
+      "(DiffCSE: Difference-based Contrastive Learning for Sentence Embeddings [2022, cited:164], AUTHORED_BY, Rumen Dangovski)",
+      "(DiffCSE: Difference-based Contrastive Learning for Sentence Embeddings [2022, cited:164], AUTHORED_BY, Shang-Wen Li)",
+      "(DiffCSE: Difference-based Contrastive Learning for Sentence Embeddings [2022, cited:164], AUTHORED_BY, Scott Yih)"
+    ]
+  },
+  {
+    "query": "Federated learning methods with differential privacy guarantees",
+    "graph": {
+      "nodes": 817,
+      "edges": 1716,
+      "node_types": {
+        "Work": 50,
+        "Author": 383,
+        "Institution": 178,
+        "Concept": 206
+      },
+      "edge_types": {
+        "AUTHORED_BY": 411,
+        "HAS_CONCEPT": 748,
+        "AFFILIATED_WITH": 557
+      }
+    },
+    "fetch_s": 5.2,
+    "pipeline_s": 10.3,
+    "total_s": 15.6,
+    "decomposition": [
+      "entity_lookup",
+      "entity_lookup",
+      "intersection"
+    ],
+    "pruning": {
+      "full_tokens": 7033,
+      "pruned_tokens": 600,
+      "token_savings": 0.915,
+      "n_total": 426,
+      "n_kept": 30,
+      "top_score": 5.3011,
+      "min_kept_score": 4.6908
+    },
+    "input_tokens": 1065,
+    "output_tokens": 714,
+    "answer": "1) **\u201cFederated Learning With Differential Privacy: Algorithms and Performance Analysis\u201d (2020)** \u2014 This is the most directly aligned work because it explicitly targets **federated learning** with **differential privacy**, and it\u2019s supported in the graph with the DP concept linkage and many authors. [Federated Learning With Differential Privacy: Algorithms and Performance Analysis [2020, cited:2214], HAS_CONCEPT, Differential privacy], [Federated Learning With Differential Privacy: Algorithms and Performance Analysis [2020, cited:2214], AUTHORED_BY, Jun Li], [Federated Learning With Differential Privacy: Algorithms and Performance Analysis [2020, cited:2214], AUTHORED_BY, Howard H. Yang], [Federated Learning With Differential Privacy: Algorithms and Performance Analysis [2020, cited:2214], AUTHORED_BY, Shi Jin], [Federated Learning With Differential Privacy: Algorithms and Performance Analysis [2020, cited:2214], AUTHORED_BY, Kang Wei], [Federated Learning With Differential Privacy: Algorithms and Performance Analysis [2020, cited:2214], AUTHORED_BY, Tony Q. S. Quek], [Federated Learning With Differential Privacy: Algorithms and Performance Analysis [2020, cited:2214], AUTHORED_BY, Chuan Ma], [Federated Learning With Differential Privacy: Algorithms and Performance Analysis [2020, cited:2214], AUTHORED_BY, Ming Ding], [Federated Learning With Differential Privacy: Algorithms and Performance Analysis [2020, cited:2214], AUTHORED_BY, H. Vincent Poor], [Federated Learning With Differential Privacy: Algorithms and Performance Analysis [2020, cited:2214], AUTHORED_BY, Farhad Farokhi]. *Note:* the provided knowledge graph context does not specify the exact form of the DP guarantees (e.g., \u03b5/\u03b4 or mechanisms), so I can\u2019t confirm guarantee details from these triples alone.\n\n2) **\u201cFederated Learning with Bayesian Differential Privacy\u201d (2019)** \u2014 If you want a Bayesian framing of DP within federated learning, this is the next most relevant option in the graph: it explicitly includes **differential privacy** as a concept and is explicitly about federated learning per its title. [Federated Learning with Bayesian Differential Privacy [2019, cited:199], HAS_CONCEPT, Differential privacy]. *Note:* the context here does not include details about what DP guarantees are provided, so those specifics can\u2019t be verified from the supplied triples.",
+    "triples_kept": [
+      "(Exploring Homomorphic Encryption and Differential Privacy Techniques towards Secure Federated Learning Paradigm [2023, cited:111], HAS_CONCEPT, Differential privacy)",
+      "(Exploring Homomorphic Encryption and Differential Privacy Techniques towards Secure Federated Learning Paradigm [2023, cited:111], AUTHORED_BY, Soumya Banerjee)",
+      "(Exploring Homomorphic Encryption and Differential Privacy Techniques towards Secure Federated Learning Paradigm [2023, cited:111], AUTHORED_BY, Samia Bouzefrane)",
+      "(Exploring Homomorphic Encryption and Differential Privacy Techniques towards Secure Federated Learning Paradigm [2023, cited:111], HAS_CONCEPT, Visual arts)",
+      "(Exploring Homomorphic Encryption and Differential Privacy Techniques towards Secure Federated Learning Paradigm [2023, cited:111], HAS_CONCEPT, Privacy by Design)",
+      "(Exploring Homomorphic Encryption and Differential Privacy Techniques towards Secure Federated Learning Paradigm [2023, cited:111], AUTHORED_BY, Thinh Le Vinh)",
+      "(Exploring Homomorphic Encryption and Differential Privacy Techniques towards Secure Federated Learning Paradigm [2023, cited:111], HAS_CONCEPT, Orchestration)",
+      "(Exploring Homomorphic Encryption and Differential Privacy Techniques towards Secure Federated Learning Paradigm [2023, cited:111], HAS_CONCEPT, Information privacy)"
+    ]
+  }
+]

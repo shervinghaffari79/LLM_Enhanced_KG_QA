@@ -1,0 +1,18 @@
+{
+  "nodes": 137173,
+  "rels": 233027,
+  "labels": [
+    "Article",
+    "Author",
+    "Venue",
+    "Institution",
+    "Concept"
+  ],
+  "rel_types": [
+    "VENUE",
+    "AUTHOR",
+    "CITED",
+    "AFFILIATED_WITH",
+    "HAS_CONCEPT"
+  ]
+}

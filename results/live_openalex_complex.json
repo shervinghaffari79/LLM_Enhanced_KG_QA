@@ -1,0 +1,211 @@
+[
+  {
+    "query": "Papers on retrieval-augmented generation for question answering by authors who also work on knowledge graphs",
+    "graph": {
+      "nodes": 1327,
+      "edges": 2866,
+      "node_types": {
+        "Work": 117,
+        "Author": 436,
+        "Institution": 187,
+        "Concept": 587
+      },
+      "edge_types": {
+        "AUTHORED_BY": 522,
+        "HAS_CONCEPT": 1702,
+        "AFFILIATED_WITH": 642
+      }
+    },
+    "fetch_s": 24.9,
+    "pipeline_s": 34.4,
+    "total_s": 59.4,
+    "decomposition": [
+      "entity_lookup",
+      "relational_traversal",
+      "relational_traversal",
+      "relational_traversal",
+      "intersection",
+      "relational_traversal",
+      "intersection"
+    ],
+    "pruning": {
+      "full_tokens": 6992,
+      "pruned_tokens": 598,
+      "token_savings": 0.914,
+      "n_total": 428,
+      "n_kept": 36,
+      "top_score": 6.2037,
+      "min_kept_score": -10.048
+    },
+    "input_tokens": 1173,
+    "output_tokens": 831,
+    "answer": "1) **\u201cKnowledge graph-extended retrieval augmented generation for question answering\u201d (2025)** \u2014 Jakub M. Tomczak. This directly targets *retrieval-augmented generation for question answering* and also incorporates knowledge-graph elements (via concepts like document/knowledge retrieval and knowledge representation), while being explicitly tied to *Question answering*, *Document retrieval*, and *Knowledge retrieval*. [Knowledge graph-extended retrieval augmented generation for question answering [2025, cited:15], AUTHORED_BY, Jakub M. Tomczak], [Knowledge graph-extended retrieval augmented generation for question answering [2025, cited:15], HAS_CONCEPT, Document retrieval], [Knowledge graph-extended retrieval augmented generation for question answering [2025, cited:15], HAS_CONCEPT, Knowledge representation and reasoning], [Knowledge graph-extended retrieval augmented generation for question answering [2025, cited:15], HAS_CONCEPT, Knowledge retrieval], [Knowledge graph-extended retrieval augmented generation for question answering [2025, cited:15], HAS_CONCEPT, Question answering]  \n\nI don\u2019t have enough knowledge-graph context to identify additional *retrieval-augmented generation for question answering* papers (beyond the one above) by authors who also work on knowledge graphs\u2014other retrieved KG-related items in the context focus on recommendation or question generation rather than the specific \u201cRAG for question answering\u201d combination you requested.",
+    "triples_kept": [
+      "(Knowledge graph-extended retrieval augmented generation for question answering [2025, cited:15], AUTHORED_BY, Jakub M. Tomczak)",
+      "(Knowledge graph-extended retrieval augmented generation for question answering [2025, cited:15], HAS_CONCEPT, Document retrieval)",
+      "(Knowledge graph-extended retrieval augmented generation for question answering [2025, cited:15], HAS_CONCEPT, Knowledge representation and reasoning)",
+      "(Knowledge graph-extended retrieval augmented generation for question answering [2025, cited:15], HAS_CONCEPT, Deep learning)",
+      "(Knowledge graph-extended retrieval augmented generation for question answering [2025, cited:15], HAS_CONCEPT, Language identification)",
+      "(Knowledge graph-extended retrieval augmented generation for question answering [2025, cited:15], HAS_CONCEPT, Natural language understanding)",
+      "(Knowledge graph-extended retrieval augmented generation for question answering [2025, cited:15], HAS_CONCEPT, Knowledge retrieval)",
+      "(Knowledge graph-extended retrieval augmented generation for question answering [2025, cited:15], HAS_CONCEPT, Computer science)"
+    ]
+  },
+  {
+    "query": "Recent papers (since 2021) on graph neural networks for drug discovery whose authors also publish on protein folding",
+    "graph": {
+      "nodes": 1253,
+      "edges": 2846,
+      "node_types": {
+        "Work": 140,
+        "Author": 302,
+        "Institution": 174,
+        "Concept": 637
+      },
+      "edge_types": {
+        "AUTHORED_BY": 393,
+        "HAS_CONCEPT": 2070,
+        "AFFILIATED_WITH": 383
+      }
+    },
+    "fetch_s": 18.4,
+    "pipeline_s": 23.9,
+    "total_s": 42.3,
+    "decomposition": [
+      "entity_lookup",
+      "entity_lookup",
+      "temporal_filter",
+      "relational_traversal",
+      "relational_traversal",
+      "intersection",
+      "relational_traversal",
+      "intersection"
+    ],
+    "pruning": {
+      "full_tokens": 8371,
+      "pruned_tokens": 599,
+      "token_savings": 0.928,
+      "n_total": 459,
+      "n_kept": 33,
+      "top_score": -0.5869,
+      "min_kept_score": -9.5147
+    },
+    "input_tokens": 1050,
+    "output_tokens": 691,
+    "answer": "I can\u2019t fully satisfy your request because the provided knowledge graph context contains **no information about protein folding papers** or about whether the **authors of the GNN drug-discovery papers** also publish on protein folding. With that limitation, the only clearly relevant \u201cgraph neural networks\u201d paper since 2021 in the context is: **\u201cApplying Graph Neural Networks in Pharmacology\u201d (2024)**\u2014a direct match to your GNN constraint (graph neural networks + drug-discovery-adjacent pharmacology). Supporting triples: [Applying Graph Neural Networks in Pharmacology [2024, cited:6], AUTHORED_BY, Ritcha Saxena], [Applying Graph Neural Networks in Pharmacology [2024, cited:6], AUTHORED_BY, Ritwik Raj Saxena], and its GNN-relevant concepts [Applying Graph Neural Networks in Pharmacology [2024, cited:6], HAS_CONCEPT, Graph], [Applying Graph Neural Networks in Pharmacology [2024, cited:6], HAS_CONCEPT, Machine learning], [Applying Graph Neural Networks in Pharmacology [2024, cited:6], HAS_CONCEPT, Data science], [Applying Graph Neural Networks in Pharmacology [2024, cited:6], HAS_CONCEPT, Artificial intelligence].",
+    "triples_kept": [
+      "(Applying Graph Neural Networks in Pharmacology [2024, cited:6], AUTHORED_BY, Ritcha Saxena)",
+      "(A critical overview of computational approaches employed for COVID-19 drug discovery [2021, cited:212], AUTHORED_BY, Dima Kozakov)",
+      "(A critical overview of computational approaches employed for COVID-19 drug discovery [2021, cited:212], AUTHORED_BY, Nathan Brown)",
+      "(Applying Graph Neural Networks in Pharmacology [2024, cited:6], AUTHORED_BY, Ritwik Raj Saxena)",
+      "(A critical overview of computational approaches employed for COVID-19 drug discovery [2021, cited:212], AUTHORED_BY, Rommie E. Amaro)",
+      "(A critical overview of computational approaches employed for COVID-19 drug discovery [2021, cited:212], HAS_CONCEPT, Drug discovery)",
+      "(A critical overview of computational approaches employed for COVID-19 drug discovery [2021, cited:212], HAS_CONCEPT, Drug)",
+      "(A critical overview of computational approaches employed for COVID-19 drug discovery [2021, cited:212], HAS_CONCEPT, Biology)"
+    ]
+  },
+  {
+    "query": "Papers on diffusion models for image generation co-authored by researchers who previously worked on generative adversarial networks",
+    "graph": {
+      "nodes": 1190,
+      "edges": 2684,
+      "node_types": {
+        "Work": 119,
+        "Author": 341,
+        "Institution": 193,
+        "Concept": 537
+      },
+      "edge_types": {
+        "AUTHORED_BY": 427,
+        "HAS_CONCEPT": 1744,
+        "AFFILIATED_WITH": 513
+      }
+    },
+    "fetch_s": 18.8,
+    "pipeline_s": 25.1,
+    "total_s": 44.0,
+    "decomposition": [
+      "entity_lookup",
+      "relational_traversal",
+      "entity_lookup",
+      "relational_traversal",
+      "intersection",
+      "relational_traversal",
+      "intersection"
+    ],
+    "pruning": {
+      "full_tokens": 5878,
+      "pruned_tokens": 600,
+      "token_savings": 0.898,
+      "n_total": 331,
+      "n_kept": 29,
+      "top_score": 3.4464,
+      "min_kept_score": 0.364
+    },
+    "input_tokens": 1154,
+    "output_tokens": 2020,
+    "answer": "I can\u2019t directly satisfy your request from the provided knowledge-graph context: there\u2019s no author overlap shown between the diffusion image-generation papers and the GAN-focused paper(s), and the KG does not encode \u201cpreviously worked on GANs,\u201d only who authored which papers. For example, **MAM-E (diffusion for mammographic synthetic images)** lists authors Ricardo Montoya-del-Angel, Joan C. Vilanova, Robert Mart\u00ed, and Karla Sam-Millan, while the **GAN fidelity** paper lists Ana Lucila Sandoval Orozco, Claudio Navar Valdebenito Maturana, and Luis Javier Garc\u00eda Villalba\u2014none of these cross-appear in the context, so there\u2019s insufficient evidence to identify diffusion-model co-authors who previously worked on GANs [MAM-E: Mammographic Synthetic Image Generation with Diffusion Models [2024, cited:20], AUTHORED_BY, Ricardo Montoya-del-Angel], [MAM-E: Mammographic Synthetic Image Generation with Diffusion Models [2024, cited:20], AUTHORED_BY, Joan C. Vilanova], [MAM-E: Mammographic Synthetic Image Generation with Diffusion Models [2024, cited:20], AUTHORED_BY, Robert Mart\u00ed], [MAM-E: Mammographic Synthetic Image Generation with Diffusion Models [2024, cited:20], AUTHORED_BY, Karla Sam-Millan], [Exploration of Metrics and Datasets to Assess the Fidelity of Images Generated by Generative Adversarial Networks [2023, cited:14], AUTHORED_BY, Ana Lucila Sandoval Orozco], [Exploration of Metrics and Datasets to Assess the Fidelity of Images Generated by Generative Adversarial Networks [2023, cited:14], AUTHORED_BY, Claudio Navar Valdebenito Maturana], [Exploration of Metrics and Datasets to Assess the Fidelity of Images Generated by Generative Adversarial Networks [2023, cited:14], AUTHORED_BY, Luis Javier Garc\u00eda Villalba].\n\nAs another candidate **diffusion image-generation** paper, **\u201cDiffusion Model-Based Generation of Three-Dimensional Multiphase Pore-Scale Images\u201d (2025)** could be relevant to your interests, but the KG context does not link its listed authors (Branko Bijeljic, Martin J. Blunt, Linqi Zhu) to prior GAN work in the provided triples; the only GAN paper in the context has different authors, so the \u201cpreviously worked on generative adversarial networks\u201d condition can\u2019t be verified here [Diffusion Model-Based Generation of Three-Dimensional Multiphase Pore-Scale Images [2025, cited:13], AUTHORED_BY, Branko Bijeljic], [Diffusion Model-Based Generation of Three-Dimensional Multiphase Pore-Scale Images [2025, cited:13], AUTHORED_BY, Martin J. Blunt], [Diffusion Model-Based Generation of Three-Dimensional Multiphase Pore-Scale Images [2025, cited:13], AUTHORED_BY, Linqi Zhu], [Exploration of Metrics and Datasets to Assess the Fidelity of Images Generated by Generative Adversarial Networks [2023, cited:14], AUTHORED_BY, Ana Lucila Sandoval Orozco], [Exploration of Metrics and Datasets to Assess the Fidelity of Images Generated by Generative Adversarial Networks [2023, cited:14], AUTHORED_BY, Claudio Navar Valdebenito Maturana], [Exploration of Metrics and Datasets to Assess the Fidelity of Images Generated by Generative Adversarial Networks [2023, cited:14], AUTHORED_BY, Luis Javier Garc\u00eda Villalba].\n\nFinally, **\u201cEnhancing Deep Reinforcement Learning: A Tutorial on Generative Diffusion Models in Network Optimization\u201d (2023)** is diffusion-related, but again the KG does not encode any prior GAN experience for its listed authors, and none are shown as co-authors of the GAN-fidelity paper in the provided context; therefore there is insufficient evidence to connect these diffusion co-authors to prior GAN work [Enhancing Deep Reinforcement Learning: A Tutorial on Generative Diffusion Models in Network Optimization [2023, cited:21], AUTHORED_BY, Zehui Xiong], [Enhancing Deep Reinforcement Learning: A Tutorial on Generative Diffusion Models in Network Optimization [2023, cited:21], AUTHORED_BY, Ruichen Zhang], [Enhancing Deep Reinforcement Learning: A Tutorial on Generative Diffusion Models in Network Optimization [2023, cited:21], AUTHORED_BY, Jiawen Kang], [Enhancing Deep Reinforcement Learning: A Tutorial on Generative Diffusion Models in Network Optimization [2023, cited:21], AUTHORED_BY, Dusit Niyato], [Exploration of Metrics and Datasets to Assess the Fidelity of Images Generated by Generative Adversarial Networks [2023, cited:14], AUTHORED_BY, Ana Lucila Sandoval Orozco].",
+    "triples_kept": [
+      "(MAM-E: Mammographic Synthetic Image Generation with Diffusion Models [2024, cited:20], AUTHORED_BY, Ricardo Montoya-del-Angel)",
+      "(MAM-E: Mammographic Synthetic Image Generation with Diffusion Models [2024, cited:20], AUTHORED_BY, Joan C. Vilanova)",
+      "(MAM-E: Mammographic Synthetic Image Generation with Diffusion Models [2024, cited:20], AUTHORED_BY, Robert Mart\u00ed)",
+      "(MAM-E: Mammographic Synthetic Image Generation with Diffusion Models [2024, cited:20], AUTHORED_BY, Karla Sam-Millan)",
+      "(Diffusion Model-Based Generation of Three-Dimensional Multiphase Pore-Scale Images [2025, cited:13], AUTHORED_BY, Branko Bijeljic)",
+      "(Exploration of Metrics and Datasets to Assess the Fidelity of Images Generated by Generative Adversarial Networks [2023, cited:14], AUTHORED_BY, Ana Lucila Sandoval Orozco)",
+      "(Exploration of Metrics and Datasets to Assess the Fidelity of Images Generated by Generative Adversarial Networks [2023, cited:14], AUTHORED_BY, Claudio Navar Valdebenito Maturana)",
+      "(Diffusion Model-Based Generation of Three-Dimensional Multiphase Pore-Scale Images [2025, cited:13], AUTHORED_BY, Martin J. Blunt)"
+    ]
+  },
+  {
+    "query": "Highly-cited work on reinforcement learning for robotics by authors who also published on imitation learning",
+    "graph": {
+      "nodes": 1261,
+      "edges": 2987,
+      "node_types": {
+        "Work": 142,
+        "Author": 295,
+        "Institution": 166,
+        "Concept": 658
+      },
+      "edge_types": {
+        "AUTHORED_BY": 409,
+        "HAS_CONCEPT": 2139,
+        "AFFILIATED_WITH": 439
+      }
+    },
+    "fetch_s": 17.9,
+    "pipeline_s": 25.4,
+    "total_s": 43.3,
+    "decomposition": [
+      "entity_lookup",
+      "relational_traversal",
+      "relational_traversal",
+      "relational_traversal",
+      "intersection",
+      "relational_traversal",
+      "intersection"
+    ],
+    "pruning": {
+      "full_tokens": 3363,
+      "pruned_tokens": 599,
+      "token_savings": 0.822,
+      "n_total": 215,
+      "n_kept": 31,
+      "top_score": 5.5806,
+      "min_kept_score": 2.9183
+    },
+    "input_tokens": 1132,
+    "output_tokens": 1657,
+    "answer": "1) **\u201cSafe Learning in Robotics: From Learning-Based Control to Safe Reinforcement Learning\u201d (2022)** \u2014 Highest-cited RL-for-robotics item in the provided KG (cited:660). Authors listed in the KG include Angela P. Schoellig, Jacopo Panerati, Adam W. Hall, Zhaocong Yuan, Lukas Brunke, Melissa Greeff, and Siqi Zhou [Safe Learning in Robotics: From Learning-Based Control to Safe Reinforcement Learning [2022, cited:660], AUTHORED_BY, Angela P. Schoellig, Safe Learning in Robotics: From Learning-Based Control to Safe Reinforcement Learning [2022, cited:660], AUTHORED_BY, Jacopo Panerati]. However, the KG context does **not** provide any author overlap with the imitation-learning paper authors listed (e.g., Heng Zhang appears for imitation learning, but none of the Safe Learning authors match the imitation-learning author names in the provided triples) [A Survey on Imitation Learning for Contact-Rich Tasks in Robotics [2025, cited:1], AUTHORED_BY, Heng Zhang, Safe Learning in Robotics: From Learning-Based Control to Safe Reinforcement Learning [2022, cited:660], AUTHORED_BY, Siqi Zhou].\n\n2) **\u201cReview of Reinforcement Learning for Robotic Grasping: Analysis and Recommendations\u201d (2023)** \u2014 A thematically close RL survey/review for robotics (robotic grasping) with moderate citation count in the KG (cited:13). The KG lists authors Yassine Chaibi, Oumaima Moutik, Hiba Sekkat, Badr Elkari, Taha Ait Tchakoucht, and Loubna Ourabah [Review of Reinforcement Learning for Robotic Grasping: Analysis and Recommendations [2023, cited:13], AUTHORED_BY, Yassine Chaibi, Review of Reinforcement Learning for Robotic Grasping: Analysis and Recommendations [2023, cited:13], AUTHORED_BY, Oumaima Moutik]. The KG context still does **not** show any shared author with the imitation-learning survey\u2019s author list [A Survey on Imitation Learning for Contact-Rich Tasks in Robotics [2025, cited:1], AUTHORED_BY, G\u00f6khan Solak, Review of Reinforcement Learning for Robotic Grasping: Analysis and Recommendations [2023, cited:13], AUTHORED_BY, Hiba Sekkat].\n\n3) **\u201cDeep Reinforcement Learning as Guidance for Aerospace Robotics\u201d (2022)** \u2014 A low-citation RL-for-robotics work in the KG (cited:3), authored by Kirk Hovell [Deep Reinforcement Learning as Guidance for Aerospace Robotics [2022, cited:3], AUTHORED_BY, Kirk Hovell]. The provided KG context does not connect this author to the imitation-learning survey authors listed, so the \u201cauthors who also published on imitation learning\u201d condition cannot be verified from the available triples [A Survey on Imitation Learning for Contact-Rich Tasks in Robotics [2025, cited:1], AUTHORED_BY, Francesco Nori, Deep Reinforcement Learning as Guidance for Aerospace Robotics [2022, cited:3], AUTHORED_BY, Kirk Hovell].",
+    "triples_kept": [
+      "(A Survey on Imitation Learning for Contact-Rich Tasks in Robotics [2025, cited:1], AUTHORED_BY, G\u00f6khan Solak)",
+      "(A Survey on Imitation Learning for Contact-Rich Tasks in Robotics [2025, cited:1], AUTHORED_BY, Francesco Nori)",
+      "(A Survey on Imitation Learning for Contact-Rich Tasks in Robotics [2025, cited:1], AUTHORED_BY, Tadej Petri\u010d)",
+      "(A Survey on Imitation Learning for Contact-Rich Tasks in Robotics [2025, cited:1], AUTHORED_BY, Toshiaki Tsuji)",
+      "(A Survey on Imitation Learning for Contact-Rich Tasks in Robotics [2025, cited:1], AUTHORED_BY, Heng Zhang)",
+      "(A Survey on Imitation Learning for Contact-Rich Tasks in Robotics [2025, cited:1], AUTHORED_BY, Yasuhiro Kato)",
+      "(A Survey on Imitation Learning for Contact-Rich Tasks in Robotics [2025, cited:1], AUTHORED_BY, Arash Ajoudani)",
+      "(Safe Learning in Robotics: From Learning-Based Control to Safe Reinforcement Learning [2022, cited:660], AUTHORED_BY, Angela P. Schoellig)"
+    ]
+  }
+]

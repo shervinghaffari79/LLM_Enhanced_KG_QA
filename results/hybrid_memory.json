@@ -1,0 +1,157 @@
+[
+  {
+    "cylinder_type": "preference",
+    "layer": "abstract",
+    "content": "software architecture evaluation methods (architecture assessment/tradeoff analysis)"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "abstract",
+    "content": "highly cited requirements engineering papers, especially published at icse"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "abstract",
+    "content": "graph neural networks (gnns) for drug discovery (molecular property prediction / graph-based chemistry)"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "abstract",
+    "content": "for graph neural networks in drug discovery: prioritize empirical, dataset-driven papers with clear baselines and evaluation (benchmarks/ablation/case studies)"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "abstract",
+    "content": "for gnn drug-discovery direction: prefer top-tier cross-community venues\u2014neurips/iclr/icml (methods) and reputable biomedical/chemistry outlets (e.g., nature/science-family plus cs/biomed; acs/rsc-associated computational chemistry/chemoinformatics venues)"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "abstract",
+    "content": "for gnn drug discovery: allow ml methods even if they are primarily ml, provided the work includes rigorous drug-discovery evaluation (not purely conceptual ml)"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "abstract",
+    "content": "drug-discovery molecular property/qsar prediction prioritized first (e.g., predicting ligand properties/activities from structures)"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "abstract",
+    "content": "binding affinity / docking-related papers prioritized second in drug discovery"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "abstract",
+    "content": "admet prioritized third, especially work with strong benchmark comparisons and clear applicability domains"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "abstract",
+    "content": "de novo generation and reaction prediction included only when the paper has solid empirical evaluation (benchmarks, validation pipelines), not just novelty"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "abstract",
+    "content": "exclude de novo generation/reaction prediction papers that lack strong empirical evaluation (requires benchmark tasks and validated scoring/validation pipelines)"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "abstract",
+    "content": "software architecture evaluation (atam/saam) + requirements engineering at icse: prioritize empirically validated evaluation methods (case studies, application experience, validity threats, lessons learned, comparative studies) over purely theoretical novelty"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "intermediate",
+    "content": "architecture evaluation approaches: atam and saam (scenario-/tradeoff-based architecture analysis)"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "intermediate",
+    "content": "icse requirements engineering: mine highly cited papers (requirements elicitation, specification, validation, change)"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "intermediate",
+    "content": "molecular graph neural networks for drug discovery: message passing / graph convolutions / graph representation learning"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "intermediate",
+    "content": "for gnn-based drug discovery studies: favor recency (last ~5\u20137 years) while allowing older canonical papers when still widely used and providing essential context (datasets/architectures)"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "intermediate",
+    "content": "qsar/property prediction focus in molecular ml: dataset-driven supervised models with strong evaluation (benchmarks, ablations, calibration where relevant)"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "intermediate",
+    "content": "binding affinity scoring or structure-based docking-related learning: protein\u2013ligand interaction modeling with realistic validation (e.g., known targets/ligands, cross-docking splits, or pose/affinity metrics)"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "intermediate",
+    "content": "admet modeling with benchmark-heavy evaluation: include multiple admet endpoints, standard splits/metrics, and clear domain of applicability (cheminformatics + bioassay context)"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "intermediate",
+    "content": "generative/reaction ml with rigorous empirical evaluation: benchmark tasks, realistic scoring/metrics, baselines, and validation against known chemical outcomes"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "intermediate",
+    "content": "empirical-evaluation gate for generative and reaction prediction: accept only papers demonstrating robust benchmarks, baselines, and end-to-end validation rather than conceptual model proposals"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "concrete",
+    "content": "atam: kazman et al., \u201cthe architecture tradeoff analysis method\u201d (atam)"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "concrete",
+    "content": "saam: kazman et al., \u201cscenario-based architecture analysis (saam)\u201d. \u201cscenario-based architecture analysis\u201d (saam), 1990s (kazman et al.)"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "concrete",
+    "content": "molecular graph convolutions: kearnes et al., \u201cmolecular graph convolutions: moving beyond fingerprints\u201d (2016)"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "concrete",
+    "content": "neural message passing: gilmer et al., \u201cneural message passing for quantum chemistry\u201d (2017)"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "concrete",
+    "content": "mcgovern et al., \u201cgnina: deep learning for high-accuracy protein\u2013ligand docking\u201d (gnina paper)"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "concrete",
+    "content": "wu et al., \u201cmoleculenet: a benchmark for molecular machine learning\u201d (2018)"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "concrete",
+    "content": "jin et al., \u201cjunction tree variational autoencoder for molecular graph generation\u201d (jt-vae)"
+  },
+  {
+    "cylinder_type": "preference",
+    "layer": "concrete",
+    "content": "segler et al., \u201cplanning chemical syntheses with deep neural networks and symbolic ai\u201d (2018)"
+  },
+  {
+    "cylinder_type": "dispreference",
+    "layer": "abstract",
+    "content": "avoid purely conceptual ml papers in drug-discovery gnn searches when they lack rigorous drug-discovery datasets, baselines, and measurable evaluation"
+  },
+  {
+    "cylinder_type": "dispreference",
+    "layer": "intermediate",
+    "content": "for software architecture evaluation (atam/saam) and icse requirements engineering: avoid purely theoretical / conceptual work that lacks empirical validation (no case study, evaluation results, or meaningful comparative/validation evidence)"
+  }
+]

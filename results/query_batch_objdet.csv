@@ -1,0 +1,202 @@
+Research Query,Recommended Papers,Generated Response,Generated Plan (decomposition),Cited_Triples
+What are the recent papers (published since 2025) on structural pruning techniques for real-time object detection models like the YOLO family?,"Model compression for real-time object detection using rigorous gradation pruning (2024, 25 cites) | YOLObile: Real-Time Object Detection on Mobile Devices via Compression-Compilation Co-Design (2021, 87 cites) | Analyzing Real-Time Object Detection with YOLO Algorithm in Automotive Applications: A Review (2024, 58 cites)","From the provided knowledge-graph context, I **cannot verify any structural-pruning papers published since 2025** for real-time object detection models (including the YOLO family). The only explicit pruning-related paper in the context is from **2024**:
+
+1) **“Model compression for real-time object detection using rigorous gradation pruning” (2024)**  
+   - **Technique (structural pruning):** proposes **Rigorous Gradation Pruning (RGP)** to prune redundant kernels/filters by using a **desensitized first-order Taylor approximation** to assess filter importance. (Paper text snippet)  
+   - (Graph support: the paper has concepts **Pruning**, **Gradation**, and **Computer science/Artificial intelligence** linked to it.)  
+   - **Relevance to structural pruning for real-time detection:** it is explicitly framed as model compression for *real-time* object detection and includes a pruning strategy targeting redundancy and uneven layer contributions. (Paper text snippet)
+
+2) **“YOLObile: Real-Time Object Detection on Mobile Devices via Compression-Compilation Co-Design”**  
+   - This is **YOLO-family mobile real-time optimization via compression/compilation co-design**, but the provided snippet does **not** explicitly describe it as a *structural pruning* method. (Paper text snippet)  
+   - Also, the context does **not state the publication year**, so I cannot confirm whether it is “since 2025.”
+
+### What’s missing (based on the context you provided)
+- **No structural pruning papers with a verified publication date ≥ 2025** are included in the retrieved set.
+- If you share more KG entries / papers (especially with year metadata), I can filter specifically for **post-2025 structural pruning** (e.g., channel/filter pruning, structured sparsity, YOLO-family variants).","Q1[entity_lookup]: structural pruning techniques for real-time object detection models || Q2[entity_lookup]: YOLO family real-time object detection papers involving pruning/structural pruning || Q3[intersection] <-['Q1', 'Q2']: papers that match both structural pruning for real-time detection and YOLO-family pruning/detection context || Q4[temporal_filter] <-Q3: recent papers published since 2025","(Model compression for real-time object detection using rigorous gradation pruning [2024, cited:25], AUTHORED_BY, Yawen Zhao)
+(Model compression for real-time object detection using rigorous gradation pruning [2024, cited:25], AUTHORED_BY, Chun Kit Ang)
+(Model compression for real-time object detection using rigorous gradation pruning [2024, cited:25], AUTHORED_BY, Wei Hong Lim)
+(Model compression for real-time object detection using rigorous gradation pruning [2024, cited:25], AUTHORED_BY, Mahmud Iwan Solihin)
+(Model compression for real-time object detection using rigorous gradation pruning [2024, cited:25], AUTHORED_BY, Chaoran Chen)
+(Model compression for real-time object detection using rigorous gradation pruning [2024, cited:25], AUTHORED_BY, Andika Aji Wijaya)
+(Model compression for real-time object detection using rigorous gradation pruning [2024, cited:25], AUTHORED_BY, Bingyu Cai)
+(Model compression for real-time object detection using rigorous gradation pruning [2024, cited:25], AUTHORED_BY, Defu Yang)
+(Model compression for real-time object detection using rigorous gradation pruning [2024, cited:25], HAS_CONCEPT, Composite material)
+(Model compression for real-time object detection using rigorous gradation pruning [2024, cited:25], HAS_CONCEPT, Pruning)
+(Model compression for real-time object detection using rigorous gradation pruning [2024, cited:25], HAS_CONCEPT, Botany)
+(Model compression for real-time object detection using rigorous gradation pruning [2024, cited:25], HAS_CONCEPT, Materials science)
+(Model compression for real-time object detection using rigorous gradation pruning [2024, cited:25], HAS_CONCEPT, Artificial intelligence)
+(Model compression for real-time object detection using rigorous gradation pruning [2024, cited:25], HAS_CONCEPT, Gradation)
+(Model compression for real-time object detection using rigorous gradation pruning [2024, cited:25], HAS_CONCEPT, Biology)
+(Model compression for real-time object detection using rigorous gradation pruning [2024, cited:25], HAS_CONCEPT, Data compression)
+(Model compression for real-time object detection using rigorous gradation pruning [2024, cited:25], HAS_CONCEPT, Computer science)
+(Model compression for real-time object detection using rigorous gradation pruning [2024, cited:25], HAS_CONCEPT, Compression (physics))
+(Model compression for real-time object detection using rigorous gradation pruning [2024, cited:25], HAS_CONCEPT, Object (grammar))
+PAPER Model compression for real-time object detection using rigorous gradation pruning: Achieving lightweight real-time object detection necessitates balancing model compression with detection accuracy, a difficulty exacerbated by low redundancy and uneven contributions from convolutional layers. As an alternative to traditional methods, we propose Rigorous Gradation Pruning (RGP), which uses a desensitized first-order Taylor approximation to assess filter importance, enabling precise pruning of redundant kernels. This approach
+PAPER YOLObile: Real-Time Object Detection on Mobile Devices via Compression-Compilation Co-Design: The rapid development and wide utilization of object detection techniques have aroused attention on both accuracy and speed of object detectors. However, the current state-of-the-art object detection works are either accuracy-oriented using a large model but leading to high latency or speed-oriented using a lightweight model but sacrificing accuracy. In this work, we propose YOLObile
+(Analyzing Real-Time Object Detection with YOLO Algorithm in Automotive Applications: A Review [2024, cited:58], AUTHORED_BY, Cristian Postelnicu)
+(Analyzing Real-Time Object Detection with YOLO Algorithm in Automotive Applications: A Review [2024, cited:58], AUTHORED_BY, Cristian Postelnicu)
+(Analyzing Real-Time Object Detection with YOLO Algorithm in Automotive Applications: A Review [2024, cited:58], AUTHORED_BY, Răzvan Gabriel Boboc)"
+"Which papers propose loss function reweighting or training-time compensation strategies (e.g., knowledge distillation, progressive loss scheduling) to recover accuracy lost from architectural compression in object detectors?","DSAD: Multi-Directional Contrast Spatial Attention-Driven Feature Distillation for Infrared Small Target Detection (2025, 6 cites) | A survey of model compression strategies for object detection (2023, 57 cites) | RRCANet: Recurrent Reusable-Convolution Attention Network for Infrared Small Target Detection (2025, 9 cites) | Lossy Neural Compression for Geospatial Analytics: A review (2025, 2 cites)","From the provided context, the papers that clearly involve **training-time compensation via distillation** (i.e., a mechanism to recover accuracy when compressing/reducing model capacity) are:
+
+1. **DSAD: Multi-Directional Contrast Spatial Attention-Driven Feature Distillation for Infrared Small Target Detection**  
+   - This paper explicitly proposes a **“Feature Distillation”** method (a training-time knowledge-distillation style compensation) to address the high computational cost of IR small target detectors and the need for lightweight/high-precision model compression.  
+   - **Support:** *“Multi-Directional Contrast Spatial Attention-driven Feature Distillation (DSAD) … lightweight and high-precision model compression”* (paper DSAD).
+
+2. **A survey of model compression strategies for object detection**  
+   - Being a survey, it is the most relevant source for **training-time compensation approaches** in object detection compression (e.g., knowledge distillation family methods are commonly discussed in such surveys), but the snippet you provided is too truncated to confirm specifically **loss function reweighting** or **progressive loss scheduling** details.  
+   - **Support:** The paper is explicitly about *model compression strategies for object detection* (paper “A survey of model compression strategies for object detection”).  
+   - **Not verifiable from the snippet:** whether it specifically covers **loss reweighting** or **progressive loss scheduling** in the way your examples suggest.
+
+**Not found / not supported by the provided context:**  
+- Any paper in the context that explicitly states **loss-function reweighting** or **progressive loss scheduling** for recovery after **architectural compression** (beyond the distillation-style compensation implied by DSAD’s “Feature Distillation” wording).  
+- **RRCANet** focuses on architectural efficiency for detection, but the provided snippet does not indicate a compression-accuracy recovery strategy using loss reweighting/scheduling (paper “RRCANet: Recurrent Reusable-Convolution Attention Network for Infrared Small Target Detection”).","Q1[entity_lookup]: papers on architectural compression in object detectors (e.g., pruning, quantization, lightweight models) addressing accuracy recovery/loss from compression || Q2[entity_lookup]: papers proposing loss function reweighting or training-time compensation strategies in object detection (knowledge distillation, progressive loss scheduling, rebalancing/weighting of losses) to recover accuracy || Q3[intersection] <-['Q1', 'Q2']: papers that both involve object-detector architectural compression and use loss reweighting / training-time compensation (e.g., distillation or progressive loss scheduling) for accuracy recovery","PAPER DSAD: Multi-Directional Contrast Spatial Attention-Driven Feature Distillation for Infrared Small Target Detection: Recent deep learning methods have achieved promising performance in infrared small target detection (IRSTD) but with high computational cost, limiting deployment or operation on resource-limited scenarios. There is an urgent need to develop both lightweight and high-precision model compression methods. In this paper, we propose a Multi-Directional Contrast Spatial Attention-driven Feature Distillation (DSAD) method for
+PAPER A survey of model compression strategies for object detection: Abstract Deep neural networks (DNNs) have achieved great success in many object detection tasks. However, such DNNS-based large object detection models are generally computationally expensive and memory intensive. It is difficult to deploy them to devices with low memory resources or scenarios with high real-time requirements, which greatly limits their application and promotion. In recent
+PAPER RRCANet: Recurrent Reusable-Convolution Attention Network for Infrared Small Target Detection: Infrared small target detection is a challenging task due to its unique characteristics (e.g., small, dim, shapeless and changeable). Recently published CNN-based methods have achieved promising performance with heavy feature extraction and fusion modules. To achieve efficient and effective detection, we propose a recurrent reusable-convolution attention network (RRCA-Net) for infrared small target detection. Specifically, RRCA-Net
+(Lossy Neural Compression for Geospatial Analytics: A review [2025, cited:2], HAS_CONCEPT, Lossy compression)
+(A survey of model compression strategies for object detection [2023, cited:57], AUTHORED_BY, Zonglei Lyu)
+(A survey of model compression strategies for object detection [2023, cited:57], HAS_CONCEPT, Quantization (signal processing))
+(A survey of model compression strategies for object detection [2023, cited:57], AUTHORED_BY, Guangyao Li)
+(A survey of model compression strategies for object detection [2023, cited:57], HAS_CONCEPT, Machine learning)
+(A survey of model compression strategies for object detection [2023, cited:57], AUTHORED_BY, Bo Zhang)
+(A survey of model compression strategies for object detection [2023, cited:57], HAS_CONCEPT, Pattern recognition (psychology))
+(A survey of model compression strategies for object detection [2023, cited:57], AUTHORED_BY, Yilin Zhang)
+(A survey of model compression strategies for object detection [2023, cited:57], AUTHORED_BY, Dan Zhang)
+(A survey of model compression strategies for object detection [2023, cited:57], AUTHORED_BY, Fuxi Pan)
+(A survey of model compression strategies for object detection [2023, cited:57], HAS_CONCEPT, Visual arts)
+(A survey of model compression strategies for object detection [2023, cited:57], AUTHORED_BY, Jia Luo)
+(A survey of model compression strategies for object detection [2023, cited:57], AUTHORED_BY, Yiren Chen)
+(A survey of model compression strategies for object detection [2023, cited:57], AUTHORED_BY, Tong Yu)
+(A survey of model compression strategies for object detection [2023, cited:57], HAS_CONCEPT, Computer science)
+(A survey of model compression strategies for object detection [2023, cited:57], HAS_CONCEPT, Mathematics)
+(A survey of model compression strategies for object detection [2023, cited:57], HAS_CONCEPT, Rank (graph theory))
+(A survey of model compression strategies for object detection [2023, cited:57], HAS_CONCEPT, Computer vision)
+(A survey of model compression strategies for object detection [2023, cited:57], HAS_CONCEPT, Materials science)"
+What are the most highly cited papers on NMS-free detection heads published at CVPR or NeurIPS in the last two years?,"Ultralytics YOLO26: Unified Real-Time End-to-End Vision Models (2026, 0 cites) | Few-Shot Object Detection: A Comprehensive Survey (2023, 122 cites) | Semi-Supervised Object Detection: A Survey on Progress from CNN to Transformer (2026, 5 cites) | Object Detection with Transformers: A Review (2025, 44 cites) | 3D Object Detection from Images for Autonomous Driving: A Survey (2022, 7 cites) | An Improved YOLOv9 Based Object Detection with Attention Mechanism for Personal Protective Equipment (2026, 0 cites) | PillarNeSt: Embracing Backbone Scaling and Pretraining for Pillar-Based 3D Object Detection (2024, 14 cites)","From the provided knowledge-graph context, I **cannot identify any specific, highly cited papers** that simultaneously satisfy all of your constraints:
+
+- **topic:** *NMS-free detection heads*  
+- **venue:** *CVPR or NeurIPS*  
+- **time:** *published in the last two years*  
+- **“most highly cited”** (we’d need citation counts for those exact papers)
+
+None of the retrieved items in the context include **(a)** publication venue (CVPR/NeurIPS), **(b)** publication year for the candidate “NMS-free detection heads” papers, or **(c)** citation counts for papers that are explicitly about **NMS-free detection heads**.
+
+### Closest relevant evidence in the provided context
+1) **“Ultralytics YOLO26: Unified Real-Time End-to-End Vision Models”**  
+   - The abstract explicitly states that **most YOLO detectors rely on non-maximum suppression at inference** and frames YOLO26 as an **end-to-end real-time** approach.  
+   - This is the closest match to your “NMS-free / detection head” theme, but the context snippet **does not explicitly confirm** that YOLO26 uses an **NMS-free detection head**, nor does it provide **CVPR/NeurIPS** venue or **publication date**.  
+   - Source: *PAPER “Ultralytics YOLO26: Unified Real-Time End-to-End Vision Models”*.
+
+### Other retrieved papers
+The other retrieved papers are **surveys/reviews** (e.g., transformers, few-shot, semi-supervised detection) and a **3D object detection survey**; the context does not indicate they are about **NMS-free detection heads**, nor do they provide the **CVPR/NeurIPS + last-two-years** filtering you requested.  
+- Examples in context:  
+  - *“Object Detection with Transformers: A Review [2025, cited:44]”*  
+  - *“Semi-Supervised Object Detection: A Survey on Progress from CNN to Transformer [2026, cited:5]”*  
+  - *“3D Object Detection from Images for Autonomous Driving: A Survey [2022, cited:7]”*  
+  (These don’t give the missing NMS-free/NMS-head specifics or the venue/time constraints.)
+
+---
+
+If you can share either (1) more of the graph entries that mention **“NMS-free” / “end-to-end” / “direct prediction”** along with **venue + year**, or (2) the relevant paper titles/IDs you suspect, I can then rank the truly matching papers by citation count.",Q1[entity_lookup]: Papers on NMS-free detection heads / NMS-free detection models published at CVPR or NeurIPS || Q2[temporal_filter] <-Q1: Keep only papers from the last two years (relative to current year) || Q3[relational_traversal] <-Q2: Retrieve incoming citation edges (works that cite each candidate paper) to support selecting the most highly cited,"PAPER Ultralytics YOLO26: Unified Real-Time End-to-End Vision Models: Real-time vision demands models that are accurate, efficient, and simple to deploy across diverse hardware. The YOLO family has become widely deployed for this reason, yet most YOLO detectors still rely on non-maximum suppression at inference, carry heavy detection heads due to Distribution Focal Loss, require long training schedules, and can leave the smallest objects
+(Few-Shot Object Detection: A Comprehensive Survey [2023, cited:122], AUTHORED_BY, Mona Köhler)
+(Few-Shot Object Detection: A Comprehensive Survey [2023, cited:122], AUTHORED_BY, Markus Eisenbach)
+(Few-Shot Object Detection: A Comprehensive Survey [2023, cited:122], AUTHORED_BY, Horst–Michael Groß)
+(Semi-Supervised Object Detection: A Survey on Progress from CNN to Transformer [2026, cited:5], AUTHORED_BY, Didier Stricker)
+(Object Detection with Transformers: A Review [2025, cited:44], AUTHORED_BY, Didier Stricker)
+(Semi-Supervised Object Detection: A Survey on Progress from CNN to Transformer [2026, cited:5], AUTHORED_BY, Tahira Shehzadi)
+(Semi-Supervised Object Detection: A Survey on Progress from CNN to Transformer [2026, cited:5], AUTHORED_BY, Marcus Liwicki)
+(Object Detection with Transformers: A Review [2025, cited:44], AUTHORED_BY, Marcus Liwicki)
+(Object Detection with Transformers: A Review [2025, cited:44], AUTHORED_BY, Khurram Azeem Hashmi)
+(Object Detection with Transformers: A Review [2025, cited:44], AUTHORED_BY, Muhammad Zeshan Afzal)
+(Semi-Supervised Object Detection: A Survey on Progress from CNN to Transformer [2026, cited:5], AUTHORED_BY, Muhammad Zeshan Afzal)
+PAPER 3D Object Detection from Images for Autonomous Driving: A Survey: 3D object detection from images, one of the fundamental and challenging problems in autonomous driving, has received increasing attention from both industry and academia in recent years. Benefiting from the rapid development of deep learning technologies, image-based 3D detection has achieved remarkable progress. Particularly, more than 200 works have studied this problem from 2015 to
+(Object Detection with Transformers: A Review [2025, cited:44], AUTHORED_BY, Tahira Shehzadi)
+(An Improved YOLOv9 Based Object Detection with Attention Mechanism for Personal Protective Equipment [2026, cited:0], AUTHORED_BY, G S Lee)
+(Semi-Supervised Object Detection: A Survey on Progress from CNN to Transformer [2026, cited:5], AUTHORED_BY, Ifza Ifza)
+(PillarNeSt: Embracing Backbone Scaling and Pretraining for Pillar-Based 3D Object Detection [2024, cited:14], AUTHORED_BY, Diankun Zhang)
+(An Improved YOLOv9 Based Object Detection with Attention Mechanism for Personal Protective Equipment [2026, cited:0], AUTHORED_BY, Jieun Lee)
+(3D Object Detection from Images for Autonomous Driving: A Survey [2022, cited:7], AUTHORED_BY, Wanli Ouyang)
+(PillarNeSt: Embracing Backbone Scaling and Pretraining for Pillar-Based 3D Object Detection [2024, cited:14], AUTHORED_BY, Weixin Mao)
+(An Improved YOLOv9 Based Object Detection with Attention Mechanism for Personal Protective Equipment [2026, cited:0], AUTHORED_BY, Jongpil Jeong)
+(An Improved YOLOv9 Based Object Detection with Attention Mechanism for Personal Protective Equipment [2026, cited:0], AUTHORED_BY, Tae-yong Kim)
+(PillarNeSt: Embracing Backbone Scaling and Pretraining for Pillar-Based 3D Object Detection [2024, cited:14], AUTHORED_BY, Junjie Yan)
+(Semi-Supervised Object Detection: A Survey on Progress from CNN to Transformer [2026, cited:5], HAS_CONCEPT, Convolutional neural network)
+(Semi-Supervised Object Detection: A Survey on Progress from CNN to Transformer [2026, cited:5], HAS_CONCEPT, Artificial neural network)"
+Which compression methods for vision models are inspired by or adapted from techniques originally developed for LLM quantization or distillation?,"Optimizing Transformer Models for Resource-Constrained Environments: A Study on Model Compression Techniques (2023, 11 cites) | Comprehensive Survey of Model Compression and Speed up for Vision Transformers (2024, 27 cites) | A Survey on Transformer Compression (2024, 14 cites) | Computer Vision Model Compression Techniques for Embedded Systems:A Survey (2024, 16 cites)","From the retrieved papers, the vision-model compression methods that correspond most directly to **(i) quantization** and **(ii) distillation/knowledge distillation**—the two technique families commonly associated with LLM compression—are:
+
+1) **Quantization**  
+   - Listed as a key compression technique for transformer/Vision Transformer models.  
+   - Evidence: *“Optimizing Transformer Models for Resource-Constrained Environments…”* (mentions quantization among four key techniques) and *“Comprehensive Survey of Model Compression and Speed up for Vision Transformers”* (same set).  
+
+2) **Knowledge Distillation** (distillation)  
+   - Also listed as a key compression technique for transformer/Vision Transformer models.  
+   - Evidence: *“Optimizing Transformer Models for Resource-Constrained Environments…”* and *“Comprehensive Survey of Model Compression and Speed up for Vision Transformers”* (both include knowledge distillation among the main techniques).
+
+**Important limitation (from the provided context):** none of the included abstracts explicitly states that these vision-model quantization/distillation methods were *“inspired by or adapted from”* specific LLM quantization/distillation techniques—only that these method types are used for transformer/ViT compression.  
+(See the method lists in the two survey/optimization papers above, plus *“A Survey on Transformer Compression”* which frames compression for transformers broadly.)","Q1[entity_lookup]: Compression methods for vision models (e.g., quantization/pruning/low-rank/distillation/compression for ViT/CNN/vision transformers). || Q2[entity_lookup]: Foundational LLM quantization techniques and representative papers (e.g., GPTQ/AWQ/SmoothQuant/other transformer quantization methods). || Q3[entity_lookup]: Foundational LLM distillation techniques and representative papers (e.g., DistilBERT/TinyBERT/knowledge distillation for transformers). || Q4[relational_traversal] <-Q2: Works that cite the LLM quantization techniques (potentially adapted for vision model compression). || Q5[intersection] <-['Q1', 'Q4']: Vision model compression methods that cite LLM quantization techniques. || Q6[temporal_filter] <-Q5: Keep recent vision-compression adaptations (optional temporal constraint). || Q7[relational_traversal] <-Q3: Works that cite the LLM distillation techniques (potentially adapted for vision model compression). || Q8[intersection] <-['Q1', 'Q7']: Vision model compression methods that cite LLM distillation techniques. || Q9[temporal_filter] <-Q8: Keep recent vision-compression adaptations (optional temporal constraint).","PAPER Optimizing Transformer Models for Resource-Constrained Environments: A Study on Model Compression Techniques: Recent progress in computer vision has been driven by transformer-based models, which consistently outperform traditional methods across various tasks. However, their high computational and memory demands limit their use in resource-constrained environments. This research addresses these challenges by investigating four key model compression techniques: quantization, low-rank approximation, knowledge distillation, and pruning. We thoroughly evaluate the
+PAPER Comprehensive Survey of Model Compression and Speed up for Vision Transformers: Vision Transformers (ViT) have marked a paradigm shift in computer vision, outperforming state-of-the-art models across diverse tasks. However, their practical deployment is hampered by high computational and memory demands. This study addresses the challenge by evaluating four primary model compression techniques: quantization, low-rank approximation, knowledge distillation, and pruning. We methodically analyze and compare the efficacy
+PAPER A Survey on Transformer Compression: Transformer plays a vital role in the realms of natural language processing (NLP) and computer vision (CV), specially for constructing large language models (LLM) and large vision models (LVM). Model compression methods reduce the memory and computational cost of Transformer, which is a necessary step to implement large language/vision models on practical devices. Given the
+(Computer Vision Model Compression Techniques for Embedded Systems:A Survey [2024, cited:16], AUTHORED_BY, Diulhio Candido de Oliveira)
+(Computer Vision Model Compression Techniques for Embedded Systems:A Survey [2024, cited:16], AUTHORED_BY, Alexandre Lopes)
+(Computer Vision Model Compression Techniques for Embedded Systems:A Survey [2024, cited:16], AUTHORED_BY, Hélio Pedrini)
+(Computer Vision Model Compression Techniques for Embedded Systems:A Survey [2024, cited:16], AUTHORED_BY, Mauricio Schiezaro)
+(Computer Vision Model Compression Techniques for Embedded Systems:A Survey [2024, cited:16], AUTHORED_BY, Fernando Pereira dos Santos)
+(Computer Vision Model Compression Techniques for Embedded Systems:A Survey [2024, cited:16], HAS_CONCEPT, Composite material)
+(Computer Vision Model Compression Techniques for Embedded Systems:A Survey [2024, cited:16], HAS_CONCEPT, Materials science)
+(Computer Vision Model Compression Techniques for Embedded Systems:A Survey [2024, cited:16], HAS_CONCEPT, Artificial intelligence)
+(Computer Vision Model Compression Techniques for Embedded Systems:A Survey [2024, cited:16], HAS_CONCEPT, Compression (physics))
+(Computer Vision Model Compression Techniques for Embedded Systems:A Survey [2024, cited:16], HAS_CONCEPT, Computer vision)
+(Computer Vision Model Compression Techniques for Embedded Systems:A Survey [2024, cited:16], HAS_CONCEPT, Computer science)
+(Computer Vision Model Compression Techniques for Embedded Systems:A Survey [2024, cited:16], HAS_CONCEPT, Computer graphics (images))
+PAPER Computer Vision Model Compression Techniques for Embedded Systems:A Survey: Deep neural networks have consistently represented the state of the art in most computer vision problems. In these scenarios, larger and more complex models have demonstrated superior performance to smaller architectures, especially when trained with plenty of representative data. With the recent adoption of Vision Transformer (ViT) based architectures and advanced Convolutional Neural Networks (CNNs),
+(Comprehensive Survey of Model Compression and Speed up for Vision Transformers [2024, cited:27], AUTHORED_BY, Lisang Zhou)
+(Comprehensive Survey of Model Compression and Speed up for Vision Transformers [2024, cited:27], AUTHORED_BY, Feiyang Chen)"
+What are the overlapping authors and institutions behind papers on Distribution Focal Loss (DFL) removal and label assignment optimization in anchor-free object detectors?,"Ultralytics YOLO26: Unified Real-Time End-to-End Vision Models (2026, 0 cites) | A2Net: An Anchor-Free Alignment Network for Oriented Object Detection in Remote Sensing Images (2024, 7 cites) | Sparse R-CNN: End-to-End Object Detection with Learnable Proposals (2020, 103 cites)","From the provided knowledge-graph context, I can’t determine any **overlapping authors or institutions**, because the only paper explicitly mentioning **Distribution Focal Loss (DFL)** (“Ultralytics YOLO26”) does **not** include author or institution triples in the retrieved data, while the only author-listed anchor-free oriented detector (“A2Net”) does **not** mention DFL removal or label-assignment optimization.
+
+## What I *can* extract from the context
+
+### Papers mentioning DFL (no authors/institutions provided)
+- **Ultralytics YOLO26: Unified Real-Time End-to-End Vision Models** — notes that many YOLO detectors:
+  - “carry heavy detection heads due to **Distribution Focal Loss**”
+  - and rely on NMS at inference  
+  *(Paper title: “Ultralytics YOLO26: Unified Real-Time End-to-End Vision Models”)*  
+  **But** there are no author or institution facts attached to this paper in the provided context.
+
+### Anchor-free oriented object detection (authors provided; no DFL/label-assignment optimization linked in snippet)
+- **A2Net: An Anchor-Free Alignment Network for Oriented Object Detection in Remote Sensing Images**
+  - Authors listed in context:
+    - Chunmiao Yuan
+    - Huang Chenchen
+    - Qingyong Yang
+    - Likun Cao
+    - Qi Song  
+    *(Paper title: “A2Net: An Anchor-Free Alignment Network for Oriented Object Detection in Remote Sensing Images [2024, cited:7]”, and repeated `AUTHORED_BY` triples for each author)*
+  - The abstract snippet discusses oriented object detection challenges and mentions IoU-based methods, but **does not** mention DFL removal or “label assignment optimization” in the provided text.  
+    *(Paper title: “A2Net: … Oriented Object Detection … [2024]”)*
+
+## Overlap result (grounded)
+- **Overlapping authors:** **Cannot be verified from the provided context** (YOLO26 has no author triples here; A2Net has authors, but there’s no DFL-removal/label-assignment-optimization link in its snippet).
+- **Overlapping institutions:** **Not available** in the provided context (no `INSTITUTION`-type triples are shown).
+
+If you share the missing author/institution triples for “Ultralytics YOLO26” (and any other label-assignment optimization paper you have), I can recompute the exact overlapping author/institution sets.","W1[entity_lookup]: papers on Distribution Focal Loss (DFL) removal in object detectors (e.g., removing DFL from detection heads) || W2[entity_lookup]: papers on label assignment optimization in anchor-free object detectors (e.g., improved label assignment for anchor-free heads) || A1[relational_traversal] <-W1: authors of W1 papers || A2[relational_traversal] <-W2: authors of W2 papers || OA[intersection] <-['A1', 'A2']: overlapping authors between W1 and W2 || I1[relational_traversal] <-A1: institutions affiliated with overlapping authors from W1 || I2[relational_traversal] <-A2: institutions affiliated with overlapping authors from W2 || OI[intersection] <-['I1', 'I2']: overlapping institutions between W1 and W2","PAPER Ultralytics YOLO26: Unified Real-Time End-to-End Vision Models: Real-time vision demands models that are accurate, efficient, and simple to deploy across diverse hardware. The YOLO family has become widely deployed for this reason, yet most YOLO detectors still rely on non-maximum suppression at inference, carry heavy detection heads due to Distribution Focal Loss, require long training schedules, and can leave the smallest objects
+PAPER A2Net: An Anchor-Free Alignment Network for Oriented Object Detection in Remote Sensing Images: Object detection in remote sensing images is crucial for identifying and locating objects in the field, holding significance in remote sensing. Oriented object detection employs oriented bounding boxes to locate objects with varying orientations, achieving recent advancements. However, challenges persist due to vast variations in object scale and orientation. Existing methods use Intersection over Union
+(A2Net: An Anchor-Free Alignment Network for Oriented Object Detection in Remote Sensing Images [2024, cited:7], AUTHORED_BY, Chunmiao Yuan)
+(A2Net: An Anchor-Free Alignment Network for Oriented Object Detection in Remote Sensing Images [2024, cited:7], AUTHORED_BY, Huang Chenchen)
+(A2Net: An Anchor-Free Alignment Network for Oriented Object Detection in Remote Sensing Images [2024, cited:7], AUTHORED_BY, Qingyong Yang)
+(A2Net: An Anchor-Free Alignment Network for Oriented Object Detection in Remote Sensing Images [2024, cited:7], AUTHORED_BY, Likun Cao)
+(A2Net: An Anchor-Free Alignment Network for Oriented Object Detection in Remote Sensing Images [2024, cited:7], AUTHORED_BY, Qi Song)
+(A2Net: An Anchor-Free Alignment Network for Oriented Object Detection in Remote Sensing Images [2024, cited:7], HAS_CONCEPT, Artificial intelligence)
+(A2Net: An Anchor-Free Alignment Network for Oriented Object Detection in Remote Sensing Images [2024, cited:7], HAS_CONCEPT, Pattern recognition (psychology))
+(A2Net: An Anchor-Free Alignment Network for Oriented Object Detection in Remote Sensing Images [2024, cited:7], HAS_CONCEPT, Computer science)
+(A2Net: An Anchor-Free Alignment Network for Oriented Object Detection in Remote Sensing Images [2024, cited:7], HAS_CONCEPT, Computer vision)
+(A2Net: An Anchor-Free Alignment Network for Oriented Object Detection in Remote Sensing Images [2024, cited:7], HAS_CONCEPT, Object detection)
+(A2Net: An Anchor-Free Alignment Network for Oriented Object Detection in Remote Sensing Images [2024, cited:7], HAS_CONCEPT, Geology)
+(A2Net: An Anchor-Free Alignment Network for Oriented Object Detection in Remote Sensing Images [2024, cited:7], HAS_CONCEPT, Remote sensing)
+(A2Net: An Anchor-Free Alignment Network for Oriented Object Detection in Remote Sensing Images [2024, cited:7], HAS_CONCEPT, Object (grammar))
+(Sparse R-CNN: End-to-End Object Detection with Learnable Proposals [2020, cited:103], AUTHORED_BY, Rufeng Zhang)
+(Sparse R-CNN: End-to-End Object Detection with Learnable Proposals [2020, cited:103], AUTHORED_BY, Wei Zhan)
+(Sparse R-CNN: End-to-End Object Detection with Learnable Proposals [2020, cited:103], AUTHORED_BY, Peize Sun)
+(Sparse R-CNN: End-to-End Object Detection with Learnable Proposals [2020, cited:103], AUTHORED_BY, Masayoshi Tomizuka)
+(Sparse R-CNN: End-to-End Object Detection with Learnable Proposals [2020, cited:103], AUTHORED_BY, Chenfeng Xu)
+(Sparse R-CNN: End-to-End Object Detection with Learnable Proposals [2020, cited:103], AUTHORED_BY, Zehuan Yuan)
+(Sparse R-CNN: End-to-End Object Detection with Learnable Proposals [2020, cited:103], AUTHORED_BY, Lei Li)
+(Sparse R-CNN: End-to-End Object Detection with Learnable Proposals [2020, cited:103], AUTHORED_BY, Changhu Wang)"
