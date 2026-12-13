@@ -201,7 +201,11 @@ def _predict_anchors_open(graph, question: str, encoder, top_k: int = 3) -> list
     # 2. Bi-encoder fallback over node labels (capped for speed)
     if not nodes:
         return []
-    sample_nodes = nodes[:1500]
+    # AUDIT FIX: previously `nodes[:1500]` silently restricted the linker to the
+    # first 1,500 nodes in insertion order, which biases toward the seed region
+    # of the supplied subgraph and understates linking failures. Use all nodes
+    # (bounded only to keep encoding cost sane on very large subgraphs).
+    sample_nodes = nodes[:20000]
     with _bi_lock:
         n_emb = np.asarray(encoder.encode([str(x) for x in sample_nodes], batch_size=256, show_progress_bar=False), dtype=np.float32)
         q_emb = np.asarray(encoder.encode([question], show_progress_bar=False)[0], dtype=np.float32)
@@ -283,8 +287,11 @@ def _answer_cfg(
         )
         pred = parse_answer(r["text"])
         hit = int(getattr(metric_defs, ds_metric)(pred, gold))
+        io_format_ok = bool(re.search(r"ANSWER:", r["text"] or "", flags=re.IGNORECASE))
         return {
             "hit": hit,
+            "format_ok": io_format_ok,
+            "hit_fmt": hit if io_format_ok else 0,
             "pred": pred,
             "answer_text": r["text"],
             "input_tokens": r["input_tokens"],
@@ -300,7 +307,11 @@ def _answer_cfg(
 
     if use_cot:
         sys_p = ANSWER_SYSTEM_COT_STRICT + "\nKeep step-by-step reasoning concise (2-4 short lines) before ANSWER and CITED."
-        max_tok = 256
+        # AUDIT FIX: 256 tokens truncated 25-37% of Qwen CoT outputs before the
+        # final ANSWER line (results/qwen_exp1_5_*.json), which both handicapped
+        # the comparator (lost answers) and inflated it (parse_answer falls back
+        # to the whole text, so containment can match gold inside the reasoning).
+        max_tok = 1024
     elif policy == "complementary":
         sys_p = ANSWER_SYSTEM_COMPLEMENTARY + "\n5. Be concise: output ONLY the final ANSWER, CITED, and SOURCE lines with no extra commentary."
         max_tok = 96
@@ -317,6 +328,11 @@ def _answer_cfg(
     n_inv = count_invalid_citations(out, context)
     src = parse_source(out)
     hit = int(getattr(metric_defs, ds_metric)(pred, gold))
+    # AUDIT FIX: parse_answer() falls back to the full text when there is no
+    # "ANSWER:" line, so verbose / truncated outputs can score a containment hit
+    # by merely mentioning the gold string. Track format compliance and a
+    # format-strict hit so every table can be reported under both conventions.
+    format_ok = bool(re.search(r"ANSWER:", out or "", flags=re.IGNORECASE))
 
     in_tok = r["input_tokens"] + (decomp_meta["input_tokens"] if decomp_meta else 0)
     out_tok = r["output_tokens"] + (decomp_meta["output_tokens"] if decomp_meta else 0)
@@ -326,6 +342,8 @@ def _answer_cfg(
 
     return {
         "hit": hit,
+        "format_ok": format_ok,
+        "hit_fmt": hit if format_ok else 0,
         "pred": pred,
         "answer_text": out,
         "input_tokens": in_tok,
@@ -368,6 +386,9 @@ def _summarize_records(records: list[dict], cfg_names: list[str]) -> dict:
             "n": n,
             "acc": round(100 * k / n, 1),
             "ci95": [round(100 * lo, 1), round(100 * hi, 1)],
+            # Format-strict accuracy: non-compliant outputs (no "ANSWER:" line) count as misses.
+            "acc_format_strict": round(100 * sum(r.get("hit_fmt", r["hit"]) for r in recs) / n, 1),
+            "format_noncompliance_pct": round(100 * sum(1 for r in recs if r.get("format_ok") is False) / n, 1),
             "coverage": cov,
             "selective_acc": sel,
             "faithfulness": round(100 * sum(faith) / len(faith), 1) if faith else None,
@@ -622,14 +643,23 @@ def run_exp3_entity_linking(outdir: Path, exp1_data: dict, n: int = 150, workers
                 ctx, st = _retrieve_and_prune(g, anch, q, sub_qs, mode="relation_guided")
                 r_st = _answer_cfg(q, gold, ctx, policy="strict")
                 r_cp = _answer_cfg(q, gold, ctx, policy="complementary")
+                # AUDIT FIX: retrieval-stage instrumentation was missing here, so the
+                # summary reported avg_retrieved=0 and gold_recall_retrieved=None.
+                g_ret = _gold_in_strs(gold, st["retrieved_gold_list_sample"])
                 res[f"{label}_strict"] = {
                     **r_st,
                     "n_anchors": len(anch),
+                    "n_retrieved": st["n_retrieved"],
+                    "context_tokens": st["context_tokens"],
+                    "gold_in_retrieved": g_ret,
                     "gold_in_context": _gold_in_strs(gold, ctx),
                 }
                 res[f"{label}_comp"] = {
                     **r_cp,
                     "n_anchors": len(anch),
+                    "n_retrieved": st["n_retrieved"],
+                    "context_tokens": st["context_tokens"],
+                    "gold_in_retrieved": g_ret,
                     "gold_in_context": _gold_in_strs(gold, ctx),
                 }
             return {"id": row["id"], "question": q, "gold": gold, "open_anchor_recall": open_anchor_hit, "results": res}
@@ -659,8 +689,15 @@ def run_exp3_entity_linking(outdir: Path, exp1_data: dict, n: int = 150, workers
 # ---------------------------------------------------------------------------
 # Experiment 4: KGQAGen-Retrieval Stress Test (Incomplete Proof + Hard Distractors)
 # ---------------------------------------------------------------------------
-def run_exp4_kgqagen_stress(outdir: Path, n: int = 200, workers: int = 12):
-    print(f"\n=== EXP 4: KGQAGen-10k Stress Test (n={n}) ===")
+# AUDIT FIX (anchor leakage control). In the KGQAGen adaptation (bench/data.py),
+# `q_entity` = subjects of the GOLD PROOF triples, i.e. anchors are derived from the
+# answer evidence (including bridge entities) and only the relation-guided arms use
+# them; dense retrieval gets none. "oracle" reproduces the shipped setting;
+# "predicted" links anchors from the question text only (same open linker as Exp 3),
+# which is the fair end-to-end condition.
+def run_exp4_kgqagen_stress(outdir: Path, n: int = 200, workers: int = 12, anchor_mode: str = "oracle"):
+    assert anchor_mode in ("oracle", "predicted")
+    print(f"\n=== EXP 4: KGQAGen-10k Stress Test (n={n}, anchors={anchor_mode}) ===")
     t0 = time.time()
     # Load raw KGQAGen proofs
     raw_sp = data.load_split("kgqagen")
@@ -740,7 +777,7 @@ def run_exp4_kgqagen_stress(outdir: Path, n: int = 200, workers: int = 12):
         res["IO (no-KG)"] = _answer_cfg(q, gold, [], policy="io", ds_metric="em_set_strict")
         for rname, graph_triples in regimes:
             g = build_graph(graph_triples)
-            anc = link_entities(g, anchors)
+            anc = link_entities(g, anchors) if anchor_mode == "oracle" else _predict_anchors_open(g, q, _bi_encoder, top_k=3)
             ctx_dn, st_dn = _retrieve_and_prune(g, anc, q, [q], mode="dense")
             ctx_rg, st_rg = _retrieve_and_prune(g, anc, q, sub_qs, mode="relation_guided")
             res[f"{rname}__dense"] = {
@@ -772,13 +809,13 @@ def run_exp4_kgqagen_stress(outdir: Path, n: int = 200, workers: int = 12):
         for a in ("dense", "strict", "comp")
     ]
     summary = _summarize_records(records, cfg_names)
-    out = {"model": _vllm_model, "n": len(records), "elapsed_s": round(time.time() - t0, 1), "summary": summary, "per_question": records}
+    out = {"model": _vllm_model, "n": len(records), "anchor_mode": anchor_mode, "elapsed_s": round(time.time() - t0, 1), "summary": summary, "per_question": records}
     print("  [kgqagen] STRESS TEST SUMMARY (Strict Set EM):")
     for c in cfg_names:
         s = summary[c]
         print(f"    {c:30s} EM={s['acc']:5.1f}  cov={s['coverage']:5.1f}%  sel={s['selective_acc']:5.1f}%  ctx_rec={s.get('gold_recall_context')}")
 
-    out_path = outdir / "qwen_exp4_kgqagen_stress.json"
+    out_path = outdir / ("qwen_exp4_kgqagen_stress.json" if anchor_mode == "oracle" else f"qwen_exp4_kgqagen_stress_{anchor_mode}_anchors.json")
     out_path.write_text(json.dumps(out, indent=2))
     print(f"[Saved] {out_path}")
     return out
@@ -795,6 +832,8 @@ def main():
     ap.add_argument("--n-sub", type=int, default=100)
     ap.add_argument("--n-kgqagen", type=int, default=120)
     ap.add_argument("--only-exp4", action="store_true")
+    ap.add_argument("--kgqagen-anchors", choices=["oracle", "predicted"], default="oracle",
+                    help="Exp 4 anchor source: gold-proof subjects (shipped) or question-text linker (leak-free control).")
     args = ap.parse_args()
 
     outdir = Path(args.outdir)
@@ -802,14 +841,14 @@ def main():
     init_models(args.base_url, args.model, device=args.encoder_device)
 
     if args.only_exp4:
-        run_exp4_kgqagen_stress(outdir, n=args.n_kgqagen, workers=args.workers)
+        run_exp4_kgqagen_stress(outdir, n=args.n_kgqagen, workers=args.workers, anchor_mode=args.kgqagen_anchors)
         print("\n[EXP 4 COMPLETE]")
         return
 
     exp1 = run_exp1_and_5(outdir, n=args.n_main, workers=args.workers)
     run_exp2_bounds(outdir, exp1, n=args.n_sub, workers=args.workers)
     run_exp3_entity_linking(outdir, exp1, n=args.n_sub, workers=args.workers)
-    run_exp4_kgqagen_stress(outdir, n=args.n_kgqagen, workers=args.workers)
+    run_exp4_kgqagen_stress(outdir, n=args.n_kgqagen, workers=args.workers, anchor_mode=args.kgqagen_anchors)
     print("\n[ALL KGQA EXPERIMENTS COMPLETE]")
 
 
