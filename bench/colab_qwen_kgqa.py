@@ -821,6 +821,62 @@ def run_exp4_kgqagen_stress(outdir: Path, n: int = 200, workers: int = 12, ancho
     return out
 
 
+# ---------------------------------------------------------------------------
+# AUDIT ADDITION (Exp 6): MetaQA 2-hop / 3-hop (movie KB; controlled hop depth, non-Freebase, non-Wikidata)
+# ---------------------------------------------------------------------------
+def run_exp6_metaqa(outdir: Path, n: int = 100, workers: int = 12):
+    print(f"\n=== EXP 6: MetaQA 2-hop / 3-hop (n={n} each) ===")
+    cfgs = ["IO (no-KG)", "Dense RAG (matched budget)", "No decomposition", "HDQA-strict (hops=2)",
+            "HDQA-strict (hops=hop)", "HDQA-complementary (hops=hop)"]
+    all_out = {}
+    for hop in (2, 3):
+        t0 = time.time()
+        rows = data.sample_metaqa(hop, n, seed=13)
+        print(f"  [metaqa{hop}] {len(rows)} questions, median graph size "
+              f"{sorted(len(r['graph']) for r in rows)[len(rows)//2]} triples", flush=True)
+
+        def eval_one(row):
+            q, gold = row["question"], row["answer"]
+            g = build_graph(row["graph"])
+            anchors = link_entities(g, row.get("q_entity", []))
+            sub_qs, d_meta = _decompose_qwen(q)
+            ctx_dense, st_dense = _retrieve_and_prune(g, anchors, q, [q], mode="dense")
+            ctx_nd, st_nd = _retrieve_and_prune(g, anchors, q, [q], mode="relation_guided", hops=hop)
+            ctx_h2, st_h2 = _retrieve_and_prune(g, anchors, q, sub_qs, mode="relation_guided", hops=2)
+            ctx_hk, st_hk = _retrieve_and_prune(g, anchors, q, sub_qs, mode="relation_guided", hops=hop)
+            res = {"IO (no-KG)": _answer_cfg(q, gold, [], policy="io")}
+            for name, ctx, st, pol in (
+                ("Dense RAG (matched budget)", ctx_dense, st_dense, "strict"),
+                ("No decomposition", ctx_nd, st_nd, "strict"),
+                ("HDQA-strict (hops=2)", ctx_h2, st_h2, "strict"),
+                ("HDQA-strict (hops=hop)", ctx_hk, st_hk, "strict"),
+                ("HDQA-complementary (hops=hop)", ctx_hk, st_hk, "complementary"),
+            ):
+                res[name] = {**_answer_cfg(q, gold, ctx, policy=pol, decomp_meta=d_meta if "HDQA" in name else None),
+                             "context_tokens": st["context_tokens"], "n_retrieved": st["n_retrieved"],
+                             "gold_in_context": _gold_in_strs(gold, ctx), "plan_size": len(sub_qs)}
+            return {"id": row["id"], "question": q, "gold": gold, "sub_questions": sub_qs,
+                    "graph_size": len(row["graph"]), "results": res}
+
+        records = []
+        with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
+            for i, rec in enumerate(ex.map(eval_one, rows), 1):
+                records.append(rec)
+                if i % 25 == 0 or i == len(rows):
+                    print(f"  [exp6 metaqa{hop}] {i}/{len(rows)} ({time.time()-t0:.1f}s)", flush=True)
+        summary = _summarize_records(records, cfgs)
+        hk = [r["results"]["HDQA-strict (hops=hop)"]["hit"] for r in records]
+        paired = {f"strict_vs_{k}": bench_metrics.mcnemar(hk, [r["results"][k]["hit"] for r in records])
+                  for k in ("IO (no-KG)", "Dense RAG (matched budget)", "No decomposition", "HDQA-strict (hops=2)")}
+        all_out[f"metaqa{hop}"] = {"model": _vllm_model, "n": len(records), "summary": summary,
+                                   "paired_mcnemar": paired, "per_question": records}
+        for c in cfgs:
+            print(f"    {c:34s} acc={summary[c]['acc']:5.1f} ctx_recall={summary[c].get('gold_recall_context')}", flush=True)
+        (outdir / "qwen_exp6_metaqa.json").write_text(json.dumps(all_out, indent=2))
+    print(f"[Saved] {outdir/'qwen_exp6_metaqa.json'}")
+    return all_out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base-url", default="http://127.0.0.1:8000/v1")
@@ -847,6 +903,12 @@ def main():
         return
 
     want = {x.strip() for x in args.only.split(",") if x.strip()} or {"exp1", "exp2", "exp3", "exp4"}
+    if "exp6" in want:
+        run_exp6_metaqa(outdir, n=args.n_sub, workers=args.workers)
+        want.discard("exp6")
+        if not want:
+            print("\n[EXP 6 COMPLETE]")
+            return
     exp1 = None
     exp1_path = outdir / "qwen_exp1_5_cross_backbone_cot.json"
     if "exp1" in want:

@@ -1086,6 +1086,107 @@ def run_consolidation_ablation(outdir: Path, workers: int = 12, top_k: int = 12,
     return results
 
 
+# ---------------------------------------------------------------------------
+# AUDIT ADDITION: MemoryAgentBench / FactConsolidation (Hu et al., 2025; ai-hyz/MemoryAgentBench, MIT)
+# Third-party, non-templated-by-us conflict-resolution benchmark: a numbered list of facts in which
+# later facts contradict earlier ones; questions must be answered from the LATEST value (single-hop and
+# 2-hop). The same fact list is shared by the sh and mh question sets of one context size.
+# ---------------------------------------------------------------------------
+_SLOT_SYSTEM = """For ONE fact reply with ONLY JSON: {"subject": "<the entity the fact is about>", "relation": "<short generic relation name, lowercase, e.g. spouse, capital, place of death, sport, university educated at>"}"""
+
+
+FC_READER_SYSTEM = """You answer a question using ONLY the numbered facts retrieved below. The number in brackets is the fact's position in the
+update stream: when two facts contradict each other, the fact with the LARGER number is newer and is the one that is true now.
+For multi-step questions, chain the facts (always using the newest version of each fact). Reply with a short answer only
+(a name or phrase, no explanation). If the facts do not contain the answer, reply exactly: I don't know."""
+
+
+def _norm_ans(s: str) -> str:
+    return re.sub(r"[^a-z0-9 ]+", " ", s.lower()).strip()
+
+
+def _sub_em(pred: str, golds: list[str]) -> int:
+    p = " ".join(_norm_ans(pred).split())
+    return int(any(" ".join(_norm_ans(g).split()) in p for g in golds if _norm_ans(g)))
+
+
+def _llm_slot_items(items: list[dict], workers: int = 8) -> tuple[list[dict], dict]:
+    cache: dict[str, str] = {}
+
+    def one(it):
+        t = it["text"]
+        if t in cache:
+            return cache[t]
+        r = _llm_chat(_SLOT_SYSTEM, f"Fact: {t}", max_tokens=48)
+        attr = ""
+        try:
+            m = re.search(r"\{.*\}", r["text"], flags=re.DOTALL)
+            o = json.loads(m.group(0)) if m else {}
+            subj, rel = str(o.get("subject", "")).strip().lower(), str(o.get("relation", "")).strip().lower()
+            if subj and rel:
+                attr = f"{subj}|{rel}"
+        except Exception:
+            pass
+        cache[t] = attr
+        return attr
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
+        attrs = list(ex.map(one, items))
+    return ([{**it, "attribute": a} for it, a in zip(items, attrs)],
+            {"n": len(items), "n_with_slot": sum(1 for a in attrs if a), "n_unique_slots": len(set(a for a in attrs if a))})
+
+
+def run_factconsolidation(outdir: Path, workers: int = 12, top_k: int = 20,
+                          sizes: tuple = ("6k", "32k", "64k"), llm_sizes: tuple = ("6k", "32k")):
+    print(f"\n=== MemoryAgentBench FactConsolidation (sizes={sizes}, top_k={top_k}) ===")
+    t0 = time.time()
+    path = hf_hub_download("ai-hyz/MemoryAgentBench", "data/Conflict_Resolution-00000-of-00001.parquet", repo_type="dataset")
+    import pyarrow.parquet as pq
+    rows = {r["metadata"]["source"]: r for r in pq.read_table(path).to_pylist()}
+    out_sizes = {}
+    for sz in sizes:
+        sh, mh = rows[f"factconsolidation_sh_{sz}"], rows[f"factconsolidation_mh_{sz}"]
+        assert sh["context"] == mh["context"]
+        facts = []
+        for line in sh["context"].split("\n"):
+            m = re.match(r"^(\d+)\.\s+(.*)$", line)
+            if m:
+                facts.append({"text": m.group(2).strip(), "timestamp": m.group(1)})
+        print(f"  [{sz}] {len(facts)} facts, {len(sh['questions'])}+{len(mh['questions'])} questions", flush=True)
+        stores, stats = {}, {}
+        arms = [("Flat-RAG", False, False, False), ("DCM-Full (regex slots)", True, True, False)]
+        slot_items, slot_stats = None, None
+        if sz in llm_sizes:
+            slot_items, slot_stats = _llm_slot_items(facts, workers=workers)
+            print(f"  [{sz}] LLM slot extraction: {slot_stats} ({time.time()-t0:.0f}s)", flush=True)
+            arms += [("DCM-Full+LLM-slot", True, True, True), ("DCM-Sup-only+LLM-slot (no dedup)", False, True, True)]
+        for name, dd, sup, llm in arms:
+            st = FastDCMStore(enable_dedup=dd, enable_supersession=sup)
+            stats[name] = st.batch_ingest(slot_items if llm else facts)
+            stores[name] = st
+            print(f"  [{sz}] {name}: {stats[name]['active_canonical']} active / {stats[name]['inactive_superseded']} inactive ({time.time()-t0:.0f}s)", flush=True)
+
+        def answer(args):
+            kind, q, golds, name = args
+            ret = stores[name].retrieve(q, top_k=top_k)
+            r = _llm_chat(FC_READER_SYSTEM, f"RETRIEVED FACTS:\n{_format_mem_context(ret)}\n\nQUESTION:\n{q}", max_tokens=48)
+            return {"kind": kind, "arm": name, "question": q, "gold": golds, "pred": r["text"], "subem": _sub_em(r["text"], golds)}
+
+        mq = int(os.getenv("FC_MAXQ", "0")) or None   # smoke-test cap; unset = all 100+100 questions
+        jobs = [(k, q, a, n) for k, rw in (("sh", sh), ("mh", mh)) for q, a in list(zip(rw["questions"], rw["answers"]))[:mq] for n in stores]
+        with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
+            recs = list(ex.map(answer, jobs))
+        summ = {}
+        for name in stores:
+            for k in ("sh", "mh"):
+                sub = [r for r in recs if r["arm"] == name and r["kind"] == k]
+                summ[f"{name}__{k}"] = {"n": len(sub), "subem": round(100 * statistics.mean(r["subem"] for r in sub), 1)}
+        print(f"  [{sz}] SUMMARY {json.dumps(summ)}", flush=True)
+        out_sizes[sz] = {"n_facts": len(facts), "store_stats": stats, "llm_slot_stats": slot_stats, "summary": summ, "per_question": recs}
+        (outdir / "qwen_dcm_factconsolidation.json").write_text(json.dumps({"model": _vllm_model, "top_k": top_k, "sizes": out_sizes}, indent=2))
+    print(f"[Saved] {outdir/'qwen_dcm_factconsolidation.json'}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base-url", default="http://127.0.0.1:8000/v1")
@@ -1100,6 +1201,7 @@ def main():
     ap.add_argument("--only-locomo", action="store_true")
     ap.add_argument("--only-blind-consolidation", action="store_true")
     ap.add_argument("--only-consolidation-tight", action="store_true")
+    ap.add_argument("--only-factconsolidation", action="store_true")
     ap.add_argument("--consolidation-topk", type=int, default=3)
     args = ap.parse_args()
 
@@ -1120,6 +1222,10 @@ def main():
             run_consolidation_ablation(outdir, workers=args.workers, top_k=k, blind=True,
                                        out_name=f"qwen_dcm_blind_consolidation_k{k}.json")
         print("\n[BLIND CONSOLIDATION COMPLETE]")
+        return
+    if args.only_factconsolidation:
+        run_factconsolidation(outdir, workers=args.workers)
+        print("\n[FACTCONSOLIDATION COMPLETE]")
         return
     if args.only_locomo:
         run_locomo(outdir, n_ans=args.n_locomo_ans, n_adv=args.n_locomo_adv, workers=args.workers)

@@ -130,3 +130,57 @@ def sample(dataset: str, n: int, seed: int = 13) -> list[dict[str, Any]]:
     rng = random.Random(seed)
     rng.shuffle(answerable)
     return answerable[:n]
+
+
+def sample_metaqa(hop: int, n: int, seed: int = 13, max_triples: int = 20000) -> list[dict[str, Any]]:
+    """
+    MetaQA (Zhang et al. 2018) vanilla `hop`-hop test questions (hop in {1,2,3}) over the shipped movie KB
+    (HF mirror camazlucas/MetaQA). Per question the graph is the full undirected `hop`-neighbourhood of the
+    bracketed topic entity (exactly what an entity-anchored retriever with hops=`hop` could reach); questions
+    whose neighbourhood exceeds `max_triples` are skipped (the filter is reported by the caller).
+    Row schema matches RoG-webqsp: id, question, answer, q_entity, a_entity, graph.
+    """
+    import collections
+    import re
+    kb = hf_hub_download("camazlucas/MetaQA", "kb/kb.txt", repo_type="dataset")
+    triples: list[tuple[str, str, str]] = []
+    for line in open(kb, encoding="utf8"):
+        p = line.rstrip("\n").split("|")
+        if len(p) == 3:
+            triples.append((p[0], p[1], p[2]))
+    adj: dict[str, list[int]] = collections.defaultdict(list)
+    for i, (h, _, t) in enumerate(triples):
+        adj[h].append(i)
+        adj[t].append(i)
+    qa = hf_hub_download("camazlucas/MetaQA", f"{hop}-hop/vanilla/qa_test.txt", repo_type="dataset")
+    lines = [l.rstrip("\n") for l in open(qa, encoding="utf8") if "\t" in l]
+    rng = random.Random(seed)
+    rng.shuffle(lines)
+    out: list[dict[str, Any]] = []
+    for k, line in enumerate(lines):
+        if len(out) >= n:
+            break
+        q, a = line.split("\t", 1)
+        m = re.search(r"\[(.+?)\]", q)
+        if not m:
+            continue
+        ent = m.group(1)
+        frontier, seen, nodes = {ent}, set(), {ent}
+        for _ in range(hop):
+            nxt = set()
+            for x in frontier:
+                for i in adj.get(x, ()):
+                    if i not in seen:
+                        seen.add(i)
+                        nxt.update((triples[i][0], triples[i][2]))
+            frontier = nxt - nodes
+            nodes |= nxt
+        if not seen or len(seen) > max_triples:
+            continue
+        answers = [x for x in a.split("|") if x]
+        out.append({
+            "id": f"metaqa{hop}_{k}", "question": q.replace("[", "").replace("]", ""),
+            "answer": answers, "q_entity": [ent], "a_entity": answers,
+            "graph": [list(triples[i]) for i in sorted(seen)],
+        })
+    return out
