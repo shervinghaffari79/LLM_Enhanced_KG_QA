@@ -1,0 +1,40 @@
+{
+  "dataset": "webqsp",
+  "n_requested": 150,
+  "n_used": 150,
+  "seed": 13,
+  "results": [
+    {
+      "hops": 1,
+      "n": 150,
+      "recall": 0.5066666666666667,
+      "avg_triples": 11.8,
+      "avg_new_triples_vs_prev_hop": 11.8,
+      "elapsed_s": 15.7
+    },
+    {
+      "hops": 2,
+      "n": 150,
+      "recall": 0.7533333333333333,
+      "avg_triples": 76.4,
+      "avg_new_triples_vs_prev_hop": 64.6,
+      "elapsed_s": 13.8
+    },
+    {
+      "hops": 3,
+      "n": 150,
+      "recall": 0.8333333333333334,
+      "avg_triples": 210.6,
+      "avg_new_triples_vs_prev_hop": 134.2,
+      "elapsed_s": 13.8
+    },
+    {
+      "hops": 4,
+      "n": 150,
+      "recall": 0.8933333333333333,
+      "avg_triples": 466.7,
+      "avg_new_triples_vs_prev_hop": 256.1,
+      "elapsed_s": 14.0
+    }
+  ]
+}

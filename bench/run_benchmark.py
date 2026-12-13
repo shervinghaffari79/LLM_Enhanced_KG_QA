@@ -22,7 +22,8 @@ from dotenv import load_dotenv
 load_dotenv()
 
 from bench import data, metrics
-from bench.pipeline import KGQAExample, CONFIGS, IO_CONFIG, V2_CONFIGS
+from bench.pipeline import (KGQAExample, CONFIGS, IO_CONFIG, V2_CONFIGS,
+                            COMPLEMENTARY_CONFIG, COMPLEMENTARY_NOPRUNE_CONFIG)
 from bench.leaderboard import KELDAR_TABLE2, TEST_SIZES
 
 # Config sets, selectable with --configs.
@@ -36,6 +37,15 @@ CONFIG_SETS = {
     "paper": CONFIGS + V2_CONFIGS + [IO_CONFIG],
     "v2":    CONFIGS + V2_CONFIGS + [IO_CONFIG],
     "core":  [CONFIGS[0], V2_CONFIGS[0], IO_CONFIG],
+    # Pruning x prompt-policy interaction. The complementary arm is already
+    # cached from the main run, so only the no-pruning arm costs anything.
+    "interaction": [COMPLEMENTARY_CONFIG, COMPLEMENTARY_NOPRUNE_CONFIG],
+    # Run-to-run variance: small, few configs, and MUST bypass the cache — a
+    # cached completion would replay the identical answer and report zero
+    # variance, which is the one thing this run exists to measure.
+    "variance": [CONFIGS[0], COMPLEMENTARY_CONFIG, IO_CONFIG],
+    # Cross-dataset comparison against KGQAGen-10k's published baselines.
+    "compare": [CONFIGS[0], COMPLEMENTARY_CONFIG, CONFIGS[2], IO_CONFIG],
 }
 ALL_CFGS = CONFIG_SETS["v1"]  # rebound in main() from --configs
 
@@ -126,6 +136,11 @@ def run_dataset(dataset: str, n: int, seed: int, checkpoint_path: str) -> dict:
                 "source": out.get("source"),
                 "prompt_policy": out.get("prompt_policy"),
                 "api_errors": out.get("api_errors", 0),
+                # Stored so answer-matching conventions that need the full
+                # output (containment_output) stay recomputable offline. Its
+                # absence is why the WebQSP/CWQ containment numbers cannot be
+                # re-derived under a stricter convention without a re-run.
+                "answer_text": out.get("answer_text", ""),
             })
             q_rec["results"][cfg.name] = {
                 "hit": h, "f1": round(f, 3), "pred": out["pred"],
@@ -144,6 +159,11 @@ def run_dataset(dataset: str, n: int, seed: int, checkpoint_path: str) -> dict:
                 "source": out.get("source"),
                 "prompt_policy": out.get("prompt_policy"),
                 "api_errors": out.get("api_errors", 0),
+                # Stored so answer-matching conventions that need the full
+                # output (containment_output) stay recomputable offline. Its
+                # absence is why the WebQSP/CWQ containment numbers cannot be
+                # re-derived under a stricter convention without a re-run.
+                "answer_text": out.get("answer_text", ""),
             }
         per_question.append(q_rec)
 
@@ -152,7 +172,9 @@ def run_dataset(dataset: str, n: int, seed: int, checkpoint_path: str) -> dict:
         ckpt_f.flush()
 
         done_so_far = len(per_question)
-        full_hit = q_rec["results"]["HDQA (full)"]["hit"]
+        # First config in the active set — not a hardcoded name, which would
+        # KeyError on any set that does not contain "HDQA (full)".
+        full_hit = q_rec["results"][ALL_CFGS[0].name]["hit"]
         elapsed = time.time() - t0
         print(f"  [{done_so_far}/{total}] hit(full)={full_hit} "
               f"| {elapsed:.1f}s | {ex.question[:60]}")

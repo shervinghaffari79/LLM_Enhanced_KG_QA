@@ -1,0 +1,100 @@
+{
+  "hops": {
+    "dataset": "webqsp",
+    "n_requested": 150,
+    "n_used": 150,
+    "seed": 13,
+    "results": [
+      {
+        "hops": 1,
+        "n": 150,
+        "recall": 0.5066666666666667,
+        "avg_triples": 11.8,
+        "avg_new_triples_vs_prev_hop": 11.8,
+        "elapsed_s": 71.5
+      },
+      {
+        "hops": 2,
+        "n": 150,
+        "recall": 0.7533333333333333,
+        "avg_triples": 76.4,
+        "avg_new_triples_vs_prev_hop": 64.6,
+        "elapsed_s": 71.5
+      },
+      {
+        "hops": 3,
+        "n": 150,
+        "recall": 0.8333333333333334,
+        "avg_triples": 210.6,
+        "avg_new_triples_vs_prev_hop": 134.2,
+        "elapsed_s": 77.5
+      },
+      {
+        "hops": 4,
+        "n": 150,
+        "recall": 0.8933333333333333,
+        "avg_triples": 466.7,
+        "avg_new_triples_vs_prev_hop": 256.1,
+        "elapsed_s": 63.3
+      }
+    ]
+  },
+  "relations_and_triples": {
+    "dataset": "webqsp",
+    "n_requested": 150,
+    "n_used": 150,
+    "seed": 13,
+    "max_rel_per_node": [
+      {
+        "value": 8,
+        "n": 150,
+        "recall": 0.7,
+        "elapsed_s": 68.6
+      },
+      {
+        "value": 12,
+        "n": 150,
+        "recall": 0.7533333333333333,
+        "elapsed_s": 65.8
+      },
+      {
+        "value": 16,
+        "n": 150,
+        "recall": 0.78,
+        "elapsed_s": 65.7
+      },
+      {
+        "value": 20,
+        "n": 150,
+        "recall": 0.78,
+        "elapsed_s": 64.2
+      }
+    ],
+    "max_triples": [
+      {
+        "value": 500,
+        "n": 150,
+        "recall": 0.7533333333333333,
+        "elapsed_s": 64.4
+      },
+      {
+        "value": 800,
+        "n": 150,
+        "recall": 0.7533333333333333,
+        "elapsed_s": 64.3
+      },
+      {
+        "value": 1200,
+        "n": 150,
+        "recall": 0.7533333333333333,
+        "elapsed_s": 61.7
+      },
+      {
+        "value": 2000,
+        "n": 150,
+        "recall": 0.7533333333333333,
+        "elapsed_s": 62.1
+      }
+    ]
+  }
+}

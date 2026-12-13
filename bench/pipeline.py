@@ -74,9 +74,18 @@ CONFIGS = [
 IO_CONFIG = Config("IO (no-KG)", False, False, False)
 
 # --- v2 configs -------------------------------------------------------------
-# R7: dense-retrieval baseline at a matched token budget — no decomposition,
-# no typed primitives, no graph traversal. Isolates what the graph contributes
-# over flat vector search on the same evidence pool.
+# R7: dense-retrieval baseline at a matched token budget.
+#
+# MEASURED DUPLICATE — do not re-enable without changing the retrieval path.
+# `retrieval="dense"` takes the bi-encoder top-N_CANDIDATES over the flat edge
+# set. `w/o typed retrieval` takes the whole flat edge set and then applies the
+# same bi-encoder top-N_CANDIDATES filter. For any subgraph larger than
+# N_CANDIDATES these are the same computation, and the run confirmed it: the two
+# produced identical predictions on 1000/1000 WebQSP and 999/1000 CWQ questions.
+#
+# `w/o typed retrieval` therefore IS the matched-budget dense baseline and is
+# what should be reported for that comparison. Running this config as well spent
+# an eighth of the benchmark restating one number twice.
 DENSE_CONFIG = Config("Dense RAG (matched budget)", False, False, True,
                       retrieval="dense")
 
@@ -90,7 +99,17 @@ LEGACY_PRUNER_CONFIG = Config("HDQA (v1 fixed-budget pruner)", True, True, True,
 COMPLEMENTARY_CONFIG = Config("HDQA + complementary prompt", True, True, True,
                               prompt_policy="complementary")
 
-V2_CONFIGS = [DENSE_CONFIG, LEGACY_PRUNER_CONFIG, COMPLEMENTARY_CONFIG]
+# DENSE_CONFIG deliberately omitted: it duplicates `w/o typed retrieval`
+# (see above). Kept importable so existing result files still parse.
+# The pruning ablation was only ever run under the STRICT prompt, where pruning
+# costs 4.6/3.3 pp. But the configuration that would actually ship uses the
+# complementary prompt, so "does pruning still hurt?" is unanswered for the
+# system being proposed. This arm answers it.
+COMPLEMENTARY_NOPRUNE_CONFIG = Config(
+    "HDQA + complementary prompt, w/o pruning", True, True, False,
+    prompt_policy="complementary")
+
+V2_CONFIGS = [LEGACY_PRUNER_CONFIG, COMPLEMENTARY_CONFIG]
 
 # NOTE: the abstention cascades are deliberately NOT runtime configurations.
 # `bench.analysis.derive_cascade` synthesises them from any base config plus

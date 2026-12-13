@@ -100,6 +100,27 @@ REGISTRY: list[Hyperparameter] = [
         "only on plans of 4+ nodes; report how often it binds.",
         sensitivity="report bind rate", swept=False),
     Hyperparameter(
+        "max_rel_per_node", "12", "typed retrieval", ARBITRARY,
+        "Relations kept per BFS frontier node, hardcoded in `typed_retrieve()` "
+        "rather than exposed as an env var. Swept over {8, 12, 16, 20} for "
+        "gold-entity retrieval recall (no LLM call needed; see "
+        "`bench/sweep_retrieval.py`). NOT flat: CWQ recall rises from 0.544 at "
+        "8 to 0.653 at 20, passing through 0.599 at the shipped value of 12. "
+        "The shipped value is therefore an unresolved limitation, not a "
+        "validated choice -- raising it is a cheap way to improve retrieval "
+        "recall that this paper did not adopt because the sweep post-dates "
+        "the main results.",
+        sensitivity="NOT FLAT — reported as a limitation, not resolved", swept=True),
+    Hyperparameter(
+        "max_triples", "800", "typed retrieval", ARBITRARY,
+        "Hard cap on the traversal, hardcoded in `typed_retrieve()`. Applied "
+        "before the N_CANDIDATES recall filter, so if it binds it discards "
+        "triples in BFS order rather than by relevance. Swept over "
+        "{500, 800, 1200, 2000} for gold-entity retrieval recall: flat at "
+        "0.599 on CWQ across the entire range, so this bound is demonstrably "
+        "not the reason a gold triple is missed.",
+        sensitivity="flat — demonstrably harmless", swept=True),
+    Hyperparameter(
         "N_CANDIDATES", "600", "candidate recall", ARBITRARY,
         "Round number. Sets the recall ceiling for every downstream stage, so a "
         "sweep is needed to show the pruner is not merely compensating for a "
@@ -219,7 +240,7 @@ def sweep_figure(paths: list[str], outdir: str = "results/figures"):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    from bench.figures import _style, _clean, PALETTE, INK_FAINT, INK_SOFT, _save
+    from bench.figures import _style_rc, _clean, STYLE, INK_FAINT, _save
 
     sweeps = []
     for p in paths:
@@ -229,14 +250,15 @@ def sweep_figure(paths: list[str], outdir: str = "results/figures"):
     if not sweeps:
         return None
 
-    _style()
+    _style_rc()
     fig, axes = plt.subplots(1, len(sweeps), figsize=(3.6 * len(sweeps), 2.9),
                              squeeze=False)
     chosen = {h.name: h.value for h in REGISTRY}
     for ax, s in zip(axes[0], sweeps):
         xs = [float(pt["value"]) for pt in s["points"]]
         em = [pt["em"] for pt in s["points"]]
-        ax.plot(xs, em, marker="o", ms=5, lw=1.8, color=PALETTE[0], zorder=3)
+        ax.plot(xs, em, marker="o", ms=5, lw=1.8,
+                color=STYLE["HDQA (full)"]["c"], zorder=3)
         # Mark the value used in the main results.
         try:
             cx = float(str(chosen.get(s["param"], "")).split()[0])
@@ -249,7 +271,7 @@ def sweep_figure(paths: list[str], outdir: str = "results/figures"):
         ax.set_title(s["param"], fontsize=9)
         ax.set_xlabel("value")
         ax.set_ylabel("Accuracy (EM %)")
-        _clean(ax, grid_axis="both")
+        _clean(ax, "both")
         ax.margins(y=0.30)
 
     fig.suptitle(f"Hyperparameter sensitivity "

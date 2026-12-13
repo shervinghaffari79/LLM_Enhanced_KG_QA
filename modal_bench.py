@@ -27,8 +27,13 @@ Design notes:
 
 Usage:
     modal run modal_bench.py::prepare          # one-time: stage data + models
-    HDQA_MAX_CONTAINERS=10 modal run modal_bench.py --dataset cwq --n 1000
-    HDQA_MAX_CONTAINERS=10 modal run modal_bench.py --dataset webqsp --n 1000
+    HDQA_MAX_CONTAINERS=10 modal run modal_bench.py::main --dataset cwq --n 1000
+    HDQA_MAX_CONTAINERS=10 modal run modal_bench.py::main --dataset webqsp --n 1000
+    modal run modal_bench.py::peek --dataset cwq --upto 200   # free mid-run read
+
+NOTE: the entrypoint MUST be named (`::main`). This file defines two local
+entrypoints, so a bare `modal run modal_bench.py` exits immediately with an
+"ambiguous entrypoint" error rather than running anything.
 """
 
 import json
@@ -108,7 +113,7 @@ def prepare():
     from bench import data
     from sentence_transformers import SentenceTransformer, CrossEncoder
 
-    for ds in ("webqsp", "cwq"):
+    for ds in ("webqsp", "cwq", "kgqagen"):
         rows = data.load_split(ds)
         print(f"[prepare] {ds}: {len(rows)} rows staged")
 
@@ -145,17 +150,27 @@ def run_shard(args: tuple) -> list[dict]:
     Returns the same per-question records the local runner writes, so the output
     merges straight into a standard benchmark_*.json.
     """
-    dataset, start, end, n, seed, config_set = args
+    # no_cache travels WITH the work. Reading it from the container environment
+    # does not work: `env X=1 modal run ...` sets X in the local driver process,
+    # not in the remote container, so the bypass silently never engaged and a
+    # "fresh sample" run replayed cached completions instead.
+    dataset, start, end, n, seed, config_set = args[:6]
+    no_cache_run = bool(args[6]) if len(args) > 6 else False
     sys.path.insert(0, "/root")
     os.environ["HF_HOME"] = "/data/hf"
 
     from bench import data, metrics, llm
-    from bench.pipeline import KGQAExample, CONFIGS, V2_CONFIGS, IO_CONFIG
+    from bench.pipeline import (KGQAExample, CONFIGS, V2_CONFIGS, IO_CONFIG,
+                                COMPLEMENTARY_CONFIG, COMPLEMENTARY_NOPRUNE_CONFIG)
 
     sets = {
         "v1": CONFIGS + [IO_CONFIG],
         "paper": CONFIGS + V2_CONFIGS + [IO_CONFIG],
         "core": [CONFIGS[0], V2_CONFIGS[0], IO_CONFIG],
+        "interaction": [COMPLEMENTARY_CONFIG, COMPLEMENTARY_NOPRUNE_CONFIG],
+        "variance": [CONFIGS[0], COMPLEMENTARY_CONFIG, IO_CONFIG],
+    # Cross-dataset comparison against KGQAGen-10k's published baselines.
+    "compare": [CONFIGS[0], COMPLEMENTARY_CONFIG, CONFIGS[2], IO_CONFIG],
     }
     cfgs = sets[config_set]
 
@@ -166,8 +181,13 @@ def run_shard(args: tuple) -> list[dict]:
     # Route bench.llm through the shared Dict instead of local sqlite.
     _orig_respond = llm._respond
 
+    # Variance runs must draw fresh samples: serving a cached completion would
+    # return the identical answer and report zero run-to-run variance.
+    bypass = no_cache_run
+
     def cached_respond(system, user, verbosity="low", effort="low", no_cache=False):
         from bench import cache as _c
+        no_cache = no_cache or bypass
         key = _c.make_key(llm.MODEL, system, user, verbosity, effort)
         if not no_cache:
             try:
@@ -223,11 +243,143 @@ def run_shard(args: tuple) -> list[dict]:
                 "cascaded": r.get("cascaded", False),
                 "source": r.get("source"),
                 "prompt_policy": r.get("prompt_policy"),
+                "api_errors": r.get("api_errors", 0),
+                # Stored so answer-matching conventions that need the full
+                # output (containment_output) stay recomputable offline. Its
+                # absence is why the WebQSP/CWQ containment numbers cannot be
+                # re-derived under a stricter convention without a re-run.
+                "answer_text": r.get("answer_text", ""),
             }
         out.append(rec)
         print(f"[shard {start}-{end}] {i+1}/{len(rows)} "
               f"hit={rec['results'][cfgs[0].name]['hit']} {time.time()-t0:.0f}s")
     return out
+
+
+@app.function(
+    image=image,
+    volumes={"/data": data_volume},
+    secrets=[modal.Secret.from_name("openai-secret")],
+    timeout=3600,
+    # Peek containers are preemptible and were being reclaimed mid-shard; without
+    # retries those shards vanish silently into return_exceptions=True.
+    retries=modal.Retries(max_retries=3, backoff_coefficient=2.0, initial_delay=5.0),
+    max_containers=int(os.getenv("HDQA_PEEK_CONTAINERS", "6")),
+)
+def peek_shard(args: tuple) -> list[dict]:
+    """
+    Re-evaluate an already-processed slice using ONLY cached completions.
+
+    `data.sample` shuffles then slices, so it is prefix-stable: the first k
+    questions of an n=1000 sample are exactly the n=k sample. A replay over
+    questions the main run has already finished therefore hits the shared Dict
+    for every call and costs nothing.
+
+    Questions whose calls are not all cached are reported but flagged, so a
+    partial view never silently mixes in freshly-billed answers.
+    """
+    dataset, start, end, n, seed, config_set = args[:6]
+    sys.path.insert(0, "/root")
+    os.environ["HF_HOME"] = "/data/hf"
+    # A cache miss must not make a live call: this is a read-only probe.
+    os.environ["LLM_FAIL_LOUD"] = "0"
+
+    from bench import data, metrics, llm
+    from bench.pipeline import KGQAExample, CONFIGS, V2_CONFIGS, IO_CONFIG
+
+    sets = {"v1": CONFIGS + [IO_CONFIG],
+            "paper": CONFIGS + V2_CONFIGS + [IO_CONFIG],
+            "core": [CONFIGS[0], V2_CONFIGS[0], IO_CONFIG]}
+    cfgs = sets[config_set]
+    rows = data.sample(dataset, n, seed=seed)[start:end]
+
+    misses = {"n": 0}
+
+    def cache_only(system, user, verbosity="low", effort="low", no_cache=False):
+        from bench import cache as _c
+        key = _c.make_key(llm.MODEL, system, user, verbosity, effort)
+        try:
+            hit = response_cache.get(key)
+        except Exception:
+            hit = None
+        if hit is None:
+            misses["n"] += 1
+            return ""          # not yet computed by the main run
+        llm._account(hit["input_tokens"], hit["output_tokens"], hit["latency_s"], True)
+        return hit["text"]
+
+    llm._respond = cache_only
+
+    out = []
+    for row in rows:
+        misses["n"] = 0
+        ex = KGQAExample(row)
+        rec = {"question": ex.question, "complete": True, "results": {}}
+        for cfg in cfgs:
+            before = misses["n"]
+            r = ex.run(cfg)
+            rec["results"][cfg.name] = {
+                "hit": metrics.hit(r["answer_text"], r["pred"], ex.gold),
+                "pred": r["pred"],
+                "missed": misses["n"] - before,
+            }
+        rec["complete"] = all(v["missed"] == 0 for v in rec["results"].values())
+        out.append(rec)
+    return out
+
+
+@app.local_entrypoint()
+def peek(dataset: str = "cwq", upto: int = 200, seed: int = 13,
+         configs: str = "paper", shard_size: int = 25):
+    """
+    On-the-fly read of the questions the main run has already finished.
+
+    Answers the question the shard log cannot: how every configuration is doing,
+    not just the first one. Costs no API calls.
+    """
+    shards = [(dataset, s, min(s + shard_size, upto), 1000, seed, configs, False)
+              for s in range(0, upto, shard_size)]
+    recs = []
+    failed = 0
+    for chunk in peek_shard.map(shards, order_outputs=False, return_exceptions=True):
+        if isinstance(chunk, Exception):
+            failed += 1
+            continue
+        recs.extend(chunk)
+    if failed:
+        print(f"[peek] {failed}/{len(shards)} shards failed (preemption) — "
+              f"reporting over what returned")
+
+    done = [r for r in recs if r["complete"]]
+    print(f"\n{'='*66}")
+    print(f"PEEK — {dataset}: {len(done)}/{len(recs)} questions fully cached "
+          f"(incomplete ones excluded)")
+    print('='*66)
+    if not done:
+        print("  no fully-cached questions yet; try again shortly")
+        return
+    names = list(done[0]["results"])
+    print(f"\n{'configuration':34s} {'EM':>7s} {'coverage':>10s}")
+    for nm in names:
+        hits = [r["results"][nm]["hit"] for r in done]
+        cov = [1 for r in done if r["results"][nm]["pred"]]
+        print(f"  {nm:32s} {100*sum(hits)/len(hits):6.1f}% {100*len(cov)/len(done):9.1f}%")
+
+    # Q3: does the graph beat dense retrieval at a matched budget?
+    g, d = "HDQA (full)", "Dense RAG (matched budget)"
+    if g in names and d in names:
+        gv = [r["results"][g]["hit"] for r in done]
+        dv = [r["results"][d]["hit"] for r in done]
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from bench.metrics import mcnemar
+        m = mcnemar(gv, dv)
+        print(f"\n  Q3  graph vs dense @ matched budget  (n={len(done)})")
+        print(f"      HDQA {100*sum(gv)/len(gv):.1f}%  vs  Dense {100*sum(dv)/len(dv):.1f}%"
+              f"   delta {100*(sum(gv)-sum(dv))/len(gv):+.1f}pp")
+        print(f"      graph-only={m['n_a_only']} dense-only={m['n_b_only']} "
+              f"p={m['p']:.3g} -> {m['direction']}"
+              f"{' (SIGNIFICANT)' if m['significant'] else ' (n.s. so far)'}")
+    print()
 
 
 # ---------------------------------------------------------------------------
@@ -236,7 +388,7 @@ def run_shard(args: tuple) -> list[dict]:
 
 @app.local_entrypoint()
 def main(dataset: str = "cwq", n: int = 1000, seed: int = 13,
-         configs: str = "paper", shard_size: int = 10):
+         configs: str = "paper", shard_size: int = 10, no_cache: bool = False):
     """
     Fan the run out over containers and write a standard benchmark_*.json.
 
@@ -244,9 +396,11 @@ def main(dataset: str = "cwq", n: int = 1000, seed: int = 13,
     keep every container busy but pay container-start overhead more often. 10
     questions (~8 min) is a reasonable default.
     """
-    shards = [(dataset, s, min(s + shard_size, n), n, seed, configs)
+    shards = [(dataset, s, min(s + shard_size, n), n, seed, configs, no_cache)
               for s in range(0, n, shard_size)]
     cap = os.getenv("HDQA_MAX_CONTAINERS", "10")
+    if no_cache:
+        print("[driver] cache BYPASSED — every call is live (variance measurement)")
     print(f"[driver] {dataset}: {n} questions in {len(shards)} shards "
           f"of {shard_size}, up to {cap} containers "
           f"(set HDQA_MAX_CONTAINERS to change)")

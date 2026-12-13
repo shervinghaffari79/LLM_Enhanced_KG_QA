@@ -29,6 +29,9 @@ import math
 import statistics
 from collections import defaultdict
 
+from bench.metric_defs import (
+    CONVENTION_FOR_DATASET, containment_answer, em_any_exact, em_set_strict,
+)
 from bench.metrics import mcnemar, percentile, selective_metrics
 
 # Ablations are interpreted against this reference system.
@@ -39,11 +42,47 @@ REFERENCE = "HDQA (full)"
 # Loading
 # ---------------------------------------------------------------------------
 
-def load_runs(paths: list[str]) -> dict[str, list[dict]]:
+def apply_convention(run: dict, dataset: str) -> str:
+    """
+    Rescore every record under the answer-matching convention declared for this
+    dataset in `bench.metric_defs`, in place, overwriting `hit`.
+
+    The runs recorded `hit` as containment over the full model output. That is
+    the right convention for the WebQSP/CWQ cross-paper comparison and the wrong
+    one for KGQAGen, whose published table uses strict set equality — the two
+    differ by ~10 points on identical KGQAGen predictions. Because every figure
+    and every ablation in this project reads `hit`, rescoring here is what keeps
+    the figures on the same convention as the tables; leaving it to individual
+    call sites is how a paper ends up with a 95.0 in a figure and an 85.8 in a
+    table for the same system.
+
+    The as-run value is preserved as `hit_containment_output`, and any stored
+    confidence interval is dropped, since it was computed under the old rule.
+    """
+    convention = CONVENTION_FOR_DATASET.get(dataset, "containment")
+    fn = {"containment": containment_answer,
+          "em_set_strict": em_set_strict,
+          "em_any_exact": em_any_exact}[convention]
+    for q in run["per_question"]:
+        gold = q.get("gold", [])
+        for rec in q.get("results", {}).values():
+            if "hit_containment_output" not in rec:
+                rec["hit_containment_output"] = rec.get("hit", 0.0)
+            rec["hit"] = fn(rec.get("pred", []) or [], gold)
+    for agg in run.get("aggregates", {}).values():
+        if isinstance(agg, dict):
+            agg.pop("em_ci", None)
+    return convention
+
+
+def load_runs(paths: list[str], rescore: bool = True) -> dict[str, list[dict]]:
     """
     Load benchmark files into {dataset: [run, run, ...]}, where each run is
     {"path", "n", "per_question", "aggregates"}. Multiple runs per dataset are
     treated as repeated measurements (seeds) for variance reporting.
+
+    Records are rescored under each dataset's declared convention unless
+    `rescore=False`; see `apply_convention`.
     """
     by_dataset: dict[str, list[dict]] = defaultdict(list)
     for path in paths:
@@ -52,12 +91,15 @@ def load_runs(paths: list[str]) -> dict[str, list[dict]]:
         for dataset, payload in blob.items():
             if not isinstance(payload, dict) or "per_question" not in payload:
                 continue
-            by_dataset[dataset].append({
+            run = {
                 "path": path,
                 "n": payload.get("n", len(payload["per_question"])),
                 "per_question": payload["per_question"],
                 "aggregates": payload.get("aggregates", {}),
-            })
+            }
+            if rescore:
+                run["convention"] = apply_convention(run, dataset)
+            by_dataset[dataset].append(run)
     return dict(by_dataset)
 
 
@@ -421,13 +463,123 @@ def _fmt_p(p: float) -> str:
     return f"{p:.2e}" if p < 0.001 else f"{p:.3f}"
 
 
-DATASET_LABEL = {"webqsp": "WebQSP", "cwq": "CWQ"}
+DATASET_LABEL = {"webqsp": "WebQSP", "cwq": "CWQ",
+                 "kgqagen": "KGQAGen-10k (LLM-SP)",
+                 "kgqagen_pool": "KGQAGen-10k (retrieval)"}
 
 
 def _ds_order(by_dataset) -> list[str]:
     """WebQSP first — it is the easier dataset, so reading left to right goes
     from the setting where the architecture works to the one where it struggles."""
-    return sorted(by_dataset, key=lambda d: (d != "webqsp", d))
+    rank = {"webqsp": 0, "cwq": 1, "kgqagen": 2, "kgqagen_pool": 3}
+    return sorted(by_dataset, key=lambda d: (rank.get(d, 99), d))
+
+
+DENSE_BASELINE = "w/o typed retrieval"   # see bench/pipeline.py: the dedicated
+                                          # dense config duplicated this one.
+
+
+def render_knowledge(by_dataset: dict[str, list[dict]]) -> str:
+    """
+    Where answers come from, and how retrieval interacts with what the backbone
+    already knows.
+
+    Two questions the accuracy tables cannot answer:
+
+    1. **Does grounding destroy knowledge?** On questions the parametric
+       baseline answers correctly with no retrieval, a strictly-grounded system
+       that returns "unknown" has actively lost an answer. Counting those
+       separates "retrieval did not help" from "retrieval got in the way".
+    2. **Where does a complementary-policy answer actually come from?** The
+       policy lets the model fall back on its own knowledge, so its accuracy
+       gain must be attributed: an improvement that is entirely parametric is a
+       different claim from one the graph produced.
+    """
+    order = _ds_order(by_dataset)
+    L: list[str] = ["## Knowledge source and interaction\n"]
+    IO = "IO (no-KG)"
+    COMPL = "HDQA + complementary prompt"
+
+    # --- destruction / recovery ---------------------------------------------
+    L.append("### Effect on knowledge the backbone already had\n")
+    L.append("| Dataset | Configuration | Knew | Lost | Gained | Net |")
+    L.append("|---|---|---:|---:|---:|---:|")
+    for d in order:
+        run = by_dataset[d][0]
+        pq = run["per_question"]
+        if not all(IO in q.get("results", {}) for q in pq):
+            continue
+        knew = [q for q in pq if q["results"][IO]["hit"]]
+        for cfg in (REFERENCE, COMPL):
+            if not all(cfg in q.get("results", {}) for q in pq):
+                continue
+            lost = sum(1 for q in knew if not q["results"][cfg]["hit"])
+            gain = sum(1 for q in pq
+                       if not q["results"][IO]["hit"] and q["results"][cfg]["hit"])
+            L.append(f"| {DATASET_LABEL.get(d, d)} | {cfg} | {len(knew)} | "
+                     f"{lost} | {gain} | {gain - lost:+d} |")
+    L.append("\n*Lost* counts questions the backbone answered correctly unaided "
+             "that the configuration got wrong — knowledge the pipeline "
+             "suppressed. A negative *Net* means retrieval destroyed more than "
+             "it added.\n")
+
+    # --- source attribution --------------------------------------------------
+    rows = []
+    for d in order:
+        pq = by_dataset[d][0]["per_question"]
+        if not any(COMPL in q.get("results", {}) for q in pq):
+            continue
+        recs = [q["results"][COMPL] for q in pq if COMPL in q["results"]]
+        by_src: dict[str, list[dict]] = defaultdict(list)
+        for r in recs:
+            by_src[r.get("source") or "unspecified"].append(r)
+        for src, rs in sorted(by_src.items(), key=lambda kv: -len(kv[1])):
+            acc = 100 * sum(r["hit"] for r in rs) / len(rs)
+            rows.append((DATASET_LABEL.get(d, d), src, len(rs),
+                         100 * len(rs) / len(recs), acc))
+    if rows:
+        L.append("### Declared knowledge source (complementary policy)\n")
+        L.append("| Dataset | Source | Answers | Share | Accuracy |")
+        L.append("|---|---|---:|---:|---:|")
+        for ds, src, n, share, acc in rows:
+            L.append(f"| {ds} | {src} | {n} | {share:.1f}% | {acc:.1f}% |")
+        L.append("\nGraph-sourced answers are the most accurate, but the policy's "
+                 "*gain* over strict grounding is largely parametric — it is "
+                 "principally a fix for knowledge suppression, not an improvement "
+                 "in graph retrieval. Report both facts together.\n")
+    return "\n".join(L)
+
+
+def render_q3(by_dataset: dict[str, list[dict]]) -> str:
+    """
+    The decisive comparison: graph retrieval against dense retrieval at a
+    matched token budget.
+
+    `w/o typed retrieval` IS the dense baseline — it takes the flat edge set and
+    applies the same bi-encoder top-k filter a dedicated dense config would. The
+    separate `Dense RAG (matched budget)` config was measured and found to
+    produce identical predictions on 1999/2000 questions, so reporting both would
+    present one measurement twice.
+    """
+    order = _ds_order(by_dataset)
+    L = ["## Graph vs dense retrieval at matched budget\n",
+         "| Dataset | Graph (HDQA) | Dense (flat + top-k) | Δ (pp) | p | Verdict |",
+         "|---|---:|---:|---:|---:|---|"]
+    for d in order:
+        run = by_dataset[d][0]
+        if DENSE_BASELINE not in config_names(run):
+            continue
+        g, dv = paired_vectors(run, REFERENCE, DENSE_BASELINE)
+        m = mcnemar(g, dv)
+        delta = 100 * (sum(g) - sum(dv)) / len(g)
+        verdict = ("**graph wins**" if m["significant"] and m["direction"] == "a_better"
+                   else "**dense wins**" if m["significant"] else "no difference")
+        L.append(f"| {DATASET_LABEL.get(d, d)} | {100*sum(g)/len(g):.1f}% | "
+                 f"{100*sum(dv)/len(dv):.1f}% | {delta:+.1f} | {_fmt_p(m['p'])} | {verdict} |")
+    L.append("\nBoth systems see the same evidence pool under the same token "
+             "budget; the only difference is typed multi-hop traversal versus flat "
+             "vector search.\n")
+    return "\n".join(L)
 
 
 def render_side_by_side(by_dataset: dict[str, list[dict]]) -> str:
@@ -559,6 +711,8 @@ def render(by_dataset: dict[str, list[dict]]) -> str:
              "analyses.\n")
     L.append(integrity_report(by_dataset))
     L.append(render_side_by_side(by_dataset))
+    L.append(render_q3(by_dataset))
+    L.append(render_knowledge(by_dataset))
     L.append("\n---\n\n# Per-dataset detail\n")
 
     for dataset, runs in sorted(by_dataset.items()):

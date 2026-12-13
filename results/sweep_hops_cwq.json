@@ -1,0 +1,40 @@
+{
+  "dataset": "cwq",
+  "n_requested": 150,
+  "n_used": 150,
+  "seed": 13,
+  "results": [
+    {
+      "hops": 1,
+      "n": 150,
+      "recall": 0.3333333333333333,
+      "avg_triples": 17.0,
+      "avg_new_triples_vs_prev_hop": 17.0,
+      "elapsed_s": 14.2
+    },
+    {
+      "hops": 2,
+      "n": 150,
+      "recall": 0.62,
+      "avg_triples": 103.6,
+      "avg_new_triples_vs_prev_hop": 86.6,
+      "elapsed_s": 12.1
+    },
+    {
+      "hops": 3,
+      "n": 150,
+      "recall": 0.6933333333333334,
+      "avg_triples": 278.2,
+      "avg_new_triples_vs_prev_hop": 174.6,
+      "elapsed_s": 12.1
+    },
+    {
+      "hops": 4,
+      "n": 150,
+      "recall": 0.7266666666666667,
+      "avg_triples": 467.3,
+      "avg_new_triples_vs_prev_hop": 189.0,
+      "elapsed_s": 12.2
+    }
+  ]
+}
