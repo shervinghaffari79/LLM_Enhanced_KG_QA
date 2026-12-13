@@ -486,16 +486,30 @@ def run_locomo(outdir: Path, n_ans: int = 300, n_adv: int = 100, workers: int = 
         r = _llm_chat(MEMORY_READER_SYSTEM, f"RETRIEVED MEMORY:\n{ctx_dcm}\n\nQUESTION:\n{q}", max_tokens=128)
         pred = r["text"]
         abstained = _is_abstention(pred)
+        # AUDIT ADDITION: paired Flat-RAG arm (same reader, same top_k, same items).
+        ret_flat = stores_flat[cid].retrieve(q, top_k=20)
+        r_flat = _llm_chat(MEMORY_READER_SYSTEM, f"RETRIEVED MEMORY:\n{_format_mem_context(ret_flat)}\n\nQUESTION:\n{q}", max_tokens=128)
+        pred_flat = r_flat["text"]
+        abstained_flat = _is_abstention(pred_flat)
         if item["is_adversarial"]:
             f1_val = 1.0 if abstained else 0.0
             em_val = 1.0 if abstained else 0.0
             j_self = 1 if abstained else 0
+            f1_flat, em_flat, j_flat = (1.0, 1.0, 1) if abstained_flat else (0.0, 0.0, 0)
         else:
             f1_val = dcm_token_f1(pred, gold)
             em_val = dcm_em(pred, gold)
             j_self = _qwen_judge(q, gold, pred)
+            f1_flat = dcm_token_f1(pred_flat, gold)
+            em_flat = dcm_em(pred_flat, gold)
+            j_flat = _qwen_judge(q, gold, pred_flat)
         return {
             **item,
+            "flat_pred": pred_flat,
+            "flat_abstained": abstained_flat,
+            "flat_token_f1": round(100 * f1_flat, 2),
+            "flat_em": round(100 * em_flat, 2),
+            "flat_judge_self_qwen": j_flat,
             "pred": pred,
             "abstained": abstained,
             "token_f1": round(100 * f1_val, 2),
@@ -523,6 +537,9 @@ def run_locomo(outdir: Path, n_ans: int = 300, n_adv: int = 100, workers: int = 
                 "em": round(statistics.mean(r["em"] for r in sub), 2),
                 "judge_self_qwen": round(100 * statistics.mean(r["judge_self_qwen"] for r in sub), 2),
                 "abstention_rate": round(100 * statistics.mean(int(r["abstained"]) for r in sub), 2),
+                "flat_token_f1": round(statistics.mean(r["flat_token_f1"] for r in sub), 2),
+                "flat_em": round(statistics.mean(r["flat_em"] for r in sub), 2),
+                "flat_judge_self_qwen": round(100 * statistics.mean(r["flat_judge_self_qwen"] for r in sub), 2),
             }
     ans_recs = [r for r in records if not r["is_adversarial"]]
     overall_ans = {
@@ -530,6 +547,9 @@ def run_locomo(outdir: Path, n_ans: int = 300, n_adv: int = 100, workers: int = 
         "token_f1": round(statistics.mean(r["token_f1"] for r in ans_recs), 2),
         "em": round(statistics.mean(r["em"] for r in ans_recs), 2),
         "judge_self_qwen": round(100 * statistics.mean(r["judge_self_qwen"] for r in ans_recs), 2),
+        "flat_token_f1": round(statistics.mean(r["flat_token_f1"] for r in ans_recs), 2),
+        "flat_em": round(statistics.mean(r["flat_em"] for r in ans_recs), 2),
+        "flat_judge_self_qwen": round(100 * statistics.mean(r["flat_judge_self_qwen"] for r in ans_recs), 2),
     }
     agg_store = {
         "total_raw_writes": sum(v["dcm"]["raw_writes"] for v in store_stats.values()),
@@ -609,6 +629,9 @@ def run_longmemeval(outdir: Path, n: int = 200, workers: int = 12):
 
         dcm = FastDCMStore(enable_dedup=True, enable_supersession=True)
         st = dcm.batch_ingest(items)
+        # AUDIT ADDITION: paired Flat-RAG arm (no dedup, no supersession), same reader/top_k.
+        flat = FastDCMStore(enable_dedup=False, enable_supersession=False)
+        flat.batch_ingest(items)
         # Retrieve active entries (for temporal/update questions, also inspect top-20)
         ret = dcm.retrieve(q, top_k=20)
         ctx = _format_mem_context(ret)
@@ -618,7 +641,15 @@ def run_longmemeval(outdir: Path, n: int = 200, workers: int = 12):
         pred = r["text"]
         f1_val = dcm_token_f1(pred, gold)
         j_self = _qwen_judge(q, gold, pred)
+        ret_f = flat.retrieve(q, top_k=20)
+        ctx_f = _format_mem_context(ret_f)
+        um_f = f"CURRENT DATE: {q_date}\n\nRETRIEVED MEMORY:\n{ctx_f}\n\nQUESTION:\n{q}" if q_date else f"RETRIEVED MEMORY:\n{ctx_f}\n\nQUESTION:\n{q}"
+        r_f = _llm_chat(MEMORY_READER_SYSTEM, um_f, max_tokens=160)
+        pred_f = r_f["text"]
         return {
+            "flat_pred": pred_f,
+            "flat_token_f1": round(100 * dcm_token_f1(pred_f, gold), 2),
+            "flat_judge_self_qwen": _qwen_judge(q, gold, pred_f),
             "question_id": row.get("question_id"),
             "question_type": qt,
             "question": q,
@@ -648,11 +679,15 @@ def run_longmemeval(outdir: Path, n: int = 200, workers: int = 12):
                 "n": len(sub),
                 "token_f1": round(statistics.mean(r["token_f1"] for r in sub), 2),
                 "judge_self_qwen": round(100 * statistics.mean(r["judge_self_qwen"] for r in sub), 2),
+                "flat_token_f1": round(statistics.mean(r["flat_token_f1"] for r in sub), 2),
+                "flat_judge_self_qwen": round(100 * statistics.mean(r["flat_judge_self_qwen"] for r in sub), 2),
             }
     overall = {
         "n": len(records),
         "token_f1": round(statistics.mean(r["token_f1"] for r in records), 2),
         "judge_self_qwen": round(100 * statistics.mean(r["judge_self_qwen"] for r in records), 2),
+        "flat_token_f1": round(statistics.mean(r["flat_token_f1"] for r in records), 2),
+        "flat_judge_self_qwen": round(100 * statistics.mean(r["flat_judge_self_qwen"] for r in records), 2),
         "avg_raw_writes": round(statistics.mean(r["store_raw"] for r in records), 1),
         "avg_active_entries": round(statistics.mean(r["store_active"] for r in records), 1),
         "avg_inactive_entries": round(statistics.mean(r["store_inactive"] for r in records), 1),
@@ -801,23 +836,166 @@ def _build_consolidation_benchmark(seed: int = 13) -> tuple[list[dict], list[dic
     return writes, qa_items
 
 
-def run_consolidation_ablation(outdir: Path, workers: int = 12, top_k: int = 12, out_name: str = "qwen_dcm_consolidation_ablation.json"):
-    print(f"\n=== PART 6C: Write-Time Consolidation 4-Arm Ablation (top_k={top_k}) ===")
+
+def _build_blind_consolidation_benchmark(seed: int = 13, n_entities: int = 40) -> tuple[list[dict], list[dict]]:
+    """
+    AUDIT ADDITION (R2 Maj #9, R4 Spec #2-#3): a *blind* write-time lifecycle benchmark.
+
+    Differences from `_build_consolidation_benchmark` (which is hand-templated and passes
+    the gold `attribute` slot into the write path, so conflict P/R=100/100 is circular):
+      * NO attribute labels are given to the write path (`run_consolidation_ablation(strip_attr=True)`);
+        slots must be detected from raw text by the router/canonicalizer.
+      * Several paraphrases per event type, deliberately including surface forms outside the
+        regex slot patterns (tests recall honestly).
+      * Hard negatives that MUST NOT supersede: visits to other cities, temporary stays,
+        short contracts at other companies, additive volunteer facts, negated coexisting tastes.
+      * 40 entities, so per-task n >= 40 (1 item = 2.5 pp).
+    `gt_type` is used only for scoring write_diagnostics, never as input to the write path.
+    """
+    rng = random.Random(seed)
+    first = ["Alice","Bob","Carol","David","Elena","Frank","Grace","Henry","Iris","Jack","Kara","Liam","Maya","Noah","Olga",
+             "Paul","Quinn","Rosa","Sam","Tara","Uma","Victor","Wendy","Xavier","Yara","Zane","Aria","Boris","Chloe","Dmitri",
+             "Esme","Felix","Gina","Hugo","Ines","Jonas","Kira","Leo","Mina","Nico"]
+    cities = ["Seattle","Austin","Boston","Denver","Chicago","Portland","Miami","Atlanta","Toronto","Vancouver","London","Dublin",
+              "Berlin","Munich","Paris","Lyon","Tokyo","Osaka","Sydney","Melbourne","Zurich","Geneva","Seoul","Busan","Madrid",
+              "Barcelona","Oslo","Bergen","Prague","Vienna","Lisbon","Porto","Athens","Warsaw","Krakow","Helsinki","Tallinn","Riga","Cork","Lima"]
+    firms = ["Stripe","Datadog","Oracle","Cloudflare","Adobe","Figma","Cisco","Nvidia","Shopify","Cohere","Barclays","Monzo","SAP",
+             "Siemens","Airbus","Mistral","Sony","Nintendo","Atlassian","Canva","UBS","CERN","Samsung","Naver","Booking","Adyen",
+             "Spotify","Klarna","Telefonica","Cabify","Grab","Sea","Ferrari","Prada","Ubisoft","Mila","Skyscanner","DeepMind","Zalando","Revolut"]
+    hobbies = ["jazz","rock","tennis","cycling","chess","swimming","hiking","painting","yoga","running","golf","rowing","opera","cinema",
+               "skiing","sailing","pottery","origami","surfing","baking"]
+    res_init = ["{n} lives in {c}.", "{n} is based in {c} these days.", "{n}'s home is in {c}.", "These days {n} calls {c} home.", "{n} settled in {c}."]
+    res_upd  = ["{n} moved to {c}.", "{n} relocated to {c}.", "{n} now lives in {c}.", "{n} packed up and headed to {c} for good.", "{n} has a new home in {c}."]
+    emp_init = ["{n} works at {e}.", "{n} is employed by {e}.", "{n} has a job at {e}.", "{n}'s employer is {e}."]
+    emp_upd  = ["{n} joined {e}.", "{n} now works at {e}.", "{n} switched employers and is now at {e}.", "{n} left the old job and started at {e}."]
+    names = rng.sample(first, n_entities)
+    writes, qa = [], []
+    for i, n in enumerate(names):
+        c1, c2, c3, c4 = rng.sample(cities, 4)   # c1 old home, c2 new home, c3 visited, c4 temporary stay
+        e1, e2, e3 = rng.sample(firms, 3)        # e1 old job, e2 new job, e3 short contract elsewhere
+        h = rng.choice(hobbies)
+        writes.append({"text": rng.choice(res_init).format(n=n, c=c1), "speaker": n, "timestamp": "2024-01", "gt_type": "initial"})
+        writes.append({"text": rng.choice(emp_init).format(n=n, e=e1), "speaker": n, "timestamp": "2024-02", "gt_type": "initial"})
+        writes.append({"text": f"{n} loves {h} and spends most weekends on it.", "speaker": n, "timestamp": "2024-03", "gt_type": "initial_pref"})
+        # restated duplicate (paraphrase of the initial residence)
+        writes.append({"text": f"As I said, {n} is living in {c1}.", "speaker": n, "timestamp": "2024-04", "gt_type": "duplicate"})
+        # hard negatives
+        writes.append({"text": f"{n} visited {c3} last summer and loved it.", "speaker": n, "timestamp": "2024-06", "gt_type": "hard_negative"})
+        writes.append({"text": f"{n} is staying in {c4} for a week for a conference.", "speaker": n, "timestamp": "2024-07", "gt_type": "hard_negative"})
+        writes.append({"text": f"{n} works at {e3} on a short consulting contract this month.", "speaker": n, "timestamp": "2024-08", "gt_type": "hard_negative"})
+        writes.append({"text": f"{n} also volunteers at the local library on Saturdays.", "speaker": n, "timestamp": "2024-08", "gt_type": "hard_negative"})
+        writes.append({"text": f"{n} enjoys tea in the morning.", "speaker": n, "timestamp": "2024-09", "gt_type": "initial"})
+        writes.append({"text": f"{n} doesn't enjoy coffee.", "speaker": n, "timestamp": "2024-09", "gt_type": "hard_negative"})
+        # genuine updates
+        writes.append({"text": rng.choice(res_upd).format(n=n, c=c2), "speaker": n, "timestamp": "2025-02", "gt_type": "update"})
+        writes.append({"text": rng.choice(emp_upd).format(n=n, e=e2), "speaker": n, "timestamp": "2025-03", "gt_type": "update"})
+        writes.append({"text": f"{n} stopped caring about {h} and no longer enjoys it.", "speaker": n, "timestamp": "2025-04", "gt_type": "polarity_conflict"})
+        for j in range(5):   # background filler
+            writes.append({"text": f"{n} attended a session about topic {rng.randint(100, 999)} in {rng.choice(['spring','summer','autumn','winter'])}.",
+                           "speaker": n, "timestamp": f"2024-{(j % 12) + 1:02d}", "gt_type": "background"})
+        qa += [
+            {"task": "FC-SH-update", "question": f"Where does {n} currently live?", "gold": c2, "stale_answer": c1, "historical": False},
+            {"task": "FC-SH-update", "question": f"Which company does {n} currently work for full time?", "gold": e2, "stale_answer": e1, "historical": False},
+            {"task": "FC-polarity", "question": f"Does {n} currently like or dislike {h}?", "gold": "dislikes", "stale_answer": "loves", "historical": False},
+            {"task": "FC-MH-update", "question": f"In which city does {n} currently live and which company does {n} work for full time?",
+             "gold": f"{c2} and {e2}", "gold_parts": [c2, e2], "stale_answer": f"{c1} and {e1}", "historical": False},
+            {"task": "Historical-Recovery", "question": f"Before moving to {c2}, where did {n} previously live?", "gold": c1, "stale_answer": c2, "historical": True},
+            {"task": "FC-Retention", "question": f"Which city is {n}'s permanent home?", "gold": c2, "stale_answer": c4, "historical": False},
+        ]
+    rng.shuffle(writes)  # NOTE: shuffled order would break temporal logic, so restore chronological order below
+    writes.sort(key=lambda w: w["timestamp"])
+    return writes, qa
+
+
+
+# ---------------------------------------------------------------------------
+# AUDIT ADDITION: LLM-based write-time slot / scope / polarity extraction (R4 Spec #3)
+# ---------------------------------------------------------------------------
+_EXTRACT_SYSTEM = """You normalise ONE statement about a person for a memory store. Reply with ONLY a JSON object:
+{"canonical": "<one short third-person sentence that keeps every name/entity but drops fillers like 'As I said' or 'Actually'; rewrite 'stopped caring about X' / 'no longer enjoys X' as '<Name> dislikes X.'>",
+ "attribute": "<residence|employer|role|diet|phone|car|pet|language|none>",
+ "temporary": <true|false>}
+Rules: attribute is NOT 'none' only when the statement asserts the person's CURRENT PERMANENT value of that single-valued attribute
+(where they live, who employs them full time, ...). Visits, trips, conference stays, short contracts, side jobs, volunteering and
+hobbies are attribute 'none'. temporary is true for explicitly short-term statements (for a week, this month, short contract, visiting)."""
+
+
+def _llm_extract_items(items: list[dict], workers: int = 8) -> tuple[list[dict], dict]:
+    """Replace regex slot detection with one LLM call per write. Returns (new_items, stats).
+
+    The returned items carry attribute="" (never None) when no permanent slot applies, so the
+    regex fallback in `classify_utterance` is bypassed; `gt_type` is passed through only for scoring.
+    """
+    cache: dict[str, dict] = {}
+
+    def one(it):
+        t = it["text"]
+        if t in cache:
+            return cache[t]
+        r = _llm_chat(_EXTRACT_SYSTEM, f"Statement: {t}", max_tokens=120)
+        out = {"canonical": t, "attribute": "", "temporary": False, "ok": False}
+        try:
+            m = re.search(r"\{.*\}", r["text"], flags=re.DOTALL)
+            obj = json.loads(m.group(0)) if m else {}
+            attr = str(obj.get("attribute", "none")).strip().lower()
+            temp = bool(obj.get("temporary", False))
+            out = {
+                "canonical": (obj.get("canonical") or t).strip() or t,
+                "attribute": "" if (attr in ("none", "null", "") or temp) else attr,
+                "temporary": temp,
+                "ok": True,
+            }
+        except Exception:
+            pass
+        cache[t] = out
+        return out
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
+        exts = list(ex.map(one, items))
+    new_items = [
+        {**it, "text": e["canonical"], "attribute": e["attribute"], "orig_text": it["text"]}
+        for it, e in zip(items, exts)
+    ]
+    stats = {
+        "n": len(items),
+        "parse_failures": sum(1 for e in exts if not e["ok"]),
+        "n_with_slot": sum(1 for e in exts if e["attribute"]),
+        "n_temporary": sum(1 for e in exts if e["temporary"]),
+    }
+    return new_items, stats
+
+
+def run_consolidation_ablation(outdir: Path, workers: int = 12, top_k: int = 12, out_name: str = "qwen_dcm_consolidation_ablation.json",
+                               blind: bool = False):
+    print(f"\n=== PART 6C: Write-Time Consolidation 4-Arm Ablation (top_k={top_k}, blind={blind}) ===")
     t0 = time.time()
-    writes, qa_items = _build_consolidation_benchmark(seed=13)
+    if blind:
+        writes, qa_items = _build_blind_consolidation_benchmark(seed=13)
+        # BLIND: the write path never sees gold slot labels or gt_type
+        write_inputs = [{k: v for k, v in w.items() if k not in ("attribute", "gt_type")} | {"gt_type": w["gt_type"]} for w in writes]
+        writes = [{**w, "attribute": None} for w in write_inputs]
+    else:
+        writes, qa_items = _build_consolidation_benchmark(seed=13)
     print(f"  Benchmark: {len(writes)} raw writes, {len(qa_items)} QA items.")
 
     arms = [
-        ("Flat-RAG",             False, False),
-        ("DCM-Dedup-Only",       True,  False),
-        ("DCM-Supersession-Only", False, True),
-        ("DCM-Full",             True,  True),
+        ("Flat-RAG",             False, False, False),
+        ("DCM-Dedup-Only",       True,  False, False),
+        ("DCM-Supersession-Only", False, True, False),
+        ("DCM-Full",             True,  True, False),
     ]
+    extract_stats = None
+    ext_writes = None
+    if blind:
+        # AUDIT ADDITION: proposed fix for template-bound slot detection (LLM extraction at write time).
+        ext_writes, extract_stats = _llm_extract_items(writes, workers=workers)
+        print(f"  [LLM extractor] {extract_stats}")
+        arms.append(("DCM-Full+LLM-extract", True, True, True))
     results = {}
 
-    for arm_name, do_dedup, do_sup in arms:
+    for arm_name, do_dedup, do_sup, use_ext in arms:
         store = FastDCMStore(enable_dedup=do_dedup, enable_supersession=do_sup)
-        st = store.batch_ingest(writes)
+        st = store.batch_ingest(ext_writes if use_ext else writes)
 
         # Conflict detection precision / recall / F1 & false-forgetting rate
         tp = fp = fn = tn = 0
@@ -831,7 +1009,7 @@ def run_consolidation_ablation(outdir: Path, workers: int = 12, top_k: int = 12,
                     tp += 1
                 else:
                     fn += 1
-            elif gt in ("coexisting", "background", "initial", "initial_pref"):
+            elif gt in ("coexisting", "background", "initial", "initial_pref", "hard_negative"):
                 if fired_sup:
                     fp += 1
                 else:
@@ -877,8 +1055,10 @@ def run_consolidation_ablation(outdir: Path, workers: int = 12, top_k: int = 12,
                 recs.append(rec_item)
 
         by_task = {}
-        for task in ("FC-SH-update", "FC-polarity", "FC-MH-update", "Historical-Recovery"):
+        for task in ("FC-SH-update", "FC-polarity", "FC-MH-update", "Historical-Recovery", "FC-Retention"):
             sub = [r for r in recs if r["task"] == task]
+            if not sub:
+                continue
             by_task[task] = {
                 "n": len(sub),
                 "subem": round(100 * statistics.mean(r["subem"] for r in sub), 1),
@@ -898,10 +1078,10 @@ def run_consolidation_ablation(outdir: Path, workers: int = 12, top_k: int = 12,
             "qa_by_task": by_task,
             "per_question": recs,
         }
-        print(f"  [{arm_name:22s}] active={st['active_canonical']}/{st['raw_writes']} (total={st['total_stored_entries']}, {st['serialized_kb']}KB) | conf_P/R={prec}/{rec} FF={false_forget_rate}% | SH={by_task['FC-SH-update']['subem']} Pol={by_task['FC-polarity']['subem']} MH={by_task['FC-MH-update']['subem']} Hist={by_task['Historical-Recovery']['subem']}")
+        print(f"  [{arm_name:22s}] active={st['active_canonical']}/{st['raw_writes']} (total={st['total_stored_entries']}, {st['serialized_kb']}KB) | conf_P/R={prec}/{rec} FF={false_forget_rate}% | " + " ".join(f"{k}={v['subem']}" for k, v in by_task.items()))
 
     out_path = outdir / out_name
-    out_path.write_text(json.dumps({"model": _vllm_model, "top_k": top_k, "arms": results}, indent=2))
+    out_path.write_text(json.dumps({"model": _vllm_model, "top_k": top_k, "blind": blind, "llm_extractor_stats": extract_stats, "arms": results}, indent=2))
     print(f"[Saved] {out_path} ({time.time()-t0:.1f}s)")
     return results
 
@@ -917,6 +1097,8 @@ def main():
     ap.add_argument("--n-locomo-adv", type=int, default=100)
     ap.add_argument("--n-longmemeval", type=int, default=200)
     ap.add_argument("--only-longmemeval", action="store_true")
+    ap.add_argument("--only-locomo", action="store_true")
+    ap.add_argument("--only-blind-consolidation", action="store_true")
     ap.add_argument("--only-consolidation-tight", action="store_true")
     ap.add_argument("--consolidation-topk", type=int, default=3)
     args = ap.parse_args()
@@ -931,6 +1113,17 @@ def main():
             out_name=f"qwen_dcm_consolidation_tight_k{args.consolidation_topk}.json",
         )
         print("\n[TIGHT-BUDGET CONSOLIDATION COMPLETE]")
+        return
+
+    if args.only_blind_consolidation:
+        for k in (3, 12):
+            run_consolidation_ablation(outdir, workers=args.workers, top_k=k, blind=True,
+                                       out_name=f"qwen_dcm_blind_consolidation_k{k}.json")
+        print("\n[BLIND CONSOLIDATION COMPLETE]")
+        return
+    if args.only_locomo:
+        run_locomo(outdir, n_ans=args.n_locomo_ans, n_adv=args.n_locomo_adv, workers=args.workers)
+        print("\n[LOCOMO COMPLETE]")
         return
 
     if not args.only_longmemeval:

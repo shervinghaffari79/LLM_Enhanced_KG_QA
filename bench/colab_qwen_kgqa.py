@@ -832,6 +832,7 @@ def main():
     ap.add_argument("--n-sub", type=int, default=100)
     ap.add_argument("--n-kgqagen", type=int, default=120)
     ap.add_argument("--only-exp4", action="store_true")
+    ap.add_argument("--only", default="", help="Comma list from exp1,exp2,exp3,exp4 (default: all). exp2/exp3 reuse sub-questions from an existing exp1 JSON in --outdir.")
     ap.add_argument("--kgqagen-anchors", choices=["oracle", "predicted"], default="oracle",
                     help="Exp 4 anchor source: gold-proof subjects (shipped) or question-text linker (leak-free control).")
     args = ap.parse_args()
@@ -845,11 +846,20 @@ def main():
         print("\n[EXP 4 COMPLETE]")
         return
 
-    exp1 = run_exp1_and_5(outdir, n=args.n_main, workers=args.workers)
-    run_exp2_bounds(outdir, exp1, n=args.n_sub, workers=args.workers)
-    run_exp3_entity_linking(outdir, exp1, n=args.n_sub, workers=args.workers)
-    run_exp4_kgqagen_stress(outdir, n=args.n_kgqagen, workers=args.workers, anchor_mode=args.kgqagen_anchors)
-    print("\n[ALL KGQA EXPERIMENTS COMPLETE]")
+    want = {x.strip() for x in args.only.split(",") if x.strip()} or {"exp1", "exp2", "exp3", "exp4"}
+    exp1 = None
+    exp1_path = outdir / "qwen_exp1_5_cross_backbone_cot.json"
+    if "exp1" in want:
+        exp1 = run_exp1_and_5(outdir, n=args.n_main, workers=args.workers)
+    elif want & {"exp2", "exp3"}:
+        exp1 = json.loads(exp1_path.read_text())  # sub-questions are reused so arms stay paired
+    if "exp2" in want:
+        run_exp2_bounds(outdir, exp1, n=args.n_sub, workers=args.workers)
+    if "exp3" in want:
+        run_exp3_entity_linking(outdir, exp1, n=args.n_sub, workers=args.workers)
+    if "exp4" in want:
+        run_exp4_kgqagen_stress(outdir, n=args.n_kgqagen, workers=args.workers, anchor_mode=args.kgqagen_anchors)
+    print("\n[KGQA EXPERIMENTS COMPLETE]", sorted(want))
 
 
 if __name__ == "__main__":
