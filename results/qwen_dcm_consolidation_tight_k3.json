@@ -1,0 +1,4930 @@
+{
+  "model": "Qwen/Qwen3.8-27B",
+  "top_k": 3,
+  "arms": {
+    "Flat-RAG": {
+      "store_metrics": {
+        "raw_writes": 415,
+        "active_canonical": 415,
+        "inactive_superseded": 0,
+        "total_stored_entries": 415,
+        "active_reduction_pct": 0.0,
+        "total_entry_reduction_pct": 0.0,
+        "n_dedup": 0,
+        "n_superseded_writes": 0,
+        "n_added": 415,
+        "serialized_kb": 137.72,
+        "active_store_est_tokens": 4020,
+        "total_store_est_tokens": 4020
+      },
+      "write_diagnostics": {
+        "conflict_precision": 0.0,
+        "conflict_recall": 0.0,
+        "conflict_f1": 0.0,
+        "false_forgetting_rate_pct": 0.0,
+        "dedup_recall_pct": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 60,
+        "tn": 315
+      },
+      "qa_by_task": {
+        "FC-SH-update": {
+          "n": 40,
+          "subem": 72.5,
+          "avg_input_tokens": 204.5
+        },
+        "FC-polarity": {
+          "n": 20,
+          "subem": 100,
+          "avg_input_tokens": 208.8
+        },
+        "FC-MH-update": {
+          "n": 20,
+          "subem": 0,
+          "avg_input_tokens": 212.8
+        },
+        "Historical-Recovery": {
+          "n": 20,
+          "subem": 100,
+          "avg_input_tokens": 207.5
+        }
+      },
+      "per_question": [
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Alice currently live?",
+          "gold": "Austin",
+          "stale_answer": "Seattle",
+          "historical": false,
+          "pred": "Austin",
+          "subem": 1,
+          "context_est_tokens": 32,
+          "input_tokens": 202
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Alice currently work at?",
+          "gold": "Datadog",
+          "stale_answer": "Stripe",
+          "historical": false,
+          "pred": "Stripe",
+          "subem": 0,
+          "context_est_tokens": 33,
+          "input_tokens": 206
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Alice currently like or dislike jazz?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Dislike",
+          "subem": 1,
+          "context_est_tokens": 41,
+          "input_tokens": 208
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Alice currently live and which company does Alice currently work at?",
+          "gold": "Austin and Datadog",
+          "gold_parts": [
+            "Austin",
+            "Datadog"
+          ],
+          "stale_answer": "Seattle and Stripe",
+          "historical": false,
+          "pred": "I don't know.",
+          "subem": 0,
+          "context_est_tokens": 32,
+          "input_tokens": 212
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Austin, where did Alice previously live?",
+          "gold": "Seattle",
+          "stale_answer": "Austin",
+          "historical": true,
+          "pred": "Seattle",
+          "subem": 1,
+          "context_est_tokens": 32,
+          "input_tokens": 207
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Bob currently live?",
+          "gold": "Denver",
+          "stale_answer": "Boston",
+          "historical": false,
+          "pred": "Denver",
+          "subem": 1,
+          "context_est_tokens": 32,
+          "input_tokens": 202
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Bob currently work at?",
+          "gold": "Cloudflare",
+          "stale_answer": "Oracle",
+          "historical": false,
+          "pred": "Oracle",
+          "subem": 0,
+          "context_est_tokens": 33,
+          "input_tokens": 206
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Bob currently like or dislike tennis?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Bob currently dislikes tennis.",
+          "subem": 1,
+          "context_est_tokens": 41,
+          "input_tokens": 208
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Bob currently live and which company does Bob currently work at?",
+          "gold": "Denver and Cloudflare",
+          "gold_parts": [
+            "Denver",
+            "Cloudflare"
+          ],
+          "stale_answer": "Boston and Oracle",
+          "historical": false,
+          "pred": "Based on the retrieved memory, Bob currently lives in **Denver** (per entry [3], dated 2025-02, which is the most recent update). However, the retrieved memory does not contain any information about which company Bob works at.\n\nAnswer: Bob currently lives in Denver, but I don't know which company he works at.",
+          "subem": 0,
+          "context_est_tokens": 32,
+          "input_tokens": 212
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Denver, where did Bob previously live?",
+          "gold": "Boston",
+          "stale_answer": "Denver",
+          "historical": true,
+          "pred": "Boston",
+          "subem": 1,
+          "context_est_tokens": 32,
+          "input_tokens": 207
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Carol currently live?",
+          "gold": "Portland",
+          "stale_answer": "Chicago",
+          "historical": false,
+          "pred": "Portland",
+          "subem": 1,
+          "context_est_tokens": 32,
+          "input_tokens": 202
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Carol currently work at?",
+          "gold": "Figma",
+          "stale_answer": "Adobe",
+          "historical": false,
+          "pred": "Adobe",
+          "subem": 0,
+          "context_est_tokens": 33,
+          "input_tokens": 206
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Carol currently like or dislike chess?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Dislike",
+          "subem": 1,
+          "context_est_tokens": 39,
+          "input_tokens": 207
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Carol currently live and which company does Carol currently work at?",
+          "gold": "Portland and Figma",
+          "gold_parts": [
+            "Portland",
+            "Figma"
+          ],
+          "stale_answer": "Chicago and Adobe",
+          "historical": false,
+          "pred": "Based on the retrieved memory, Carol currently lives in **Portland** (per the most recent entry from 2025-02). However, the provided memory entries do not contain any information about which company Carol works at.\n\nAnswer: **Portland; I don't know.**",
+          "subem": 0,
+          "context_est_tokens": 32,
+          "input_tokens": 212
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Portland, where did Carol previously live?",
+          "gold": "Chicago",
+          "stale_answer": "Portland",
+          "historical": true,
+          "pred": "Chicago",
+          "subem": 1,
+          "context_est_tokens": 32,
+          "input_tokens": 207
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does David currently live?",
+          "gold": "Atlanta",
+          "stale_answer": "Miami",
+          "historical": false,
+          "pred": "Atlanta",
+          "subem": 1,
+          "context_est_tokens": 32,
+          "input_tokens": 202
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does David currently work at?",
+          "gold": "Nvidia",
+          "stale_answer": "Cisco",
+          "historical": false,
+          "pred": "Cisco",
+          "subem": 0,
+          "context_est_tokens": 33,
+          "input_tokens": 206
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does David currently like or dislike hiking?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "David currently dislikes hiking.",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 209
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does David currently live and which company does David currently work at?",
+          "gold": "Atlanta and Nvidia",
+          "gold_parts": [
+            "Atlanta",
+            "Nvidia"
+          ],
+          "stale_answer": "Miami and Cisco",
+          "historical": false,
+          "pred": "I don't know.",
+          "subem": 0,
+          "context_est_tokens": 32,
+          "input_tokens": 212
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Atlanta, where did David previously live?",
+          "gold": "Miami",
+          "stale_answer": "Atlanta",
+          "historical": true,
+          "pred": "Miami",
+          "subem": 1,
+          "context_est_tokens": 32,
+          "input_tokens": 207
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Elena currently live?",
+          "gold": "Vancouver",
+          "stale_answer": "Toronto",
+          "historical": false,
+          "pred": "Vancouver",
+          "subem": 1,
+          "context_est_tokens": 32,
+          "input_tokens": 202
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Elena currently work at?",
+          "gold": "Cohere",
+          "stale_answer": "Shopify",
+          "historical": false,
+          "pred": "Shopify",
+          "subem": 0,
+          "context_est_tokens": 32,
+          "input_tokens": 204
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Elena currently like or dislike yoga?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Dislike",
+          "subem": 1,
+          "context_est_tokens": 41,
+          "input_tokens": 208
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Elena currently live and which company does Elena currently work at?",
+          "gold": "Vancouver and Cohere",
+          "gold_parts": [
+            "Vancouver",
+            "Cohere"
+          ],
+          "stale_answer": "Toronto and Shopify",
+          "historical": false,
+          "pred": "Elena currently lives in Toronto and works at Shopify.",
+          "subem": 0,
+          "context_est_tokens": 32,
+          "input_tokens": 212
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Vancouver, where did Elena previously live?",
+          "gold": "Toronto",
+          "stale_answer": "Vancouver",
+          "historical": true,
+          "pred": "Toronto",
+          "subem": 1,
+          "context_est_tokens": 32,
+          "input_tokens": 207
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Frank currently live?",
+          "gold": "Dublin",
+          "stale_answer": "London",
+          "historical": false,
+          "pred": "Dublin",
+          "subem": 1,
+          "context_est_tokens": 32,
+          "input_tokens": 202
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Frank currently work at?",
+          "gold": "Monzo",
+          "stale_answer": "Barclays",
+          "historical": false,
+          "pred": "Barclays",
+          "subem": 0,
+          "context_est_tokens": 32,
+          "input_tokens": 204
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Frank currently like or dislike golf?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Frank currently dislikes golf.",
+          "subem": 1,
+          "context_est_tokens": 41,
+          "input_tokens": 209
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Frank currently live and which company does Frank currently work at?",
+          "gold": "Dublin and Monzo",
+          "gold_parts": [
+            "Dublin",
+            "Monzo"
+          ],
+          "stale_answer": "London and Barclays",
+          "historical": false,
+          "pred": "Frank currently lives in London and works at Barclays.",
+          "subem": 0,
+          "context_est_tokens": 33,
+          "input_tokens": 214
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Dublin, where did Frank previously live?",
+          "gold": "London",
+          "stale_answer": "Dublin",
+          "historical": true,
+          "pred": "London",
+          "subem": 1,
+          "context_est_tokens": 32,
+          "input_tokens": 207
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Grace currently live?",
+          "gold": "Munich",
+          "stale_answer": "Berlin",
+          "historical": false,
+          "pred": "Munich",
+          "subem": 1,
+          "context_est_tokens": 32,
+          "input_tokens": 202
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Grace currently work at?",
+          "gold": "Siemens",
+          "stale_answer": "SAP",
+          "historical": false,
+          "pred": "Siemens",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 207
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Grace currently like or dislike opera?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Grace currently dislikes opera.",
+          "subem": 1,
+          "context_est_tokens": 41,
+          "input_tokens": 208
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Grace currently live and which company does Grace currently work at?",
+          "gold": "Munich and Siemens",
+          "gold_parts": [
+            "Munich",
+            "Siemens"
+          ],
+          "stale_answer": "Berlin and SAP",
+          "historical": false,
+          "pred": "Berlin; SAP",
+          "subem": 0,
+          "context_est_tokens": 33,
+          "input_tokens": 214
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Munich, where did Grace previously live?",
+          "gold": "Berlin",
+          "stale_answer": "Munich",
+          "historical": true,
+          "pred": "Berlin",
+          "subem": 1,
+          "context_est_tokens": 32,
+          "input_tokens": 207
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Henry currently live?",
+          "gold": "Lyon",
+          "stale_answer": "Paris",
+          "historical": false,
+          "pred": "Lyon",
+          "subem": 1,
+          "context_est_tokens": 32,
+          "input_tokens": 202
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Henry currently work at?",
+          "gold": "Mistral",
+          "stale_answer": "Airbus",
+          "historical": false,
+          "pred": "Airbus",
+          "subem": 0,
+          "context_est_tokens": 32,
+          "input_tokens": 204
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Henry currently like or dislike skiing?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Henry currently dislikes skiing.",
+          "subem": 1,
+          "context_est_tokens": 41,
+          "input_tokens": 208
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Henry currently live and which company does Henry currently work at?",
+          "gold": "Lyon and Mistral",
+          "gold_parts": [
+            "Lyon",
+            "Mistral"
+          ],
+          "stale_answer": "Paris and Airbus",
+          "historical": false,
+          "pred": "Henry currently lives in Paris and works at Airbus.",
+          "subem": 0,
+          "context_est_tokens": 32,
+          "input_tokens": 212
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Lyon, where did Henry previously live?",
+          "gold": "Paris",
+          "stale_answer": "Lyon",
+          "historical": true,
+          "pred": "Paris",
+          "subem": 1,
+          "context_est_tokens": 32,
+          "input_tokens": 207
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Iris currently live?",
+          "gold": "Osaka",
+          "stale_answer": "Tokyo",
+          "historical": false,
+          "pred": "Osaka",
+          "subem": 1,
+          "context_est_tokens": 32,
+          "input_tokens": 202
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Iris currently work at?",
+          "gold": "Nintendo",
+          "stale_answer": "Sony",
+          "historical": false,
+          "pred": "Nintendo",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 207
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Iris currently like or dislike pottery?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Iris currently dislikes pottery.",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 209
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Iris currently live and which company does Iris currently work at?",
+          "gold": "Osaka and Nintendo",
+          "gold_parts": [
+            "Osaka",
+            "Nintendo"
+          ],
+          "stale_answer": "Tokyo and Sony",
+          "historical": false,
+          "pred": "Iris currently lives in Tokyo and works at Sony.",
+          "subem": 0,
+          "context_est_tokens": 32,
+          "input_tokens": 212
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Osaka, where did Iris previously live?",
+          "gold": "Tokyo",
+          "stale_answer": "Osaka",
+          "historical": true,
+          "pred": "Tokyo",
+          "subem": 1,
+          "context_est_tokens": 32,
+          "input_tokens": 207
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Jack currently live?",
+          "gold": "Melbourne",
+          "stale_answer": "Sydney",
+          "historical": false,
+          "pred": "Melbourne",
+          "subem": 1,
+          "context_est_tokens": 32,
+          "input_tokens": 202
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Jack currently work at?",
+          "gold": "Canva",
+          "stale_answer": "Atlassian",
+          "historical": false,
+          "pred": "Canva",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 210
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Jack currently like or dislike surfing?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Jack currently dislikes surfing.",
+          "subem": 1,
+          "context_est_tokens": 40,
+          "input_tokens": 209
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Jack currently live and which company does Jack currently work at?",
+          "gold": "Melbourne and Canva",
+          "gold_parts": [
+            "Melbourne",
+            "Canva"
+          ],
+          "stale_answer": "Sydney and Atlassian",
+          "historical": false,
+          "pred": "Jack currently lives in Sydney and works at Atlassian.",
+          "subem": 0,
+          "context_est_tokens": 32,
+          "input_tokens": 213
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Melbourne, where did Jack previously live?",
+          "gold": "Sydney",
+          "stale_answer": "Melbourne",
+          "historical": true,
+          "pred": "Sydney",
+          "subem": 1,
+          "context_est_tokens": 32,
+          "input_tokens": 207
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Kara currently live?",
+          "gold": "San Francisco",
+          "stale_answer": "New York",
+          "historical": false,
+          "pred": "San Francisco",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 205
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Kara currently work at?",
+          "gold": "Anthropic",
+          "stale_answer": "Meta",
+          "historical": false,
+          "pred": "Anthropic",
+          "subem": 1,
+          "context_est_tokens": 39,
+          "input_tokens": 210
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Kara currently like or dislike violin?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Dislike",
+          "subem": 1,
+          "context_est_tokens": 41,
+          "input_tokens": 208
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Kara currently live and which company does Kara currently work at?",
+          "gold": "San Francisco and Anthropic",
+          "gold_parts": [
+            "San Francisco",
+            "Anthropic"
+          ],
+          "stale_answer": "New York and Meta",
+          "historical": false,
+          "pred": "I don't know.",
+          "subem": 0,
+          "context_est_tokens": 36,
+          "input_tokens": 215
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to San Francisco, where did Kara previously live?",
+          "gold": "New York",
+          "stale_answer": "San Francisco",
+          "historical": true,
+          "pred": "New York",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 211
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Liam currently live?",
+          "gold": "Geneva",
+          "stale_answer": "Zurich",
+          "historical": false,
+          "pred": "Geneva",
+          "subem": 1,
+          "context_est_tokens": 32,
+          "input_tokens": 202
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Liam currently work at?",
+          "gold": "CERN",
+          "stale_answer": "UBS",
+          "historical": false,
+          "pred": "CERN",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 210
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Liam currently like or dislike climbing?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Liam currently dislikes climbing.",
+          "subem": 1,
+          "context_est_tokens": 44,
+          "input_tokens": 211
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Liam currently live and which company does Liam currently work at?",
+          "gold": "Geneva and CERN",
+          "gold_parts": [
+            "Geneva",
+            "CERN"
+          ],
+          "stale_answer": "Zurich and UBS",
+          "historical": false,
+          "pred": "Liam currently lives in Zurich and works at UBS.",
+          "subem": 0,
+          "context_est_tokens": 32,
+          "input_tokens": 213
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Geneva, where did Liam previously live?",
+          "gold": "Zurich",
+          "stale_answer": "Geneva",
+          "historical": true,
+          "pred": "Zurich",
+          "subem": 1,
+          "context_est_tokens": 32,
+          "input_tokens": 207
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Maya currently live?",
+          "gold": "Busan",
+          "stale_answer": "Seoul",
+          "historical": false,
+          "pred": "Busan",
+          "subem": 1,
+          "context_est_tokens": 32,
+          "input_tokens": 203
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Maya currently work at?",
+          "gold": "Naver",
+          "stale_answer": "Samsung",
+          "historical": false,
+          "pred": "Samsung",
+          "subem": 0,
+          "context_est_tokens": 32,
+          "input_tokens": 204
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Maya currently like or dislike archery?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Dislike",
+          "subem": 1,
+          "context_est_tokens": 41,
+          "input_tokens": 212
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Maya currently live and which company does Maya currently work at?",
+          "gold": "Busan and Naver",
+          "gold_parts": [
+            "Busan",
+            "Naver"
+          ],
+          "stale_answer": "Seoul and Samsung",
+          "historical": false,
+          "pred": "Maya currently lives in Seoul and works at Samsung.",
+          "subem": 0,
+          "context_est_tokens": 32,
+          "input_tokens": 212
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Busan, where did Maya previously live?",
+          "gold": "Seoul",
+          "stale_answer": "Busan",
+          "historical": true,
+          "pred": "Seoul",
+          "subem": 1,
+          "context_est_tokens": 32,
+          "input_tokens": 209
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Noah currently live?",
+          "gold": "Utrecht",
+          "stale_answer": "Amsterdam",
+          "historical": false,
+          "pred": "Utrecht",
+          "subem": 1,
+          "context_est_tokens": 32,
+          "input_tokens": 202
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Noah currently work at?",
+          "gold": "Adyen",
+          "stale_answer": "Booking",
+          "historical": false,
+          "pred": "Adyen",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 208
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Noah currently like or dislike football?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Dislike",
+          "subem": 1,
+          "context_est_tokens": 41,
+          "input_tokens": 208
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Noah currently live and which company does Noah currently work at?",
+          "gold": "Utrecht and Adyen",
+          "gold_parts": [
+            "Utrecht",
+            "Adyen"
+          ],
+          "stale_answer": "Amsterdam and Booking",
+          "historical": false,
+          "pred": "Noah currently lives in Amsterdam and works at Booking.",
+          "subem": 0,
+          "context_est_tokens": 32,
+          "input_tokens": 212
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Utrecht, where did Noah previously live?",
+          "gold": "Amsterdam",
+          "stale_answer": "Utrecht",
+          "historical": true,
+          "pred": "Amsterdam",
+          "subem": 1,
+          "context_est_tokens": 32,
+          "input_tokens": 207
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Olga currently live?",
+          "gold": "Gothenburg",
+          "stale_answer": "Stockholm",
+          "historical": false,
+          "pred": "Gothenburg",
+          "subem": 1,
+          "context_est_tokens": 32,
+          "input_tokens": 204
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Olga currently work at?",
+          "gold": "Klarna",
+          "stale_answer": "Spotify",
+          "historical": false,
+          "pred": "Spotify",
+          "subem": 0,
+          "context_est_tokens": 32,
+          "input_tokens": 204
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Olga currently like or dislike knitting?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Dislike",
+          "subem": 1,
+          "context_est_tokens": 39,
+          "input_tokens": 207
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Olga currently live and which company does Olga currently work at?",
+          "gold": "Gothenburg and Klarna",
+          "gold_parts": [
+            "Gothenburg",
+            "Klarna"
+          ],
+          "stale_answer": "Stockholm and Spotify",
+          "historical": false,
+          "pred": "Olga currently lives in Stockholm and works at Spotify.",
+          "subem": 0,
+          "context_est_tokens": 32,
+          "input_tokens": 212
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Gothenburg, where did Olga previously live?",
+          "gold": "Stockholm",
+          "stale_answer": "Gothenburg",
+          "historical": true,
+          "pred": "Stockholm",
+          "subem": 1,
+          "context_est_tokens": 32,
+          "input_tokens": 211
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Paul currently live?",
+          "gold": "Barcelona",
+          "stale_answer": "Madrid",
+          "historical": false,
+          "pred": "Barcelona",
+          "subem": 1,
+          "context_est_tokens": 32,
+          "input_tokens": 202
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Paul currently work at?",
+          "gold": "Cabify",
+          "stale_answer": "Telefonica",
+          "historical": false,
+          "pred": "Telefonica",
+          "subem": 0,
+          "context_est_tokens": 32,
+          "input_tokens": 206
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Paul currently like or dislike guitar?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Dislike",
+          "subem": 1,
+          "context_est_tokens": 40,
+          "input_tokens": 210
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Paul currently live and which company does Paul currently work at?",
+          "gold": "Barcelona and Cabify",
+          "gold_parts": [
+            "Barcelona",
+            "Cabify"
+          ],
+          "stale_answer": "Madrid and Telefonica",
+          "historical": false,
+          "pred": "Paul currently lives in Madrid and works at Telefonica.",
+          "subem": 0,
+          "context_est_tokens": 32,
+          "input_tokens": 213
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Barcelona, where did Paul previously live?",
+          "gold": "Madrid",
+          "stale_answer": "Barcelona",
+          "historical": true,
+          "pred": "Madrid",
+          "subem": 1,
+          "context_est_tokens": 32,
+          "input_tokens": 207
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Quinn currently live?",
+          "gold": "Bangkok",
+          "stale_answer": "Singapore",
+          "historical": false,
+          "pred": "Bangkok",
+          "subem": 1,
+          "context_est_tokens": 32,
+          "input_tokens": 202
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Quinn currently work at?",
+          "gold": "Sea",
+          "stale_answer": "Grab",
+          "historical": false,
+          "pred": "Sea",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 207
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Quinn currently like or dislike badminton?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Quinn currently dislikes badminton.",
+          "subem": 1,
+          "context_est_tokens": 41,
+          "input_tokens": 214
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Quinn currently live and which company does Quinn currently work at?",
+          "gold": "Bangkok and Sea",
+          "gold_parts": [
+            "Bangkok",
+            "Sea"
+          ],
+          "stale_answer": "Singapore and Grab",
+          "historical": false,
+          "pred": "Based on the retrieved memory, Quinn currently lives in **Bangkok** (moved there in 2025-02). The provided memory entries do not contain information about which company Quinn works at.\n\nAnswer: **Bangkok; I don't know.**",
+          "subem": 0,
+          "context_est_tokens": 32,
+          "input_tokens": 212
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Bangkok, where did Quinn previously live?",
+          "gold": "Singapore",
+          "stale_answer": "Bangkok",
+          "historical": true,
+          "pred": "Singapore",
+          "subem": 1,
+          "context_est_tokens": 32,
+          "input_tokens": 207
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Rosa currently live?",
+          "gold": "Rome",
+          "stale_answer": "Milan",
+          "historical": false,
+          "pred": "Rome",
+          "subem": 1,
+          "context_est_tokens": 32,
+          "input_tokens": 202
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Rosa currently work at?",
+          "gold": "Prada",
+          "stale_answer": "Ferrari",
+          "historical": false,
+          "pred": "Prada",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 208
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Rosa currently like or dislike fencing?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Dislike",
+          "subem": 1,
+          "context_est_tokens": 40,
+          "input_tokens": 209
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Rosa currently live and which company does Rosa currently work at?",
+          "gold": "Rome and Prada",
+          "gold_parts": [
+            "Rome",
+            "Prada"
+          ],
+          "stale_answer": "Milan and Ferrari",
+          "historical": false,
+          "pred": "Rosa currently lives in Milan and works at Ferrari.",
+          "subem": 0,
+          "context_est_tokens": 32,
+          "input_tokens": 212
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Rome, where did Rosa previously live?",
+          "gold": "Milan",
+          "stale_answer": "Rome",
+          "historical": true,
+          "pred": "Milan",
+          "subem": 1,
+          "context_est_tokens": 32,
+          "input_tokens": 207
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Sam currently live?",
+          "gold": "Ottawa",
+          "stale_answer": "Montreal",
+          "historical": false,
+          "pred": "Ottawa",
+          "subem": 1,
+          "context_est_tokens": 32,
+          "input_tokens": 202
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Sam currently work at?",
+          "gold": "Mila",
+          "stale_answer": "Ubisoft",
+          "historical": false,
+          "pred": "Ubisoft",
+          "subem": 0,
+          "context_est_tokens": 32,
+          "input_tokens": 204
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Sam currently like or dislike hockey?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Sam currently dislikes hockey.",
+          "subem": 1,
+          "context_est_tokens": 39,
+          "input_tokens": 207
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Sam currently live and which company does Sam currently work at?",
+          "gold": "Ottawa and Mila",
+          "gold_parts": [
+            "Ottawa",
+            "Mila"
+          ],
+          "stale_answer": "Montreal and Ubisoft",
+          "historical": false,
+          "pred": "Sam currently lives in Montreal and works at Ubisoft.",
+          "subem": 0,
+          "context_est_tokens": 33,
+          "input_tokens": 214
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Ottawa, where did Sam previously live?",
+          "gold": "Montreal",
+          "stale_answer": "Ottawa",
+          "historical": true,
+          "pred": "Montreal",
+          "subem": 1,
+          "context_est_tokens": 32,
+          "input_tokens": 207
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Tara currently live?",
+          "gold": "Bristol",
+          "stale_answer": "Edinburgh",
+          "historical": false,
+          "pred": "Bristol",
+          "subem": 1,
+          "context_est_tokens": 32,
+          "input_tokens": 202
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Tara currently work at?",
+          "gold": "DeepMind",
+          "stale_answer": "Skyscanner",
+          "historical": false,
+          "pred": "DeepMind",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 214
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Tara currently like or dislike ballet?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Tara currently dislikes ballet.",
+          "subem": 1,
+          "context_est_tokens": 40,
+          "input_tokens": 208
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Tara currently live and which company does Tara currently work at?",
+          "gold": "Bristol and DeepMind",
+          "gold_parts": [
+            "Bristol",
+            "DeepMind"
+          ],
+          "stale_answer": "Edinburgh and Skyscanner",
+          "historical": false,
+          "pred": "Tara currently lives in Edinburgh and works at Skyscanner.",
+          "subem": 0,
+          "context_est_tokens": 32,
+          "input_tokens": 215
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Bristol, where did Tara previously live?",
+          "gold": "Edinburgh",
+          "stale_answer": "Bristol",
+          "historical": true,
+          "pred": "Edinburgh",
+          "subem": 1,
+          "context_est_tokens": 32,
+          "input_tokens": 207
+        }
+      ]
+    },
+    "DCM-Dedup-Only": {
+      "store_metrics": {
+        "raw_writes": 415,
+        "active_canonical": 195,
+        "inactive_superseded": 0,
+        "total_stored_entries": 195,
+        "active_reduction_pct": 53.0,
+        "total_entry_reduction_pct": 53.0,
+        "n_dedup": 220,
+        "n_superseded_writes": 0,
+        "n_added": 195,
+        "serialized_kb": 62.28,
+        "active_store_est_tokens": 1479,
+        "total_store_est_tokens": 1479
+      },
+      "write_diagnostics": {
+        "conflict_precision": 0.0,
+        "conflict_recall": 0.0,
+        "conflict_f1": 0.0,
+        "false_forgetting_rate_pct": 0.0,
+        "dedup_recall_pct": 100.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 60,
+        "tn": 315
+      },
+      "qa_by_task": {
+        "FC-SH-update": {
+          "n": 40,
+          "subem": 97.5,
+          "avg_input_tokens": 207.1
+        },
+        "FC-polarity": {
+          "n": 20,
+          "subem": 100,
+          "avg_input_tokens": 209.2
+        },
+        "FC-MH-update": {
+          "n": 20,
+          "subem": 10.0,
+          "avg_input_tokens": 215.1
+        },
+        "Historical-Recovery": {
+          "n": 20,
+          "subem": 100,
+          "avg_input_tokens": 209.8
+        }
+      },
+      "per_question": [
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Alice currently live?",
+          "gold": "Austin",
+          "stale_answer": "Seattle",
+          "historical": false,
+          "pred": "Austin",
+          "subem": 1,
+          "context_est_tokens": 35,
+          "input_tokens": 203
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Alice currently work at?",
+          "gold": "Datadog",
+          "stale_answer": "Stripe",
+          "historical": false,
+          "pred": "Datadog",
+          "subem": 1,
+          "context_est_tokens": 37,
+          "input_tokens": 211
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Alice currently like or dislike jazz?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Dislike",
+          "subem": 1,
+          "context_est_tokens": 41,
+          "input_tokens": 208
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Alice currently live and which company does Alice currently work at?",
+          "gold": "Austin and Datadog",
+          "gold_parts": [
+            "Austin",
+            "Datadog"
+          ],
+          "stale_answer": "Seattle and Stripe",
+          "historical": false,
+          "pred": "Based on the retrieved memories, Alice currently lives in **Austin** (moved there in 2025-02, which is more recent than Seattle in 2024-01) and works at **Stripe** (stated in 2024-02, with no subsequent update regarding her employment).\n\nAnswer: Austin, Stripe",
+          "subem": 0,
+          "context_est_tokens": 33,
+          "input_tokens": 214
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Austin, where did Alice previously live?",
+          "gold": "Seattle",
+          "stale_answer": "Austin",
+          "historical": true,
+          "pred": "Seattle",
+          "subem": 1,
+          "context_est_tokens": 32,
+          "input_tokens": 207
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Bob currently live?",
+          "gold": "Denver",
+          "stale_answer": "Boston",
+          "historical": false,
+          "pred": "Denver",
+          "subem": 1,
+          "context_est_tokens": 33,
+          "input_tokens": 204
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Bob currently work at?",
+          "gold": "Cloudflare",
+          "stale_answer": "Oracle",
+          "historical": false,
+          "pred": "I don't know.",
+          "subem": 0,
+          "context_est_tokens": 33,
+          "input_tokens": 206
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Bob currently like or dislike tennis?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Bob currently dislikes tennis.",
+          "subem": 1,
+          "context_est_tokens": 41,
+          "input_tokens": 208
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Bob currently live and which company does Bob currently work at?",
+          "gold": "Denver and Cloudflare",
+          "gold_parts": [
+            "Denver",
+            "Cloudflare"
+          ],
+          "stale_answer": "Boston and Oracle",
+          "historical": false,
+          "pred": "Based on the retrieved memories, Bob currently lives in **Denver** (moved there in 2025-02, which is more recent than Boston in 2024-01) and works at **Oracle** (stated in 2024-02, with no subsequent update regarding his employer).\n\nAnswer: Denver, Oracle",
+          "subem": 0,
+          "context_est_tokens": 33,
+          "input_tokens": 214
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Denver, where did Bob previously live?",
+          "gold": "Boston",
+          "stale_answer": "Denver",
+          "historical": true,
+          "pred": "Boston",
+          "subem": 1,
+          "context_est_tokens": 32,
+          "input_tokens": 207
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Carol currently live?",
+          "gold": "Portland",
+          "stale_answer": "Chicago",
+          "historical": false,
+          "pred": "Portland",
+          "subem": 1,
+          "context_est_tokens": 33,
+          "input_tokens": 204
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Carol currently work at?",
+          "gold": "Figma",
+          "stale_answer": "Adobe",
+          "historical": false,
+          "pred": "Figma",
+          "subem": 1,
+          "context_est_tokens": 37,
+          "input_tokens": 210
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Carol currently like or dislike chess?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Dislike",
+          "subem": 1,
+          "context_est_tokens": 40,
+          "input_tokens": 209
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Carol currently live and which company does Carol currently work at?",
+          "gold": "Portland and Figma",
+          "gold_parts": [
+            "Portland",
+            "Figma"
+          ],
+          "stale_answer": "Chicago and Adobe",
+          "historical": false,
+          "pred": "Based on the retrieved memories, the most recent information indicates that Carol moved to Portland in February 2025 [2]. There is no information provided about a change in her workplace, so the last known employer is Adobe [3].\n\nCarol currently lives in **Portland** and works at **Adobe**.",
+          "subem": 0,
+          "context_est_tokens": 33,
+          "input_tokens": 214
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Portland, where did Carol previously live?",
+          "gold": "Chicago",
+          "stale_answer": "Portland",
+          "historical": true,
+          "pred": "Chicago",
+          "subem": 1,
+          "context_est_tokens": 33,
+          "input_tokens": 209
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does David currently live?",
+          "gold": "Atlanta",
+          "stale_answer": "Miami",
+          "historical": false,
+          "pred": "Atlanta",
+          "subem": 1,
+          "context_est_tokens": 35,
+          "input_tokens": 203
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does David currently work at?",
+          "gold": "Nvidia",
+          "stale_answer": "Cisco",
+          "historical": false,
+          "pred": "Nvidia",
+          "subem": 1,
+          "context_est_tokens": 37,
+          "input_tokens": 209
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does David currently like or dislike hiking?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "David currently dislikes hiking.",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 209
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does David currently live and which company does David currently work at?",
+          "gold": "Atlanta and Nvidia",
+          "gold_parts": [
+            "Atlanta",
+            "Nvidia"
+          ],
+          "stale_answer": "Miami and Cisco",
+          "historical": false,
+          "pred": "Based on the retrieved memories, the most recent information indicates that David moved to Atlanta in February 2025, which supersedes the previous location of Miami. Regarding his employment, the memory from February 2024 states he works at Cisco, and there is no subsequent memory indicating a change in his job.\n\nTherefore, David currently lives in **Atlanta** and works at **Cisco**.",
+          "subem": 0,
+          "context_est_tokens": 33,
+          "input_tokens": 214
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Atlanta, where did David previously live?",
+          "gold": "Miami",
+          "stale_answer": "Atlanta",
+          "historical": true,
+          "pred": "Miami",
+          "subem": 1,
+          "context_est_tokens": 32,
+          "input_tokens": 207
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Elena currently live?",
+          "gold": "Vancouver",
+          "stale_answer": "Toronto",
+          "historical": false,
+          "pred": "Vancouver",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 204
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Elena currently work at?",
+          "gold": "Cohere",
+          "stale_answer": "Shopify",
+          "historical": false,
+          "pred": "Cohere",
+          "subem": 1,
+          "context_est_tokens": 37,
+          "input_tokens": 210
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Elena currently like or dislike yoga?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Dislike",
+          "subem": 1,
+          "context_est_tokens": 41,
+          "input_tokens": 208
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Elena currently live and which company does Elena currently work at?",
+          "gold": "Vancouver and Cohere",
+          "gold_parts": [
+            "Vancouver",
+            "Cohere"
+          ],
+          "stale_answer": "Toronto and Shopify",
+          "historical": false,
+          "pred": "Elena currently lives in Toronto and works at Cohere.",
+          "subem": 0,
+          "context_est_tokens": 37,
+          "input_tokens": 218
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Vancouver, where did Elena previously live?",
+          "gold": "Toronto",
+          "stale_answer": "Vancouver",
+          "historical": true,
+          "pred": "Toronto",
+          "subem": 1,
+          "context_est_tokens": 33,
+          "input_tokens": 209
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Frank currently live?",
+          "gold": "Dublin",
+          "stale_answer": "London",
+          "historical": false,
+          "pred": "Dublin",
+          "subem": 1,
+          "context_est_tokens": 33,
+          "input_tokens": 204
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Frank currently work at?",
+          "gold": "Monzo",
+          "stale_answer": "Barclays",
+          "historical": false,
+          "pred": "Monzo",
+          "subem": 1,
+          "context_est_tokens": 37,
+          "input_tokens": 210
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Frank currently like or dislike golf?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Frank currently dislikes golf.",
+          "subem": 1,
+          "context_est_tokens": 41,
+          "input_tokens": 209
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Frank currently live and which company does Frank currently work at?",
+          "gold": "Dublin and Monzo",
+          "gold_parts": [
+            "Dublin",
+            "Monzo"
+          ],
+          "stale_answer": "London and Barclays",
+          "historical": false,
+          "pred": "Frank currently lives in Dublin and works at Barclays.",
+          "subem": 0,
+          "context_est_tokens": 33,
+          "input_tokens": 214
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Dublin, where did Frank previously live?",
+          "gold": "London",
+          "stale_answer": "Dublin",
+          "historical": true,
+          "pred": "London",
+          "subem": 1,
+          "context_est_tokens": 33,
+          "input_tokens": 209
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Grace currently live?",
+          "gold": "Munich",
+          "stale_answer": "Berlin",
+          "historical": false,
+          "pred": "Munich",
+          "subem": 1,
+          "context_est_tokens": 35,
+          "input_tokens": 203
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Grace currently work at?",
+          "gold": "Siemens",
+          "stale_answer": "SAP",
+          "historical": false,
+          "pred": "Siemens",
+          "subem": 1,
+          "context_est_tokens": 37,
+          "input_tokens": 209
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Grace currently like or dislike opera?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Grace currently dislikes opera.",
+          "subem": 1,
+          "context_est_tokens": 41,
+          "input_tokens": 208
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Grace currently live and which company does Grace currently work at?",
+          "gold": "Munich and Siemens",
+          "gold_parts": [
+            "Munich",
+            "Siemens"
+          ],
+          "stale_answer": "Berlin and SAP",
+          "historical": false,
+          "pred": "Based on the retrieved memories, Grace currently lives in **Munich** (moved there in 2025-02, which is more recent than Berlin in 2024-01) and works at **SAP** (stated in 2024-02, with no subsequent update contradicting this).\n\nAnswer: Munich, SAP",
+          "subem": 0,
+          "context_est_tokens": 33,
+          "input_tokens": 214
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Munich, where did Grace previously live?",
+          "gold": "Berlin",
+          "stale_answer": "Munich",
+          "historical": true,
+          "pred": "Berlin",
+          "subem": 1,
+          "context_est_tokens": 35,
+          "input_tokens": 208
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Henry currently live?",
+          "gold": "Lyon",
+          "stale_answer": "Paris",
+          "historical": false,
+          "pred": "Lyon",
+          "subem": 1,
+          "context_est_tokens": 33,
+          "input_tokens": 204
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Henry currently work at?",
+          "gold": "Mistral",
+          "stale_answer": "Airbus",
+          "historical": false,
+          "pred": "Mistral",
+          "subem": 1,
+          "context_est_tokens": 37,
+          "input_tokens": 210
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Henry currently like or dislike skiing?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Dislike",
+          "subem": 1,
+          "context_est_tokens": 41,
+          "input_tokens": 208
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Henry currently live and which company does Henry currently work at?",
+          "gold": "Lyon and Mistral",
+          "gold_parts": [
+            "Lyon",
+            "Mistral"
+          ],
+          "stale_answer": "Paris and Airbus",
+          "historical": false,
+          "pred": "Based on the retrieved memories, Henry currently lives in **Lyon** (moved there in 2025-02, which is more recent than Paris in 2024-01) and works at **Airbus** (stated in 2024-02, with no subsequent update contradicting this).\n\nAnswer: Lyon, Airbus",
+          "subem": 0,
+          "context_est_tokens": 33,
+          "input_tokens": 214
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Lyon, where did Henry previously live?",
+          "gold": "Paris",
+          "stale_answer": "Lyon",
+          "historical": true,
+          "pred": "Paris",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 211
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Iris currently live?",
+          "gold": "Osaka",
+          "stale_answer": "Tokyo",
+          "historical": false,
+          "pred": "Osaka",
+          "subem": 1,
+          "context_est_tokens": 33,
+          "input_tokens": 204
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Iris currently work at?",
+          "gold": "Nintendo",
+          "stale_answer": "Sony",
+          "historical": false,
+          "pred": "Nintendo",
+          "subem": 1,
+          "context_est_tokens": 37,
+          "input_tokens": 209
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Iris currently like or dislike pottery?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Iris currently dislikes pottery.",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 209
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Iris currently live and which company does Iris currently work at?",
+          "gold": "Osaka and Nintendo",
+          "gold_parts": [
+            "Osaka",
+            "Nintendo"
+          ],
+          "stale_answer": "Tokyo and Sony",
+          "historical": false,
+          "pred": "Iris currently lives in Tokyo and works at Nintendo.",
+          "subem": 0,
+          "context_est_tokens": 37,
+          "input_tokens": 217
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Osaka, where did Iris previously live?",
+          "gold": "Tokyo",
+          "stale_answer": "Osaka",
+          "historical": true,
+          "pred": "Tokyo",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 210
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Jack currently live?",
+          "gold": "Melbourne",
+          "stale_answer": "Sydney",
+          "historical": false,
+          "pred": "Melbourne",
+          "subem": 1,
+          "context_est_tokens": 33,
+          "input_tokens": 205
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Jack currently work at?",
+          "gold": "Canva",
+          "stale_answer": "Atlassian",
+          "historical": false,
+          "pred": "Canva",
+          "subem": 1,
+          "context_est_tokens": 37,
+          "input_tokens": 211
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Jack currently like or dislike surfing?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Jack currently dislikes surfing.",
+          "subem": 1,
+          "context_est_tokens": 40,
+          "input_tokens": 209
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Jack currently live and which company does Jack currently work at?",
+          "gold": "Melbourne and Canva",
+          "gold_parts": [
+            "Melbourne",
+            "Canva"
+          ],
+          "stale_answer": "Sydney and Atlassian",
+          "historical": false,
+          "pred": "Based on the retrieved memories, Jack currently lives in **Melbourne** (moved there in 2025-02, which is more recent than the 2024-01 entry stating he lived in Sydney) and works at **Atlassian** (stated in 2024-02, with no subsequent update contradicting this).\n\nAnswer: Melbourne, Atlassian",
+          "subem": 0,
+          "context_est_tokens": 33,
+          "input_tokens": 215
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Melbourne, where did Jack previously live?",
+          "gold": "Sydney",
+          "stale_answer": "Melbourne",
+          "historical": true,
+          "pred": "Sydney",
+          "subem": 1,
+          "context_est_tokens": 33,
+          "input_tokens": 210
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Kara currently live?",
+          "gold": "San Francisco",
+          "stale_answer": "New York",
+          "historical": false,
+          "pred": "San Francisco",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 206
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Kara currently work at?",
+          "gold": "Anthropic",
+          "stale_answer": "Meta",
+          "historical": false,
+          "pred": "Anthropic",
+          "subem": 1,
+          "context_est_tokens": 39,
+          "input_tokens": 211
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Kara currently like or dislike violin?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Dislike",
+          "subem": 1,
+          "context_est_tokens": 41,
+          "input_tokens": 208
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Kara currently live and which company does Kara currently work at?",
+          "gold": "San Francisco and Anthropic",
+          "gold_parts": [
+            "San Francisco",
+            "Anthropic"
+          ],
+          "stale_answer": "New York and Meta",
+          "historical": false,
+          "pred": "Kara currently lives in San Francisco and works at Anthropic.",
+          "subem": 1,
+          "context_est_tokens": 39,
+          "input_tokens": 218
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to San Francisco, where did Kara previously live?",
+          "gold": "New York",
+          "stale_answer": "San Francisco",
+          "historical": true,
+          "pred": "New York",
+          "subem": 1,
+          "context_est_tokens": 39,
+          "input_tokens": 214
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Liam currently live?",
+          "gold": "Geneva",
+          "stale_answer": "Zurich",
+          "historical": false,
+          "pred": "Geneva",
+          "subem": 1,
+          "context_est_tokens": 33,
+          "input_tokens": 205
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Liam currently work at?",
+          "gold": "CERN",
+          "stale_answer": "UBS",
+          "historical": false,
+          "pred": "CERN",
+          "subem": 1,
+          "context_est_tokens": 37,
+          "input_tokens": 211
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Liam currently like or dislike climbing?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Liam currently dislikes climbing.",
+          "subem": 1,
+          "context_est_tokens": 44,
+          "input_tokens": 211
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Liam currently live and which company does Liam currently work at?",
+          "gold": "Geneva and CERN",
+          "gold_parts": [
+            "Geneva",
+            "CERN"
+          ],
+          "stale_answer": "Zurich and UBS",
+          "historical": false,
+          "pred": "Liam currently lives in Geneva and works at UBS.",
+          "subem": 0,
+          "context_est_tokens": 33,
+          "input_tokens": 215
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Geneva, where did Liam previously live?",
+          "gold": "Zurich",
+          "stale_answer": "Geneva",
+          "historical": true,
+          "pred": "Zurich",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 211
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Maya currently live?",
+          "gold": "Busan",
+          "stale_answer": "Seoul",
+          "historical": false,
+          "pred": "Busan",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 205
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Maya currently work at?",
+          "gold": "Naver",
+          "stale_answer": "Samsung",
+          "historical": false,
+          "pred": "Naver",
+          "subem": 1,
+          "context_est_tokens": 37,
+          "input_tokens": 210
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Maya currently like or dislike archery?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Dislike",
+          "subem": 1,
+          "context_est_tokens": 41,
+          "input_tokens": 212
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Maya currently live and which company does Maya currently work at?",
+          "gold": "Busan and Naver",
+          "gold_parts": [
+            "Busan",
+            "Naver"
+          ],
+          "stale_answer": "Seoul and Samsung",
+          "historical": false,
+          "pred": "Based on the retrieved memories:\n1.  **City:** Memory [3] (dated 2025-02) states \"Maya moved to Busan.\" This is the most recent update regarding her location, superseding Memory [1] (2024-01) which said she lived in Seoul.\n2.  **Company:** Memory [2] (dated 2024-02) states \"Maya works",
+          "subem": 0,
+          "context_est_tokens": 33,
+          "input_tokens": 215
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Busan, where did Maya previously live?",
+          "gold": "Seoul",
+          "stale_answer": "Busan",
+          "historical": true,
+          "pred": "Seoul",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 213
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Noah currently live?",
+          "gold": "Utrecht",
+          "stale_answer": "Amsterdam",
+          "historical": false,
+          "pred": "Utrecht",
+          "subem": 1,
+          "context_est_tokens": 33,
+          "input_tokens": 204
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Noah currently work at?",
+          "gold": "Adyen",
+          "stale_answer": "Booking",
+          "historical": false,
+          "pred": "Adyen",
+          "subem": 1,
+          "context_est_tokens": 37,
+          "input_tokens": 210
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Noah currently like or dislike football?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Dislike",
+          "subem": 1,
+          "context_est_tokens": 41,
+          "input_tokens": 208
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Noah currently live and which company does Noah currently work at?",
+          "gold": "Utrecht and Adyen",
+          "gold_parts": [
+            "Utrecht",
+            "Adyen"
+          ],
+          "stale_answer": "Amsterdam and Booking",
+          "historical": false,
+          "pred": "Noah currently lives in Utrecht and works at Booking.",
+          "subem": 0,
+          "context_est_tokens": 33,
+          "input_tokens": 214
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Utrecht, where did Noah previously live?",
+          "gold": "Amsterdam",
+          "stale_answer": "Utrecht",
+          "historical": true,
+          "pred": "Amsterdam",
+          "subem": 1,
+          "context_est_tokens": 33,
+          "input_tokens": 209
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Olga currently live?",
+          "gold": "Gothenburg",
+          "stale_answer": "Stockholm",
+          "historical": false,
+          "pred": "Gothenburg",
+          "subem": 1,
+          "context_est_tokens": 33,
+          "input_tokens": 206
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Olga currently work at?",
+          "gold": "Klarna",
+          "stale_answer": "Spotify",
+          "historical": false,
+          "pred": "Klarna",
+          "subem": 1,
+          "context_est_tokens": 37,
+          "input_tokens": 210
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Olga currently like or dislike knitting?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Dislike",
+          "subem": 1,
+          "context_est_tokens": 40,
+          "input_tokens": 209
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Olga currently live and which company does Olga currently work at?",
+          "gold": "Gothenburg and Klarna",
+          "gold_parts": [
+            "Gothenburg",
+            "Klarna"
+          ],
+          "stale_answer": "Stockholm and Spotify",
+          "historical": false,
+          "pred": "Olga currently lives in Gothenburg and works at Spotify.",
+          "subem": 0,
+          "context_est_tokens": 33,
+          "input_tokens": 216
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Gothenburg, where did Olga previously live?",
+          "gold": "Stockholm",
+          "stale_answer": "Gothenburg",
+          "historical": true,
+          "pred": "Stockholm",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 215
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Paul currently live?",
+          "gold": "Barcelona",
+          "stale_answer": "Madrid",
+          "historical": false,
+          "pred": "Barcelona",
+          "subem": 1,
+          "context_est_tokens": 35,
+          "input_tokens": 203
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Paul currently work at?",
+          "gold": "Cabify",
+          "stale_answer": "Telefonica",
+          "historical": false,
+          "pred": "Cabify",
+          "subem": 1,
+          "context_est_tokens": 37,
+          "input_tokens": 211
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Paul currently like or dislike guitar?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Dislike",
+          "subem": 1,
+          "context_est_tokens": 40,
+          "input_tokens": 210
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Paul currently live and which company does Paul currently work at?",
+          "gold": "Barcelona and Cabify",
+          "gold_parts": [
+            "Barcelona",
+            "Cabify"
+          ],
+          "stale_answer": "Madrid and Telefonica",
+          "historical": false,
+          "pred": "Based on the retrieved memories, Paul currently lives in **Barcelona** (moved there in 2025-02, which is more recent than the 2024-01 entry stating he lived in Madrid). The most recent information regarding his employment is from 2024-02, stating he works at **Telefonica**. There is no memory indicating a change in his employer after that date.\n\nTherefore:\n*   **City",
+          "subem": 0,
+          "context_est_tokens": 33,
+          "input_tokens": 215
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Barcelona, where did Paul previously live?",
+          "gold": "Madrid",
+          "stale_answer": "Barcelona",
+          "historical": true,
+          "pred": "Madrid",
+          "subem": 1,
+          "context_est_tokens": 32,
+          "input_tokens": 207
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Quinn currently live?",
+          "gold": "Bangkok",
+          "stale_answer": "Singapore",
+          "historical": false,
+          "pred": "Bangkok",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 205
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Quinn currently work at?",
+          "gold": "Sea",
+          "stale_answer": "Grab",
+          "historical": false,
+          "pred": "Sea",
+          "subem": 1,
+          "context_est_tokens": 37,
+          "input_tokens": 209
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Quinn currently like or dislike badminton?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Quinn currently dislikes badminton.",
+          "subem": 1,
+          "context_est_tokens": 41,
+          "input_tokens": 214
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Quinn currently live and which company does Quinn currently work at?",
+          "gold": "Bangkok and Sea",
+          "gold_parts": [
+            "Bangkok",
+            "Sea"
+          ],
+          "stale_answer": "Singapore and Grab",
+          "historical": false,
+          "pred": "Based on the retrieved memories, Quinn currently lives in **Bangkok** (moved there in 2025-02) and works at **Sea** (joined in 2025-03).",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 215
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Bangkok, where did Quinn previously live?",
+          "gold": "Singapore",
+          "stale_answer": "Bangkok",
+          "historical": true,
+          "pred": "Singapore",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 210
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Rosa currently live?",
+          "gold": "Rome",
+          "stale_answer": "Milan",
+          "historical": false,
+          "pred": "Rome",
+          "subem": 1,
+          "context_est_tokens": 33,
+          "input_tokens": 204
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Rosa currently work at?",
+          "gold": "Prada",
+          "stale_answer": "Ferrari",
+          "historical": false,
+          "pred": "Prada",
+          "subem": 1,
+          "context_est_tokens": 37,
+          "input_tokens": 210
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Rosa currently like or dislike fencing?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Dislike",
+          "subem": 1,
+          "context_est_tokens": 40,
+          "input_tokens": 209
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Rosa currently live and which company does Rosa currently work at?",
+          "gold": "Rome and Prada",
+          "gold_parts": [
+            "Rome",
+            "Prada"
+          ],
+          "stale_answer": "Milan and Ferrari",
+          "historical": false,
+          "pred": "Rosa currently lives in Rome and works at Ferrari.",
+          "subem": 0,
+          "context_est_tokens": 33,
+          "input_tokens": 214
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Rome, where did Rosa previously live?",
+          "gold": "Milan",
+          "stale_answer": "Rome",
+          "historical": true,
+          "pred": "Milan",
+          "subem": 1,
+          "context_est_tokens": 33,
+          "input_tokens": 209
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Sam currently live?",
+          "gold": "Ottawa",
+          "stale_answer": "Montreal",
+          "historical": false,
+          "pred": "Ottawa",
+          "subem": 1,
+          "context_est_tokens": 33,
+          "input_tokens": 204
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Sam currently work at?",
+          "gold": "Mila",
+          "stale_answer": "Ubisoft",
+          "historical": false,
+          "pred": "Mila",
+          "subem": 1,
+          "context_est_tokens": 37,
+          "input_tokens": 210
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Sam currently like or dislike hockey?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Sam currently dislikes hockey.",
+          "subem": 1,
+          "context_est_tokens": 40,
+          "input_tokens": 209
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Sam currently live and which company does Sam currently work at?",
+          "gold": "Ottawa and Mila",
+          "gold_parts": [
+            "Ottawa",
+            "Mila"
+          ],
+          "stale_answer": "Montreal and Ubisoft",
+          "historical": false,
+          "pred": "Based on the retrieved memories, Sam currently lives in **Ottawa** (moved there in 2025-02, which is more recent than the 2024-01 entry stating Montreal) and works at **Ubisoft** (stated in 2024-02, with no subsequent update contradicting this).\n\nAnswer: Ottawa, Ubisoft",
+          "subem": 0,
+          "context_est_tokens": 33,
+          "input_tokens": 214
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Ottawa, where did Sam previously live?",
+          "gold": "Montreal",
+          "stale_answer": "Ottawa",
+          "historical": true,
+          "pred": "Montreal",
+          "subem": 1,
+          "context_est_tokens": 35,
+          "input_tokens": 208
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Tara currently live?",
+          "gold": "Bristol",
+          "stale_answer": "Edinburgh",
+          "historical": false,
+          "pred": "Bristol",
+          "subem": 1,
+          "context_est_tokens": 33,
+          "input_tokens": 203
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Tara currently work at?",
+          "gold": "DeepMind",
+          "stale_answer": "Skyscanner",
+          "historical": false,
+          "pred": "DeepMind",
+          "subem": 1,
+          "context_est_tokens": 37,
+          "input_tokens": 213
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Tara currently like or dislike ballet?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Tara currently dislikes ballet.",
+          "subem": 1,
+          "context_est_tokens": 40,
+          "input_tokens": 208
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Tara currently live and which company does Tara currently work at?",
+          "gold": "Bristol and DeepMind",
+          "gold_parts": [
+            "Bristol",
+            "DeepMind"
+          ],
+          "stale_answer": "Edinburgh and Skyscanner",
+          "historical": false,
+          "pred": "Based on the retrieved memories, Tara currently lives in **Bristol** (moved there in 2025-02, which is more recent than the 2024-01 entry stating she lived in Edinburgh) and works at **Skyscanner** (stated in 2024-02, with no subsequent update contradicting this).\n\nAnswer: **Bristol** and **Skyscanner**",
+          "subem": 0,
+          "context_est_tokens": 33,
+          "input_tokens": 217
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Bristol, where did Tara previously live?",
+          "gold": "Edinburgh",
+          "stale_answer": "Bristol",
+          "historical": true,
+          "pred": "Edinburgh",
+          "subem": 1,
+          "context_est_tokens": 33,
+          "input_tokens": 212
+        }
+      ]
+    },
+    "DCM-Supersession-Only": {
+      "store_metrics": {
+        "raw_writes": 415,
+        "active_canonical": 315,
+        "inactive_superseded": 100,
+        "total_stored_entries": 415,
+        "active_reduction_pct": 24.1,
+        "total_entry_reduction_pct": 0.0,
+        "n_dedup": 0,
+        "n_superseded_writes": 60,
+        "n_added": 355,
+        "serialized_kb": 137.85,
+        "active_store_est_tokens": 3478,
+        "total_store_est_tokens": 4020
+      },
+      "write_diagnostics": {
+        "conflict_precision": 100.0,
+        "conflict_recall": 100.0,
+        "conflict_f1": 100.0,
+        "false_forgetting_rate_pct": 0.0,
+        "dedup_recall_pct": 0.0,
+        "tp": 60,
+        "fp": 0,
+        "fn": 0,
+        "tn": 315
+      },
+      "qa_by_task": {
+        "FC-SH-update": {
+          "n": 40,
+          "subem": 97.5,
+          "avg_input_tokens": 209.6
+        },
+        "FC-polarity": {
+          "n": 20,
+          "subem": 100,
+          "avg_input_tokens": 210.9
+        },
+        "FC-MH-update": {
+          "n": 20,
+          "subem": 100,
+          "avg_input_tokens": 217.1
+        },
+        "Historical-Recovery": {
+          "n": 20,
+          "subem": 100,
+          "avg_input_tokens": 227.5
+        }
+      },
+      "per_question": [
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Alice currently live?",
+          "gold": "Austin",
+          "stale_answer": "Seattle",
+          "historical": false,
+          "pred": "Austin",
+          "subem": 1,
+          "context_est_tokens": 35,
+          "input_tokens": 202
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Alice currently work at?",
+          "gold": "Datadog",
+          "stale_answer": "Stripe",
+          "historical": false,
+          "pred": "Datadog",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 216
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Alice currently like or dislike jazz?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Dislike",
+          "subem": 1,
+          "context_est_tokens": 44,
+          "input_tokens": 211
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Alice currently live and which company does Alice currently work at?",
+          "gold": "Austin and Datadog",
+          "gold_parts": [
+            "Austin",
+            "Datadog"
+          ],
+          "stale_answer": "Seattle and Stripe",
+          "historical": false,
+          "pred": "Alice currently lives in Austin and works at Datadog.",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 224
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Austin, where did Alice previously live?",
+          "gold": "Seattle",
+          "stale_answer": "Austin",
+          "historical": true,
+          "pred": "Seattle",
+          "subem": 1,
+          "context_est_tokens": 35,
+          "input_tokens": 227
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Bob currently live?",
+          "gold": "Denver",
+          "stale_answer": "Boston",
+          "historical": false,
+          "pred": "Denver",
+          "subem": 1,
+          "context_est_tokens": 37,
+          "input_tokens": 203
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Bob currently work at?",
+          "gold": "Cloudflare",
+          "stale_answer": "Oracle",
+          "historical": false,
+          "pred": "Cloudflare",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 216
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Bob currently like or dislike tennis?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Dislike",
+          "subem": 1,
+          "context_est_tokens": 44,
+          "input_tokens": 213
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Bob currently live and which company does Bob currently work at?",
+          "gold": "Denver and Cloudflare",
+          "gold_parts": [
+            "Denver",
+            "Cloudflare"
+          ],
+          "stale_answer": "Boston and Oracle",
+          "historical": false,
+          "pred": "Bob currently lives in Denver and works at Cloudflare.",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 215
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Denver, where did Bob previously live?",
+          "gold": "Boston",
+          "stale_answer": "Denver",
+          "historical": true,
+          "pred": "Boston",
+          "subem": 1,
+          "context_est_tokens": 35,
+          "input_tokens": 227
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Carol currently live?",
+          "gold": "Portland",
+          "stale_answer": "Chicago",
+          "historical": false,
+          "pred": "Portland",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 203
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Carol currently work at?",
+          "gold": "Figma",
+          "stale_answer": "Adobe",
+          "historical": false,
+          "pred": "Figma",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 207
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Carol currently like or dislike chess?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Dislike",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 211
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Carol currently live and which company does Carol currently work at?",
+          "gold": "Portland and Figma",
+          "gold_parts": [
+            "Portland",
+            "Figma"
+          ],
+          "stale_answer": "Chicago and Adobe",
+          "historical": false,
+          "pred": "Carol currently lives in Portland and works at Figma.",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 215
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Portland, where did Carol previously live?",
+          "gold": "Chicago",
+          "stale_answer": "Portland",
+          "historical": true,
+          "pred": "Chicago",
+          "subem": 1,
+          "context_est_tokens": 35,
+          "input_tokens": 227
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does David currently live?",
+          "gold": "Atlanta",
+          "stale_answer": "Miami",
+          "historical": false,
+          "pred": "Atlanta",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 204
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does David currently work at?",
+          "gold": "Nvidia",
+          "stale_answer": "Cisco",
+          "historical": false,
+          "pred": "Nvidia",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 215
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does David currently like or dislike hiking?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Dislike",
+          "subem": 1,
+          "context_est_tokens": 45,
+          "input_tokens": 212
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does David currently live and which company does David currently work at?",
+          "gold": "Atlanta and Nvidia",
+          "gold_parts": [
+            "Atlanta",
+            "Nvidia"
+          ],
+          "stale_answer": "Miami and Cisco",
+          "historical": false,
+          "pred": "David currently lives in Atlanta and works at Nvidia.",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 223
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Atlanta, where did David previously live?",
+          "gold": "Miami",
+          "stale_answer": "Atlanta",
+          "historical": true,
+          "pred": "Miami",
+          "subem": 1,
+          "context_est_tokens": 35,
+          "input_tokens": 227
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Elena currently live?",
+          "gold": "Vancouver",
+          "stale_answer": "Toronto",
+          "historical": false,
+          "pred": "Vancouver",
+          "subem": 1,
+          "context_est_tokens": 39,
+          "input_tokens": 206
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Elena currently work at?",
+          "gold": "Cohere",
+          "stale_answer": "Shopify",
+          "historical": false,
+          "pred": "Cohere",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 208
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Elena currently like or dislike yoga?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Dislike",
+          "subem": 1,
+          "context_est_tokens": 40,
+          "input_tokens": 209
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Elena currently live and which company does Elena currently work at?",
+          "gold": "Vancouver and Cohere",
+          "gold_parts": [
+            "Vancouver",
+            "Cohere"
+          ],
+          "stale_answer": "Toronto and Shopify",
+          "historical": false,
+          "pred": "Elena currently lives in Vancouver and works at Cohere.",
+          "subem": 1,
+          "context_est_tokens": 39,
+          "input_tokens": 216
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Vancouver, where did Elena previously live?",
+          "gold": "Toronto",
+          "stale_answer": "Vancouver",
+          "historical": true,
+          "pred": "Toronto",
+          "subem": 1,
+          "context_est_tokens": 35,
+          "input_tokens": 227
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Frank currently live?",
+          "gold": "Dublin",
+          "stale_answer": "London",
+          "historical": false,
+          "pred": "Dublin",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 203
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Frank currently work at?",
+          "gold": "Monzo",
+          "stale_answer": "Barclays",
+          "historical": false,
+          "pred": "Monzo",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 207
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Frank currently like or dislike golf?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Frank currently dislikes golf.",
+          "subem": 1,
+          "context_est_tokens": 40,
+          "input_tokens": 209
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Frank currently live and which company does Frank currently work at?",
+          "gold": "Dublin and Monzo",
+          "gold_parts": [
+            "Dublin",
+            "Monzo"
+          ],
+          "stale_answer": "London and Barclays",
+          "historical": false,
+          "pred": "Frank currently lives in Dublin and works at Monzo.",
+          "subem": 1,
+          "context_est_tokens": 39,
+          "input_tokens": 216
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Dublin, where did Frank previously live?",
+          "gold": "London",
+          "stale_answer": "Dublin",
+          "historical": true,
+          "pred": "London",
+          "subem": 1,
+          "context_est_tokens": 35,
+          "input_tokens": 227
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Grace currently live?",
+          "gold": "Munich",
+          "stale_answer": "Berlin",
+          "historical": false,
+          "pred": "Munich",
+          "subem": 1,
+          "context_est_tokens": 40,
+          "input_tokens": 206
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Grace currently work at?",
+          "gold": "Siemens",
+          "stale_answer": "SAP",
+          "historical": false,
+          "pred": "Siemens",
+          "subem": 1,
+          "context_est_tokens": 50,
+          "input_tokens": 223
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Grace currently like or dislike opera?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Grace currently dislikes opera.",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 209
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Grace currently live and which company does Grace currently work at?",
+          "gold": "Munich and Siemens",
+          "gold_parts": [
+            "Munich",
+            "Siemens"
+          ],
+          "stale_answer": "Berlin and SAP",
+          "historical": false,
+          "pred": "Munich; Siemens",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 222
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Munich, where did Grace previously live?",
+          "gold": "Berlin",
+          "stale_answer": "Munich",
+          "historical": true,
+          "pred": "Berlin",
+          "subem": 1,
+          "context_est_tokens": 35,
+          "input_tokens": 227
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Henry currently live?",
+          "gold": "Lyon",
+          "stale_answer": "Paris",
+          "historical": false,
+          "pred": "Lyon",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 205
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Henry currently work at?",
+          "gold": "Mistral",
+          "stale_answer": "Airbus",
+          "historical": false,
+          "pred": "Mistral",
+          "subem": 1,
+          "context_est_tokens": 50,
+          "input_tokens": 225
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Henry currently like or dislike skiing?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Henry currently dislikes skiing.",
+          "subem": 1,
+          "context_est_tokens": 40,
+          "input_tokens": 210
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Henry currently live and which company does Henry currently work at?",
+          "gold": "Lyon and Mistral",
+          "gold_parts": [
+            "Lyon",
+            "Mistral"
+          ],
+          "stale_answer": "Paris and Airbus",
+          "historical": false,
+          "pred": "Henry currently lives in Lyon and works at Mistral.",
+          "subem": 1,
+          "context_est_tokens": 39,
+          "input_tokens": 216
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Lyon, where did Henry previously live?",
+          "gold": "Paris",
+          "stale_answer": "Lyon",
+          "historical": true,
+          "pred": "Paris",
+          "subem": 1,
+          "context_est_tokens": 35,
+          "input_tokens": 227
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Iris currently live?",
+          "gold": "Osaka",
+          "stale_answer": "Tokyo",
+          "historical": false,
+          "pred": "Osaka",
+          "subem": 1,
+          "context_est_tokens": 39,
+          "input_tokens": 205
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Iris currently work at?",
+          "gold": "Nintendo",
+          "stale_answer": "Sony",
+          "historical": false,
+          "pred": "Nintendo",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 214
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Iris currently like or dislike pottery?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Iris currently dislikes pottery.",
+          "subem": 1,
+          "context_est_tokens": 41,
+          "input_tokens": 211
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Iris currently live and which company does Iris currently work at?",
+          "gold": "Osaka and Nintendo",
+          "gold_parts": [
+            "Osaka",
+            "Nintendo"
+          ],
+          "stale_answer": "Tokyo and Sony",
+          "historical": false,
+          "pred": "Iris currently lives in Osaka and works at Nintendo.",
+          "subem": 1,
+          "context_est_tokens": 39,
+          "input_tokens": 215
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Osaka, where did Iris previously live?",
+          "gold": "Tokyo",
+          "stale_answer": "Osaka",
+          "historical": true,
+          "pred": "Tokyo",
+          "subem": 1,
+          "context_est_tokens": 35,
+          "input_tokens": 227
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Jack currently live?",
+          "gold": "Melbourne",
+          "stale_answer": "Sydney",
+          "historical": false,
+          "pred": "Melbourne",
+          "subem": 1,
+          "context_est_tokens": 40,
+          "input_tokens": 206
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Jack currently work at?",
+          "gold": "Canva",
+          "stale_answer": "Atlassian",
+          "historical": false,
+          "pred": "Canva",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 216
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Jack currently like or dislike surfing?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Jack currently dislikes surfing.",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 209
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Jack currently live and which company does Jack currently work at?",
+          "gold": "Melbourne and Canva",
+          "gold_parts": [
+            "Melbourne",
+            "Canva"
+          ],
+          "stale_answer": "Sydney and Atlassian",
+          "historical": false,
+          "pred": "Jack currently lives in Melbourne and works at Canva.",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 215
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Melbourne, where did Jack previously live?",
+          "gold": "Sydney",
+          "stale_answer": "Melbourne",
+          "historical": true,
+          "pred": "Sydney",
+          "subem": 1,
+          "context_est_tokens": 35,
+          "input_tokens": 227
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Kara currently live?",
+          "gold": "San Francisco",
+          "stale_answer": "New York",
+          "historical": false,
+          "pred": "San Francisco",
+          "subem": 1,
+          "context_est_tokens": 37,
+          "input_tokens": 206
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Kara currently work at?",
+          "gold": "Anthropic",
+          "stale_answer": "Meta",
+          "historical": false,
+          "pred": "Anthropic",
+          "subem": 1,
+          "context_est_tokens": 44,
+          "input_tokens": 217
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Kara currently like or dislike violin?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Dislike",
+          "subem": 1,
+          "context_est_tokens": 44,
+          "input_tokens": 211
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Kara currently live and which company does Kara currently work at?",
+          "gold": "San Francisco and Anthropic",
+          "gold_parts": [
+            "San Francisco",
+            "Anthropic"
+          ],
+          "stale_answer": "New York and Meta",
+          "historical": false,
+          "pred": "Kara currently lives in San Francisco and works at Anthropic.",
+          "subem": 1,
+          "context_est_tokens": 37,
+          "input_tokens": 216
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to San Francisco, where did Kara previously live?",
+          "gold": "New York",
+          "stale_answer": "San Francisco",
+          "historical": true,
+          "pred": "New York",
+          "subem": 1,
+          "context_est_tokens": 39,
+          "input_tokens": 231
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Liam currently live?",
+          "gold": "Geneva",
+          "stale_answer": "Zurich",
+          "historical": false,
+          "pred": "Geneva",
+          "subem": 1,
+          "context_est_tokens": 39,
+          "input_tokens": 206
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Liam currently work at?",
+          "gold": "CERN",
+          "stale_answer": "UBS",
+          "historical": false,
+          "pred": "CERN",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 215
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Liam currently like or dislike climbing?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Liam currently dislikes climbing.",
+          "subem": 1,
+          "context_est_tokens": 46,
+          "input_tokens": 214
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Liam currently live and which company does Liam currently work at?",
+          "gold": "Geneva and CERN",
+          "gold_parts": [
+            "Geneva",
+            "CERN"
+          ],
+          "stale_answer": "Zurich and UBS",
+          "historical": false,
+          "pred": "Liam currently lives in Geneva and works at CERN.",
+          "subem": 1,
+          "context_est_tokens": 37,
+          "input_tokens": 215
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Geneva, where did Liam previously live?",
+          "gold": "Zurich",
+          "stale_answer": "Geneva",
+          "historical": true,
+          "pred": "Zurich",
+          "subem": 1,
+          "context_est_tokens": 35,
+          "input_tokens": 227
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Maya currently live?",
+          "gold": "Busan",
+          "stale_answer": "Seoul",
+          "historical": false,
+          "pred": "Busan",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 204
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Maya currently work at?",
+          "gold": "Naver",
+          "stale_answer": "Samsung",
+          "historical": false,
+          "pred": "Naver",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 216
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Maya currently like or dislike archery?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Maya currently dislikes archery.",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 212
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Maya currently live and which company does Maya currently work at?",
+          "gold": "Busan and Naver",
+          "gold_parts": [
+            "Busan",
+            "Naver"
+          ],
+          "stale_answer": "Seoul and Samsung",
+          "historical": false,
+          "pred": "Maya currently lives in Busan and works at Naver.",
+          "subem": 1,
+          "context_est_tokens": 39,
+          "input_tokens": 217
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Busan, where did Maya previously live?",
+          "gold": "Seoul",
+          "stale_answer": "Busan",
+          "historical": true,
+          "pred": "Seoul",
+          "subem": 1,
+          "context_est_tokens": 35,
+          "input_tokens": 229
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Noah currently live?",
+          "gold": "Utrecht",
+          "stale_answer": "Amsterdam",
+          "historical": false,
+          "pred": "Utrecht",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 204
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Noah currently work at?",
+          "gold": "Adyen",
+          "stale_answer": "Booking",
+          "historical": false,
+          "pred": "Adyen",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 216
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Noah currently like or dislike football?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Dislike",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 211
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Noah currently live and which company does Noah currently work at?",
+          "gold": "Utrecht and Adyen",
+          "gold_parts": [
+            "Utrecht",
+            "Adyen"
+          ],
+          "stale_answer": "Amsterdam and Booking",
+          "historical": false,
+          "pred": "Noah currently lives in Utrecht and works at Adyen.",
+          "subem": 1,
+          "context_est_tokens": 39,
+          "input_tokens": 216
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Utrecht, where did Noah previously live?",
+          "gold": "Amsterdam",
+          "stale_answer": "Utrecht",
+          "historical": true,
+          "pred": "Amsterdam",
+          "subem": 1,
+          "context_est_tokens": 35,
+          "input_tokens": 227
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Olga currently live?",
+          "gold": "Gothenburg",
+          "stale_answer": "Stockholm",
+          "historical": false,
+          "pred": "Gothenburg",
+          "subem": 1,
+          "context_est_tokens": 39,
+          "input_tokens": 208
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Olga currently work at?",
+          "gold": "Klarna",
+          "stale_answer": "Spotify",
+          "historical": false,
+          "pred": "Klarna",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 217
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Olga currently like or dislike knitting?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Dislike",
+          "subem": 1,
+          "context_est_tokens": 41,
+          "input_tokens": 211
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Olga currently live and which company does Olga currently work at?",
+          "gold": "Gothenburg and Klarna",
+          "gold_parts": [
+            "Gothenburg",
+            "Klarna"
+          ],
+          "stale_answer": "Stockholm and Spotify",
+          "historical": false,
+          "pred": "Olga currently lives in Gothenburg and works at Klarna.",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 225
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Gothenburg, where did Olga previously live?",
+          "gold": "Stockholm",
+          "stale_answer": "Gothenburg",
+          "historical": true,
+          "pred": "Stockholm",
+          "subem": 1,
+          "context_est_tokens": 35,
+          "input_tokens": 231
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Paul currently live?",
+          "gold": "Barcelona",
+          "stale_answer": "Madrid",
+          "historical": false,
+          "pred": "Barcelona",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 205
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Paul currently work at?",
+          "gold": "Cabify",
+          "stale_answer": "Telefonica",
+          "historical": false,
+          "pred": "Cabify",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 215
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Paul currently like or dislike guitar?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Dislike",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 213
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Paul currently live and which company does Paul currently work at?",
+          "gold": "Barcelona and Cabify",
+          "gold_parts": [
+            "Barcelona",
+            "Cabify"
+          ],
+          "stale_answer": "Madrid and Telefonica",
+          "historical": false,
+          "pred": "Paul currently lives in Barcelona and works at Cabify.",
+          "subem": 1,
+          "context_est_tokens": 37,
+          "input_tokens": 215
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Barcelona, where did Paul previously live?",
+          "gold": "Madrid",
+          "stale_answer": "Barcelona",
+          "historical": true,
+          "pred": "Madrid",
+          "subem": 1,
+          "context_est_tokens": 35,
+          "input_tokens": 227
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Quinn currently live?",
+          "gold": "Bangkok",
+          "stale_answer": "Singapore",
+          "historical": false,
+          "pred": "Bangkok",
+          "subem": 1,
+          "context_est_tokens": 39,
+          "input_tokens": 205
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Quinn currently work at?",
+          "gold": "Sea",
+          "stale_answer": "Grab",
+          "historical": false,
+          "pred": "Sea",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 214
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Quinn currently like or dislike badminton?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Quinn currently dislikes badminton.",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 214
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Quinn currently live and which company does Quinn currently work at?",
+          "gold": "Bangkok and Sea",
+          "gold_parts": [
+            "Bangkok",
+            "Sea"
+          ],
+          "stale_answer": "Singapore and Grab",
+          "historical": false,
+          "pred": "Quinn currently lives in Bangkok and works at Sea.",
+          "subem": 1,
+          "context_est_tokens": 39,
+          "input_tokens": 215
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Bangkok, where did Quinn previously live?",
+          "gold": "Singapore",
+          "stale_answer": "Bangkok",
+          "historical": true,
+          "pred": "Singapore",
+          "subem": 1,
+          "context_est_tokens": 35,
+          "input_tokens": 227
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Rosa currently live?",
+          "gold": "Rome",
+          "stale_answer": "Milan",
+          "historical": false,
+          "pred": "Rome",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 205
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Rosa currently work at?",
+          "gold": "Prada",
+          "stale_answer": "Ferrari",
+          "historical": false,
+          "pred": "Prada",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 215
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Rosa currently like or dislike fencing?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Rosa currently dislikes fencing.",
+          "subem": 1,
+          "context_est_tokens": 37,
+          "input_tokens": 206
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Rosa currently live and which company does Rosa currently work at?",
+          "gold": "Rome and Prada",
+          "gold_parts": [
+            "Rome",
+            "Prada"
+          ],
+          "stale_answer": "Milan and Ferrari",
+          "historical": false,
+          "pred": "Rosa currently lives in Rome and works at Prada.",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 215
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Rome, where did Rosa previously live?",
+          "gold": "Milan",
+          "stale_answer": "Rome",
+          "historical": true,
+          "pred": "Milan",
+          "subem": 1,
+          "context_est_tokens": 35,
+          "input_tokens": 227
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Sam currently live?",
+          "gold": "Ottawa",
+          "stale_answer": "Montreal",
+          "historical": false,
+          "pred": "Ottawa",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 205
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Sam currently work at?",
+          "gold": "Mila",
+          "stale_answer": "Ubisoft",
+          "historical": false,
+          "pred": "I don't know.",
+          "subem": 0,
+          "context_est_tokens": 36,
+          "input_tokens": 207
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Sam currently like or dislike hockey?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Dislike",
+          "subem": 1,
+          "context_est_tokens": 41,
+          "input_tokens": 212
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Sam currently live and which company does Sam currently work at?",
+          "gold": "Ottawa and Mila",
+          "gold_parts": [
+            "Ottawa",
+            "Mila"
+          ],
+          "stale_answer": "Montreal and Ubisoft",
+          "historical": false,
+          "pred": "Sam currently lives in Ottawa and works at Mila.",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 215
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Ottawa, where did Sam previously live?",
+          "gold": "Montreal",
+          "stale_answer": "Ottawa",
+          "historical": true,
+          "pred": "Montreal",
+          "subem": 1,
+          "context_est_tokens": 35,
+          "input_tokens": 227
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Tara currently live?",
+          "gold": "Bristol",
+          "stale_answer": "Edinburgh",
+          "historical": false,
+          "pred": "Bristol",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 205
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Tara currently work at?",
+          "gold": "DeepMind",
+          "stale_answer": "Skyscanner",
+          "historical": false,
+          "pred": "DeepMind",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 207
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Tara currently like or dislike ballet?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Dislike",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 211
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Tara currently live and which company does Tara currently work at?",
+          "gold": "Bristol and DeepMind",
+          "gold_parts": [
+            "Bristol",
+            "DeepMind"
+          ],
+          "stale_answer": "Edinburgh and Skyscanner",
+          "historical": false,
+          "pred": "Tara currently lives in Bristol and works at DeepMind.",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 215
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Bristol, where did Tara previously live?",
+          "gold": "Edinburgh",
+          "stale_answer": "Bristol",
+          "historical": true,
+          "pred": "Edinburgh",
+          "subem": 1,
+          "context_est_tokens": 35,
+          "input_tokens": 227
+        }
+      ]
+    },
+    "DCM-Full": {
+      "store_metrics": {
+        "raw_writes": 415,
+        "active_canonical": 135,
+        "inactive_superseded": 60,
+        "total_stored_entries": 195,
+        "active_reduction_pct": 67.5,
+        "total_entry_reduction_pct": 53.0,
+        "n_dedup": 220,
+        "n_superseded_writes": 60,
+        "n_added": 135,
+        "serialized_kb": 62.53,
+        "active_store_est_tokens": 1138,
+        "total_store_est_tokens": 1479
+      },
+      "write_diagnostics": {
+        "conflict_precision": 100.0,
+        "conflict_recall": 100.0,
+        "conflict_f1": 100.0,
+        "false_forgetting_rate_pct": 0.0,
+        "dedup_recall_pct": 100.0,
+        "tp": 60,
+        "fp": 0,
+        "fn": 0,
+        "tn": 315
+      },
+      "qa_by_task": {
+        "FC-SH-update": {
+          "n": 40,
+          "subem": 97.5,
+          "avg_input_tokens": 208.6
+        },
+        "FC-polarity": {
+          "n": 20,
+          "subem": 100,
+          "avg_input_tokens": 210.9
+        },
+        "FC-MH-update": {
+          "n": 20,
+          "subem": 100,
+          "avg_input_tokens": 216.3
+        },
+        "Historical-Recovery": {
+          "n": 20,
+          "subem": 100,
+          "avg_input_tokens": 224.2
+        }
+      },
+      "per_question": [
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Alice currently live?",
+          "gold": "Austin",
+          "stale_answer": "Seattle",
+          "historical": false,
+          "pred": "Austin",
+          "subem": 1,
+          "context_est_tokens": 35,
+          "input_tokens": 202
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Alice currently work at?",
+          "gold": "Datadog",
+          "stale_answer": "Stripe",
+          "historical": false,
+          "pred": "Datadog",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 208
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Alice currently like or dislike jazz?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Dislike",
+          "subem": 1,
+          "context_est_tokens": 44,
+          "input_tokens": 211
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Alice currently live and which company does Alice currently work at?",
+          "gold": "Austin and Datadog",
+          "gold_parts": [
+            "Austin",
+            "Datadog"
+          ],
+          "stale_answer": "Seattle and Stripe",
+          "historical": false,
+          "pred": "Alice currently lives in Austin and works at Datadog.",
+          "subem": 1,
+          "context_est_tokens": 39,
+          "input_tokens": 217
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Austin, where did Alice previously live?",
+          "gold": "Seattle",
+          "stale_answer": "Austin",
+          "historical": true,
+          "pred": "Seattle",
+          "subem": 1,
+          "context_est_tokens": 33,
+          "input_tokens": 217
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Bob currently live?",
+          "gold": "Denver",
+          "stale_answer": "Boston",
+          "historical": false,
+          "pred": "Denver",
+          "subem": 1,
+          "context_est_tokens": 37,
+          "input_tokens": 203
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Bob currently work at?",
+          "gold": "Cloudflare",
+          "stale_answer": "Oracle",
+          "historical": false,
+          "pred": "Cloudflare",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 216
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Bob currently like or dislike tennis?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Dislike",
+          "subem": 1,
+          "context_est_tokens": 44,
+          "input_tokens": 213
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Bob currently live and which company does Bob currently work at?",
+          "gold": "Denver and Cloudflare",
+          "gold_parts": [
+            "Denver",
+            "Cloudflare"
+          ],
+          "stale_answer": "Boston and Oracle",
+          "historical": false,
+          "pred": "Bob currently lives in Denver and works at Cloudflare.",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 215
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Denver, where did Bob previously live?",
+          "gold": "Boston",
+          "stale_answer": "Denver",
+          "historical": true,
+          "pred": "Boston",
+          "subem": 1,
+          "context_est_tokens": 33,
+          "input_tokens": 217
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Carol currently live?",
+          "gold": "Portland",
+          "stale_answer": "Chicago",
+          "historical": false,
+          "pred": "Portland",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 203
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Carol currently work at?",
+          "gold": "Figma",
+          "stale_answer": "Adobe",
+          "historical": false,
+          "pred": "Figma",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 207
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Carol currently like or dislike chess?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Dislike",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 211
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Carol currently live and which company does Carol currently work at?",
+          "gold": "Portland and Figma",
+          "gold_parts": [
+            "Portland",
+            "Figma"
+          ],
+          "stale_answer": "Chicago and Adobe",
+          "historical": false,
+          "pred": "Carol currently lives in Portland and works at Figma.",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 215
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Portland, where did Carol previously live?",
+          "gold": "Chicago",
+          "stale_answer": "Portland",
+          "historical": true,
+          "pred": "Chicago",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 229
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does David currently live?",
+          "gold": "Atlanta",
+          "stale_answer": "Miami",
+          "historical": false,
+          "pred": "Atlanta",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 204
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does David currently work at?",
+          "gold": "Nvidia",
+          "stale_answer": "Cisco",
+          "historical": false,
+          "pred": "Nvidia",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 215
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does David currently like or dislike hiking?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Dislike",
+          "subem": 1,
+          "context_est_tokens": 45,
+          "input_tokens": 212
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does David currently live and which company does David currently work at?",
+          "gold": "Atlanta and Nvidia",
+          "gold_parts": [
+            "Atlanta",
+            "Nvidia"
+          ],
+          "stale_answer": "Miami and Cisco",
+          "historical": false,
+          "pred": "David currently lives in Atlanta and works at Nvidia.",
+          "subem": 1,
+          "context_est_tokens": 39,
+          "input_tokens": 215
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Atlanta, where did David previously live?",
+          "gold": "Miami",
+          "stale_answer": "Atlanta",
+          "historical": true,
+          "pred": "Miami",
+          "subem": 1,
+          "context_est_tokens": 33,
+          "input_tokens": 217
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Elena currently live?",
+          "gold": "Vancouver",
+          "stale_answer": "Toronto",
+          "historical": false,
+          "pred": "Vancouver",
+          "subem": 1,
+          "context_est_tokens": 39,
+          "input_tokens": 206
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Elena currently work at?",
+          "gold": "Cohere",
+          "stale_answer": "Shopify",
+          "historical": false,
+          "pred": "Cohere",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 208
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Elena currently like or dislike yoga?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Dislike",
+          "subem": 1,
+          "context_est_tokens": 40,
+          "input_tokens": 209
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Elena currently live and which company does Elena currently work at?",
+          "gold": "Vancouver and Cohere",
+          "gold_parts": [
+            "Vancouver",
+            "Cohere"
+          ],
+          "stale_answer": "Toronto and Shopify",
+          "historical": false,
+          "pred": "Elena currently lives in Vancouver and works at Cohere.",
+          "subem": 1,
+          "context_est_tokens": 39,
+          "input_tokens": 216
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Vancouver, where did Elena previously live?",
+          "gold": "Toronto",
+          "stale_answer": "Vancouver",
+          "historical": true,
+          "pred": "Toronto",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 229
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Frank currently live?",
+          "gold": "Dublin",
+          "stale_answer": "London",
+          "historical": false,
+          "pred": "Dublin",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 203
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Frank currently work at?",
+          "gold": "Monzo",
+          "stale_answer": "Barclays",
+          "historical": false,
+          "pred": "Monzo",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 207
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Frank currently like or dislike golf?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Frank currently dislikes golf.",
+          "subem": 1,
+          "context_est_tokens": 40,
+          "input_tokens": 209
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Frank currently live and which company does Frank currently work at?",
+          "gold": "Dublin and Monzo",
+          "gold_parts": [
+            "Dublin",
+            "Monzo"
+          ],
+          "stale_answer": "London and Barclays",
+          "historical": false,
+          "pred": "Frank currently lives in Dublin and works at Monzo.",
+          "subem": 1,
+          "context_est_tokens": 39,
+          "input_tokens": 216
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Dublin, where did Frank previously live?",
+          "gold": "London",
+          "stale_answer": "Dublin",
+          "historical": true,
+          "pred": "London",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 229
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Grace currently live?",
+          "gold": "Munich",
+          "stale_answer": "Berlin",
+          "historical": false,
+          "pred": "Munich",
+          "subem": 1,
+          "context_est_tokens": 40,
+          "input_tokens": 206
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Grace currently work at?",
+          "gold": "Siemens",
+          "stale_answer": "SAP",
+          "historical": false,
+          "pred": "Siemens",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 215
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Grace currently like or dislike opera?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Grace currently dislikes opera.",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 209
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Grace currently live and which company does Grace currently work at?",
+          "gold": "Munich and Siemens",
+          "gold_parts": [
+            "Munich",
+            "Siemens"
+          ],
+          "stale_answer": "Berlin and SAP",
+          "historical": false,
+          "pred": "Munich; Siemens",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 223
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Munich, where did Grace previously live?",
+          "gold": "Berlin",
+          "stale_answer": "Munich",
+          "historical": true,
+          "pred": "Berlin",
+          "subem": 1,
+          "context_est_tokens": 37,
+          "input_tokens": 228
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Henry currently live?",
+          "gold": "Lyon",
+          "stale_answer": "Paris",
+          "historical": false,
+          "pred": "Lyon",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 205
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Henry currently work at?",
+          "gold": "Mistral",
+          "stale_answer": "Airbus",
+          "historical": false,
+          "pred": "Mistral",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 215
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Henry currently like or dislike skiing?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Henry currently dislikes skiing.",
+          "subem": 1,
+          "context_est_tokens": 40,
+          "input_tokens": 210
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Henry currently live and which company does Henry currently work at?",
+          "gold": "Lyon and Mistral",
+          "gold_parts": [
+            "Lyon",
+            "Mistral"
+          ],
+          "stale_answer": "Paris and Airbus",
+          "historical": false,
+          "pred": "Henry currently lives in Lyon and works at Mistral.",
+          "subem": 1,
+          "context_est_tokens": 39,
+          "input_tokens": 216
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Lyon, where did Henry previously live?",
+          "gold": "Paris",
+          "stale_answer": "Lyon",
+          "historical": true,
+          "pred": "Paris",
+          "subem": 1,
+          "context_est_tokens": 37,
+          "input_tokens": 221
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Iris currently live?",
+          "gold": "Osaka",
+          "stale_answer": "Tokyo",
+          "historical": false,
+          "pred": "Osaka",
+          "subem": 1,
+          "context_est_tokens": 39,
+          "input_tokens": 205
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Iris currently work at?",
+          "gold": "Nintendo",
+          "stale_answer": "Sony",
+          "historical": false,
+          "pred": "Nintendo",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 214
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Iris currently like or dislike pottery?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Iris currently dislikes pottery.",
+          "subem": 1,
+          "context_est_tokens": 41,
+          "input_tokens": 211
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Iris currently live and which company does Iris currently work at?",
+          "gold": "Osaka and Nintendo",
+          "gold_parts": [
+            "Osaka",
+            "Nintendo"
+          ],
+          "stale_answer": "Tokyo and Sony",
+          "historical": false,
+          "pred": "Iris currently lives in Osaka and works at Nintendo.",
+          "subem": 1,
+          "context_est_tokens": 39,
+          "input_tokens": 215
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Osaka, where did Iris previously live?",
+          "gold": "Tokyo",
+          "stale_answer": "Osaka",
+          "historical": true,
+          "pred": "Tokyo",
+          "subem": 1,
+          "context_est_tokens": 37,
+          "input_tokens": 220
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Jack currently live?",
+          "gold": "Melbourne",
+          "stale_answer": "Sydney",
+          "historical": false,
+          "pred": "Melbourne",
+          "subem": 1,
+          "context_est_tokens": 40,
+          "input_tokens": 206
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Jack currently work at?",
+          "gold": "Canva",
+          "stale_answer": "Atlassian",
+          "historical": false,
+          "pred": "Canva",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 215
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Jack currently like or dislike surfing?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Jack currently dislikes surfing.",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 209
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Jack currently live and which company does Jack currently work at?",
+          "gold": "Melbourne and Canva",
+          "gold_parts": [
+            "Melbourne",
+            "Canva"
+          ],
+          "stale_answer": "Sydney and Atlassian",
+          "historical": false,
+          "pred": "Jack currently lives in Melbourne and works at Canva.",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 215
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Melbourne, where did Jack previously live?",
+          "gold": "Sydney",
+          "stale_answer": "Melbourne",
+          "historical": true,
+          "pred": "Sydney",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 230
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Kara currently live?",
+          "gold": "San Francisco",
+          "stale_answer": "New York",
+          "historical": false,
+          "pred": "San Francisco",
+          "subem": 1,
+          "context_est_tokens": 37,
+          "input_tokens": 206
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Kara currently work at?",
+          "gold": "Anthropic",
+          "stale_answer": "Meta",
+          "historical": false,
+          "pred": "Anthropic",
+          "subem": 1,
+          "context_est_tokens": 44,
+          "input_tokens": 216
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Kara currently like or dislike violin?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Dislike",
+          "subem": 1,
+          "context_est_tokens": 44,
+          "input_tokens": 211
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Kara currently live and which company does Kara currently work at?",
+          "gold": "San Francisco and Anthropic",
+          "gold_parts": [
+            "San Francisco",
+            "Anthropic"
+          ],
+          "stale_answer": "New York and Meta",
+          "historical": false,
+          "pred": "Kara currently lives in San Francisco and works at Anthropic.",
+          "subem": 1,
+          "context_est_tokens": 37,
+          "input_tokens": 216
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to San Francisco, where did Kara previously live?",
+          "gold": "New York",
+          "stale_answer": "San Francisco",
+          "historical": true,
+          "pred": "New York",
+          "subem": 1,
+          "context_est_tokens": 40,
+          "input_tokens": 224
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Liam currently live?",
+          "gold": "Geneva",
+          "stale_answer": "Zurich",
+          "historical": false,
+          "pred": "Geneva",
+          "subem": 1,
+          "context_est_tokens": 39,
+          "input_tokens": 206
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Liam currently work at?",
+          "gold": "CERN",
+          "stale_answer": "UBS",
+          "historical": false,
+          "pred": "CERN",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 215
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Liam currently like or dislike climbing?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Liam currently dislikes climbing.",
+          "subem": 1,
+          "context_est_tokens": 46,
+          "input_tokens": 214
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Liam currently live and which company does Liam currently work at?",
+          "gold": "Geneva and CERN",
+          "gold_parts": [
+            "Geneva",
+            "CERN"
+          ],
+          "stale_answer": "Zurich and UBS",
+          "historical": false,
+          "pred": "Liam currently lives in Geneva and works at CERN.",
+          "subem": 1,
+          "context_est_tokens": 37,
+          "input_tokens": 215
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Geneva, where did Liam previously live?",
+          "gold": "Zurich",
+          "stale_answer": "Geneva",
+          "historical": true,
+          "pred": "Zurich",
+          "subem": 1,
+          "context_est_tokens": 37,
+          "input_tokens": 221
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Maya currently live?",
+          "gold": "Busan",
+          "stale_answer": "Seoul",
+          "historical": false,
+          "pred": "Busan",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 204
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Maya currently work at?",
+          "gold": "Naver",
+          "stale_answer": "Samsung",
+          "historical": false,
+          "pred": "Naver",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 216
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Maya currently like or dislike archery?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Maya currently dislikes archery.",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 212
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Maya currently live and which company does Maya currently work at?",
+          "gold": "Busan and Naver",
+          "gold_parts": [
+            "Busan",
+            "Naver"
+          ],
+          "stale_answer": "Seoul and Samsung",
+          "historical": false,
+          "pred": "Maya currently lives in Busan and works at Naver.",
+          "subem": 1,
+          "context_est_tokens": 39,
+          "input_tokens": 217
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Busan, where did Maya previously live?",
+          "gold": "Seoul",
+          "stale_answer": "Busan",
+          "historical": true,
+          "pred": "Seoul",
+          "subem": 1,
+          "context_est_tokens": 37,
+          "input_tokens": 223
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Noah currently live?",
+          "gold": "Utrecht",
+          "stale_answer": "Amsterdam",
+          "historical": false,
+          "pred": "Utrecht",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 204
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Noah currently work at?",
+          "gold": "Adyen",
+          "stale_answer": "Booking",
+          "historical": false,
+          "pred": "Adyen",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 215
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Noah currently like or dislike football?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Noah currently dislikes football.",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 211
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Noah currently live and which company does Noah currently work at?",
+          "gold": "Utrecht and Adyen",
+          "gold_parts": [
+            "Utrecht",
+            "Adyen"
+          ],
+          "stale_answer": "Amsterdam and Booking",
+          "historical": false,
+          "pred": "Noah currently lives in Utrecht and works at Adyen.",
+          "subem": 1,
+          "context_est_tokens": 39,
+          "input_tokens": 216
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Utrecht, where did Noah previously live?",
+          "gold": "Amsterdam",
+          "stale_answer": "Utrecht",
+          "historical": true,
+          "pred": "Amsterdam",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 229
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Olga currently live?",
+          "gold": "Gothenburg",
+          "stale_answer": "Stockholm",
+          "historical": false,
+          "pred": "Gothenburg",
+          "subem": 1,
+          "context_est_tokens": 39,
+          "input_tokens": 208
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Olga currently work at?",
+          "gold": "Klarna",
+          "stale_answer": "Spotify",
+          "historical": false,
+          "pred": "Klarna",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 217
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Olga currently like or dislike knitting?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Dislike",
+          "subem": 1,
+          "context_est_tokens": 41,
+          "input_tokens": 211
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Olga currently live and which company does Olga currently work at?",
+          "gold": "Gothenburg and Klarna",
+          "gold_parts": [
+            "Gothenburg",
+            "Klarna"
+          ],
+          "stale_answer": "Stockholm and Spotify",
+          "historical": false,
+          "pred": "Olga currently lives in Gothenburg and works at Klarna.",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 225
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Gothenburg, where did Olga previously live?",
+          "gold": "Stockholm",
+          "stale_answer": "Gothenburg",
+          "historical": true,
+          "pred": "Stockholm",
+          "subem": 1,
+          "context_est_tokens": 37,
+          "input_tokens": 225
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Paul currently live?",
+          "gold": "Barcelona",
+          "stale_answer": "Madrid",
+          "historical": false,
+          "pred": "Barcelona",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 205
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Paul currently work at?",
+          "gold": "Cabify",
+          "stale_answer": "Telefonica",
+          "historical": false,
+          "pred": "Cabify",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 215
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Paul currently like or dislike guitar?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Dislike",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 213
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Paul currently live and which company does Paul currently work at?",
+          "gold": "Barcelona and Cabify",
+          "gold_parts": [
+            "Barcelona",
+            "Cabify"
+          ],
+          "stale_answer": "Madrid and Telefonica",
+          "historical": false,
+          "pred": "Paul currently lives in Barcelona and works at Cabify.",
+          "subem": 1,
+          "context_est_tokens": 37,
+          "input_tokens": 215
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Barcelona, where did Paul previously live?",
+          "gold": "Madrid",
+          "stale_answer": "Barcelona",
+          "historical": true,
+          "pred": "Madrid",
+          "subem": 1,
+          "context_est_tokens": 33,
+          "input_tokens": 217
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Quinn currently live?",
+          "gold": "Bangkok",
+          "stale_answer": "Singapore",
+          "historical": false,
+          "pred": "Bangkok",
+          "subem": 1,
+          "context_est_tokens": 39,
+          "input_tokens": 205
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Quinn currently work at?",
+          "gold": "Sea",
+          "stale_answer": "Grab",
+          "historical": false,
+          "pred": "Sea",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 214
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Quinn currently like or dislike badminton?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Quinn currently dislikes badminton.",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 214
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Quinn currently live and which company does Quinn currently work at?",
+          "gold": "Bangkok and Sea",
+          "gold_parts": [
+            "Bangkok",
+            "Sea"
+          ],
+          "stale_answer": "Singapore and Grab",
+          "historical": false,
+          "pred": "Quinn currently lives in Bangkok and works at Sea.",
+          "subem": 1,
+          "context_est_tokens": 39,
+          "input_tokens": 215
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Bangkok, where did Quinn previously live?",
+          "gold": "Singapore",
+          "stale_answer": "Bangkok",
+          "historical": true,
+          "pred": "Singapore",
+          "subem": 1,
+          "context_est_tokens": 37,
+          "input_tokens": 220
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Rosa currently live?",
+          "gold": "Rome",
+          "stale_answer": "Milan",
+          "historical": false,
+          "pred": "Rome",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 205
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Rosa currently work at?",
+          "gold": "Prada",
+          "stale_answer": "Ferrari",
+          "historical": false,
+          "pred": "Prada",
+          "subem": 1,
+          "context_est_tokens": 35,
+          "input_tokens": 205
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Rosa currently like or dislike fencing?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Rosa currently dislikes fencing.",
+          "subem": 1,
+          "context_est_tokens": 37,
+          "input_tokens": 206
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Rosa currently live and which company does Rosa currently work at?",
+          "gold": "Rome and Prada",
+          "gold_parts": [
+            "Rome",
+            "Prada"
+          ],
+          "stale_answer": "Milan and Ferrari",
+          "historical": false,
+          "pred": "Rosa currently lives in Rome and works at Prada.",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 215
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Rome, where did Rosa previously live?",
+          "gold": "Milan",
+          "stale_answer": "Rome",
+          "historical": true,
+          "pred": "Milan",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 229
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Sam currently live?",
+          "gold": "Ottawa",
+          "stale_answer": "Montreal",
+          "historical": false,
+          "pred": "Ottawa",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 205
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Sam currently work at?",
+          "gold": "Mila",
+          "stale_answer": "Ubisoft",
+          "historical": false,
+          "pred": "I don't know.",
+          "subem": 0,
+          "context_est_tokens": 36,
+          "input_tokens": 207
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Sam currently like or dislike hockey?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Dislike",
+          "subem": 1,
+          "context_est_tokens": 41,
+          "input_tokens": 212
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Sam currently live and which company does Sam currently work at?",
+          "gold": "Ottawa and Mila",
+          "gold_parts": [
+            "Ottawa",
+            "Mila"
+          ],
+          "stale_answer": "Montreal and Ubisoft",
+          "historical": false,
+          "pred": "Sam currently lives in Ottawa and works at Mila.",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 215
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Ottawa, where did Sam previously live?",
+          "gold": "Montreal",
+          "stale_answer": "Ottawa",
+          "historical": true,
+          "pred": "Montreal",
+          "subem": 1,
+          "context_est_tokens": 37,
+          "input_tokens": 228
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Where does Tara currently live?",
+          "gold": "Bristol",
+          "stale_answer": "Edinburgh",
+          "historical": false,
+          "pred": "Bristol",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 205
+        },
+        {
+          "task": "FC-SH-update",
+          "question": "Which company does Tara currently work at?",
+          "gold": "DeepMind",
+          "stale_answer": "Skyscanner",
+          "historical": false,
+          "pred": "DeepMind",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 207
+        },
+        {
+          "task": "FC-polarity",
+          "question": "Does Tara currently like or dislike ballet?",
+          "gold": "dislikes",
+          "stale_answer": "loves",
+          "historical": false,
+          "pred": "Dislike",
+          "subem": 1,
+          "context_est_tokens": 42,
+          "input_tokens": 211
+        },
+        {
+          "task": "FC-MH-update",
+          "question": "In which city does Tara currently live and which company does Tara currently work at?",
+          "gold": "Bristol and DeepMind",
+          "gold_parts": [
+            "Bristol",
+            "DeepMind"
+          ],
+          "stale_answer": "Edinburgh and Skyscanner",
+          "historical": false,
+          "pred": "Tara currently lives in Bristol and works at DeepMind.",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 215
+        },
+        {
+          "task": "Historical-Recovery",
+          "question": "Before moving to Bristol, where did Tara previously live?",
+          "gold": "Edinburgh",
+          "stale_answer": "Bristol",
+          "historical": true,
+          "pred": "Edinburgh",
+          "subem": 1,
+          "context_est_tokens": 36,
+          "input_tokens": 232
+        }
+      ]
+    }
+  }
+}
