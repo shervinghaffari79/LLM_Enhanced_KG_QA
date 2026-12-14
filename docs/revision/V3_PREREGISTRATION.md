@@ -100,6 +100,36 @@ self-judge, items and order as `results/v2/qwen_dcm_locomo.json` n = 407 incl. 1
    counterfactual stage. Queue 9's bash parent was killed; the stage process it had started was left running and finished normally.
    The stored LoCoMo / LongMemEval result files were uploaded to the VM (`/content/stored`) so the new arm is paired with the stored arms.
 
+6. **Exp 8 DEV finished (11:35 UTC, restart with format retry); TEST not yet seen.** n_dev = 200 (CWQ 120, MetaQA 2-hop 40, 3-hop 40),
+   gold-in-context at the two dev budgets: cross-encoder top-k 84.2 %; best of the 36 grid points 83.9 % (alpha = 1, beta = gamma = delta = 0,
+   lambda = 0.5, max_same = 3; per stratum CWQ 59.2, MetaQA-2 97.5, MetaQA-3 95.0); no grid point beats top-k, and the only points that
+   change the selection materially (delta > 0, bridge credit) trade CWQ up (60.4) for MetaQA-3 down (88.8). The frozen configuration is
+   therefore the cross-encoder-like point and H5 is **expected to be null** (it is still run and reported as pre-registered).
+7. **Power note (computed 11:40 UTC, before any H6-H10 result exists; `bench/v3/power_table.py`).** Exact two-sided McNemar, 80 % power,
+   minimum detectable net difference in percentage points for discordance rates 10 / 20 / 30 % (alpha = 0.05 / m for the first step of a
+   Holm family of size m; n/a = even a one-sided split of all discordant pairs does not reach 80 % power):
+
+   | test | n | m | MDE at psi = 10 / 20 / 30 % |
+   |---|---:|---:|---|
+   | H5 gold-in-context, CWQ | 200 | 9 | 7.9 / 11.4 / 14.1 |
+   | H5 gold-in-context, MetaQA 2-hop or 3-hop | 100 | 9 | n/a / 15.7 / 19.6 |
+   | H6 evidence-aware vs cascade, pooled TEST | 400 | 2 | 5.7 / 8.2 / 9.3 |
+   | H7 overall QA (one benchmark) | 240 | 1 | 7.3 / 10.4 / 12.9 |
+   | H7 SH-update task | 80 | 1 | n/a / 17.4 / 21.8 |
+   | H7 other tasks | 40 | 1 | n/a / n/a / 28.9 |
+   | H8 stale-preference violation, S + T conversations | 90 | 2 | n/a / 16.5 / 20.6 |
+   | H9 counterfactual, 150 eligible items | 150 | 3 | 8.9 / 13.1 / 16.1 |
+   | H9 if only 100 items are eligible | 100 | 3 | n/a / 15.7 / 19.6 |
+   | H10 LoCoMo answerable | 307 | 1 | 6.5 / 9.3 / 11.4 |
+   | H10 LongMemEval subset | 144 | 1 | 9.1 / 13.4 / 16.5 |
+
+   Consequences stated in advance: (i) the H7 rule "a component keeps its novelty claim only if removing it lowers the metric by >= 3
+   points with p < 0.05" cannot be met on a per-task basis at n = 40-80 (a 3-point difference is 1-2 questions); a component that fails
+   the rule is therefore described as "no detectable effect at this sample size", **not** as "no effect"; (ii) per-MetaQA-hop H5 cells
+   (n = 100) can only detect differences of 15 points or more, so a null there is uninformative and the pooled direction count (>= 6 of 9
+   cells) is the only pre-registered way to read them; (iii) H8 (n = 90) cannot detect a stale-violation difference below ~16 points at
+   psi = 20 %, so a non-significant H8 result must not be read as "memory does not help".
+
 ## Ledger / stop rules
 Second GPU capped at 14 CU extra (overall cap 54 CU, global balance floor 117.93). Stage order (queue 10): blindlearned -> exp8 -> joint -> counterfactual -> RAW-RAG-lite -> exp9 -> DCM ablation -> MetaQA -> FactConsolidation -> exp3 -> blindhist -> exp2.
 Cut stages are reported as not run.
