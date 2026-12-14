@@ -149,6 +149,20 @@ Decomposition vs no decomposition (same retrieval/generator), by subgroup:
 | question >= 14 words | 86 | 30.2 | 23.3 | 7/1, p=0.070 | 9/2, p=0.065 |
 
 
+## Exp 4 (re-run): KGQAGen stress with question-derived (predicted) anchors
+
+n=200 (anchor_mode=predicted). Oracle-anchor v1 run: n=80.
+
+| Regime | Dense EM | HDQA-strict EM | HDQA-comp EM | strict-vs-dense (a/b, p) | ctx recall dense / strict | oracle-anchor strict EM (v1, first 80) |
+|---|---:|---:|---:|---|---|---:|
+| complete_random | 84.0 | 87.0 | 83.0 | 7/1, p=0.0703 | 96.5 / 98.5 | 86.2 |
+| proof75_random | 78.0 | 76.5 | 70.0 | 7/10, p=0.6291 | 93.5 / 91.5 | 81.2 |
+| proof50_random | 65.5 | 62.5 | 60.5 | 9/15, p=0.3075 | 87.0 / 83.0 | 72.5 |
+| complete_hard | 84.0 | 87.5 | 81.0 | 8/1, p=0.0391 | 96.5 / 98.5 | 88.8 |
+
+IO (no-KG) EM: 28.0
+
+
 ## Write-path conflict detection on an independent gpt-6-luna-authored set (Wilson 95% CIs)
 
 | Write-path detector | precision | recall | false forgetting | FF on hard negatives | FF on coexisting |
