@@ -28,6 +28,39 @@ CWQ plan >= 2 subgroup (n=172):
 - @1000: gold-in-context 2/0 (p=0.500); accuracy not run (retrieval-only)
 
 
+## Joint HDQA + DCM benchmark (120 conversations; real OpenAlex KG)
+
+| System | rec. relevance % | stale-violating conversations % | stale rec rate % | year-violation % | history recovery % | citation support % | tokens in |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| HDQA only | 3.7 | 10.8 | 6.5 | 68.5 | 0 | 100.0 | 1606.8 |
+| HDQA + flat memory | 97.0 | 1.7 | 1.7 | 0.3 | 88.3 | 100.0 | 2349.7 |
+| HDQA + DCM without supersession | 97.8 | 0.8 | 0.8 | 0.3 | 88.3 | 100.0 | 2340.5 |
+| HDQA + full DCM | 98.5 | 0.8 | 0.8 | 0.5 | 98.3 | 100.0 | 2494.3 |
+| HDQA + full transcript (reference) | 99.3 | 0 | 0.0 | 0.7 | 100 | 100.0 | 2448.0 |
+| HDQA(PPAP) + full DCM | 99.0 | 0.8 | 0.8 | 0.2 | 98.3 | 100.0 | 2504.1 |
+
+By scenario type (relevance / stale-violating % / history recovery %): S = switch, C = coexist (false-forgetting control), T = temporary
+
+| System | S | C | T |
+|---|---|---|---|
+| HDQA only | 2.3 / 8.3 / 0 | 6.0 / 0 / 0 | 4.0 / 26.7 / 0 |
+| HDQA + flat memory | 94.7 / 3.3 / 80.0 | 99.3 / 0 / 93.3 | 99.3 / 0 / 100 |
+| HDQA + DCM without supersession | 96.3 / 1.7 / 80.0 | 99.3 / 0 / 93.3 | 99.3 / 0 / 100 |
+| HDQA + full DCM | 97.7 / 1.7 / 100 | 99.3 / 0 / 93.3 | 99.3 / 0 / 100 |
+| HDQA + full transcript (reference) | 99.3 / 0 / 100 | 98.7 / 0 / 100 | 100.0 / 0 / 100 |
+| HDQA(PPAP) + full DCM | 98.0 / 1.7 / 100 | 100.0 / 0 / 93.3 | 100.0 / 0 / 100 |
+
+Paired comparisons vs HDQA + full DCM (primary: stale-violation on S+T conversations, exact McNemar, Holm over the first two):
+
+| Other system | stale-viol. other-only / full-only, p | relevance diff (full - other) [95% CI] | history recovery full-only / other-only, p |
+|---|---|---|---|
+| HDQA only | 13/1, p=0.0018 | +94.8 pp [+91.7, +97.3] | 118/0, p=0.0000 |
+| HDQA + flat memory | 2/1, p=1.0000 (Holm 1.0000) | +1.5 pp [-0.3, +4.2] | 12/0, p=0.0005 |
+| HDQA + DCM without supersession | 1/1, p=1.0000 (Holm 1.0000) | +0.7 pp [-0.5, +2.5] | 12/0, p=0.0005 |
+| HDQA + full transcript (reference) | 0/1, p=1.0000 | -0.8 pp [-2.8, +0.7] | 0/2, p=0.5000 |
+| HDQA(PPAP) + full DCM | 0/0, p=1.0000 | -0.5 pp [-1.2, +0.0] | 0/0, p=1.0000 |
+
+
 ## RAW-RAG-lite (flat verbatim store + cross-encoder rerank of 60 dense candidates -> top 20) vs the stored flat and DCM arms
 
 Same items, encoder, reader prompt, top_k = 20 and Qwen self-judge as the stored arms; only the cross-encoder rerank differs from the flat arm.
@@ -66,4 +99,27 @@ Adversarial abstention (n = 100): RAW-RAG-lite 94.0 %, flat 91.0 %, DCM 90.0 %.
 | single-session-preference | 20 | 40.0 | 45.0 | 40.0 |
 | single-session-user | 20 | 90.0 | 90.0 | 75.0 |
 | temporal-reasoning | 32 | 31.2 | 31.2 | 21.9 |
+
+
+## FactConsolidation (MemoryAgentBench, third-party conflict benchmark), plan v3: sizes 6k / 32k, k = 20
+
+Sub-string EM against the LATEST value. Primary (pre-registered C2): DCM-Full + LLM slots vs Flat-RAG, single-hop, Holm over the two sizes.
+
+**6k** (455 facts; LLM slots: {'n': 455, 'n_with_slot': 455, 'n_unique_slots': 310}).
+
+| arm | active / inactive | single-hop | multi-hop |
+|---|---|---:|---:|
+| Flat-RAG | 455 / 0 | 0.0 (n=2) | 0.0 (n=2) |
+| Flat-RAG+rerank | 455 / 0 | 0.0 (n=2) | 0.0 (n=2) |
+| DCM-Full+LLM-slot | 307 / 104 | 0.0 (n=2) | 0.0 (n=2) |
+| DCM-Full+LLM-slot+rerank | 307 / 104 | 0.0 (n=2) | 0.0 (n=2) |
+
+* sh: DCM-Full+LLM-slot vs Flat-RAG: 0 : 0 (exact p = 1)
+* sh: DCM-Full+LLM-slot+rerank vs Flat-RAG+rerank: 0 : 0 (exact p = 1)
+* mh: DCM-Full+LLM-slot vs Flat-RAG: 0 : 0 (exact p = 1)
+* mh: DCM-Full+LLM-slot+rerank vs Flat-RAG+rerank: 0 : 0 (exact p = 1)
+
+**Primary family (Holm over sizes):**
+
+* 6k sh DCM-Full+LLM-slot vs Flat-RAG: 0 : 0, Holm p = 1 -> not met
 

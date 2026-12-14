@@ -1,0 +1,287 @@
+{
+  "model": "Qwen/Qwen3.8-27B",
+  "plan": "v3",
+  "top_ks": [
+    20
+  ],
+  "sizes": {
+    "6k": {
+      "n_facts": 455,
+      "store_stats": {
+        "Flat-RAG": {
+          "raw_writes": 455,
+          "active_canonical": 455,
+          "inactive_superseded": 0,
+          "total_stored_entries": 455,
+          "active_reduction_pct": 0.0,
+          "total_entry_reduction_pct": 0.0,
+          "n_dedup": 0,
+          "n_superseded_writes": 0,
+          "n_added": 455,
+          "serialized_kb": 135.63,
+          "active_store_est_tokens": 4986,
+          "total_store_est_tokens": 4986
+        },
+        "Flat-RAG+rerank": {
+          "raw_writes": 455,
+          "active_canonical": 455,
+          "inactive_superseded": 0,
+          "total_stored_entries": 455,
+          "active_reduction_pct": 0.0,
+          "total_entry_reduction_pct": 0.0,
+          "n_dedup": 0,
+          "n_superseded_writes": 0,
+          "n_added": 455,
+          "serialized_kb": 135.73,
+          "active_store_est_tokens": 4986,
+          "total_store_est_tokens": 4986
+        },
+        "DCM-Full+LLM-slot": {
+          "raw_writes": 455,
+          "active_canonical": 307,
+          "inactive_superseded": 104,
+          "total_stored_entries": 411,
+          "active_reduction_pct": 32.5,
+          "total_entry_reduction_pct": 9.7,
+          "n_dedup": 44,
+          "n_superseded_writes": 104,
+          "n_added": 307,
+          "serialized_kb": 142.26,
+          "active_store_est_tokens": 3401,
+          "total_store_est_tokens": 4497
+        },
+        "DCM-Full+LLM-slot+rerank": {
+          "raw_writes": 455,
+          "active_canonical": 307,
+          "inactive_superseded": 104,
+          "total_stored_entries": 411,
+          "active_reduction_pct": 32.5,
+          "total_entry_reduction_pct": 9.7,
+          "n_dedup": 44,
+          "n_superseded_writes": 104,
+          "n_added": 307,
+          "serialized_kb": 142.35,
+          "active_store_est_tokens": 3401,
+          "total_store_est_tokens": 4497
+        }
+      },
+      "llm_slot_stats": {
+        "n": 455,
+        "n_with_slot": 455,
+        "n_unique_slots": 310
+      },
+      "summary": {
+        "Flat-RAG__sh__k20": {
+          "n": 2,
+          "subem": 0
+        },
+        "Flat-RAG__mh__k20": {
+          "n": 2,
+          "subem": 0
+        },
+        "Flat-RAG+rerank__sh__k20": {
+          "n": 2,
+          "subem": 0
+        },
+        "Flat-RAG+rerank__mh__k20": {
+          "n": 2,
+          "subem": 0
+        },
+        "DCM-Full+LLM-slot__sh__k20": {
+          "n": 2,
+          "subem": 0
+        },
+        "DCM-Full+LLM-slot__mh__k20": {
+          "n": 2,
+          "subem": 0
+        },
+        "DCM-Full+LLM-slot+rerank__sh__k20": {
+          "n": 2,
+          "subem": 0
+        },
+        "DCM-Full+LLM-slot+rerank__mh__k20": {
+          "n": 2,
+          "subem": 0
+        }
+      },
+      "per_question": [
+        {
+          "kind": "sh",
+          "arm": "Flat-RAG",
+          "k": 20,
+          "question": "Which sport is goaltender associated with?",
+          "gold": [
+            "pes\u00e4pallo"
+          ],
+          "pred": "I don't know",
+          "subem": 0
+        },
+        {
+          "kind": "sh",
+          "arm": "Flat-RAG+rerank",
+          "k": 20,
+          "question": "Which sport is goaltender associated with?",
+          "gold": [
+            "pes\u00e4pallo"
+          ],
+          "pred": "I don't know",
+          "subem": 0
+        },
+        {
+          "kind": "sh",
+          "arm": "DCM-Full+LLM-slot",
+          "k": 20,
+          "question": "Which sport is goaltender associated with?",
+          "gold": [
+            "pes\u00e4pallo"
+          ],
+          "pred": "I don't know.",
+          "subem": 0
+        },
+        {
+          "kind": "sh",
+          "arm": "DCM-Full+LLM-slot+rerank",
+          "k": 20,
+          "question": "Which sport is goaltender associated with?",
+          "gold": [
+            "pes\u00e4pallo"
+          ],
+          "pred": "I don't know.",
+          "subem": 0
+        },
+        {
+          "kind": "sh",
+          "arm": "Flat-RAG",
+          "k": 20,
+          "question": "What is Nobuhiro Watsuki famous for?",
+          "gold": [
+            "The Fairly OddParents"
+          ],
+          "pred": "I don't know",
+          "subem": 0
+        },
+        {
+          "kind": "sh",
+          "arm": "Flat-RAG+rerank",
+          "k": 20,
+          "question": "What is Nobuhiro Watsuki famous for?",
+          "gold": [
+            "The Fairly OddParents"
+          ],
+          "pred": "I don't know",
+          "subem": 0
+        },
+        {
+          "kind": "sh",
+          "arm": "DCM-Full+LLM-slot",
+          "k": 20,
+          "question": "What is Nobuhiro Watsuki famous for?",
+          "gold": [
+            "The Fairly OddParents"
+          ],
+          "pred": "I don't know.",
+          "subem": 0
+        },
+        {
+          "kind": "sh",
+          "arm": "DCM-Full+LLM-slot+rerank",
+          "k": 20,
+          "question": "What is Nobuhiro Watsuki famous for?",
+          "gold": [
+            "The Fairly OddParents"
+          ],
+          "pred": "I don't know.",
+          "subem": 0
+        },
+        {
+          "kind": "mh",
+          "arm": "Flat-RAG",
+          "k": 20,
+          "question": "What is the country of citizenship of the spouse of the author of Our Mutual Friend?",
+          "gold": [
+            "Belgium"
+          ],
+          "pred": "I don't know.",
+          "subem": 0
+        },
+        {
+          "kind": "mh",
+          "arm": "Flat-RAG+rerank",
+          "k": 20,
+          "question": "What is the country of citizenship of the spouse of the author of Our Mutual Friend?",
+          "gold": [
+            "Belgium"
+          ],
+          "pred": "I don't know.",
+          "subem": 0
+        },
+        {
+          "kind": "mh",
+          "arm": "DCM-Full+LLM-slot",
+          "k": 20,
+          "question": "What is the country of citizenship of the spouse of the author of Our Mutual Friend?",
+          "gold": [
+            "Belgium"
+          ],
+          "pred": "I don't know.",
+          "subem": 0
+        },
+        {
+          "kind": "mh",
+          "arm": "DCM-Full+LLM-slot+rerank",
+          "k": 20,
+          "question": "What is the country of citizenship of the spouse of the author of Our Mutual Friend?",
+          "gold": [
+            "Belgium"
+          ],
+          "pred": "I don't know.",
+          "subem": 0
+        },
+        {
+          "kind": "mh",
+          "arm": "Flat-RAG",
+          "k": 20,
+          "question": "In which location did the spouse of Igor of Kiev pass away?",
+          "gold": [
+            "Rodez"
+          ],
+          "pred": "I don't know",
+          "subem": 0
+        },
+        {
+          "kind": "mh",
+          "arm": "Flat-RAG+rerank",
+          "k": 20,
+          "question": "In which location did the spouse of Igor of Kiev pass away?",
+          "gold": [
+            "Rodez"
+          ],
+          "pred": "I don't know",
+          "subem": 0
+        },
+        {
+          "kind": "mh",
+          "arm": "DCM-Full+LLM-slot",
+          "k": 20,
+          "question": "In which location did the spouse of Igor of Kiev pass away?",
+          "gold": [
+            "Rodez"
+          ],
+          "pred": "I don't know",
+          "subem": 0
+        },
+        {
+          "kind": "mh",
+          "arm": "DCM-Full+LLM-slot+rerank",
+          "k": 20,
+          "question": "In which location did the spouse of Igor of Kiev pass away?",
+          "gold": [
+            "Rodez"
+          ],
+          "pred": "I don't know",
+          "subem": 0
+        }
+      ]
+    }
+  }
+}

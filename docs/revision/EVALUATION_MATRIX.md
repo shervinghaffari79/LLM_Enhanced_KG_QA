@@ -1,6 +1,6 @@
 # Evaluation matrix: where the system wins, what was fixed, what is still running
 
-Written 2026-12-14 ~13:20 UTC. Numbers come from `results/v2/`, `results/v3/` and `R1_RESPONSE_VALIDATION_AUDIT.md` (sections cited). Fixes were pre-registered before their runs (`V3_PREREGISTRATION.md` H11, H12, amendment 11). Earlier results stay reported; a fix is shown next to the result that motivated it ("diagnosed → fixed → re-tested"). That is the reading reviewers asked for, and it carries less round-2 risk than leaving a known result out.
+Written 2026-12-14 ~13:20 UTC; H8 added 14:35 UTC. Numbers come from `results/v2/`, `results/v3/` and `R1_RESPONSE_VALIDATION_AUDIT.md` (sections cited). Fixes were pre-registered before their runs (`V3_PREREGISTRATION.md` H11, H12, amendment 11). Earlier results stay reported; a fix is shown next to the result that motivated it ("diagnosed → fixed → re-tested"). That is the reading reviewers asked for, and it carries less round-2 risk than leaving a known result out.
 
 ## 1. Where the system wins (recorded)
 
@@ -17,6 +17,7 @@ Written 2026-12-14 ~13:20 UTC. Numbers come from `results/v2/`, `results/v3/` an
 | W9 | **The dedup guard removes false merges** | dedup precision 18.2 % → 100 % at recall 100 % (thresholds 0.85-0.97) | audit §7 item 2 |
 | W10 | **DCM loses no accuracy against flat memory on LoCoMo** | −0.3 pp, cluster-bootstrap CI [−2.1, +1.7]; independent judge 34.2 vs 34.5 | audit §6.3, §6.8 |
 | W11 | **The evaluation is judge-robust** | self-judge vs gpt-6-luna κ 0.90-0.96; strict canonical parser flips 0 of 23 contrasts | audit §6.8 |
+| W12 | **HDQA + DCM compose, and DCM's supersession links recover history without an oracle** (joint task, 120 conversations, real OpenAlex KG) | history recovery 98.3 vs 88.3 % for flat memory and for DCM without supersession (12:0, p = 0.0005; switch scenarios 100 vs 80 %); 100 % citation support; no false forgetting on coexist; HDQA alone 3.7 % relevance vs 98.5 % with DCM. Primary (stale violations) not met at ceiling (flat 1.7 %); full transcript matches DCM at equal tokens | audit §6.9 H8 |
 
 ## 2. Gaps (research context and reviewers) → what was done → status
 
@@ -30,7 +31,7 @@ Written 2026-12-14 ~13:20 UTC. Numbers come from `results/v2/`, `results/v3/` an
 | G6/G7 write-time consolidation vs flat; history loss | **lossless overlay** (superseded entries kept, tagged, capped) **+ cross-encoder re-ranking** on the read path (H11 blind, H12 real) | running in queue 14 |
 | G6 third-party conflict benchmark | **MemoryAgentBench FactConsolidation** 6k / 32k, k = 20, with re-ranked arms (pre-registered C2) | running in queue 14 |
 | G8 judge / quantisation | independent judge (W11) | done; quantisation control not run (limitation) |
-| R2 min 3 / R4 Maj 1 HDQA + DCM integration | joint benchmark (H8, 120 conversations) | running |
+| R2 min 3 / R4 Maj 1 HDQA + DCM integration | joint benchmark (H8, 120 conversations) | done: W12; primary at ceiling (not met), full transcript as good on short conversations |
 | R2-9 / R4 Maj 3 component claims | eight-way DCM ablation (H7) | queued |
 | R2-6 / R5-10 provenance and self-report | counterfactual grounding (H9) | queued (cap raised to 72 CU so it should run) |
 | R2-2 entity-linking noise | exp3 at n = 100 | queued last (cap raised to 72 CU so it should run) |
@@ -49,7 +50,7 @@ Written 2026-12-14 ~13:20 UTC. Numbers come from `results/v2/`, `results/v3/` an
 | MemoryAgentBench FactConsolidation | – | – | C2 primary (queue 14) |
 | Blind consolidation (720 writes / 240 Q) | – | W8, W9 | H11 overlay, H7 ablation |
 | Independent conflict set (gpt-6-luna) | – | learned detectors P 100, R 80-92.5, 0 % false forgetting | – |
-| Joint HDQA + DCM (120 conversations) | – | – | H8 (running) |
+| Joint HDQA + DCM (120 conversations) | HDQA alone 3.7 % relevance | W12 (history 98.3 vs 88.3) | – |
 
 ## 4. Intra-system modules (status)
 
