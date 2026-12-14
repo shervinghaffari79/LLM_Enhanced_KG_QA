@@ -491,6 +491,12 @@ def sec_fc_v3():
                     bucket.append((f"{sz} {kind} {a1} vs {a2}", xx, yy, pp))
                     print(f"* {kind}: {a1} vs {a2}: {xx} : {yy} (exact p = {pp:.4g})")
         print()
+    old = V2 / "qwen_dcm_factconsolidation_v3.PROMPTv1_6k_only.json"
+    if old.exists():
+        o = json.loads(old.read_text())["sizes"].get("6k", {}).get("summary", {})
+        cells = ", ".join(f"{k.replace('__k20', '')} {v['subem']}" for k, v in o.items())
+        print(f"Protocol finding (amendment 14, not a C2 test): with our own reader prompt the 6k run scored {cells} (n = 100 each; 87-91 % "
+              "'I don't know' replies with the gold fact retrieved); the numbers above use the MemoryAgentBench reference prompt.\n")
     if prim:
         print("**Primary family (Holm over sizes):**\n")
         for (lab, xx, yy, pp), h in zip(prim, holm([q[3] for q in prim])):
