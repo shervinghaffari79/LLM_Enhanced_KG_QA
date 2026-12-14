@@ -186,11 +186,41 @@ top_k = 12: Flat 90.0 / 55.0 / 97.5 / 95.0 (SH / MH / Hist / Retention); DCM-Ful
 
 LoCoMo adversarial abstention 90.0 % (DCM) vs 91.0 % (Flat), n = 100. Store effect is tiny: LoCoMo 104 / 5,882 writes superseded (store 280.6 KB vs 282.5 KB); LongMemEval 25.5 / 1,829 per question. **Verdict:** on real conversational data the shipped DCM is *neither better nor measurably worse* than flat retrieval (all paired tests n.s.); the efficiency/compaction story is minimal and the accuracy story is null. Claims about DCM improving QA on real benchmarks are **not supported**; claims of "no loss" are supported only with the stated n and wide CIs.
 
-### 6.4 – 6.6 Pending (filled in by the next commit)
+### 6.4 Exp 4 with *predicted* anchors (n = 200) — closes F2 (R2-4)
 
-* 6.4 **Exp 4, predicted anchors (n = 200)** — closes F2. *(running)*
-* 6.5 **Exp 2 / Exp 3 scale-up (n = 100)** — closes F5 partially (n = 200 does not fit the 40 CU cap). *(queued)*
-* 6.6 **Third-party benchmarks:** MemoryAgentBench *FactConsolidation* (sh/mh, 6k/32k/64k) and MetaQA 2/3-hop (hop-bound test). *(queued)* Not run: GrailQA and QALD-10 (need Freebase/Wikidata endpoints), BEAM, HaluMem (deferred to the response letter as limitations).
+Anchors come from the question-only anchor linker instead of gold entities (`results/v2/qwen_exp4_kgqagen_stress_predicted_anchors.json`). Containment accuracy, one run, Qwen3.8-27B.
+
+| Regime | IO | Dense | HDQA-strict | HDQA-complementary | strict vs Dense (strict-only / dense-only, exact McNemar) |
+|---|---:|---:|---:|---:|---|
+| complete_random | 28.0 | 84.0 | 87.0 | 83.0 | 7 / 1, p = 0.07 |
+| complete_hard | 28.0 | 84.0 | 87.5 | 81.0 | 8 / 1, p = 0.039 |
+| proof75 (25 % path edges dropped) | 28.0 | 78.0 | 76.5 | 70.0 | 7 / 10, p = 0.63 |
+| proof50 | 28.0 | 65.5 | 62.5 | 60.5 | 9 / 15, p = 0.31 |
+
+* Strict vs IO is 119 / 1 discordant pairs (p < 1e-30) in every regime: the *backbone-only* lower bound is beaten because the graph supplies evidence — **but dense retrieval over the same graph achieves nearly the same lift**, so this is evidence for "KG evidence helps", not for decomposition/relation guidance.
+* Predicted anchors (87.0) ≈ the earlier oracle-anchor run (86.2, n = 80): anchor linking is **not** what drives the result — this answers R2-4's control request.
+* With incomplete evidence (proof75 / proof50) HDQA-strict loses its small edge over dense (n.s.); complementary never wins on this synthetic benchmark.
+
+### 6.5 Independent conflict set authored by a second model (gpt-6-luna) — closes the "tuned on own benchmark" concern (R4)
+
+40 new entities / 240 writes with slots, names and phrasing disjoint from the blind benchmark (`results/v2/luna_conflict_set.json`); a *separate* train set of 48 entities is used only for fitting the learned pair classifiers (`luna_conflict_train.json`). Wilson 95 % CIs where shown.
+
+| Detector | Precision | Recall | False-forgetting (120 hard negatives) |
+|---|---:|---:|---:|
+| Regex router (shipped) | 0.0 (CI 0–8.8) | 0.0 | 1.5 % (3/120) |
+| Closed-schema LLM extractor (8 slots) | 96.7 (83.3–99.4) | 72.5 (57.2–83.9) | 0.5 % (1/120) |
+| Open-schema LLM extractor (subject\|relation) | 47.1 | 80.0 | 18.0 % (34/120) |
+| Zero-shot NLI (cross-encoder/nli-deberta-v3-base, thr 0.5) | 32.8 | 97.5 | 40.0 % |
+| **Fine-tuned NLI** (3 seeds) | **100 / 100 / 100** | 80.0 / 90.0 / 92.5 | **0 %** |
+| **Fine-tuned BERT** (3 seeds) | 100 / 97.2 / 97.1 | 77.5 / 87.5 / 85.0 | 0 / 0.5 / 0.5 % |
+
+* The "100 % conflict resolution / 0 % false forgetting" claim **does not survive an independent set for the regex router** (P = 0, R = 0). It holds only for learned detectors, and then as ~80–92 % recall with ≈0 % false forgetting — i.e. the defensible claim is "supersession can be made safe (≈0 % false forgetting) with a learned detector, at the price of missing 10–20 % of updates".
+* The closed-schema extractor prompt names the same eight slots as the test set (optimistic); the learned classifiers are trained on slot-/entity-disjoint data and are the better-controlled evidence. Transfer to the third-person blind benchmark is run in the `blindlearned` stage (below).
+
+### 6.6 Pending (filled in as stages finish)
+
+* Exp 7 matched-budget decomposition (n = 200), blind benchmark with learned / guarded arms, FactConsolidation multi-k, MetaQA 2/3-hop, Exp 2 / Exp 3 scale-up. Not run in any case: GrailQA and QALD-10 (need Freebase/Wikidata endpoints), BEAM, HaluMem (limitations).
+* v3 (separate implementation, `bench/v3/`): PPAP, evidence-aware source selection, DCM component ablation, joint HDQA–DCM benchmark — see `docs/revision/V3_PREREGISTRATION.md` and `V3_RESULTS.md`.
 
 ### 6.7 Compute and honesty ledger
 

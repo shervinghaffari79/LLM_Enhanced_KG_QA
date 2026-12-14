@@ -83,8 +83,15 @@ def storage_metrics(store, st: dict) -> dict:
             "embedding_index_kb": round(n_entries * dim * 4 / 1024, 1), "active_store_est_tokens": st["active_store_est_tokens"]}
 
 
-def run(outdir: Path, top_ks=(3, 12), workers: int = 4):
+def run(outdir: Path, top_ks=(3, 12), workers: int = 4, qa_limit: int = 0):
     writes, qa_items = D._build_blind_consolidation_benchmark(seed=13)
+    if qa_limit:   # smoke test only: keep the first N QA items per task family
+        seen, keep = {}, []
+        for it in qa_items:
+            seen[it['task']] = seen.get(it['task'], 0) + 1
+            if seen[it['task']] <= qa_limit:
+                keep.append(it)
+        qa_items = keep
     writes = [{**{k: v for k, v in w.items() if k not in ("attribute",)}, "attribute": None} for w in writes]
     print(f"[v3 DCM ablation] {len(writes)} writes, {len(qa_items)} QA items", flush=True)
     scorer = D._get_learned_pair_scorer()
@@ -137,11 +144,12 @@ def main():
     ap.add_argument("--encoder-device", default="cpu")
     ap.add_argument("--outdir", default="/content/results_v3")
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--qa-limit", type=int, default=0, help="smoke test: QA items per task family (0 = all)")
     a = ap.parse_args()
     outdir = Path(a.outdir)
     outdir.mkdir(parents=True, exist_ok=True)
     D.init_models(a.base_url, a.model, encoder_device=a.encoder_device)
-    run(outdir, workers=a.workers)
+    run(outdir, workers=a.workers, qa_limit=a.qa_limit)
     print("\n[V3 DCM ABLATION COMPLETE]")
 
 
