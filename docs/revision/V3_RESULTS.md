@@ -27,3 +27,43 @@ CWQ plan >= 2 subgroup (n=172):
 - @600: gold-in-context 4/3 (p=1.000); accuracy not run (retrieval-only)
 - @1000: gold-in-context 2/0 (p=0.500); accuracy not run (retrieval-only)
 
+
+## RAW-RAG-lite (flat verbatim store + cross-encoder rerank of 60 dense candidates -> top 20) vs the stored flat and DCM arms
+
+Same items, encoder, reader prompt, top_k = 20 and Qwen self-judge as the stored arms; only the cross-encoder rerank differs from the flat arm.
+
+**LoCoMo** (407 items paired).
+
+| arm | self-judge acc % | token F1 | cluster-bootstrap 95% CI of (arm - RAW-RAG-lite), pp | arm-only / RAW-RAG-only (p) |
+|---|---:|---:|---|---|
+| RAW-RAG-lite | 37.1 | 26.0 | - | - |
+| flat | 34.5 | 22.0 | -2.6 [-6.8, +1.2] | 19/27 (p=0.302) |
+| DCM | 34.2 | 23.1 | -2.9 [-6.9, +1.1] | 21/30 (p=0.262) |
+
+n = 307 answerable questions in 10 conversations.
+Adversarial abstention (n = 100): RAW-RAG-lite 94.0 %, flat 91.0 %, DCM 90.0 %.
+
+| category | n | RAW-RAG-lite | flat | DCM |
+|---|---:|---:|---:|---:|
+| multi_hop | 55 | 12.7 | 16.4 | 18.2 |
+| open_domain | 25 | 12.0 | 16.0 | 12.0 |
+| single_hop | 164 | 49.4 | 47.6 | 46.3 |
+| temporal | 63 | 36.5 | 23.8 | 25.4 |
+
+**LongMemEval-S subset** (144 items paired; independent questions).
+
+| arm | self-judge acc % | token F1 | arm-only / RAW-RAG-only (p) |
+|---|---:|---:|---|
+| RAW-RAG-lite | 63.2 | 35.2 | - |
+| flat | 56.9 | 34.8 | 7/16 (p=0.093) |
+| DCM | 52.8 | 32.5 | 6/21 (p=0.006) |
+
+| question type | n | RAW-RAG-lite | flat | DCM |
+|---|---:|---:|---:|---:|
+| knowledge-update | 20 | 85.0 | 70.0 | 80.0 |
+| multi-session | 32 | 62.5 | 37.5 | 37.5 |
+| single-session-assistant | 20 | 90.0 | 95.0 | 90.0 |
+| single-session-preference | 20 | 40.0 | 45.0 | 40.0 |
+| single-session-user | 20 | 90.0 | 90.0 | 75.0 |
+| temporal-reasoning | 32 | 31.2 | 31.2 | 21.9 |
+

@@ -26,11 +26,11 @@ Companion to `R1_RESPONSE_VALIDATION_AUDIT.md` §8. For each concession: what th
 
 *Letter.* We agree that the evidence does not support an accuracy gain. On LoCoMo (307 answerable questions in 10 conversations) DCM minus flat is -0.3 pp (cluster-bootstrap 95 % CI [-2.1, +1.7]); with an independent gpt-6-luna judge it is 34.2 vs 34.5 (5:6; CI of the difference [-1.3, +0.8] pp). On a 144-question LongMemEval-S subset it is 52.8 vs 56.9 (4:10, p = 0.18; luna 50.7 vs 56.2, 4:12, p = 0.077; minimum detectable effect 7.4-7.9 pp). Compaction on real conversations is small (LoCoMo -2.7 % active entries and -0.7 % serialized size, 104 of 5,882 entries superseded; LongMemEval -8.7 % active), compared with 35-41 % in the former Table 15, which came from a stream with injected redundancy. We therefore present DCM as write-time canonicalization whose benefit scales with redundancy and conflict density, report Table 15 as an upper bound, and state that on real conversations DCM matches flat memory within about 2 pp on LoCoMo and cannot be shown better or worse on LongMemEval at this sample size.
 
-*Revised sentence.* "On real conversations DCM is statistically indistinguishable from flat retrieval (LoCoMo -0.3 pp, 95 % CI [-2.1, +1.7]); its contribution is storage and structure control, and the 35-41 % compaction of Table 15 is an upper bound on a redundancy-rich synthetic stream."
+*Revised sentence.* "On real conversations DCM is statistically indistinguishable from flat retrieval (LoCoMo -0.3 pp, 95 % CI [-2.1, +1.7]) and is not better than a reranked flat store at matched reader tokens; its contribution is storage and structure control, and the 35-41 % compaction of Table 15 is an upper bound on a redundancy-rich synthetic stream."
 
 *Edits.* Add the real-data table (LoCoMo, LongMemEval; self-judge and luna; CI and MDE); relabel Table 15; remove "improves" wording from the DCM contribution.
 
-*Evidence.* Audit §6.3, §6.8; `qwen_dcm_locomo.json`, `qwen_dcm_longmemeval.json`, `dcm_independent_judge_v2.json`. **[pending, fill]** H10 (RAW-RAG-lite, reranked raw history): interim LoCoMo values 37.1 vs flat 34.5 vs DCM 34.2, all differences n.s. (19:27, p = 0.302; 21:30, p = 0.262); LongMemEval not finished. Pre-registered reading: if RAW-RAG-lite exceeds DCM, say that write-time compaction is not what carries LoCoMo or LongMemEval accuracy. **[pending]** H8 (joint HDQA + DCM; MDE about 16-21 pp at n = 90, so a null is not evidence that memory does not help).
+*Evidence.* Audit §6.3, §6.8; `qwen_dcm_locomo.json`, `qwen_dcm_longmemeval.json`, `dcm_independent_judge_v2.json`. **Done, H10 (RAW-RAG-lite: the flat store with a cross-encoder rerank of 60 dense candidates, matched reader tokens; exploratory):** it is above DCM on both benchmarks, 37.1 vs 34.2 on LoCoMo (21:30, p = 0.262) and 63.2 vs 52.8 on LongMemEval (6:21, p = 0.006, uncorrected); vs flat 37.1 vs 34.5 (19:27, p = 0.302) and 63.2 vs 56.9 (7:16, p = 0.093). Pre-registered reading: write-time compaction is not what carries accuracy on these benchmarks. No "DCM + rerank" arm exists, so say "a cheap read-time reranker adds more than write-time consolidation did", not "consolidation hurts". Add one sentence to the letter and one baseline row to the real-data table: "A cross-encoder-reranked flat store at matched reader tokens scores 37.1 % vs 34.2 % (LoCoMo, n.s.) and 63.2 % vs 52.8 % (LongMemEval-S, 6:21, p = 0.006, exploratory) against DCM; we therefore do not claim an accuracy benefit of DCM on real conversations." **[pending]** H8 (joint HDQA + DCM; MDE about 16-21 pp at n = 90, so a null is not evidence that memory does not help).
 
 ## 3. Dedup precision (R2-9; reader-reported discrepancy 2)
 
@@ -115,6 +115,6 @@ Companion to `R1_RESPONSE_VALIDATION_AUDIT.md` §8. For each concession: what th
 ## 13. Order of work
 
 1. Now: sections 1, 3-10 can be written as above; the **[fill]** parts of sections 1, 2, 4, 5 wait for their stages.
-2. After `rawrag`, `v3joint`, `v3dcmabl`, `blindhist`: fill section 2 (H10, H8), section 1 (H7), section 4.
+2. After `v3joint`, `v3dcmabl`, `blindhist`: fill section 2 (H8), section 1 (H7), section 4. (H10 is already in section 2.)
 3. After `v3exp9` and `v3cf`: fill section 5.
 4. Before sending: re-read every number against the audit and the result file; state the compute and judge-spend ledger from audit §6.7.
