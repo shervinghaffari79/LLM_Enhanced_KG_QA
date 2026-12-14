@@ -146,6 +146,16 @@ def classify_utterance(text: str, canon: Canonicalizer, explicit_attr: str | Non
     return cyl, layer, attr
 
 
+_NUMWORDS = ("first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|one|two|three|four|five|six|seven|eight|nine|ten|"
+             "once|twice|last|next|previous|new|old")
+_NUM_RE = re.compile(r"\d+|\b(?:" + _NUMWORDS + r")\b")
+
+
+def _num_sig(t: str) -> list[str]:
+    """Numbers / ordinals / counters in a fact; two facts with different signatures are never merged by the dedup guard."""
+    return sorted(_NUM_RE.findall(t.lower()))
+
+
 class FastDCMStore:
     """
     Exact implementation of DualCylinderMemory + Canonicalizer with cached
@@ -162,6 +172,7 @@ class FastDCMStore:
         dedup_threshold: float = 0.85,
         conflict_threshold: float = 0.60,
         pair_scorer=None,
+        dedup_guard: bool = False,
         pair_threshold: float = 0.5,
         pair_cand_cos: float = 0.25,
         pair_topn: int = 3,
@@ -169,6 +180,9 @@ class FastDCMStore:
         # pair_scorer(new_text, [old_text,...]) -> [P(new supersedes old)]. When given, it REPLACES the regex-attribute and
         # polarity-overlap supersession rules (learned conflict detector; see bench/learned_conflict_router.py).
         self.pair_scorer = pair_scorer
+        # dedup_guard: only merge when the two facts carry the same numbers (ids, dates, counters). Prevents collapsing
+        # distinct templated facts such as "session number 120 ... milestone 3" vs "session number 121 ... milestone 4".
+        self.dedup_guard = dedup_guard
         self.pair_threshold = pair_threshold
         self.pair_cand_cos = pair_cand_cos
         self.pair_topn = pair_topn
@@ -233,7 +247,8 @@ class FastDCMStore:
                 best_sim = float(sims[best_j])
                 if best_sim >= self.canon.dedup_threshold:
                     best_e = buf_ents[key][best_j]
-                    if best_e.active and norm_pol == subj_cache[best_e.entry_id][1]:
+                    if (best_e.active and norm_pol == subj_cache[best_e.entry_id][1]
+                            and (not self.dedup_guard or _num_sig(best_e.content) == _num_sig(norm))):
                         best_e.support += 1
                         best_e.metadata["last_raw"] = raw
                         if it.get("timestamp"):
