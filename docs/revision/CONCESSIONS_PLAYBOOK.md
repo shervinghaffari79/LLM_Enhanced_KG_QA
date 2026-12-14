@@ -50,7 +50,7 @@ Companion to `R1_RESPONSE_VALIDATION_AUDIT.md` §8. For each concession: what th
 
 *Edits.* Asterisk on every oracle number; one Limitations bullet; remove "preserves history" wording. The retrieved context was not stored, so do not explain the mechanism.
 
-*Evidence.* Audit §6.5b; `qwen_dcm_blind_learned_k3.json`, `qwen_dcm_blind_learned_k12.json`. **[pending, fill]** `blindhist` (the two LLM-extractor arms): report whether oracle-free retrieval recovers history for that write path.
+*Evidence.* Audit §6.5b; `qwen_dcm_blind_learned_k3.json`, `qwen_dcm_blind_learned_k12.json`. **Done, H11 (`qwen_dcm_blind_overlay_k3.json`, `_k12.json`; replaces `blindhist`):** a read-path fix (superseded entries kept retrievable and tagged, at most max(1, k/4) per context, plus a cross-encoder re-rank), no oracle. It changes the paragraph above: replace its last two sentences with "We therefore changed the read path: superseded entries remain retrievable, tagged as historical and capped at a quarter of the context, and candidates are re-ranked by a cross-encoder. Without any oracle this recovers 92.5 % (k = 3) and 85.0 % (k = 12) of historical questions, against 100 % and 97.5 % for a flat store with the same re-ranker, and at k = 3 it raises current-state update accuracy over that store (15 : 1 discordant, Holm p = 0.001; overall 82.9 vs 74.2 %). At k = 12 the update gain is not significant (14 : 7) and history is 12.5 points lower, so we present the benefit as specific to tight context budgets." Revised sentence: "Consolidation with a history-preserving read path improves current-state answers when the context budget is tight and keeps most of the history without an oracle; with a generous budget a re-ranked flat store is as accurate and recovers more history." Also H8 (joint task): oracle-free history 98.3 vs 88.3 % for flat memory (12 : 0).
 
 ## 5. Provenance (R2-6, R5-8, R5-10)
 
@@ -115,6 +115,6 @@ Companion to `R1_RESPONSE_VALIDATION_AUDIT.md` §8. For each concession: what th
 ## 13. Order of work
 
 1. Now: sections 1, 3-10 can be written as above; the **[fill]** parts of sections 1, 2, 4, 5 wait for their stages.
-2. After `v3joint`, `v3dcmabl`, `blindhist`: fill section 2 (H8), section 1 (H7), section 4. (H10 is already in section 2.)
+2. Done: section 2 (H8, H10), section 4 (H11). After `v3dcmabl`: fill section 1 (H7).
 3. After `v3exp9` and `v3cf`: fill section 5.
 4. Before sending: re-read every number against the audit and the result file; state the compute and judge-spend ledger from audit §6.7.

@@ -101,25 +101,50 @@ Adversarial abstention (n = 100): RAW-RAG-lite 94.0 %, flat 91.0 %, DCM 90.0 %.
 | temporal-reasoning | 32 | 31.2 | 31.2 | 21.9 |
 
 
-## FactConsolidation (MemoryAgentBench, third-party conflict benchmark), plan v3: sizes 6k / 32k, k = 20
+## H11: lossless DCM overlay + cross-encoder re-ranking on the blind consolidation benchmark (no oracle flag in any arm)
 
-Sub-string EM against the LATEST value. Primary (pre-registered C2): DCM-Full + LLM slots vs Flat-RAG, single-hop, Holm over the two sizes.
+**k = 3**
 
-**6k** (455 facts; LLM slots: {'n': 455, 'n_with_slot': 455, 'n_unique_slots': 310}).
+| arm | active / total | conflict P / R | false forgetting % | SH-update | MH-update | polarity | Historical | Retention | overall (240) | reader tokens |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Flat-RAG+rerank | 720 / 720 | 0.0 / 0.0 | 0.0 | 83.8 | 12.5 | 100 | 100 | 65.0 | 74.2 | 214 |
+| DCM-overlay-capped+rerank (regex router + guard) | 654 / 706 | 55.8 / 24.2 | 4.11 | 85.0 | 15.0 | 100 | 95.0 | 77.5 | 76.2 | 218 |
+| DCM-overlay-capped+rerank (learned + guard) | 375 / 706 | 42.5 / 89.2 | 25.89 | 95.0 | 25.0 | 100 | 92.5 | 90.0 | 82.9 | 224 |
+| DCM-overlay-uncapped+rerank (learned + guard) | 375 / 706 | 42.5 / 89.2 | 25.89 | 85.0 | 12.5 | 100 | 90.0 | 80.0 | 75.4 | 228 |
 
-| arm | active / inactive | single-hop | multi-hop |
-|---|---|---:|---:|
-| Flat-RAG | 455 / 0 | 0.0 (n=2) | 0.0 (n=2) |
-| Flat-RAG+rerank | 455 / 0 | 0.0 (n=2) | 0.0 (n=2) |
-| DCM-Full+LLM-slot | 307 / 104 | 0.0 (n=2) | 0.0 (n=2) |
-| DCM-Full+LLM-slot+rerank | 307 / 104 | 0.0 (n=2) | 0.0 (n=2) |
+| comparison vs Flat-RAG+rerank (same questions) | update (SH+MH, n=120) DCM-only : flat-only (p) | Historical (n=40) | Retention (n=40) | overall (n=240) |
+|---|---|---|---|---|
+| DCM-overlay-capped+rerank (learned + guard) | 15 : 1 (p=0.000519) | 0 : 3 (p=0.25) | 10 : 0 (p=0.00195) | 25 : 4 (p=0.000104) |
+| DCM-overlay-capped+rerank (regex router + guard) | 2 : 0 (p=0.5) | 0 : 2 (p=0.5) | 6 : 1 (p=0.125) | 8 : 3 (p=0.227) |
+| DCM-overlay-uncapped+rerank (learned + guard) | 2 : 1 (p=1) | 0 : 4 (p=0.125) | 6 : 0 (p=0.0312) | 8 : 5 (p=0.581) |
 
-* sh: DCM-Full+LLM-slot vs Flat-RAG: 0 : 0 (exact p = 1)
-* sh: DCM-Full+LLM-slot+rerank vs Flat-RAG+rerank: 0 : 0 (exact p = 1)
-* mh: DCM-Full+LLM-slot vs Flat-RAG: 0 : 0 (exact p = 1)
-* mh: DCM-Full+LLM-slot+rerank vs Flat-RAG+rerank: 0 : 0 (exact p = 1)
+Historical-Recovery Flat-RAG+rerank: 100.0 % (Wilson 91-100)
+Historical-Recovery DCM-overlay-capped+rerank (learned + guard): 92.5 % (Wilson 80-97)
+FC-Retention Flat-RAG+rerank: 65.0 % (Wilson 50-78)
+FC-Retention DCM-overlay-capped+rerank (learned + guard): 90.0 % (Wilson 77-96)
 
-**Primary family (Holm over sizes):**
+**k = 12**
 
-* 6k sh DCM-Full+LLM-slot vs Flat-RAG: 0 : 0, Holm p = 1 -> not met
+| arm | active / total | conflict P / R | false forgetting % | SH-update | MH-update | polarity | Historical | Retention | overall (240) | reader tokens |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Flat-RAG+rerank | 720 / 720 | 0.0 / 0.0 | 0.0 | 91.2 | 55.0 | 100 | 97.5 | 100 | 89.2 | 495 |
+| DCM-overlay-capped+rerank (regex router + guard) | 654 / 706 | 55.8 / 24.2 | 4.11 | 97.5 | 47.5 | 100 | 95.0 | 100 | 89.6 | 507 |
+| DCM-overlay-capped+rerank (learned + guard) | 375 / 706 | 42.5 / 89.2 | 25.89 | 97.5 | 60.0 | 100 | 85.0 | 97.5 | 89.6 | 525 |
+| DCM-overlay-uncapped+rerank (learned + guard) | 375 / 706 | 42.5 / 89.2 | 25.89 | 98.8 | 62.5 | 100 | 90.0 | 100 | 91.7 | 546 |
+
+| comparison vs Flat-RAG+rerank (same questions) | update (SH+MH, n=120) DCM-only : flat-only (p) | Historical (n=40) | Retention (n=40) | overall (n=240) |
+|---|---|---|---|---|
+| DCM-overlay-capped+rerank (learned + guard) | 14 : 7 (p=0.189) | 0 : 5 (p=0.0625) | 0 : 1 (p=1) | 14 : 13 (p=1) |
+| DCM-overlay-capped+rerank (regex router + guard) | 8 : 6 (p=0.791) | 1 : 2 (p=1) | 0 : 0 (p=1) | 9 : 8 (p=1) |
+| DCM-overlay-uncapped+rerank (learned + guard) | 18 : 9 (p=0.122) | 0 : 3 (p=0.25) | 0 : 0 (p=1) | 18 : 12 (p=0.362) |
+
+Historical-Recovery Flat-RAG+rerank: 97.5 % (Wilson 87-100)
+Historical-Recovery DCM-overlay-capped+rerank (learned + guard): 85.0 % (Wilson 71-93)
+FC-Retention Flat-RAG+rerank: 100.0 % (Wilson 91-100)
+FC-Retention DCM-overlay-capped+rerank (learned + guard): 97.5 % (Wilson 87-100)
+
+**Primary (H11): current-state update accuracy, overlay-capped (learned + guard) vs Flat-RAG+rerank, Holm over k.**
+
+* k = 3: DCM-only 15 vs flat-only 1, exact p = 0.0005188, Holm p = 0.001038 -> success
+* k = 12: DCM-only 14 vs flat-only 7, exact p = 0.1892, Holm p = 0.1892 -> not met
 
