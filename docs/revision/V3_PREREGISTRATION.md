@@ -45,6 +45,46 @@ Types: switch (S, 60), coexist (C, 30), temporary (T, 30). Systems: HDQA only, +
 * Reference: if the full transcript in the prompt matches full DCM, the paper states that memory machinery is justified only by
   token cost / scale, not accuracy, on short conversations.
 
+## H9. Counterfactual grounding of the strict vs complementary readers (exploratory; `bench/v3/counterfactual_eval.py`)
+Added 2026-12-14 ~11:05 UTC, before any counterfactual result exists; motivated by the external methodology review (controlled
+evidence-removal / evidence-edit interventions instead of observational faithfulness scores). Held-out CWQ items 200..399; eligible =
+the cross-encoder-pruned adaptive-budget context contains a gold answer inside at least one triple (word-boundary match on the SQuAD
+normalisation) and at least one non-supporting triple. Per eligible item and per reader policy (strict, complementary), four contexts:
+`full`; `del_supp` (every triple that mentions a gold answer removed); `del_irr` (the same number of non-supporting triples removed at
+random, seeded); `swap` (the gold string in the supporting triples replaced by a distractor entity taken from the same context,
+preferring a tail of the same relation; items whose gold string cannot be fully replaced are dropped from the swap analysis).
+* Outcomes: accuracy, abstention (empty ANSWER), unparsed rate (no `ANSWER:` field; such outputs are excluded from follow/persist),
+  evidence-removal effect ERE = acc(`del_irr`) - acc(`del_supp`), swap follow rate (the ANSWER names the planted entity),
+  **edit-induced** follow rate (names it AND did not already name it with the unedited graph, because a context neighbour can be a
+  plausible answer on its own), persistence of the original gold answer, parametric-only accuracy on the same items.
+* **Family (Holm over 3, exact two-sided McNemar on paired items):** H9a strict: acc(`del_irr`) vs acc(`del_supp`) (a manipulation
+  check: it should be large for a graph-faithful reader; it is not evidence of an advantage); H9b abstention on `del_supp`, strict vs
+  complementary (strict should abstain more; complementary should rescue part of the questions from parametric memory); H9c
+  edit-induced follow rate on `swap`, strict vs complementary (strict should follow the graph it is given more often).
+* Reading: a strict reader that abstains when its evidence is removed and follows an edited graph is *graph-faithful*, which is also
+  what makes it wrong when the graph is wrong; the complementary reader trades faithfulness for coverage. Both are reported; neither is
+  claimed to be better in general. No claim about hallucination rates in deployed systems is made from this synthetic intervention.
+
+## Amendments and deviations (chronological; each written before the affected results were seen)
+1. **One GPU, not two.** A second L4 could not be allocated; every stage runs serially on the single L4 `kgqa` (llama.cpp reader
+   holds ~17 GB; the encoders and the classifier fine-tune share the remaining ~5 GB). Order is by value per CU because the cap will
+   cut the tail: blindlearned -> v3 exp8 -> v3 joint -> v3 counterfactual (H9) -> v3 exp9 -> v3 DCM ablation -> MetaQA -> FactConsolidation
+   -> exp3 -> blindhist -> exp2.
+2. **Exp 8 restarted with the reader format retry.** The first exp8 run (started 10:34 UTC) was killed at 10:49 during its DEV stage
+   (60 of 200 dev items), after the MetaQA 3-hop finding that the strict reader writes step-by-step reasoning and is cut off at 96
+   tokens before `ANSWER:` (0% format-compliant on a 6-item probe). The restart sets `KGQA_FORMAT_RETRY=1` for exp8 and MetaQA only: a
+   reply without an `ANSWER:` line is re-asked once with a format-forcing instruction, the retry is charged to tokens, latency and
+   calls, and `hit_first_pass` (containment on the unrepaired first reply) is stored so the no-retry number stays recoverable. PPAP and
+   CE top-k are scored under the same retry, so H5 is unaffected in direction. All earlier stages ran without it.
+3. **Learned conflict classifier.** `cross-encoder/nli-deberta-v3-base` fine-tuned once (4 epochs, seed 0) on the slot-/entity-disjoint
+   luna training set, cached at `/content/learned_pair_scorer`, and reused by blindlearned, v3 DCM ablation and v3 joint (identical
+   weights in every stage). The first training ran on CPU because the GPU had ~370 MB free; a CUDA class-weight device bug that the
+   CPU fallback had hidden was fixed before the stage was re-run (the stage had printed `END rc=0` with no output files: stage exit
+   codes are not evidence that a stage produced results, output files are checked instead).
+4. **PPAP.** In the killed run and in the tiny smoke runs, the DEV grid selected alpha = 1 and beta = gamma = delta = 0, i.e. the
+   CE-like point; on the 60 dev items scored before the kill, CE top-k reached 83.8% gold-in-context against 83.6% for the chosen
+   configuration. H5 is therefore expected to be null; it is run as pre-registered and reported either way.
+
 ## Ledger / stop rules
 Second GPU capped at 14 CU extra (overall cap 54 CU, global balance floor 117.9). Stage order exp8 -> joint -> exp9 -> DCM ablation.
 Cut stages are reported as not run.
