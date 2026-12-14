@@ -75,6 +75,27 @@ self-judge, items and order as `results/v2/qwen_dcm_locomo.json` n = 407 incl. 1
 * Reading: if RAW-RAG-lite > DCM the paper must say that write-time compaction is not what carries LoCoMo/LongMemEval accuracy; if
   RAW-RAG-lite <= DCM the baseline is reported as matched, not as a win (the stored comparison is already a null).
 
+## H11. Lossless DCM overlay + re-ranking on the blind consolidation benchmark (added 2026-12-14 ~13:10 UTC, before any H11 result)
+Motivation (stated before the run): H10 showed that a cross-encoder re-rank of the flat store adds more accuracy than write-time
+consolidation, and audit §6.5b showed that hiding superseded entries loses history without a read-time oracle. Fix = two read-path
+changes, no write-path change: (a) superseded entries stay retrievable and are shown tagged `[HISTORICAL/SUPERSEDED]` instead of being
+hidden, at most `max(1, k // 4)` of them per context ("capped"); (b) 60 dense candidates are re-ranked by the same cross-encoder as
+RAW-RAG-lite. No oracle `historical` flag in any arm. Code: `FastDCMStore.retrieve_overlay`, `--only-blind-overlay`.
+* Arms (k = 3 and 12, same 720 writes / 240 questions): Flat-RAG + rerank (baseline); overlay-capped (learned classifier + guard)
+  = **primary DCM arm**; overlay-capped (regex router + guard); overlay-uncapped (learned + guard).
+* **Primary (Holm over the two k):** current-state update accuracy (SH-update 80 + MH-update 40 = 120 questions), overlay-capped
+  learned vs Flat + rerank, exact McNemar. Success at a k = Holm p < 0.05 with more DCM-only discordant pairs.
+* Safety (descriptive, n = 40 each): historical recovery and retention of the primary arm within 10 points of Flat + rerank.
+* Secondary: the other two DCM arms, overall accuracy (240), polarity, reader tokens; the stored oracle-flag numbers are shown only for
+  reference and are not compared statistically.
+
+## H12. DCM overlay on real conversations (exploratory; added 2026-12-14 ~13:10 UTC, before any H12 result)
+The SHIPPED write path (dedup + regex-router supersession) plus the dedup guard, read through the capped overlay with the same re-ranking
+(`rawrag_lite.py --store dcm_overlay`; k = 20, at most 5 superseded entries), on exactly the RAW-RAG-lite items (LoCoMo 407 incl. 100
+adversarial; LongMemEval-S 144), same reader prompt and Qwen self-judge.
+* Read as "matched" to RAW-RAG-lite if the CI of the difference covers 0 (cluster bootstrap on LoCoMo, exact McNemar on LongMemEval) and
+  the point estimate is >= -2 points; vs the stored DCM arm: exact McNemar (uncorrected). Knowledge-update and temporal subgroups descriptive.
+
 ## Amendments and deviations (chronological; each written before the affected results were seen)
 1. **One GPU, not two.** A second L4 could not be allocated; every stage runs serially on the single L4 `kgqa` (llama.cpp reader
    holds ~17 GB; the encoders and the classifier fine-tune share the remaining ~5 GB). Order is by value per CU because the cap will
@@ -163,6 +184,19 @@ self-judge, items and order as `results/v2/qwen_dcm_locomo.json` n = 407 incl. 1
    found while preparing queue 13: a stage's redirect (`stage ... > log`) truncates the log of a skipped stage as well; the RAW-RAG log is therefore
    mirrored by a `tail -F` follower into `v3_rawrag.keep.log` and the result files are the evidence (the exp8 result JSON was unaffected).
 
+11. **Queue 14 (written ~13:10 UTC, before any of the affected results): fixes and re-ordering after the H10 result, at the
+   user's request to test small code fixes and the regimes where the system is expected to win.** (i) New H11 and H12 (above).
+   (ii) FactConsolidation (C2 of `WINNING_REGIMES_PREREGISTRATION.md`) runs with `FC_PLAN=v3`: only the pre-registered primary sizes and k
+   (6k and 32k, k = 20; 64k and k = 5 dropped for compute), arms Flat-RAG, DCM-Full + LLM slots (the primary pair, test unchanged), plus
+   Flat-RAG + rerank and DCM-Full + LLM slots + rerank (secondary, same test); the regex-slot and supersession-only arms are dropped.
+   Output `qwen_dcm_factconsolidation_v3.json`. (iii) exp9 (H6) runs with `KGQA_FORMAT_RETRY=1`: a strict/complementary reply without an
+   `ANSWER:` field is retried once with a format-forcing instruction; both calls are charged and the first-pass score is stored, so the
+   no-retry number stays recoverable; H6's decision rules are unchanged. (iv) `_format_mem_context` now shows the timestamp of the
+   newest write merged into an entry (it showed the first write's time next to the newest text); this affects only stages run from queue 14
+   on. (v) Dropped: `blindhist` (superseded by H11) and the `exp2` re-run (n = 60 cannot change Exp 2's power; the stored Exp 2 stands).
+   (vi) Order: joint (running) -> FactConsolidation v3 -> H11 -> H12 -> exp9 -> MetaQA -> DCM ablation (H7) -> counterfactual (H9) ->
+   exp3; the cap guard (66 CU, deadline 23:19 UTC) skips what does not fit, from the end. All earlier results stay reported.
+
 ## Ledger / stop rules
-Second GPU never allocated. Overall compute cap 66 CU (raised from 54 on 2026-12-14 at the user's request; amendment 10), global balance floor 105.93. Stage order (queue 13): exp8 (retrieval-only, done) -> RAW-RAG-lite -> joint -> DCM ablation -> exp9 -> counterfactual -> blindhist -> MetaQA -> FactConsolidation -> exp3 -> exp2 (stages that do not fit before the cap deadline are skipped by the queue itself).
+Second GPU never allocated. Overall compute cap 66 CU (raised from 54 on 2026-12-14 at the user's request; amendment 10), global balance floor 105.93. Stage order (queue 14, amendment 11): exp8 (done) -> RAW-RAG-lite (done) -> joint -> FactConsolidation v3 -> H11 blind overlay -> H12 real overlay -> exp9 -> MetaQA -> DCM ablation -> counterfactual -> exp3 (stages that do not fit before the cap deadline are skipped by the queue itself).
 Cut stages are reported as not run.

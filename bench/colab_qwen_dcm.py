@@ -55,6 +55,21 @@ _vllm_model: str = "Qwen/Qwen3.8-27B"
 _encoder: SentenceTransformer | None = None
 _enc_lock = threading.Lock()
 
+# v3 read-path fix: cross-encoder re-ranking (same model as bench/v3/rawrag_lite.py), loaded lazily on the encoder's device.
+RERANKER_NAME = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+_ce_model = None
+_ce_lock = threading.Lock()
+
+
+def _ce_scores(query: str, texts: list[str]):
+    global _ce_model
+    with _ce_lock:
+        if _ce_model is None:
+            from sentence_transformers import CrossEncoder
+            dev = str(getattr(_encoder, "device", "cpu")) if _encoder is not None else "cpu"
+            _ce_model = CrossEncoder(RERANKER_NAME, device=dev)
+        return _ce_model.predict([(query, t) for t in texts], show_progress_bar=False)
+
 
 def init_models(base_url: str, model: str, encoder_device: str = "cpu"):
     global _vllm_client, _vllm_model, _encoder
@@ -410,6 +425,34 @@ class FastDCMStore:
         return out
 
 
+    def retrieve_overlay(self, query: str, top_k: int = 20, n_cand: int = 60, max_inactive: int | None = None,
+                         scorer=None) -> list[dict]:
+        """
+        v3 read-path fix ("lossless overlay"): superseded entries are NOT hidden; they stay retrievable and are shown to the
+        reader tagged [HISTORICAL/SUPERSEDED] by `_format_mem_context`.  Dense top-`n_cand` over all entries, re-ranked by a
+        cross-encoder, then the top `top_k` are kept with at most `max_inactive` superseded entries (None = no cap,
+        0 = active entries only, i.e. the hiding read path + re-ranking).  No oracle "historical question" flag is used.
+        """
+        cand = self.retrieve(query, top_k=n_cand, include_inactive=(max_inactive != 0))
+        if max_inactive:   # a cap must never leave the context short: add the dense top-n_cand ACTIVE entries as well
+            seen = {c["entry_id"] for c in cand}
+            cand += [c for c in self.retrieve(query, top_k=n_cand, include_inactive=False) if c["entry_id"] not in seen]
+        if not cand:
+            return []
+        sc = np.asarray((scorer or _ce_scores)(query, [(c.get("metadata", {}).get("last_raw") or c["content"]) for c in cand]),
+                        dtype=np.float64)
+        out, n_in = [], 0
+        for i in np.argsort(-sc):
+            c = cand[int(i)]
+            if not c.get("active", True):
+                if max_inactive is not None and n_in >= max_inactive:
+                    continue
+                n_in += 1
+            out.append({**c, "rerank_score": round(float(sc[int(i)]), 4)})
+            if len(out) >= top_k:
+                break
+        return out
+
     def retrieve_history_aware(self, query: str, top_k: int = 20, chain_from: int = 3, n_hist: int = 3) -> list[dict]:
         """
         Read-time history tagging WITHOUT an oracle "this is a historical question" flag.
@@ -474,7 +517,9 @@ def _format_mem_context(retrieved: list[dict], max_words: int = 2200) -> str:
     lines = []
     words = 0
     for i, r in enumerate(retrieved, 1):
-        ts = r.get("metadata", {}).get("timestamp", "")
+        # a dedup merge replaces the shown text by the NEWEST raw write; show that write's time too (v3 fix: the first write's
+        # timestamp was shown next to the newest text)
+        ts = r.get("metadata", {}).get("last_timestamp") or r.get("metadata", {}).get("timestamp", "")
         sp = r.get("metadata", {}).get("speaker", "")
         status = "" if r.get("active", True) else "[HISTORICAL/SUPERSEDED] "
         prefix = " ".join(p for p in [f"[{ts}]" if ts else "", f"{sp}:" if sp else ""] if p)
@@ -1076,6 +1121,17 @@ def _llm_extract_items(items: list[dict], workers: int = 8) -> tuple[list[dict],
 
 HIST_ARM = "DCM-Full+LLM-extract+history-aware"
 GUARD_ARM = "DCM-Full+dedup-guard (regex router)"
+# v3 overlay arms (lossless read path + cross-encoder re-ranking; no oracle flag). Pre-registered in docs/revision/V3_PREREGISTRATION.md (H11).
+OV_FLAT = "Flat-RAG+rerank"
+OV_REGEX_CAP = "DCM-overlay-capped+rerank (regex router + guard)"
+OV_LEARNED_CAP = "DCM-overlay-capped+rerank (learned + guard)"
+OV_LEARNED_MIX = "DCM-overlay-uncapped+rerank (learned + guard)"
+OV_ARMS = (OV_FLAT, OV_REGEX_CAP, OV_LEARNED_CAP, OV_LEARNED_MIX)
+
+
+def overlay_cap(top_k: int) -> int:
+    """At most this many superseded entries in a top_k context (k=3 -> 1, k=12 -> 3, k=20 -> 5)."""
+    return max(1, top_k // 4)
 LEARNED_ARM = "DCM-Full+dedup-guard+learned pair classifier"
 LEARNED_HIST_ARM = "DCM-Full+dedup-guard+learned pair classifier+history-aware"
 _LEARNED = {}
@@ -1128,7 +1184,7 @@ def run_consolidation_ablation(outdir: Path, workers: int = 12, top_k: int = 12,
     ]
     extract_stats = None
     ext_writes = None
-    if blind and os.getenv("BLIND_ARMS_ONLY") != "learned":
+    if blind and os.getenv("BLIND_ARMS_ONLY") not in ("learned", "overlay"):
         # AUDIT ADDITION: proposed fix for template-bound slot detection (LLM extraction at write time).
         ext_writes, extract_stats = _llm_extract_items(writes, workers=workers)
         print(f"  [LLM extractor] {extract_stats}")
@@ -1140,13 +1196,16 @@ def run_consolidation_ablation(outdir: Path, workers: int = 12, top_k: int = 12,
         arms = [a for a in arms if a[0] in (GUARD_ARM, LEARNED_ARM, LEARNED_HIST_ARM)]
     elif os.getenv("BLIND_ARMS_ONLY") == "llm":   # cheap re-run: only the two LLM-extractor arms (shared extraction cost)
         arms = [a for a in arms if a[3]]
+    elif os.getenv("BLIND_ARMS_ONLY") == "overlay":   # v3 H11: lossless overlay + re-ranking, no oracle flag
+        arms = [(OV_FLAT, False, False, False), (OV_REGEX_CAP, True, True, False),
+                (OV_LEARNED_CAP, True, True, False), (OV_LEARNED_MIX, True, True, False)]
     results = {}
 
     for arm_name, do_dedup, do_sup, use_ext in arms:
         kw = {}
-        if arm_name in (GUARD_ARM, LEARNED_ARM, LEARNED_HIST_ARM):
+        if arm_name in (GUARD_ARM, LEARNED_ARM, LEARNED_HIST_ARM, OV_REGEX_CAP, OV_LEARNED_CAP, OV_LEARNED_MIX):
             kw["dedup_guard"] = True
-        if arm_name in (LEARNED_ARM, LEARNED_HIST_ARM):
+        if arm_name in (LEARNED_ARM, LEARNED_HIST_ARM, OV_LEARNED_CAP, OV_LEARNED_MIX):
             kw["pair_scorer"] = _get_learned_pair_scorer()
         store = FastDCMStore(enable_dedup=do_dedup, enable_supersession=do_sup, **kw)
         st = store.batch_ingest(ext_writes if use_ext else writes)
@@ -1185,7 +1244,10 @@ def run_consolidation_ablation(outdir: Path, workers: int = 12, top_k: int = 12,
 
         def eval_qa(item):
             # Historical queries pass include_inactive=True to test audit-trail recovery!
-            if arm_name in (HIST_ARM, LEARNED_HIST_ARM):   # no oracle flag: history is attached to every query at read time
+            if arm_name in OV_ARMS:   # no oracle flag; superseded entries are retrievable and tagged
+                cap = overlay_cap(top_k) if arm_name in (OV_REGEX_CAP, OV_LEARNED_CAP) else None
+                ret = store.retrieve_overlay(item["question"], top_k=top_k, max_inactive=cap)
+            elif arm_name in (HIST_ARM, LEARNED_HIST_ARM):   # no oracle flag: history is attached to every query at read time
                 ret = store.retrieve_history_aware(item["question"], top_k=top_k)
             else:
                 inc_hist = bool(item["historical"])
@@ -1298,6 +1360,9 @@ def _llm_slot_items(items: list[dict], workers: int = 8) -> tuple[list[dict], di
 
 def run_factconsolidation(outdir: Path, workers: int = 12, top_ks: tuple = (5, 20),
                           sizes: tuple = ("6k", "32k", "64k"), llm_sizes: tuple = ("6k", "32k")):
+    v3 = os.getenv("FC_PLAN") == "v3"   # amendment 11: pre-registered primary sizes and k only, plus cross-encoder re-ranked arms
+    if v3:
+        sizes, top_ks, llm_sizes = ("6k", "32k"), (20,), ("6k", "32k")
     print(f"\n=== MemoryAgentBench FactConsolidation (sizes={sizes}, top_k={top_ks}) ===")
     t0 = time.time()
     path = hf_hub_download("ai-hyz/MemoryAgentBench", "data/Conflict_Resolution-00000-of-00001.parquet", repo_type="dataset")
@@ -1320,6 +1385,9 @@ def run_factconsolidation(outdir: Path, workers: int = 12, top_ks: tuple = (5, 2
             slot_items, slot_stats = _llm_slot_items(facts, workers=workers)
             print(f"  [{sz}] LLM slot extraction: {slot_stats} ({time.time()-t0:.0f}s)", flush=True)
             arms += [("DCM-Full+LLM-slot", True, True, True), ("DCM-Sup-only+LLM-slot (no dedup)", False, True, True)]
+        if v3:
+            arms = [("Flat-RAG", False, False, False), ("Flat-RAG+rerank", False, False, False),
+                    ("DCM-Full+LLM-slot", True, True, True), ("DCM-Full+LLM-slot+rerank", True, True, True)]
         for name, dd, sup, llm in arms:
             st = FastDCMStore(enable_dedup=dd, enable_supersession=sup)
             stats[name] = st.batch_ingest(slot_items if llm else facts)
@@ -1328,7 +1396,10 @@ def run_factconsolidation(outdir: Path, workers: int = 12, top_ks: tuple = (5, 2
 
         def answer(args):
             kind, q, golds, name, kk = args
-            ret = stores[name].retrieve(q, top_k=kk)
+            if name.endswith("+rerank"):   # same store, cross-encoder re-ranking of 60 dense candidates (active entries only)
+                ret = stores[name].retrieve_overlay(q, top_k=kk, n_cand=60, max_inactive=0)
+            else:
+                ret = stores[name].retrieve(q, top_k=kk)
             r = _llm_chat(FC_READER_SYSTEM, f"RETRIEVED FACTS:\n{_format_mem_context(ret)}\n\nQUESTION:\n{q}", max_tokens=48)
             return {"kind": kind, "arm": name, "k": kk, "question": q, "gold": golds, "pred": r["text"], "subem": _sub_em(r["text"], golds)}
 
@@ -1345,8 +1416,9 @@ def run_factconsolidation(outdir: Path, workers: int = 12, top_ks: tuple = (5, 2
                     summ[f"{name}__{k}__k{kk}"] = {"n": len(sub), "subem": round(100 * statistics.mean(r["subem"] for r in sub), 1)}
         print(f"  [{sz}] SUMMARY {json.dumps(summ)}", flush=True)
         out_sizes[sz] = {"n_facts": len(facts), "store_stats": stats, "llm_slot_stats": slot_stats, "summary": summ, "per_question": recs}
-        (outdir / "qwen_dcm_factconsolidation.json").write_text(json.dumps({"model": _vllm_model, "top_ks": list(top_ks), "sizes": out_sizes}, indent=2))
-    print(f"[Saved] {outdir/'qwen_dcm_factconsolidation.json'}")
+        (outdir / ("qwen_dcm_factconsolidation_v3.json" if v3 else "qwen_dcm_factconsolidation.json")).write_text(
+            json.dumps({"model": _vllm_model, "plan": "v3" if v3 else "v2", "top_ks": list(top_ks), "sizes": out_sizes}, indent=2))
+    print(f"[Saved] FactConsolidation results in {outdir} (plan {'v3' if v3 else 'v2'})")
 
 
 def _wilson(k: int, n: int, z: float = 1.96) -> list:
@@ -1415,6 +1487,7 @@ def main():
     ap.add_argument("--only-factconsolidation", action="store_true")
     ap.add_argument("--only-blind-history", action="store_true")
     ap.add_argument("--only-blind-learned", action="store_true")
+    ap.add_argument("--only-blind-overlay", action="store_true")
     ap.add_argument("--only-luna-conflict", action="store_true")
     ap.add_argument("--consolidation-topk", type=int, default=3)
     args = ap.parse_args()
@@ -1447,6 +1520,13 @@ def main():
             run_consolidation_ablation(outdir, workers=args.workers, top_k=k, blind=True,
                                        out_name=f"qwen_dcm_blind_learned_k{k}.json")
         print("\n[BLIND LEARNED COMPLETE]")
+        return
+    if args.only_blind_overlay:
+        os.environ["BLIND_ARMS_ONLY"] = "overlay"
+        for k in (3, 12):
+            run_consolidation_ablation(outdir, workers=args.workers, top_k=k, blind=True,
+                                       out_name=f"qwen_dcm_blind_overlay_k{k}.json")
+        print("\n[BLIND OVERLAY COMPLETE]")
         return
     if args.only_blind_history:
         os.environ["BLIND_ARMS_ONLY"] = "llm"

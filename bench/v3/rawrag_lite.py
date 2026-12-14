@@ -36,6 +36,29 @@ N_CAND = 60
 TOP_K = 20
 _ce = None
 _ce_lock = None
+# --store dcm_overlay (v3 H12): the SHIPPED DCM write path (dedup + regex-router supersession) plus the dedup guard, read through the
+# lossless overlay (superseded entries retrievable but tagged, at most TOP_K // 4 of them) with the same cross-encoder re-ranking.
+STORE_MODE = "flat"
+
+
+def _ce_score(q: str, texts: list[str]):
+    with _ce_lock:
+        return _ce.predict([(q, t) for t in texts])
+
+
+def _make_store(items: list[dict]):
+    if STORE_MODE == "dcm_overlay":
+        st = D.FastDCMStore(enable_dedup=True, enable_supersession=True, dedup_guard=True)
+    else:
+        st = D.FastDCMStore(enable_dedup=False, enable_supersession=False)
+    st.batch_ingest(items)
+    return st
+
+
+def _read(store, q: str) -> list[dict]:
+    if STORE_MODE == "dcm_overlay":
+        return store.retrieve_overlay(q, top_k=TOP_K, n_cand=N_CAND, max_inactive=D.overlay_cap(TOP_K), scorer=_ce_score)
+    return rerank(q, store.retrieve(q, top_k=N_CAND), TOP_K)
 
 
 def rerank(q: str, entries: list[dict], k: int = TOP_K) -> list[dict]:
@@ -84,14 +107,12 @@ def run_locomo(stored: Path, workers: int, limit: int | None, convs_path: Path) 
                 txt = (turn.get("text") or "").strip()
                 if txt:
                     items.append({"text": txt, "speaker": turn.get("speaker", ""), "timestamp": ts})
-        flat = D.FastDCMStore(enable_dedup=False, enable_supersession=False)
-        flat.batch_ingest(items)
-        flat_by_conv[cid] = flat
-    print(f"  [rawrag/LoCoMo] built {len(flat_by_conv)} flat stores ({time.time()-t0:.0f}s)", flush=True)
+        flat_by_conv[cid] = _make_store(items)
+    print(f"  [rawrag/LoCoMo] built {len(flat_by_conv)} {STORE_MODE} stores ({time.time()-t0:.0f}s)", flush=True)
 
     def one(r: dict) -> dict:
         q, gold = r["question"], r["gold"]
-        ret = rerank(q, flat_by_conv[r["conv_id"]].retrieve(q, top_k=N_CAND), TOP_K)
+        ret = _read(flat_by_conv[r["conv_id"]], q)
         rr = D._llm_chat(D.MEMORY_READER_SYSTEM, f"RETRIEVED MEMORY:\n{D._format_mem_context(ret)}\n\nQUESTION:\n{q}", max_tokens=128)
         pred = rr["text"]
         ab = D._is_abstention(pred)
@@ -102,7 +123,8 @@ def run_locomo(stored: Path, workers: int, limit: int | None, convs_path: Path) 
             f1, em, j = D.dcm_token_f1(pred, gold), D.dcm_em(pred, gold), D._qwen_judge(q, gold, pred)
         return {"conv_id": r["conv_id"], "category": r["category"], "question": q, "gold": gold, "is_adversarial": r["is_adversarial"],
                 "rag_pred": pred, "rag_abstained": ab, "rag_token_f1": round(100 * f1, 2), "rag_em": round(100 * em, 2),
-                "rag_judge_self_qwen": j, "rag_input_tokens": rr["input_tokens"], "rag_latency_s": rr["latency_s"]}
+                "rag_judge_self_qwen": j, "rag_input_tokens": rr["input_tokens"], "rag_latency_s": rr["latency_s"],
+                "n_superseded_in_ctx": sum(1 for e in ret if not e.get("active", True))}
 
     recs = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
@@ -133,16 +155,15 @@ def run_lme(stored: Path, workers: int, limit: int | None) -> dict:
                 content = (turn.get("content") or "").strip()
                 if content:
                     items += _chunks(content, turn.get("role", "user"), ts)
-        flat = D.FastDCMStore(enable_dedup=False, enable_supersession=False)
-        flat.batch_ingest(items)
-        ret = rerank(q, flat.retrieve(q, top_k=N_CAND), TOP_K)
+        ret = _read(_make_store(items), q)
         qd = row.get("question_date", "")
         um = (f"CURRENT DATE: {qd}\n\n" if qd else "") + f"RETRIEVED MEMORY:\n{D._format_mem_context(ret)}\n\nQUESTION:\n{q}"
         rr = D._llm_chat(D.MEMORY_READER_SYSTEM, um, max_tokens=160)
         pred = rr["text"]
         return {"question_id": sr["question_id"], "question_type": sr["question_type"], "question": q, "gold": gold, "rag_pred": pred,
                 "rag_token_f1": round(100 * D.dcm_token_f1(pred, gold), 2), "rag_judge_self_qwen": D._qwen_judge(q, gold, pred),
-                "rag_input_tokens": rr["input_tokens"], "rag_latency_s": rr["latency_s"], "n_chunks": len(items)}
+                "rag_input_tokens": rr["input_tokens"], "rag_latency_s": rr["latency_s"], "n_chunks": len(items),
+                "n_superseded_in_ctx": sum(1 for e in ret if not e.get("active", True))}
 
     recs = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
@@ -154,7 +175,7 @@ def run_lme(stored: Path, workers: int, limit: int | None) -> dict:
 
 
 def main():
-    global _ce, _ce_lock
+    global _ce, _ce_lock, STORE_MODE
     import threading
     from sentence_transformers import CrossEncoder
     ap = argparse.ArgumentParser()
@@ -167,13 +188,16 @@ def main():
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--limit", type=int, default=0, help="smoke test: first N stored items of each benchmark")
     ap.add_argument("--only", choices=["locomo", "longmemeval"], default=None)
+    ap.add_argument("--store", choices=["flat", "dcm_overlay"], default="flat")
+    ap.add_argument("--out-name", default="v3_rawrag_lite.json")
     a = ap.parse_args()
     outdir, stored = Path(a.outdir), Path(a.stored)
+    STORE_MODE = a.store
     outdir.mkdir(parents=True, exist_ok=True)
     D.init_models(a.base_url, a.model, encoder_device=a.encoder_device)
     _ce = CrossEncoder("cross-encoder/ms-marco-MiniLM-L-6-v2", device=a.encoder_device)
     _ce_lock = threading.Lock()
-    out = {"model": D._vllm_model, "n_cand": N_CAND, "top_k": TOP_K, "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2"}
+    out = {"model": D._vllm_model, "n_cand": N_CAND, "top_k": TOP_K, "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2", "store": STORE_MODE}
     if a.only in (None, "locomo"):
         lp = Path(a.locomo_json) if a.locomo_json else outdir / "locomo10.json"
         if not lp.exists():
@@ -182,7 +206,7 @@ def main():
             resp.raise_for_status()
             lp.write_bytes(resp.content)
         out["locomo"] = run_locomo(stored, a.workers, a.limit or None, lp)
-        (outdir / "v3_rawrag_lite.json").write_text(json.dumps(out, indent=1))      # persist LoCoMo before the larger LongMemEval part starts
+        (outdir / a.out_name).write_text(json.dumps(out, indent=1))      # persist LoCoMo before the larger LongMemEval part starts
     if a.only in (None, "longmemeval"):
         try:
             out["longmemeval"] = run_lme(stored, a.workers, a.limit or None)
@@ -190,7 +214,7 @@ def main():
             import traceback
             traceback.print_exc()
             out["longmemeval_error"] = f"{type(e).__name__}: {str(e)[:300]}"
-    (outdir / "v3_rawrag_lite.json").write_text(json.dumps(out, indent=1))
+    (outdir / a.out_name).write_text(json.dumps(out, indent=1))
     print("\n[RAWRAG-LITE COMPLETE]")
 
 
