@@ -1,6 +1,6 @@
 # Evaluation matrix: where the system wins, what was fixed, what is still running
 
-Written 2026-12-14 ~13:20 UTC; H8 added 14:35, H11 15:45, C2 16:55, H12 17:25 UTC. Numbers come from `results/v2/`, `results/v3/` and `R1_RESPONSE_VALIDATION_AUDIT.md` (sections cited). Fixes were pre-registered before their runs (`V3_PREREGISTRATION.md` H11, H12, amendment 11). Earlier results stay reported; a fix is shown next to the result that motivated it ("diagnosed → fixed → re-tested"). That is the reading reviewers asked for, and it carries less round-2 risk than leaving a known result out.
+Written 2026-12-14 ~13:20 UTC; H8 added 14:35, H11 15:45, C2 16:55, H12 17:25, H6 19:05 UTC. Numbers come from `results/v2/`, `results/v3/` and `R1_RESPONSE_VALIDATION_AUDIT.md` (sections cited). Fixes were pre-registered before their runs (`V3_PREREGISTRATION.md` H11, H12, amendment 11). Earlier results stay reported; a fix is shown next to the result that motivated it ("diagnosed → fixed → re-tested"). That is the reading reviewers asked for, and it carries less round-2 risk than leaving a known result out.
 
 ## 1. Where the system wins (recorded)
 
@@ -8,7 +8,7 @@ Written 2026-12-14 ~13:20 UTC; H8 added 14:35, H11 15:45, C2 16:55, H12 17:25 UT
 |---|---|---|---|
 | W1 | **Strict graph-grounded answering beats the backbone when the backbone lacks the facts** (KGQAGen long-tail, question-derived anchors) | HDQA-strict 87.0 vs no-retrieval 28.0, 119:1 discordant pairs, p < 1e-30 (n = 200); pre-registered C4 primary **met** | audit §6.4 |
 | W2 | **Strict beats matched dense retrieval when the evidence is complete** | 87.5 vs 84.0 with hard distractors (8:1, p = 0.039); 87.0 vs 84.0 random (7:1, p = 0.07) | audit §6.4 |
-| W3 | **Graph-assisted answering beats the backbone on WebQSP / CWQ** | complementary vs IO 82.0 vs 69.0 (41:15, p = 0.0007), 48.5 vs 34.0 (44:15, p = 0.0002); strict-first cascade 80.0 vs 69.0 (39:17, p = 0.0046), 51.0 vs 34.0 (46:12) — cascade post hoc; held-out re-test in exp9 | audit §6.1, `R1_V2_RESULTS.md` |
+| W3 | **Graph-assisted answering beats the backbone on WebQSP / CWQ** | complementary vs IO 82.0 vs 69.0 (41:15, p = 0.0007), 48.5 vs 34.0 (44:15, p = 0.0002); strict-first cascade 80.0 vs 69.0 (39:17, p = 0.0046), 51.0 vs 34.0 (46:12) — cascade post hoc on Exp 1, **confirmed on held-out items 200-399 (Exp 9): complementary vs IO 77.5 vs 65.5 (43:19, p = 0.003), 47.0 vs 33.0 (42:14, p = 0.0002); cascade vs IO 75.5 vs 65.5 (44:24, p = 0.021), 47.5 vs 33.0 (43:14, p = 0.0002)** | audit §6.1, `R1_V2_RESULTS.md` |
 | W4 | **The policy contrast replicates on three backbones** | complementary > strict: +15.3 / +42.7 pp (gpt-6-luna), +14 / +14 (Qwen n = 100), 82.0 vs 72.0 and 48.5 vs 34.0 (Qwen n = 200, p < 1e-4) | audit §1, §6.1 |
 | W5 | **HDQA-strict beats retrieval-augmented chain-of-thought and dense RAG on WebQSP** | vs CoT + dense 72.0 vs 59.5 (44:19, p = 0.002); vs dense RAG 72.0 vs 61.0 (40:18, p = 0.005); vs CoT + relation-guided 72.0 vs 67.0 (14:4, p = 0.031; CWQ 23:10, p = 0.035) | audit §6.1 |
 | W6 | **Under exact-match scoring strict beats the backbone on WebQSP and CWQ** | 70.5 vs 51.0 (58:19, p = 1e-5); 34.0 vs 21.0 (50:24, p = 0.003); the containment convention credits parametric near-misses ("Persian" for "Persian Language") | audit §6.8 |
@@ -28,7 +28,7 @@ Written 2026-12-14 ~13:20 UTC; H8 added 14:35, H11 15:45, C2 16:55, H12 17:25 UT
 |---|---|---|
 | G1 gold-anchor inflation (R2-4) | question-derived anchors | done: 87.0 vs 86.2 with oracle anchors (W1) |
 | G2 pruning breaks bridges (R5, R2 minor 5) | structure-preserving selector (PPAP, H5) | done: no gain (budget-neutral); pruning is the first failure for only 2.5 % of questions |
-| G3 strict vs fallback | strict-first cascade as a real arm; exp9 adds an evidence-aware policy and **format repair** (`KGQA_FORMAT_RETRY=1`, amendment 11) | running in queue 14 (held-out CWQ / WebQSP items 200-399) |
+| G3 strict vs fallback | strict-first cascade as a real arm; exp9 adds an evidence-aware policy and **format repair** (`KGQA_FORMAT_RETRY=1`, amendment 11) | done: cascade and complementary confirmed on held-out items (W3); evidence-aware predictor no better than the cascade (H6 not met); format repair +3.0 pp on CWQ complementary |
 | G4 unconditional decomposition | matched-budget control (Exp 7) | done: no accuracy effect; claim moved to coverage (W7) |
 | G5 benchmark validity | containment, format-strict, set-EM and strict parser; KGQAGen as the long-tail benchmark; **MetaQA 2-/3-hop** (non-Freebase KG) | MetaQA running in queue 14 |
 | G6/G7 write-time consolidation vs flat; history loss | **lossless overlay** (superseded entries kept, tagged, capped) **+ cross-encoder re-ranking** on the read path (H11 blind, H12 real) | done: W13 (H11 wins at k = 3, null at k = 12); W15 (H12 matched on real conversations) |
@@ -44,8 +44,8 @@ Written 2026-12-14 ~13:20 UTC; H8 added 14:35, H11 15:45, C2 16:55, H12 17:25 UT
 
 | Benchmark | HDQA result | DCM result | Pending |
 |---|---|---|---|
-| WebQSP (n = 200) | W3, W5, W6 | – | exp9 held-out cascade |
-| CWQ (n = 200 + held-out 200) | W3, W6, W7 | – | exp9 |
+| WebQSP (n = 200 + held-out 200) | W3 (held-out confirmed), W5, W6 | – | – |
+| CWQ (n = 200 + held-out 200) | W3 (held-out confirmed), W6, W7 | – | – |
 | KGQAGen-10k (n = 200) | W1, W2 | – | – |
 | MetaQA 2-/3-hop | gold-in-context 96-100 % (H5) | – | accuracy (queue 14) |
 | LoCoMo (307 + 100 adversarial) | – | W10, W15 (overlay 37.8 vs reranked flat 37.1) | – |
@@ -63,8 +63,8 @@ Written 2026-12-14 ~13:20 UTC; H8 added 14:35, H11 15:45, C2 16:55, H12 17:25 UT
 | Relation-guided retrieval | vs dense at matched budget (Exp 7, Exp 1) | W7 (coverage); W5 (WebQSP accuracy) |
 | Decomposition | matched budget (Exp 7) | no accuracy effect (coverage only) |
 | Pruner | PPAP vs cross-encoder (H5); stage attribution | budget-neutral; 2.5 % of first failures |
-| Generation policy | strict / complementary / cascade / IO (Exp 1, exp9) | W1, W3, W4; exp9 running |
-| Source declaration | provenance audit; H6, H9 | label validity 34.8 % (parametric); H6/H9 pending |
+| Generation policy | strict / complementary / cascade / IO (Exp 1, exp9) | W1, W3, W4; held-out replication in exp9 |
+| Source declaration | provenance audit; H6, H9 | label validity 34.8 % (parametric); H6: retrieval-only predictor (AUC 0.72) no better than the cascade; H9 pending |
 | Dedup | precision / recall with and without guard | W9 |
 | Supersession detector | regex / learned / LLM on three sets | W8; regex router template-bound |
 | Read path | hide vs lossless overlay, re-ranking (H10, H11, H12) | H10 (re-ranking matters); H11: overlay + cap wins at k = 3 (W13), uncapped does not; H12: matched on real data (W15) |

@@ -28,6 +28,34 @@ CWQ plan >= 2 subgroup (n=172):
 - @1000: gold-in-context 2/0 (p=0.500); accuracy not run (retrieval-only)
 
 
+## Exp 9: evidence-aware source selection (thresholds frozen on DEV)
+
+Predictor AUC for 'strict answer is correct': dev 0.817, test 0.718. Frozen thresholds: {'io': {'thr_hi': 0.9373, 'thr_lo': 0.0026, 'dev_objective': 65.5}, 'abstain': {'thr_hi': 0.9373, 'thr_lo': 0.0965, 'dev_objective': 55.75}}.
+
+| Policy (TEST, pooled WebQSP+CWQ) | accuracy | coverage | selective acc | wrong-answer rate | non-graph answers | LLM calls | answer input tokens |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| strict | 52.5 | 67.5 | 77.8 | 15.0 | 1.0 | 1.0 | 1439.3 |
+| complementary | 62.2 | 87.0 | 71.6 | 24.8 | 23.0 | 1.0 | 1803.7 |
+| parametric-only (IO) | 49.2 | 98.8 | 49.9 | 49.5 | 98.8 | 1.0 | 88.4 |
+| strict -> parametric fallback | 62.2 | 99.0 | 62.9 | 36.8 | 32.5 | 1.32 | 1468.8 |
+| cascade strict -> complementary | 61.5 | 87.0 | 70.7 | 25.5 | 15.5 | 1.32 | 2147.8 |
+| evidence-aware (low -> parametric) | 62.2 | 87.0 | 71.6 | 24.8 | 23.0 | 1.0 | 1801.6 |
+| evidence-aware (low -> abstain) | 60.0 | 82.2 | 72.9 | 22.2 | 20.0 | 0.92 | 1595.6 |
+
+Paired exact McNemar on the pooled TEST set (primary family: first two rows, Holm over 2):
+
+| Comparison | A-only / B-only | p | Holm p |
+|---|---|---:|---:|
+| evidence-aware vs cascade | 7/4 | 0.5488 | 1.0000 |
+| evidence-aware vs complementary | 0/0 | 1.0000 | 1.0000 |
+| evidence-aware vs strict | 43/4 | 0.0000 |  |
+
+By dataset (TEST):
+
+- cwq: strict 35.5; complementary 47.0; parametric-only (IO) 33.0; strict -> parametric fallback 45.0; cascade strict -> complementary 47.5; evidence-aware (low -> parametric) 47.0; evidence-aware (low -> abstain) 42.5
+- webqsp: strict 69.5; complementary 77.5; parametric-only (IO) 65.5; strict -> parametric fallback 79.5; cascade strict -> complementary 75.5; evidence-aware (low -> parametric) 77.5; evidence-aware (low -> abstain) 77.5
+
+
 ## Joint HDQA + DCM benchmark (120 conversations; real OpenAlex KG)
 
 | System | rec. relevance % | stale-violating conversations % | stale rec rate % | year-violation % | history recovery % | citation support % | tokens in |

@@ -78,7 +78,7 @@ Companion to `R1_RESPONSE_VALIDATION_AUDIT.md` §8. For each concession: what th
 
 *Edits.* Replace "outperforms" by "comparable to or better than"; state the convention dependence; give the CWQ complementary figure under both scorings (48.5 containment, 42.5 format-strict).
 
-*Evidence.* Audit §6.1, §6.6, §6.8; `qwen_exp1_5_cross_backbone_cot.json`, `qwen_exp7_decomp_matched.json`, `strict_rescore.json`.
+*Evidence.* Audit §6.1, §6.6, §6.8; `qwen_exp1_5_cross_backbone_cot.json`, `qwen_exp7_decomp_matched.json`, `strict_rescore.json`. **Done, held-out replication (Exp 9, items 200-399, never used before; `v3_exp9_policy.json`):** add to the letter: "On 400 held-out questions (WebQSP and CWQ items 200-399) the complementary policy beats the no-retrieval backbone (77.5 vs 65.5 %, 43 : 19, p = 0.003; 47.0 vs 33.0 %, 42 : 14, p = 0.0002), and the strict-first cascade, which we had selected after seeing the first sample, is confirmed (75.5 vs 65.5 %, p = 0.021; 47.5 vs 33.0 %, p = 0.0002). Strict alone is again not significantly better than the backbone (52.5 vs 49.2 % pooled)." A retrieval-only sufficiency predictor (H6) did not beat the cascade; do not present it as a contribution.
 
 ## 8. Pruning (R2-3, R5-5, R2 Minor 5)
 
