@@ -173,6 +173,9 @@ class FastDCMStore:
         conflict_threshold: float = 0.60,
         pair_scorer=None,
         dedup_guard: bool = False,
+        single_cylinder: bool = False,   # ablation: no polarity-separated cylinders (everything in "preference")
+        single_layer: bool = False,      # ablation: no abstraction layers (everything in "concrete")
+        cross_layer: bool = False,       # ablation: unrestricted semantic links (dedup/conflict compare across layers)
         pair_threshold: float = 0.5,
         pair_cand_cos: float = 0.25,
         pair_topn: int = 3,
@@ -183,6 +186,7 @@ class FastDCMStore:
         # dedup_guard: only merge when the two facts carry the same numbers (ids, dates, counters). Prevents collapsing
         # distinct templated facts such as "session number 120 ... milestone 3" vs "session number 121 ... milestone 4".
         self.dedup_guard = dedup_guard
+        self.single_cylinder, self.single_layer, self.cross_layer = single_cylinder, single_layer, cross_layer
         self.pair_threshold = pair_threshold
         self.pair_cand_cos = pair_cand_cos
         self.pair_topn = pair_topn
@@ -234,9 +238,14 @@ class FastDCMStore:
             self.mem.raw_writes += 1
             vec = embs[i]
             cyl_name, layer, attr = classify_utterance(raw, self.canon, explicit_attr=it.get("attribute"))
+            if self.single_cylinder:
+                cyl_name = "preference"
+            if self.single_layer:
+                layer = "concrete"
+            scan_layers = LAYERS if self.cross_layer else (layer,)
             target = self.mem.cylinder(cyl_name)
             other = self.mem.dispreference if cyl_name == "preference" else self.mem.preference
-            key = (cyl_name, layer)
+            key = (cyl_name, "*" if self.cross_layer else layer)
             norm_pol = self.canon.polarity(norm)
 
             # 1. Deduplication check within same cylinder & layer (vectorized O(N) dot product)
@@ -257,6 +266,7 @@ class FastDCMStore:
                         self.write_log.append({
                             "idx": i, "action": "consolidated", "entry_id": best_e.entry_id,
                             "superseded": [], "gt_type": it.get("gt_type"),
+                            "merged_into_text": best_e.content, "sim": round(best_sim, 4),
                         })
                         continue
 
@@ -293,7 +303,7 @@ class FastDCMStore:
                 sp = (it.get("speaker") or "").lower()
                 if attr:
                     for cyl in (self.mem.preference, self.mem.dispreference):
-                        for e in cyl.read(layer):
+                        for e in (x for ly in scan_layers for x in cyl.read(ly)):
                             if (
                                 e.metadata.get("attribute") == attr
                                 and (e.metadata.get("speaker") or "").lower() == sp
@@ -304,7 +314,7 @@ class FastDCMStore:
                 if sa:
                     # Only opposite polarity can conflict: check opposite cylinder (or same if mixed cues)
                     for cyl in (other, target):
-                        for e in cyl.read(layer):
+                        for e in (x for ly in scan_layers for x in cyl.read(ly)):
                             if not e.active:
                                 continue
                             if sp and (e.metadata.get("speaker") or "").lower() != sp:
@@ -338,7 +348,8 @@ class FastDCMStore:
             buf_cnt[key] = c_idx + 1
 
             for sid in superseded:
-                self.mem._mark_superseded(stale_layers.get(sid, layer), sid, entry.entry_id)
+                for ly in ([stale_layers[sid]] if sid in stale_layers else (LAYERS if self.cross_layer else [layer])):
+                    self.mem._mark_superseded(ly, sid, entry.entry_id)
 
             if superseded:
                 n_superseded += 1

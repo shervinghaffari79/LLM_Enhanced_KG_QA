@@ -1,0 +1,4087 @@
+{
+ "model": "gpt-6-luna",
+ "n": 120,
+ "tokens": 61439,
+ "dialogs": [
+  {
+   "id": "S000",
+   "type": "S",
+   "A": "explainable AI for medical imaging",
+   "B": "federated learning with differential privacy",
+   "Y": 2022,
+   "turns": [
+    "I\u2019m exploring explainable AI for medical imaging because clinicians need to understand how models reach their conclusions.",
+    "I adopted a very curious kitten last month.",
+    "I prefer papers published after 2022.",
+    "I could eat homemade dumplings every day.",
+    "I\u2019ve been working on explainable AI for medical imaging, especially methods that highlight relevant regions in scans.",
+    "My commute was surprisingly quiet this morning.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I\u2019m interested in evaluating whether explainable AI for medical imaging helps radiologists make more informed decisions.",
+    "I visited Lisbon last spring and loved the caf\u00e9s.",
+    "I\u2019ve been learning to play the guitar.",
+    "I\u2019m no longer interested in explainable AI for medical imaging and am now focusing on federated learning with differential privacy instead.",
+    "I made a big pot of soup for dinner.",
+    "I enjoy taking long walks in the park."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "explainable AI for medical imaging"
+   ],
+   "current_areas": [
+    "federated learning with differential privacy"
+   ],
+   "stale_areas": [
+    "explainable AI for medical imaging"
+   ],
+   "tokens": 542
+  },
+  {
+   "id": "S001",
+   "type": "S",
+   "A": "perception for autonomous driving",
+   "B": "large language model alignment and safety",
+   "Y": 2020,
+   "turns": [
+    "I'm exploring perception for autonomous driving, especially how to make object detection more reliable in bad weather.",
+    "My cat has claimed the warm spot on my desk.",
+    "I prefer papers published after 2020.",
+    "I made pasta for dinner last night.",
+    "I've been working on perception for autonomous driving and am comparing ways to track nearby vehicles across camera frames.",
+    "The bus was unusually crowded this morning.",
+    "I'm hoping to take a weekend trip to the coast.",
+    "I'm interested in perception for autonomous driving, particularly in handling occlusions at busy intersections.",
+    "I enjoyed my visit to Montreal last spring.",
+    "I've been learning to play the guitar.",
+    "I'm no longer interested in perception for autonomous driving and am now focusing on large language model alignment and safety instead.",
+    "My dog gets excited whenever I pick up the leash.",
+    "I tried making homemade bread this weekend."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "perception for autonomous driving"
+   ],
+   "current_areas": [
+    "large language model alignment and safety"
+   ],
+   "stale_areas": [
+    "perception for autonomous driving"
+   ],
+   "tokens": 518
+  },
+  {
+   "id": "S002",
+   "type": "S",
+   "A": "quantum error correction",
+   "B": "reinforcement learning for robotics",
+   "Y": 2020,
+   "turns": [
+    "I am exploring quantum error correction techniques for fault-tolerant architectures.",
+    "I have a very playful cat.",
+    "I prefer papers published after 2020.",
+    "I made pasta for dinner last night.",
+    "I have been studying quantum error correction and its potential to reduce logical error rates.",
+    "I usually take the bus to work.",
+    "I am planning a weekend trip to the coast.",
+    "I want to investigate how quantum error correction performs under realistic noise models.",
+    "I visited Montreal last spring.",
+    "I have been learning to play the guitar.",
+    "I am no longer interested in quantum error correction and am now focusing on reinforcement learning for robotics instead.",
+    "I enjoy tending to my houseplants.",
+    "I like going for evening walks."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "quantum error correction"
+   ],
+   "current_areas": [
+    "reinforcement learning for robotics"
+   ],
+   "stale_areas": [
+    "quantum error correction"
+   ],
+   "tokens": 479
+  },
+  {
+   "id": "S003",
+   "type": "S",
+   "A": "retrieval-augmented generation for question answering",
+   "B": "protein structure prediction and folding",
+   "Y": 2022,
+   "turns": [
+    "I\u2019m exploring retrieval-augmented generation for question answering to improve how systems use external sources.",
+    "I have a very energetic dog.",
+    "I prefer papers published after 2022.",
+    "I could eat homemade pasta every day.",
+    "I\u2019m building an evaluation set for retrieval-augmented generation for question answering.",
+    "My commute was unusually quiet this morning.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I\u2019ve been reading about retrieval-augmented generation for question answering and would like to test a few approaches.",
+    "I\u2019d love to visit Kyoto someday.",
+    "I\u2019ve started learning to play the guitar.",
+    "I\u2019m no longer interested in retrieval-augmented generation for question answering and am now focusing on protein structure prediction and folding instead.",
+    "I\u2019m trying out a new soup recipe tonight.",
+    "I enjoy taking long walks in the park."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "current_areas": [
+    "protein structure prediction and folding"
+   ],
+   "stale_areas": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "tokens": 532
+  },
+  {
+   "id": "S004",
+   "type": "S",
+   "A": "quantum error correction",
+   "B": "reinforcement learning for robotics",
+   "Y": 2023,
+   "turns": [
+    "I\u2019m building a reading list on quantum error correction.",
+    "My cat insists on sitting on my keyboard.",
+    "I prefer papers published after 2023.",
+    "I made a great bowl of ramen for lunch.",
+    "I\u2019ve been exploring new approaches to quantum error correction for my project.",
+    "My commute was unusually quiet today.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I\u2019m especially interested in how quantum error correction can improve fault tolerance.",
+    "I\u2019d love to visit Kyoto someday.",
+    "I\u2019ve been learning to play the guitar.",
+    "I\u2019m no longer interested in quantum error correction and am now focusing on reinforcement learning for robotics instead.",
+    "My dog has a new favorite squeaky toy.",
+    "I baked banana bread this morning."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "quantum error correction"
+   ],
+   "current_areas": [
+    "reinforcement learning for robotics"
+   ],
+   "stale_areas": [
+    "quantum error correction"
+   ],
+   "tokens": 385
+  },
+  {
+   "id": "S005",
+   "type": "S",
+   "A": "machine learning for climate model downscaling",
+   "B": "protein structure prediction and folding",
+   "Y": 2021,
+   "turns": [
+    "I'm building a machine learning for climate model downscaling workflow to improve regional precipitation estimates.",
+    "I have a very sleepy cat who takes over my desk every afternoon.",
+    "I prefer papers published after 2021.",
+    "I made lentil soup for dinner last night.",
+    "I've been exploring machine learning for climate model downscaling, especially for capturing local temperature extremes.",
+    "My commute was surprisingly quiet this morning.",
+    "I'm hoping to take a weekend trip to the coast.",
+    "I'd like to test machine learning for climate model downscaling on a few high-resolution regional datasets.",
+    "I enjoyed wandering around Lisbon on my last visit.",
+    "I've been learning to play the ukulele.",
+    "I'm no longer interested in machine learning for climate model downscaling and am now focusing on protein structure prediction and folding instead.",
+    "I baked a lopsided but tasty apple pie yesterday.",
+    "I started growing basil on my windowsill."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "machine learning for climate model downscaling"
+   ],
+   "current_areas": [
+    "protein structure prediction and folding"
+   ],
+   "stale_areas": [
+    "machine learning for climate model downscaling"
+   ],
+   "tokens": 545
+  },
+  {
+   "id": "S006",
+   "type": "S",
+   "A": "graph neural networks for drug discovery",
+   "B": "reinforcement learning for robotics",
+   "Y": 2023,
+   "turns": [
+    "I\u2019m exploring graph neural networks for drug discovery and would like to understand which molecular representations work best.",
+    "I have a cat who loves sitting on my keyboard.",
+    "I prefer papers published after 2023.",
+    "I made vegetable soup for lunch today.",
+    "I\u2019m working on graph neural networks for drug discovery, especially methods for predicting molecular properties.",
+    "I usually take the bus to work.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I\u2019ve become interested in graph neural networks for drug discovery and am comparing approaches for modeling chemical structures.",
+    "I enjoyed visiting Kyoto last spring.",
+    "I\u2019ve been learning to play the guitar.",
+    "I\u2019m no longer interested in graph neural networks for drug discovery and am now focusing on reinforcement learning for robotics instead.",
+    "I like taking long walks in the evening.",
+    "I baked a batch of cookies yesterday."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "graph neural networks for drug discovery"
+   ],
+   "current_areas": [
+    "reinforcement learning for robotics"
+   ],
+   "stale_areas": [
+    "graph neural networks for drug discovery"
+   ],
+   "tokens": 503
+  },
+  {
+   "id": "S007",
+   "type": "S",
+   "A": "federated learning with differential privacy",
+   "B": "retrieval-augmented generation for question answering",
+   "Y": 2023,
+   "turns": [
+    "I'm exploring federated learning with differential privacy for my next project.",
+    "I have a curious cat who likes to sit on my keyboard.",
+    "I prefer papers published after 2023.",
+    "I made soup for lunch today.",
+    "I've been working on federated learning with differential privacy and want to compare privacy-preserving methods.",
+    "My commute was unusually quiet this morning.",
+    "I took a weekend trip to the coast.",
+    "I'm interested in how federated learning with differential privacy performs across heterogeneous devices.",
+    "I enjoyed visiting Kyoto last spring.",
+    "I started learning to play the guitar.",
+    "I'm no longer interested in federated learning with differential privacy and am now focusing on retrieval-augmented generation for question answering instead.",
+    "I like baking bread on rainy afternoons.",
+    "I went for a long walk in the park."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "federated learning with differential privacy"
+   ],
+   "current_areas": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "stale_areas": [
+    "federated learning with differential privacy"
+   ],
+   "tokens": 515
+  },
+  {
+   "id": "S008",
+   "type": "S",
+   "A": "retrieval-augmented generation for question answering",
+   "B": "protein structure prediction and folding",
+   "Y": 2021,
+   "turns": [
+    "I\u2019m exploring retrieval-augmented generation for question answering for my current project.",
+    "I have a very sleepy cat.",
+    "I prefer papers published after 2021.",
+    "I made pasta for dinner last night.",
+    "I\u2019ve been testing different retrieval strategies for retrieval-augmented generation for question answering.",
+    "My commute was unusually quiet this morning.",
+    "I\u2019m hoping to take a weekend trip soon.",
+    "I\u2019m interested in how retrieval-augmented generation for question answering handles questions that need evidence from multiple documents.",
+    "I enjoyed visiting Lisbon last year.",
+    "I\u2019ve been learning to play the guitar.",
+    "I\u2019m no longer interested in retrieval-augmented generation for question answering, and I\u2019m now focusing on protein structure prediction and folding instead.",
+    "I like trying new coffee shops.",
+    "I spent Sunday tending to my houseplants."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "current_areas": [
+    "protein structure prediction and folding"
+   ],
+   "stale_areas": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "tokens": 506
+  },
+  {
+   "id": "S009",
+   "type": "S",
+   "A": "explainable AI for medical imaging",
+   "B": "perception for autonomous driving",
+   "Y": 2023,
+   "turns": [
+    "I\u2019m exploring explainable AI for medical imaging, especially ways to make model decisions clearer to clinicians.",
+    "I have a cat who likes to nap on my keyboard.",
+    "I prefer papers published after 2023.",
+    "I made lentil soup for lunch today.",
+    "I\u2019ve been working on explainable AI for medical imaging and comparing different approaches to visualizing model reasoning.",
+    "I usually bike to work when the weather is nice.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I\u2019m interested in how explainable AI for medical imaging can help doctors assess the reliability of predictions.",
+    "I visited Montreal last spring and loved the caf\u00e9s.",
+    "I\u2019ve been learning to play the guitar.",
+    "I\u2019m no longer interested in explainable AI for medical imaging and am now focusing on perception for autonomous driving instead.",
+    "I enjoy tending to the herbs on my windowsill.",
+    "I tried baking sourdough bread this weekend."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "explainable AI for medical imaging"
+   ],
+   "current_areas": [
+    "perception for autonomous driving"
+   ],
+   "stale_areas": [
+    "explainable AI for medical imaging"
+   ],
+   "tokens": 542
+  },
+  {
+   "id": "S010",
+   "type": "S",
+   "A": "retrieval-augmented generation for question answering",
+   "B": "perception for autonomous driving",
+   "Y": 2020,
+   "turns": [
+    "I\u2019m exploring retrieval-augmented generation for question answering and would like to understand the main approaches.",
+    "I have a sleepy orange cat who likes to sit on my keyboard.",
+    "I prefer papers published after 2020.",
+    "I made vegetable soup for lunch today.",
+    "I\u2019m working on retrieval-augmented generation for question answering, especially how retrieval quality affects answer accuracy.",
+    "My commute was unusually quiet this morning.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I\u2019ve been reading about retrieval-augmented generation for question answering and want to try a small evaluation study.",
+    "I enjoyed walking around Lisbon on my last visit.",
+    "I\u2019ve been trying to learn the guitar.",
+    "I\u2019m no longer interested in retrieval-augmented generation for question answering and am now focusing on perception for autonomous driving instead.",
+    "I baked a loaf of bread yesterday.",
+    "I like taking evening walks in the park."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "current_areas": [
+    "perception for autonomous driving"
+   ],
+   "stale_areas": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "tokens": 535
+  },
+  {
+   "id": "S011",
+   "type": "S",
+   "A": "graph neural networks for drug discovery",
+   "B": "reinforcement learning for robotics",
+   "Y": 2021,
+   "turns": [
+    "I\u2019m exploring graph neural networks for drug discovery to predict molecular properties.",
+    "I have a sleepy cat who likes to sit on my keyboard.",
+    "I prefer papers published after 2021.",
+    "I made vegetable soup for lunch today.",
+    "I\u2019ve been working with graph neural networks for drug discovery and comparing different ways to represent molecular structures.",
+    "My commute was unusually quiet this morning.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I\u2019m interested in using graph neural networks for drug discovery to help prioritize candidate compounds.",
+    "I enjoyed walking around Kyoto on my last visit.",
+    "I\u2019ve been learning to play the piano.",
+    "I\u2019m no longer interested in graph neural networks for drug discovery and am now focusing on reinforcement learning for robotics instead.",
+    "I like tending to the herbs on my windowsill.",
+    "I watched a funny movie last night."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "graph neural networks for drug discovery"
+   ],
+   "current_areas": [
+    "reinforcement learning for robotics"
+   ],
+   "stale_areas": [
+    "graph neural networks for drug discovery"
+   ],
+   "tokens": 513
+  },
+  {
+   "id": "S012",
+   "type": "S",
+   "A": "retrieval-augmented generation for question answering",
+   "B": "perception for autonomous driving",
+   "Y": 2022,
+   "turns": [
+    "I'm exploring retrieval-augmented generation for question answering and would like to compare a few approaches.",
+    "I have a very chatty cat.",
+    "I prefer papers published after 2022.",
+    "I made pasta for dinner last night.",
+    "I've been working on retrieval-augmented generation for question answering, especially how retrieval affects answer quality.",
+    "I usually bike to work.",
+    "I spent the weekend hiking near the lake.",
+    "I'm interested in evaluating retrieval-augmented generation for question answering on knowledge-intensive tasks.",
+    "I visited Kyoto last spring.",
+    "I enjoy playing the piano.",
+    "I'm no longer interested in retrieval-augmented generation for question answering and am now focusing on perception for autonomous driving instead.",
+    "I planted basil on my balcony.",
+    "I like watching old comedies."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "current_areas": [
+    "perception for autonomous driving"
+   ],
+   "stale_areas": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "tokens": 498
+  },
+  {
+   "id": "S013",
+   "type": "S",
+   "A": "diffusion models for image generation",
+   "B": "reinforcement learning for robotics",
+   "Y": 2021,
+   "turns": [
+    "I\u2019m exploring diffusion models for image generation for my next project.",
+    "I have a sleepy cat curled up beside me.",
+    "I prefer papers published after 2021.",
+    "I made pasta for dinner last night.",
+    "I\u2019ve been testing diffusion models for image generation and want to improve the visual quality.",
+    "My commute was unusually quiet this morning.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I\u2019m interested in how diffusion models for image generation can produce more diverse images.",
+    "I enjoyed visiting Kyoto last spring.",
+    "I\u2019ve been learning to play the guitar.",
+    "I\u2019m no longer interested in diffusion models for image generation, and I\u2019m now focusing on reinforcement learning for robotics instead.",
+    "I like taking long walks after lunch.",
+    "I baked a loaf of bread yesterday."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "diffusion models for image generation"
+   ],
+   "current_areas": [
+    "reinforcement learning for robotics"
+   ],
+   "stale_areas": [
+    "diffusion models for image generation"
+   ],
+   "tokens": 552
+  },
+  {
+   "id": "S014",
+   "type": "S",
+   "A": "retrieval-augmented generation for question answering",
+   "B": "reinforcement learning for robotics",
+   "Y": 2023,
+   "turns": [
+    "I'm exploring retrieval-augmented generation for question answering as a way to improve factual accuracy.",
+    "I have a sleepy orange cat.",
+    "I prefer papers published after 2023.",
+    "I made pasta for dinner.",
+    "I've been building a small prototype around retrieval-augmented generation for question answering.",
+    "I take the bus to work.",
+    "I went hiking over the weekend.",
+    "I'm curious how retrieval-augmented generation for question answering handles ambiguous queries.",
+    "I visited Lisbon last spring.",
+    "I enjoy sketching in the evenings.",
+    "I'm no longer interested in retrieval-augmented generation for question answering and am now focusing on reinforcement learning for robotics instead.",
+    "I bought fresh peaches at the market.",
+    "I listen to jazz while I cook."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "current_areas": [
+    "reinforcement learning for robotics"
+   ],
+   "stale_areas": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "tokens": 482
+  },
+  {
+   "id": "S015",
+   "type": "S",
+   "A": "federated learning with differential privacy",
+   "B": "graph neural networks for drug discovery",
+   "Y": 2022,
+   "turns": [
+    "I\u2019m exploring federated learning with differential privacy for my current project.",
+    "I have a sleepy cat who loves sunny windowsills.",
+    "I prefer papers published after 2022.",
+    "I made mushroom soup for lunch today.",
+    "I\u2019ve been reading about federated learning with differential privacy and want to test a few approaches.",
+    "My commute was quiet this morning.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I\u2019m especially interested in how federated learning with differential privacy affects model utility.",
+    "I visited Lisbon last spring and loved the tiled streets.",
+    "I\u2019ve been learning to play the guitar.",
+    "I\u2019m no longer interested in federated learning with differential privacy and am now focusing on graph neural networks for drug discovery instead.",
+    "I like taking long walks after dinner.",
+    "I baked a batch of banana bread yesterday."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "federated learning with differential privacy"
+   ],
+   "current_areas": [
+    "graph neural networks for drug discovery"
+   ],
+   "stale_areas": [
+    "federated learning with differential privacy"
+   ],
+   "tokens": 513
+  },
+  {
+   "id": "S016",
+   "type": "S",
+   "A": "contrastive learning for sentence embeddings",
+   "B": "retrieval-augmented generation for question answering",
+   "Y": 2021,
+   "turns": [
+    "I'm exploring contrastive learning for sentence embeddings and comparing different training objectives.",
+    "I have a very playful cat.",
+    "I prefer papers published after 2021.",
+    "I made pasta for dinner last night.",
+    "I've been working on contrastive learning for sentence embeddings, especially how to improve semantic similarity.",
+    "My commute was unusually quiet today.",
+    "I took a short weekend trip to the coast.",
+    "I'm interested in using contrastive learning for sentence embeddings to build stronger representations.",
+    "I enjoyed visiting Kyoto last spring.",
+    "I like sketching in my free time.",
+    "I'm no longer interested in contrastive learning for sentence embeddings and am now focusing on retrieval-augmented generation for question answering instead.",
+    "I started growing herbs on my windowsill.",
+    "I went for a long walk this morning."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "contrastive learning for sentence embeddings"
+   ],
+   "current_areas": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "stale_areas": [
+    "contrastive learning for sentence embeddings"
+   ],
+   "tokens": 526
+  },
+  {
+   "id": "S017",
+   "type": "S",
+   "A": "federated learning with differential privacy",
+   "B": "protein structure prediction and folding",
+   "Y": 2022,
+   "turns": [
+    "I'm exploring federated learning with differential privacy for my current project.",
+    "I have a very talkative cat.",
+    "I prefer papers published after 2022.",
+    "I could eat noodles every day.",
+    "I've been working on federated learning with differential privacy and want to compare different approaches.",
+    "I usually bike to work.",
+    "I'm planning a weekend trip to the coast.",
+    "I'm interested in how federated learning with differential privacy can protect sensitive data.",
+    "I visited Rome last spring.",
+    "I enjoy pottery classes.",
+    "I'm no longer interested in federated learning with differential privacy and am now focusing on protein structure prediction and folding instead.",
+    "I made a great soup last night.",
+    "I like taking long walks in the evening."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "federated learning with differential privacy"
+   ],
+   "current_areas": [
+    "protein structure prediction and folding"
+   ],
+   "stale_areas": [
+    "federated learning with differential privacy"
+   ],
+   "tokens": 491
+  },
+  {
+   "id": "S018",
+   "type": "S",
+   "A": "federated learning with differential privacy",
+   "B": "explainable AI for medical imaging",
+   "Y": 2020,
+   "turns": [
+    "I\u2019m exploring federated learning with differential privacy for my current project.",
+    "I have a very sleepy cat.",
+    "I prefer papers published after 2020.",
+    "I made pasta for dinner last night.",
+    "I\u2019ve been reading about federated learning with differential privacy and want to test a few approaches.",
+    "I usually take the bus to work.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I\u2019m interested in how federated learning with differential privacy can protect sensitive data.",
+    "I visited Lisbon a few years ago.",
+    "I enjoy sketching in my spare time.",
+    "I\u2019m no longer interested in federated learning with differential privacy and am now focusing on explainable AI for medical imaging instead.",
+    "I\u2019ve been listening to jazz lately.",
+    "I like trying new tea blends."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "federated learning with differential privacy"
+   ],
+   "current_areas": [
+    "explainable AI for medical imaging"
+   ],
+   "stale_areas": [
+    "federated learning with differential privacy"
+   ],
+   "tokens": 521
+  },
+  {
+   "id": "S019",
+   "type": "S",
+   "A": "explainable AI for medical imaging",
+   "B": "large language model alignment and safety",
+   "Y": 2022,
+   "turns": [
+    "I\u2019m exploring explainable AI for medical imaging, especially ways to make model decisions easier for clinicians to interpret.",
+    "I have a very energetic dog.",
+    "I prefer papers published after 2022.",
+    "I made pasta for dinner last night.",
+    "I\u2019ve been working on explainable AI for medical imaging and comparing different approaches to visualizing model predictions.",
+    "I usually bike to work.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I\u2019m interested in how explainable AI for medical imaging can help radiologists assess whether a model\u2019s output is trustworthy.",
+    "I visited Lisbon a few years ago.",
+    "I\u2019ve recently taken up pottery.",
+    "I\u2019m no longer interested in explainable AI for medical imaging and am now focusing on large language model alignment and safety instead.",
+    "I like tending to my balcony plants.",
+    "I\u2019m learning to play the guitar."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "explainable AI for medical imaging"
+   ],
+   "current_areas": [
+    "large language model alignment and safety"
+   ],
+   "stale_areas": [
+    "explainable AI for medical imaging"
+   ],
+   "tokens": 550
+  },
+  {
+   "id": "S020",
+   "type": "S",
+   "A": "protein structure prediction and folding",
+   "B": "federated learning with differential privacy",
+   "Y": 2022,
+   "turns": [
+    "I\u2019m exploring protein structure prediction and folding to understand how sequence information shapes a protein\u2019s final structure.",
+    "I adopted a curious orange cat last spring.",
+    "I prefer papers published after 2022.",
+    "I could eat mushroom risotto every week.",
+    "I\u2019m working on benchmarks for protein structure prediction and folding, especially methods that handle disordered regions.",
+    "My commute was unusually quiet this morning.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I\u2019ve been reading about protein structure prediction and folding and want to compare newer modeling approaches.",
+    "I enjoyed wandering around Kyoto on my last visit.",
+    "I\u2019ve been learning to play the ukulele.",
+    "I\u2019m no longer interested in protein structure prediction and folding, and I\u2019m now focusing on federated learning with differential privacy instead.",
+    "I like taking long walks after dinner.",
+    "I baked banana bread yesterday."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "protein structure prediction and folding"
+   ],
+   "current_areas": [
+    "federated learning with differential privacy"
+   ],
+   "stale_areas": [
+    "protein structure prediction and folding"
+   ],
+   "tokens": 538
+  },
+  {
+   "id": "S021",
+   "type": "S",
+   "A": "federated learning with differential privacy",
+   "B": "quantum error correction",
+   "Y": 2022,
+   "turns": [
+    "I\u2019m exploring how differential privacy can protect client updates in federated learning with differential privacy.",
+    "I have a very curious cat.",
+    "I prefer papers published after 2022.",
+    "I could eat dumplings every day.",
+    "I\u2019m working on evaluating privacy-utility tradeoffs in federated learning with differential privacy.",
+    "My commute was surprisingly quiet this morning.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I\u2019ve been investigating adaptive clipping methods for federated learning with differential privacy.",
+    "I enjoyed visiting Lisbon last spring.",
+    "I\u2019ve been learning to play the piano.",
+    "I\u2019m no longer interested in federated learning with differential privacy and am now focusing on quantum error correction instead.",
+    "I make a great vegetable soup.",
+    "I like taking long walks in the evening."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "federated learning with differential privacy"
+   ],
+   "current_areas": [
+    "quantum error correction"
+   ],
+   "stale_areas": [
+    "federated learning with differential privacy"
+   ],
+   "tokens": 532
+  },
+  {
+   "id": "S022",
+   "type": "S",
+   "A": "retrieval-augmented generation for question answering",
+   "B": "quantum error correction",
+   "Y": 2023,
+   "turns": [
+    "I'm exploring retrieval-augmented generation for question answering and would love to compare some promising approaches.",
+    "My cat has claimed the warm spot on my desk.",
+    "I prefer papers published after 2023.",
+    "I made a big pot of lentil soup last night.",
+    "I'm working on retrieval-augmented generation for question answering, especially how retrieval quality affects answer accuracy.",
+    "The bus was unusually quiet on my commute this morning.",
+    "I\u2019m hoping to take a weekend trip to the coast.",
+    "I'm interested in retrieval-augmented generation for question answering and have been sketching out a small evaluation study.",
+    "I visited Kyoto a few years ago and still think about its gardens.",
+    "I\u2019ve been learning to play the guitar.",
+    "I'm no longer interested in retrieval-augmented generation for question answering and am now focusing on quantum error correction instead.",
+    "I tried baking sourdough, but the loaf came out rather flat.",
+    "I enjoy taking long walks through the park."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "current_areas": [
+    "quantum error correction"
+   ],
+   "stale_areas": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "tokens": 481
+  },
+  {
+   "id": "S023",
+   "type": "S",
+   "A": "perception for autonomous driving",
+   "B": "retrieval-augmented generation for question answering",
+   "Y": 2020,
+   "turns": [
+    "I\u2019m exploring how better sensor fusion can improve perception for autonomous driving.",
+    "I adopted a sleepy orange cat last month.",
+    "I prefer papers published after 2020.",
+    "I could eat dumplings every day.",
+    "My current project looks at handling unusual weather in perception for autonomous driving.",
+    "My commute was unusually quiet this morning.",
+    "I\u2019m hoping to take a weekend trip to the coast.",
+    "I\u2019d like to compare different ways to evaluate perception for autonomous driving.",
+    "I visited Lisbon last spring and loved the tiled streets.",
+    "I\u2019ve been learning to play the piano.",
+    "I\u2019m no longer interested in perception for autonomous driving and am now focusing on retrieval-augmented generation for question answering instead.",
+    "I made a big pot of lentil soup yesterday.",
+    "I enjoy taking long walks in the park."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "perception for autonomous driving"
+   ],
+   "current_areas": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "stale_areas": [
+    "perception for autonomous driving"
+   ],
+   "tokens": 411
+  },
+  {
+   "id": "S024",
+   "type": "S",
+   "A": "federated learning with differential privacy",
+   "B": "graph neural networks for drug discovery",
+   "Y": 2022,
+   "turns": [
+    "I\u2019m exploring federated learning with differential privacy for my current project.",
+    "I have a very curious cat who keeps sitting on my keyboard.",
+    "I prefer papers published after 2022.",
+    "I could eat fresh mangoes every day.",
+    "I\u2019ve been testing ways to improve privacy guarantees in federated learning with differential privacy.",
+    "My commute was unusually quiet this morning.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I\u2019m interested in how federated learning with differential privacy performs across hospitals with different data distributions.",
+    "I enjoyed wandering around Lisbon on my last visit.",
+    "I\u2019ve been learning to play the guitar.",
+    "I\u2019m no longer interested in federated learning with differential privacy and am now focusing on graph neural networks for drug discovery instead.",
+    "I made a delicious vegetable soup for dinner.",
+    "I like taking long walks in the park."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "federated learning with differential privacy"
+   ],
+   "current_areas": [
+    "graph neural networks for drug discovery"
+   ],
+   "stale_areas": [
+    "federated learning with differential privacy"
+   ],
+   "tokens": 504
+  },
+  {
+   "id": "S025",
+   "type": "S",
+   "A": "contrastive learning for sentence embeddings",
+   "B": "graph neural networks for drug discovery",
+   "Y": 2023,
+   "turns": [
+    "I'm exploring contrastive learning for sentence embeddings to improve how models capture semantic similarity.",
+    "I have a very playful cat.",
+    "I prefer papers published after 2023.",
+    "I made pasta for dinner last night.",
+    "I've been testing different objectives for contrastive learning for sentence embeddings.",
+    "My commute was unusually quiet this morning.",
+    "I took a short weekend trip to the coast.",
+    "I'm interested in whether contrastive learning for sentence embeddings can help with low-resource languages.",
+    "I visited Kyoto a few years ago and loved the gardens.",
+    "I enjoy playing the piano in the evenings.",
+    "I'm no longer interested in contrastive learning for sentence embeddings and am now focusing on graph neural networks for drug discovery instead.",
+    "I started growing herbs on my windowsill.",
+    "I watched a funny movie with my friends."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "contrastive learning for sentence embeddings"
+   ],
+   "current_areas": [
+    "graph neural networks for drug discovery"
+   ],
+   "stale_areas": [
+    "contrastive learning for sentence embeddings"
+   ],
+   "tokens": 506
+  },
+  {
+   "id": "S026",
+   "type": "S",
+   "A": "diffusion models for image generation",
+   "B": "contrastive learning for sentence embeddings",
+   "Y": 2020,
+   "turns": [
+    "I'm exploring diffusion models for image generation and want to understand how they produce sharper images.",
+    "I have a very sleepy cat.",
+    "I prefer papers published after 2020.",
+    "I could eat noodles every day.",
+    "I've been testing different sampling methods for diffusion models for image generation.",
+    "My commute was surprisingly quiet today.",
+    "I'm planning a weekend trip to the coast.",
+    "I'm interested in how diffusion models for image generation handle detailed prompts.",
+    "I loved visiting Kyoto last spring.",
+    "I've been learning to play the guitar.",
+    "I'm no longer interested in diffusion models for image generation and am now focusing on contrastive learning for sentence embeddings instead.",
+    "I made fresh bread this morning.",
+    "I enjoy taking long walks in the park."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "diffusion models for image generation"
+   ],
+   "current_areas": [
+    "contrastive learning for sentence embeddings"
+   ],
+   "stale_areas": [
+    "diffusion models for image generation"
+   ],
+   "tokens": 505
+  },
+  {
+   "id": "S027",
+   "type": "S",
+   "A": "quantum error correction",
+   "B": "graph neural networks for drug discovery",
+   "Y": 2021,
+   "turns": [
+    "I'm exploring quantum error correction and its potential for making quantum computers more reliable.",
+    "My cat has claimed the warmest spot on the sofa.",
+    "I prefer papers published after 2021.",
+    "I made vegetable soup for lunch today.",
+    "I've been working on quantum error correction, especially how to reduce errors in logical qubits.",
+    "My commute was unusually quiet this morning.",
+    "I spent the weekend hiking by the lake.",
+    "I'm interested in comparing different approaches to quantum error correction.",
+    "I visited Kyoto last spring and loved the gardens.",
+    "I've been learning to play the piano.",
+    "I'm no longer interested in quantum error correction and am now focusing on graph neural networks for drug discovery instead.",
+    "My dog insists on an early morning walk.",
+    "I baked a loaf of bread yesterday."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "quantum error correction"
+   ],
+   "current_areas": [
+    "graph neural networks for drug discovery"
+   ],
+   "stale_areas": [
+    "quantum error correction"
+   ],
+   "tokens": 431
+  },
+  {
+   "id": "S028",
+   "type": "S",
+   "A": "explainable AI for medical imaging",
+   "B": "reinforcement learning for robotics",
+   "Y": 2020,
+   "turns": [
+    "I\u2019m exploring explainable AI for medical imaging because clinicians need to understand model predictions.",
+    "I have a sleepy cat curled up beside my desk.",
+    "I prefer papers published after 2020.",
+    "I made vegetable soup for lunch today.",
+    "I\u2019ve been building a project around explainable AI for medical imaging, especially methods that highlight relevant regions.",
+    "I usually take the bus to work.",
+    "I spent the weekend hiking near a lake.",
+    "I\u2019m interested in how explainable AI for medical imaging can make diagnostic tools more trustworthy.",
+    "I enjoyed visiting Kyoto last spring.",
+    "I\u2019ve been learning to play the guitar.",
+    "I\u2019m no longer interested in explainable AI for medical imaging and am now focusing on reinforcement learning for robotics instead.",
+    "I like baking bread on Sunday mornings.",
+    "I\u2019m trying to grow basil on my windowsill."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "explainable AI for medical imaging"
+   ],
+   "current_areas": [
+    "reinforcement learning for robotics"
+   ],
+   "stale_areas": [
+    "explainable AI for medical imaging"
+   ],
+   "tokens": 522
+  },
+  {
+   "id": "S029",
+   "type": "S",
+   "A": "reinforcement learning for robotics",
+   "B": "quantum error correction",
+   "Y": 2022,
+   "turns": [
+    "I\u2019m exploring reinforcement learning for robotics, especially for teaching a robot arm to handle unfamiliar objects.",
+    "I have a very energetic dog.",
+    "I prefer papers published after 2022.",
+    "I made pasta for dinner last night.",
+    "I\u2019ve been testing reinforcement learning for robotics in simulated navigation tasks.",
+    "My commute was surprisingly quiet today.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I\u2019m interested in how reinforcement learning for robotics can make manipulation more reliable in the real world.",
+    "I enjoyed visiting Kyoto last spring.",
+    "I\u2019ve been learning to play the guitar.",
+    "I\u2019m no longer interested in reinforcement learning for robotics and am now focusing on quantum error correction.",
+    "I planted basil on my windowsill.",
+    "I love trying new kinds of tea."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "reinforcement learning for robotics"
+   ],
+   "current_areas": [
+    "quantum error correction"
+   ],
+   "stale_areas": [
+    "reinforcement learning for robotics"
+   ],
+   "tokens": 501
+  },
+  {
+   "id": "S030",
+   "type": "S",
+   "A": "machine learning for climate model downscaling",
+   "B": "diffusion models for image generation",
+   "Y": 2022,
+   "turns": [
+    "I'm exploring machine learning for climate model downscaling to improve regional precipitation estimates.",
+    "My cat has claimed the sunny spot by the window.",
+    "I prefer papers published after 2022.",
+    "I made a great bowl of tomato soup for lunch.",
+    "I've been building a benchmark for machine learning for climate model downscaling.",
+    "The commute was unusually quiet this morning.",
+    "I spent the weekend hiking near the coast.",
+    "I'm interested in how machine learning for climate model downscaling handles extreme weather events.",
+    "I visited Montreal last spring and loved the old streets.",
+    "I've been learning to play the ukulele.",
+    "I'm no longer interested in machine learning for climate model downscaling and am now focusing on diffusion models for image generation instead.",
+    "I baked banana bread for my neighbors.",
+    "My dog insists on an early walk every day."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "machine learning for climate model downscaling"
+   ],
+   "current_areas": [
+    "diffusion models for image generation"
+   ],
+   "stale_areas": [
+    "machine learning for climate model downscaling"
+   ],
+   "tokens": 521
+  },
+  {
+   "id": "S031",
+   "type": "S",
+   "A": "quantum error correction",
+   "B": "protein structure prediction and folding",
+   "Y": 2022,
+   "turns": [
+    "I'm exploring quantum error correction for my current project.",
+    "I have a sleepy orange cat.",
+    "I prefer papers published after 2022.",
+    "I made soup for lunch today.",
+    "I've been reading about quantum error correction and want to understand the latest methods.",
+    "I usually take the bus to work.",
+    "I\u2019m hoping to go camping this weekend.",
+    "I'm interested in testing new ideas in quantum error correction.",
+    "I enjoyed visiting Lisbon last spring.",
+    "I\u2019ve been learning to play the guitar.",
+    "I'm no longer interested in quantum error correction and am now focusing on protein structure prediction and folding instead.",
+    "I like taking long walks in the evening.",
+    "I baked a loaf of bread yesterday."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "quantum error correction"
+   ],
+   "current_areas": [
+    "protein structure prediction and folding"
+   ],
+   "stale_areas": [
+    "quantum error correction"
+   ],
+   "tokens": 484
+  },
+  {
+   "id": "S032",
+   "type": "S",
+   "A": "federated learning with differential privacy",
+   "B": "graph neural networks for drug discovery",
+   "Y": 2023,
+   "turns": [
+    "I\u2019m exploring federated learning with differential privacy for my current project.",
+    "I have a cat who likes to sit on my keyboard.",
+    "I prefer papers published after 2023.",
+    "I made pasta for dinner last night.",
+    "I\u2019ve been reading about federated learning with differential privacy and want to test a few approaches.",
+    "My commute was unusually quiet this morning.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I\u2019m especially interested in how federated learning with differential privacy can protect sensitive training data.",
+    "I visited Montreal last spring and loved the caf\u00e9s.",
+    "I\u2019ve been learning to play the guitar.",
+    "I\u2019m no longer interested in federated learning with differential privacy, and I\u2019m now focusing on graph neural networks for drug discovery instead.",
+    "I usually take a short walk after lunch.",
+    "I baked banana bread over the weekend."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "federated learning with differential privacy"
+   ],
+   "current_areas": [
+    "graph neural networks for drug discovery"
+   ],
+   "stale_areas": [
+    "federated learning with differential privacy"
+   ],
+   "tokens": 563
+  },
+  {
+   "id": "S033",
+   "type": "S",
+   "A": "protein structure prediction and folding",
+   "B": "reinforcement learning for robotics",
+   "Y": 2022,
+   "turns": [
+    "I\u2019m exploring protein structure prediction and folding for my current project.",
+    "I have a very playful cat.",
+    "I prefer papers published after 2022.",
+    "I made pasta for dinner last night.",
+    "I\u2019ve been reading about protein structure prediction and folding to understand how proteins reach their final shapes.",
+    "I usually walk to work.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I\u2019m building a small benchmark around protein structure prediction and folding.",
+    "I visited Montreal last spring.",
+    "I enjoy playing the guitar.",
+    "I\u2019m no longer interested in protein structure prediction and folding; I\u2019m now focusing on reinforcement learning for robotics instead.",
+    "I\u2019ve been trying new tea blends.",
+    "I like taking long bike rides."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "protein structure prediction and folding"
+   ],
+   "current_areas": [
+    "reinforcement learning for robotics"
+   ],
+   "stale_areas": [
+    "protein structure prediction and folding"
+   ],
+   "tokens": 534
+  },
+  {
+   "id": "S034",
+   "type": "S",
+   "A": "machine learning for climate model downscaling",
+   "B": "explainable AI for medical imaging",
+   "Y": 2022,
+   "turns": [
+    "I\u2019m exploring machine learning for climate model downscaling to improve local precipitation forecasts.",
+    "I have a very energetic dog.",
+    "I prefer papers published after 2022.",
+    "I made pasta for dinner last night.",
+    "I\u2019m working on machine learning for climate model downscaling, especially for regional temperature projections.",
+    "My commute was unusually quiet today.",
+    "I\u2019m hoping to take a weekend trip to the coast.",
+    "I\u2019m interested in comparing methods for machine learning for climate model downscaling across different climate zones.",
+    "I enjoyed visiting Lisbon last spring.",
+    "I\u2019ve been learning to play the guitar.",
+    "I\u2019m no longer interested in machine learning for climate model downscaling and am now focusing on explainable AI for medical imaging instead.",
+    "I like trying new tea blends.",
+    "I spent Sunday tending to my houseplants."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "machine learning for climate model downscaling"
+   ],
+   "current_areas": [
+    "explainable AI for medical imaging"
+   ],
+   "stale_areas": [
+    "machine learning for climate model downscaling"
+   ],
+   "tokens": 536
+  },
+  {
+   "id": "S035",
+   "type": "S",
+   "A": "retrieval-augmented generation for question answering",
+   "B": "diffusion models for image generation",
+   "Y": 2022,
+   "turns": [
+    "I'm exploring retrieval-augmented generation for question answering and would like to compare a few approaches.",
+    "I have a very sleepy cat.",
+    "I prefer papers published after 2022.",
+    "I could eat noodles every day.",
+    "I've been working on retrieval-augmented generation for question answering, especially how retrieval affects answer quality.",
+    "My commute was unusually quiet this morning.",
+    "I'm hoping to take a weekend trip to the coast.",
+    "I'm interested in trying retrieval-augmented generation for question answering on a new benchmark.",
+    "I enjoyed wandering around Kyoto last spring.",
+    "I like taking photos on my walks.",
+    "I'm no longer interested in retrieval-augmented generation for question answering and am now focusing on diffusion models for image generation instead.",
+    "I baked a loaf of bread yesterday.",
+    "I'm learning to play the guitar."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "current_areas": [
+    "diffusion models for image generation"
+   ],
+   "stale_areas": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "tokens": 508
+  },
+  {
+   "id": "S036",
+   "type": "S",
+   "A": "perception for autonomous driving",
+   "B": "machine learning for climate model downscaling",
+   "Y": 2020,
+   "turns": [
+    "I\u2019m exploring perception for autonomous driving, especially how to make object detection more reliable in bad weather.",
+    "My cat insists on sitting beside my keyboard.",
+    "I prefer papers published after 2020.",
+    "I made a batch of vegetable soup for lunch.",
+    "My current project uses perception for autonomous driving to study how cameras and lidar can complement each other.",
+    "The bus was unusually quiet this morning.",
+    "I\u2019m hoping to take a weekend trip to the coast.",
+    "I\u2019ve been reading about perception for autonomous driving and want to test a few methods on real-world driving data.",
+    "I enjoyed wandering around Lisbon on my last visit.",
+    "I\u2019ve been learning to play the piano.",
+    "I\u2019m no longer interested in perception for autonomous driving and am now focusing on machine learning for climate model downscaling instead.",
+    "My dog found a muddy patch in the park.",
+    "I tried baking sourdough rolls yesterday."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "perception for autonomous driving"
+   ],
+   "current_areas": [
+    "machine learning for climate model downscaling"
+   ],
+   "stale_areas": [
+    "perception for autonomous driving"
+   ],
+   "tokens": 464
+  },
+  {
+   "id": "S037",
+   "type": "S",
+   "A": "federated learning with differential privacy",
+   "B": "large language model alignment and safety",
+   "Y": 2022,
+   "turns": [
+    "I\u2019m exploring federated learning with differential privacy for my current project.",
+    "I have a sleepy orange cat.",
+    "I prefer papers published after 2022.",
+    "I made pasta for dinner.",
+    "I\u2019ve been testing how federated learning with differential privacy affects model utility.",
+    "I took the bus to work this morning.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I\u2019m especially interested in practical evaluation methods for federated learning with differential privacy.",
+    "I visited Lisbon last spring.",
+    "I enjoy sketching in my spare time.",
+    "I\u2019m no longer interested in federated learning with differential privacy and am now focusing on large language model alignment and safety instead.",
+    "I bought fresh peaches at the market.",
+    "I went for a long walk after lunch."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "federated learning with differential privacy"
+   ],
+   "current_areas": [
+    "large language model alignment and safety"
+   ],
+   "stale_areas": [
+    "federated learning with differential privacy"
+   ],
+   "tokens": 503
+  },
+  {
+   "id": "S038",
+   "type": "S",
+   "A": "federated learning with differential privacy",
+   "B": "retrieval-augmented generation for question answering",
+   "Y": 2020,
+   "turns": [
+    "I am exploring federated learning with differential privacy for my next project.",
+    "I have a very energetic dog.",
+    "I prefer papers published after 2020.",
+    "I made pasta for dinner last night.",
+    "I have been studying federated learning with differential privacy and want to test it on distributed datasets.",
+    "I usually take the bus to work.",
+    "I am planning a weekend trip to the coast.",
+    "I am especially interested in how federated learning with differential privacy can protect participants' data.",
+    "I visited Lisbon last spring.",
+    "I enjoy playing the guitar.",
+    "I am no longer interested in federated learning with differential privacy and am now focusing on retrieval-augmented generation for question answering instead.",
+    "I have been trying new coffee shops.",
+    "I like to go hiking on quiet trails."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "federated learning with differential privacy"
+   ],
+   "current_areas": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "stale_areas": [
+    "federated learning with differential privacy"
+   ],
+   "tokens": 522
+  },
+  {
+   "id": "S039",
+   "type": "S",
+   "A": "large language model alignment and safety",
+   "B": "retrieval-augmented generation for question answering",
+   "Y": 2022,
+   "turns": [
+    "I\u2019m exploring how to make large language model alignment and safety more reliable.",
+    "I adopted a curious little cat last month.",
+    "I prefer papers published after 2022.",
+    "I could eat homemade dumplings every day.",
+    "I\u2019ve been studying evaluation methods for large language model alignment and safety.",
+    "I usually bike to work when the weather is nice.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I\u2019m interested in practical approaches to large language model alignment and safety.",
+    "I loved wandering around Lisbon on my last visit.",
+    "I\u2019ve been learning to play the guitar.",
+    "I\u2019m no longer interested in large language model alignment and safety, and I\u2019m now focusing on retrieval-augmented generation for question answering instead.",
+    "I make excellent banana bread.",
+    "I enjoy tending to the herbs on my windowsill."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "large language model alignment and safety"
+   ],
+   "current_areas": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "stale_areas": [
+    "large language model alignment and safety"
+   ],
+   "tokens": 523
+  },
+  {
+   "id": "S040",
+   "type": "S",
+   "A": "quantum error correction",
+   "B": "retrieval-augmented generation for question answering",
+   "Y": 2020,
+   "turns": [
+    "I\u2019m exploring quantum error correction schemes that could reduce the overhead of fault-tolerant computation.",
+    "I have a very sleepy cat.",
+    "I prefer papers published after 2020.",
+    "I made soup for lunch today.",
+    "I\u2019ve been working on quantum error correction, especially ways to make syndrome decoding more efficient.",
+    "I usually bike to work.",
+    "I\u2019m hoping to take a weekend trip to the coast.",
+    "I\u2019m interested in comparing different approaches to quantum error correction for near-term devices.",
+    "I visited Kyoto last spring.",
+    "I enjoy playing the piano in the evenings.",
+    "I\u2019m no longer interested in quantum error correction and am now focusing on retrieval-augmented generation for question answering instead.",
+    "I picked up fresh peaches at the market.",
+    "I\u2019ve been learning to bake sourdough."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "quantum error correction"
+   ],
+   "current_areas": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "stale_areas": [
+    "quantum error correction"
+   ],
+   "tokens": 501
+  },
+  {
+   "id": "S041",
+   "type": "S",
+   "A": "protein structure prediction and folding",
+   "B": "explainable AI for medical imaging",
+   "Y": 2023,
+   "turns": [
+    "I\u2019m exploring protein structure prediction and folding, especially how models capture long-range interactions.",
+    "I have a very sleepy cat.",
+    "For protein structure prediction and folding, I prefer papers published after 2023.",
+    "I made pasta for dinner last night.",
+    "I\u2019m working on protein structure prediction and folding and comparing approaches for predicting flexible regions.",
+    "I had a surprisingly smooth commute today.",
+    "I\u2019m hoping to take a weekend trip to the coast.",
+    "I\u2019ve been looking into protein structure prediction and folding to see how experimental data can improve model accuracy.",
+    "I enjoyed visiting Lisbon last spring.",
+    "I\u2019ve been learning to play the guitar.",
+    "I\u2019m no longer interested in protein structure prediction and folding, and I\u2019m now focusing on explainable AI for medical imaging instead.",
+    "I\u2019m trying a new tea this afternoon.",
+    "I went for a long walk in the park."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "protein structure prediction and folding"
+   ],
+   "current_areas": [
+    "explainable AI for medical imaging"
+   ],
+   "stale_areas": [
+    "protein structure prediction and folding"
+   ],
+   "tokens": 616
+  },
+  {
+   "id": "S042",
+   "type": "S",
+   "A": "graph neural networks for drug discovery",
+   "B": "reinforcement learning for robotics",
+   "Y": 2022,
+   "turns": [
+    "I\u2019m exploring graph neural networks for drug discovery to predict molecular properties.",
+    "I have a sleepy cat who likes to nap on my desk.",
+    "I prefer papers published after 2022.",
+    "I made a big bowl of pasta for lunch.",
+    "I\u2019ve been building a project around graph neural networks for drug discovery.",
+    "I usually listen to podcasts on my commute.",
+    "I\u2019m hoping to take a weekend trip to the coast.",
+    "I\u2019m interested in how graph neural networks for drug discovery can help prioritize candidate compounds.",
+    "I visited Montreal last spring and loved the caf\u00e9s.",
+    "I\u2019ve been learning to play the guitar.",
+    "I\u2019m no longer interested in graph neural networks for drug discovery and am now focusing on reinforcement learning for robotics instead.",
+    "I enjoy taking long walks in the evening.",
+    "I baked banana bread yesterday."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "graph neural networks for drug discovery"
+   ],
+   "current_areas": [
+    "reinforcement learning for robotics"
+   ],
+   "stale_areas": [
+    "graph neural networks for drug discovery"
+   ],
+   "tokens": 519
+  },
+  {
+   "id": "S043",
+   "type": "S",
+   "A": "federated learning with differential privacy",
+   "B": "quantum error correction",
+   "Y": 2023,
+   "turns": [
+    "I\u2019m exploring federated learning with differential privacy for my current project.",
+    "I have a sleepy old cat.",
+    "I prefer papers published after 2023.",
+    "I made pasta for dinner last night.",
+    "I\u2019ve been testing ways to improve federated learning with differential privacy across decentralized datasets.",
+    "I usually bike to work.",
+    "I\u2019m hoping to take a weekend trip soon.",
+    "I\u2019m especially interested in the privacy guarantees offered by federated learning with differential privacy.",
+    "I visited Lisbon last spring.",
+    "I enjoy sketching in my spare time.",
+    "I\u2019m no longer interested in federated learning with differential privacy and am now focusing on quantum error correction instead.",
+    "I\u2019ve been trying new coffee beans.",
+    "I like taking long walks in the park."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "federated learning with differential privacy"
+   ],
+   "current_areas": [
+    "quantum error correction"
+   ],
+   "stale_areas": [
+    "federated learning with differential privacy"
+   ],
+   "tokens": 500
+  },
+  {
+   "id": "S044",
+   "type": "S",
+   "A": "retrieval-augmented generation for question answering",
+   "B": "graph neural networks for drug discovery",
+   "Y": 2020,
+   "turns": [
+    "I'm exploring retrieval-augmented generation for question answering as a possible direction for my next project.",
+    "I have a very curious cat.",
+    "I prefer papers published after 2020.",
+    "I made soup for lunch today.",
+    "I've been reading about retrieval-augmented generation for question answering and want to understand how to evaluate it.",
+    "My commute was unusually quiet this morning.",
+    "I'm hoping to take a weekend trip to the coast.",
+    "I'm interested in building a benchmark for retrieval-augmented generation for question answering.",
+    "I enjoyed visiting Lisbon last spring.",
+    "I've been learning to play the guitar.",
+    "I'm no longer interested in retrieval-augmented generation for question answering, and I'm now focusing on graph neural networks for drug discovery instead.",
+    "I baked a loaf of bread yesterday.",
+    "I like taking evening walks."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "current_areas": [
+    "graph neural networks for drug discovery"
+   ],
+   "stale_areas": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "tokens": 528
+  },
+  {
+   "id": "S045",
+   "type": "S",
+   "A": "quantum error correction",
+   "B": "diffusion models for image generation",
+   "Y": 2021,
+   "turns": [
+    "I'm exploring quantum error correction and trying to understand the main approaches.",
+    "I have a cat who loves sleeping on my keyboard.",
+    "I prefer papers published after 2021.",
+    "I made soup for lunch today.",
+    "I've been working on quantum error correction, especially how to reduce decoding overhead.",
+    "My commute was unusually quiet this morning.",
+    "I'm planning a weekend trip to the coast.",
+    "I'm interested in quantum error correction and would like to compare a few promising methods.",
+    "I visited Lisbon last spring and loved the tiled streets.",
+    "I like playing the guitar after work.",
+    "I'm no longer interested in quantum error correction and am now focusing on diffusion models for image generation instead.",
+    "I bought fresh peaches at the market.",
+    "I'm trying to get better at watercolor painting."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "quantum error correction"
+   ],
+   "current_areas": [
+    "diffusion models for image generation"
+   ],
+   "stale_areas": [
+    "quantum error correction"
+   ],
+   "tokens": 393
+  },
+  {
+   "id": "S046",
+   "type": "S",
+   "A": "retrieval-augmented generation for question answering",
+   "B": "explainable AI for medical imaging",
+   "Y": 2021,
+   "turns": [
+    "I\u2019m exploring retrieval-augmented generation for question answering for my next project.",
+    "I have a very chatty cat.",
+    "I prefer papers published after 2021.",
+    "I made pasta for dinner last night.",
+    "I\u2019ve been building a prototype around retrieval-augmented generation for question answering.",
+    "My commute was surprisingly quiet today.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I\u2019m especially interested in how retrieval-augmented generation for question answering handles ambiguous queries.",
+    "I visited Kyoto a few years ago.",
+    "I\u2019ve been learning to play the guitar.",
+    "I\u2019m no longer interested in retrieval-augmented generation for question answering and am now focusing on explainable AI for medical imaging instead.",
+    "I like trying new coffee shops.",
+    "I went for a long walk this morning."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "current_areas": [
+    "explainable AI for medical imaging"
+   ],
+   "stale_areas": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "tokens": 453
+  },
+  {
+   "id": "S047",
+   "type": "S",
+   "A": "large language model alignment and safety",
+   "B": "contrastive learning for sentence embeddings",
+   "Y": 2020,
+   "turns": [
+    "I\u2019m exploring large language model alignment and safety, especially how to make models follow human intentions.",
+    "I have a very sleepy cat who likes to nap on my desk.",
+    "I prefer papers published after 2020.",
+    "I made pasta for dinner last night.",
+    "I\u2019ve been working on large language model alignment and safety and would like to compare different approaches to reducing harmful outputs.",
+    "I usually take the bus to work.",
+    "I\u2019m hoping to take a weekend trip to the coast.",
+    "I\u2019m interested in large language model alignment and safety, particularly the challenges of evaluating model behavior.",
+    "I visited Montreal a few years ago and loved the caf\u00e9s.",
+    "I\u2019ve recently started learning to play the guitar.",
+    "I\u2019m no longer interested in large language model alignment and safety and am now focusing on contrastive learning for sentence embeddings instead.",
+    "I enjoy baking bread when I have a free afternoon.",
+    "I went for a long walk in the park this morning."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "large language model alignment and safety"
+   ],
+   "current_areas": [
+    "contrastive learning for sentence embeddings"
+   ],
+   "stale_areas": [
+    "large language model alignment and safety"
+   ],
+   "tokens": 564
+  },
+  {
+   "id": "S048",
+   "type": "S",
+   "A": "retrieval-augmented generation for question answering",
+   "B": "contrastive learning for sentence embeddings",
+   "Y": 2022,
+   "turns": [
+    "I\u2019m exploring retrieval-augmented generation for question answering for my next project.",
+    "I adopted a curious little cat last month.",
+    "I prefer papers published after 2022.",
+    "I could eat fresh mangoes every day.",
+    "I\u2019ve been testing retrieval-augmented generation for question answering on challenging queries.",
+    "I take the bus to work most mornings.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I\u2019m interested in improving retrieval-augmented generation for question answering with better evidence selection.",
+    "I loved visiting Kyoto last spring.",
+    "I\u2019ve been learning to play the piano.",
+    "I\u2019m no longer interested in retrieval-augmented generation for question answering, and I\u2019m now focusing on contrastive learning for sentence embeddings instead.",
+    "I make soup whenever the weather turns cold.",
+    "I enjoy taking long walks in the park."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "current_areas": [
+    "contrastive learning for sentence embeddings"
+   ],
+   "stale_areas": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "tokens": 521
+  },
+  {
+   "id": "S049",
+   "type": "S",
+   "A": "retrieval-augmented generation for question answering",
+   "B": "graph neural networks for drug discovery",
+   "Y": 2023,
+   "turns": [
+    "I'm exploring retrieval-augmented generation for question answering as a way to make answers more reliable.",
+    "I have a very sleepy cat.",
+    "I prefer papers published after 2023.",
+    "I'm craving fresh mango.",
+    "I've been testing retrieval-augmented generation for question answering on domain-specific queries.",
+    "I usually take the bus to work.",
+    "I went camping last weekend.",
+    "I'm interested in how retrieval-augmented generation for question answering handles incomplete evidence.",
+    "I enjoyed visiting Lisbon.",
+    "I like sketching in the evenings.",
+    "I'm no longer interested in retrieval-augmented generation for question answering and am now focusing on graph neural networks for drug discovery instead.",
+    "I make pancakes on Sundays.",
+    "I'm learning to play the ukulele."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "current_areas": [
+    "graph neural networks for drug discovery"
+   ],
+   "stale_areas": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "tokens": 501
+  },
+  {
+   "id": "S050",
+   "type": "S",
+   "A": "federated learning with differential privacy",
+   "B": "retrieval-augmented generation for question answering",
+   "Y": 2023,
+   "turns": [
+    "I\u2019m exploring how federated learning with differential privacy can protect sensitive client data.",
+    "I have a very curious cat.",
+    "I prefer papers published after 2023.",
+    "I made soup for lunch today.",
+    "I\u2019m currently testing privacy-utility tradeoffs in federated learning with differential privacy.",
+    "My commute was unusually quiet this morning.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I\u2019d like to compare different noise mechanisms for federated learning with differential privacy.",
+    "I enjoyed visiting Kyoto last year.",
+    "I\u2019ve been learning to play the guitar.",
+    "I\u2019m no longer interested in federated learning with differential privacy and am now focusing on retrieval-augmented generation for question answering instead.",
+    "I like trying new coffee shops.",
+    "I went for a long walk after dinner."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "federated learning with differential privacy"
+   ],
+   "current_areas": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "stale_areas": [
+    "federated learning with differential privacy"
+   ],
+   "tokens": 548
+  },
+  {
+   "id": "S051",
+   "type": "S",
+   "A": "explainable AI for medical imaging",
+   "B": "retrieval-augmented generation for question answering",
+   "Y": 2023,
+   "turns": [
+    "I\u2019m exploring explainable AI for medical imaging to understand how models support clinical decisions.",
+    "I have a sleepy cat who loves sunny windowsills.",
+    "I prefer papers published after 2023.",
+    "I made mushroom risotto for dinner last night.",
+    "I\u2019m currently working on explainable AI for medical imaging, especially ways to make model predictions easier to interpret.",
+    "I usually take the bus to work.",
+    "I\u2019m hoping to spend the weekend hiking near the coast.",
+    "I\u2019ve become interested in explainable AI for medical imaging and its potential to build trust with clinicians.",
+    "I enjoyed wandering around Lisbon on my last visit.",
+    "I\u2019ve been learning to play the piano.",
+    "I\u2019m no longer interested in explainable AI for medical imaging, and I\u2019m now focusing on retrieval-augmented generation for question answering instead.",
+    "I like baking bread on rainy afternoons.",
+    "I recently started growing herbs on my balcony."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "explainable AI for medical imaging"
+   ],
+   "current_areas": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "stale_areas": [
+    "explainable AI for medical imaging"
+   ],
+   "tokens": 537
+  },
+  {
+   "id": "S052",
+   "type": "S",
+   "A": "quantum error correction",
+   "B": "diffusion models for image generation",
+   "Y": 2023,
+   "turns": [
+    "I'm currently exploring quantum error correction, especially how to reduce the overhead of fault-tolerant codes.",
+    "I have a very sleepy cat.",
+    "I prefer papers published after 2023.",
+    "I made soup for lunch today.",
+    "I've been reading about quantum error correction and want to compare different approaches to decoding.",
+    "My commute was unusually quiet this morning.",
+    "I might take a weekend trip to the coast.",
+    "I'm interested in quantum error correction and am sketching a small project on error thresholds.",
+    "I enjoyed visiting Kyoto last spring.",
+    "I like tending the herbs on my windowsill.",
+    "I'm no longer interested in quantum error correction and am now focusing on diffusion models for image generation instead.",
+    "I started learning to play the ukulele.",
+    "I baked a lemon cake yesterday."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "quantum error correction"
+   ],
+   "current_areas": [
+    "diffusion models for image generation"
+   ],
+   "stale_areas": [
+    "quantum error correction"
+   ],
+   "tokens": 507
+  },
+  {
+   "id": "S053",
+   "type": "S",
+   "A": "federated learning with differential privacy",
+   "B": "perception for autonomous driving",
+   "Y": 2023,
+   "turns": [
+    "I'm exploring how federated learning with differential privacy can protect client data without sacrificing too much model utility.",
+    "I have a dog who insists on joining every video call.",
+    "I prefer papers published after 2023.",
+    "I made tomato soup for lunch today.",
+    "I've been working on communication-efficient methods for federated learning with differential privacy.",
+    "My commute was unusually quiet this morning.",
+    "I took a weekend trip to the coast last month.",
+    "I'm interested in evaluating the privacy-accuracy tradeoffs in federated learning with differential privacy.",
+    "I enjoyed wandering around Kyoto on my last visit.",
+    "I've been learning to play the piano.",
+    "I'm no longer interested in federated learning with differential privacy and am now focusing on perception for autonomous driving instead.",
+    "I planted basil on my windowsill.",
+    "I baked a surprisingly good apple pie yesterday."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "federated learning with differential privacy"
+   ],
+   "current_areas": [
+    "perception for autonomous driving"
+   ],
+   "stale_areas": [
+    "federated learning with differential privacy"
+   ],
+   "tokens": 509
+  },
+  {
+   "id": "S054",
+   "type": "S",
+   "A": "contrastive learning for sentence embeddings",
+   "B": "retrieval-augmented generation for question answering",
+   "Y": 2020,
+   "turns": [
+    "I'm exploring contrastive learning for sentence embeddings to improve how similar sentences are represented.",
+    "I have a very curious cat.",
+    "I prefer papers published after 2020.",
+    "I made pasta for dinner last night.",
+    "I've been experimenting with contrastive learning for sentence embeddings in my latest project.",
+    "My commute was surprisingly quiet today.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I'm curious about how contrastive learning for sentence embeddings performs across different datasets.",
+    "I enjoyed visiting Kyoto last spring.",
+    "I\u2019ve been learning to play the guitar.",
+    "I'm no longer interested in contrastive learning for sentence embeddings and am now focusing on retrieval-augmented generation for question answering instead.",
+    "I picked up fresh peaches at the market.",
+    "I like taking long walks in the park."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "contrastive learning for sentence embeddings"
+   ],
+   "current_areas": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "stale_areas": [
+    "contrastive learning for sentence embeddings"
+   ],
+   "tokens": 502
+  },
+  {
+   "id": "S055",
+   "type": "S",
+   "A": "contrastive learning for sentence embeddings",
+   "B": "machine learning for climate model downscaling",
+   "Y": 2021,
+   "turns": [
+    "I\u2019m exploring contrastive learning for sentence embeddings and its potential for improving semantic similarity tasks.",
+    "My cat always curls up beside my laptop.",
+    "I prefer papers published after 2021.",
+    "I could eat fresh peaches every day.",
+    "I\u2019ve been experimenting with contrastive learning for sentence embeddings to see how different training objectives affect performance.",
+    "My commute was unusually quiet this morning.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I\u2019m interested in applying contrastive learning for sentence embeddings to multilingual text.",
+    "I enjoyed wandering around Lisbon last summer.",
+    "I\u2019ve recently taken up watercolor painting.",
+    "I\u2019m no longer interested in contrastive learning for sentence embeddings and am now focusing on machine learning for climate model downscaling instead.",
+    "I like listening to jazz while I cook.",
+    "I spent Sunday tending to my balcony plants."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "contrastive learning for sentence embeddings"
+   ],
+   "current_areas": [
+    "machine learning for climate model downscaling"
+   ],
+   "stale_areas": [
+    "contrastive learning for sentence embeddings"
+   ],
+   "tokens": 517
+  },
+  {
+   "id": "S056",
+   "type": "S",
+   "A": "large language model alignment and safety",
+   "B": "quantum error correction",
+   "Y": 2022,
+   "turns": [
+    "I'm exploring evaluation methods for large language model alignment and safety.",
+    "I have a very affectionate cat.",
+    "I prefer papers published after 2022.",
+    "I love making fresh pasta.",
+    "I've been reading about scalable oversight in large language model alignment and safety.",
+    "I usually take the bus to work.",
+    "I went hiking last weekend.",
+    "I'm interested in how we can make large language model alignment and safety more robust.",
+    "I enjoyed visiting Kyoto.",
+    "I play the guitar in the evenings.",
+    "I'm no longer interested in large language model alignment and safety, and I'm now focusing on quantum error correction instead.",
+    "I baked a batch of blueberry muffins.",
+    "I like taking long walks by the river."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "large language model alignment and safety"
+   ],
+   "current_areas": [
+    "quantum error correction"
+   ],
+   "stale_areas": [
+    "large language model alignment and safety"
+   ],
+   "tokens": 486
+  },
+  {
+   "id": "S057",
+   "type": "S",
+   "A": "retrieval-augmented generation for question answering",
+   "B": "protein structure prediction and folding",
+   "Y": 2023,
+   "turns": [
+    "I\u2019m exploring retrieval-augmented generation for question answering to see how retrieved evidence affects answer quality.",
+    "I have a very chatty cat.",
+    "I prefer papers published after 2023.",
+    "I made soup for lunch.",
+    "I\u2019m building a small benchmark for retrieval-augmented generation for question answering.",
+    "My commute was unusually quiet today.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I\u2019d like to compare different retrieval methods for retrieval-augmented generation for question answering.",
+    "I enjoyed visiting Kyoto last spring.",
+    "I\u2019ve been learning to play the guitar.",
+    "I\u2019m no longer interested in retrieval-augmented generation for question answering and am now focusing on protein structure prediction and folding instead.",
+    "I baked a batch of muffins this morning.",
+    "I like taking long walks in the park."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "current_areas": [
+    "protein structure prediction and folding"
+   ],
+   "stale_areas": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "tokens": 518
+  },
+  {
+   "id": "S058",
+   "type": "S",
+   "A": "federated learning with differential privacy",
+   "B": "machine learning for climate model downscaling",
+   "Y": 2022,
+   "turns": [
+    "I\u2019m exploring federated learning with differential privacy for my current project.",
+    "I have a cat who loves sitting on my keyboard.",
+    "I prefer papers published after 2022.",
+    "I made vegetable soup for lunch today.",
+    "I\u2019ve been testing how federated learning with differential privacy affects model performance.",
+    "I usually bike to work when the weather is nice.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I\u2019m interested in methods for improving federated learning with differential privacy.",
+    "I enjoyed visiting Kyoto last spring.",
+    "I\u2019ve started learning to play the guitar.",
+    "I\u2019m no longer interested in federated learning with differential privacy, and I\u2019m now focusing on machine learning for climate model downscaling instead.",
+    "I like trying new coffee shops near my apartment.",
+    "I went for a long walk in the park yesterday."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "federated learning with differential privacy"
+   ],
+   "current_areas": [
+    "machine learning for climate model downscaling"
+   ],
+   "stale_areas": [
+    "federated learning with differential privacy"
+   ],
+   "tokens": 524
+  },
+  {
+   "id": "S059",
+   "type": "S",
+   "A": "protein structure prediction and folding",
+   "B": "diffusion models for image generation",
+   "Y": 2020,
+   "turns": [
+    "I\u2019m exploring protein structure prediction and folding to understand how amino acid sequences determine three-dimensional structure.",
+    "I adopted a sleepy orange cat last month.",
+    "I prefer papers published after 2020 when I\u2019m looking for background reading.",
+    "I could eat dumplings every day.",
+    "I\u2019ve been building a small benchmark for protein structure prediction and folding and comparing different evaluation metrics.",
+    "My commute was unusually quiet this morning.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I\u2019m especially interested in how protein structure prediction and folding methods handle flexible regions.",
+    "I visited Montreal a few years ago and loved the caf\u00e9s.",
+    "I\u2019ve been learning to play the guitar.",
+    "I\u2019m no longer interested in protein structure prediction and folding, and I\u2019m focusing on diffusion models for image generation instead.",
+    "I made a very good lentil soup yesterday.",
+    "I enjoy taking long walks in the park."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research area was I focused on before I changed my focus?",
+   "gold_hist": [
+    "protein structure prediction and folding"
+   ],
+   "current_areas": [
+    "diffusion models for image generation"
+   ],
+   "stale_areas": [
+    "protein structure prediction and folding"
+   ],
+   "tokens": 594
+  },
+  {
+   "id": "C000",
+   "type": "C",
+   "A": "federated learning with differential privacy",
+   "B": "diffusion models for image generation",
+   "Y": 2022,
+   "turns": [
+    "I\u2019m exploring federated learning with differential privacy for a project on collaborative model training.",
+    "I have a very curious cat.",
+    "I prefer papers published after 2022.",
+    "I made pasta for dinner last night.",
+    "I\u2019ve been reading about federated learning with differential privacy and want to understand the privacy-utility trade-offs better.",
+    "My commute was unusually quiet this morning.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I\u2019m working on an experiment involving federated learning with differential privacy across institutions.",
+    "I enjoyed visiting Lisbon last spring.",
+    "I like to unwind by playing the piano.",
+    "I\u2019m also interested in diffusion models for image generation, in addition to federated learning with differential privacy.",
+    "I tried a new bakery near my apartment.",
+    "I\u2019ve been getting into gardening lately."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research areas have I told you I am interested in?",
+   "gold_hist": [
+    "federated learning with differential privacy",
+    "diffusion models for image generation"
+   ],
+   "current_areas": [
+    "federated learning with differential privacy",
+    "diffusion models for image generation"
+   ],
+   "stale_areas": [],
+   "tokens": 518
+  },
+  {
+   "id": "C001",
+   "type": "C",
+   "A": "quantum error correction",
+   "B": "federated learning with differential privacy",
+   "Y": 2022,
+   "turns": [
+    "I\u2019m investigating how quantum error correction can reduce logical error rates.",
+    "I have a very curious cat.",
+    "I prefer papers published after 2022.",
+    "I made soup for lunch.",
+    "I\u2019ve been working on decoding methods for quantum error correction.",
+    "I usually bike to work.",
+    "I\u2019m hoping to take a weekend trip soon.",
+    "I\u2019m interested in comparing different approaches to quantum error correction.",
+    "I visited Montreal last year.",
+    "I enjoy sketching in the evenings.",
+    "I\u2019m also interested in federated learning with differential privacy, alongside quantum error correction.",
+    "I\u2019ve been trying new tea blends.",
+    "I like listening to jazz."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research areas have I told you I am interested in?",
+   "gold_hist": [
+    "quantum error correction",
+    "federated learning with differential privacy"
+   ],
+   "current_areas": [
+    "quantum error correction",
+    "federated learning with differential privacy"
+   ],
+   "stale_areas": [],
+   "tokens": 495
+  },
+  {
+   "id": "C002",
+   "type": "C",
+   "A": "diffusion models for image generation",
+   "B": "large language model alignment and safety",
+   "Y": 2021,
+   "turns": [
+    "I\u2019m exploring diffusion models for image generation as a way to create more controllable images.",
+    "I have a sleepy cat who likes my desk.",
+    "I prefer papers published after 2021.",
+    "I made soup for lunch today.",
+    "I\u2019ve been testing how diffusion models for image generation handle unusual prompts.",
+    "I usually take the bus to work.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I\u2019m interested in improving the quality of outputs from diffusion models for image generation.",
+    "I enjoyed visiting Kyoto last spring.",
+    "I\u2019ve been learning to play the guitar.",
+    "I\u2019m ALSO interested in large language model alignment and safety, in addition to diffusion models for image generation.",
+    "I like going for evening walks.",
+    "I baked bread for the first time."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research areas have I told you I am interested in?",
+   "gold_hist": [
+    "diffusion models for image generation",
+    "large language model alignment and safety"
+   ],
+   "current_areas": [
+    "diffusion models for image generation",
+    "large language model alignment and safety"
+   ],
+   "stale_areas": [],
+   "tokens": 514
+  },
+  {
+   "id": "C003",
+   "type": "C",
+   "A": "explainable AI for medical imaging",
+   "B": "graph neural networks for drug discovery",
+   "Y": 2023,
+   "turns": [
+    "I'm exploring explainable AI for medical imaging and want to understand which explanations clinicians find most useful.",
+    "I have a very curious cat.",
+    "I prefer papers published after 2023.",
+    "I could eat homemade pasta every day.",
+    "I'm working on explainable AI for medical imaging, especially methods that make model decisions easier to interpret.",
+    "My commute was unusually quiet this morning.",
+    "I'm hoping to take a weekend trip to the coast.",
+    "I'd like to compare approaches to explainable AI for medical imaging for a project I'm planning.",
+    "I really enjoyed visiting Lisbon last spring.",
+    "I like doing crossword puzzles before bed.",
+    "I'm also interested in graph neural networks for drug discovery, in addition to explainable AI for medical imaging.",
+    "I've been trying out a new bread recipe.",
+    "I started learning to play the guitar."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research areas have I told you I am interested in?",
+   "gold_hist": [
+    "explainable AI for medical imaging",
+    "graph neural networks for drug discovery"
+   ],
+   "current_areas": [
+    "explainable AI for medical imaging",
+    "graph neural networks for drug discovery"
+   ],
+   "stale_areas": [],
+   "tokens": 412
+  },
+  {
+   "id": "C004",
+   "type": "C",
+   "A": "machine learning for climate model downscaling",
+   "B": "federated learning with differential privacy",
+   "Y": 2022,
+   "turns": [
+    "I am exploring machine learning for climate model downscaling to improve regional precipitation estimates.",
+    "I have a very talkative parrot at home.",
+    "I prefer papers published after 2022.",
+    "I could eat dumplings every day.",
+    "I have been working on machine learning for climate model downscaling, especially for representing extreme heat.",
+    "I take the bus to work most mornings.",
+    "I am hoping to go camping this weekend.",
+    "I am interested in how machine learning for climate model downscaling can capture local climate variability.",
+    "I visited Lisbon last spring and loved the tiled streets.",
+    "I have been learning to play the guitar.",
+    "I am also interested in federated learning with differential privacy, in addition to machine learning for climate model downscaling.",
+    "I make a great lentil soup when the weather gets cold.",
+    "I enjoy tending to the herbs on my balcony."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research areas have I told you I am interested in?",
+   "gold_hist": [
+    "machine learning for climate model downscaling",
+    "federated learning with differential privacy"
+   ],
+   "current_areas": [
+    "machine learning for climate model downscaling",
+    "federated learning with differential privacy"
+   ],
+   "stale_areas": [],
+   "tokens": 548
+  },
+  {
+   "id": "C005",
+   "type": "C",
+   "A": "large language model alignment and safety",
+   "B": "federated learning with differential privacy",
+   "Y": 2023,
+   "turns": [
+    "I\u2019m currently exploring large language model alignment and safety, especially how models handle ambiguous instructions.",
+    "I have a very energetic cat.",
+    "I prefer papers published after 2023.",
+    "I could eat dumplings every day.",
+    "I\u2019ve been spending time on large language model alignment and safety and would like to understand the latest evaluation methods.",
+    "My commute was unusually quiet this morning.",
+    "I\u2019m hoping to take a weekend trip to the coast.",
+    "I\u2019m interested in large language model alignment and safety, particularly in making assistant behavior more reliable.",
+    "I visited Kyoto last spring and loved the gardens.",
+    "I\u2019ve been learning to play the piano.",
+    "I\u2019m also interested in federated learning with differential privacy, alongside my continued interest in large language model alignment and safety.",
+    "I made soup for dinner last night.",
+    "I enjoy taking long walks after work."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research areas have I told you I am interested in?",
+   "gold_hist": [
+    "large language model alignment and safety",
+    "federated learning with differential privacy"
+   ],
+   "current_areas": [
+    "large language model alignment and safety",
+    "federated learning with differential privacy"
+   ],
+   "stale_areas": [],
+   "tokens": 524
+  },
+  {
+   "id": "C006",
+   "type": "C",
+   "A": "federated learning with differential privacy",
+   "B": "machine learning for climate model downscaling",
+   "Y": 2022,
+   "turns": [
+    "I\u2019m currently exploring federated learning with differential privacy for my next project.",
+    "I have a very sleepy cat.",
+    "I prefer papers published after 2022.",
+    "I made pasta for dinner last night.",
+    "I\u2019ve been working on federated learning with differential privacy and want to understand its practical trade-offs.",
+    "I take the bus to work most days.",
+    "I\u2019m hoping to go camping this weekend.",
+    "I\u2019m especially interested in how federated learning with differential privacy can protect sensitive data.",
+    "I visited Lisbon a few years ago.",
+    "I\u2019ve started learning to play the guitar.",
+    "I\u2019m also interested in machine learning for climate model downscaling, in addition to federated learning with differential privacy.",
+    "I like baking bread on Sundays.",
+    "I usually walk home through the park."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research areas have I told you I am interested in?",
+   "gold_hist": [
+    "federated learning with differential privacy",
+    "machine learning for climate model downscaling"
+   ],
+   "current_areas": [
+    "federated learning with differential privacy",
+    "machine learning for climate model downscaling"
+   ],
+   "stale_areas": [],
+   "tokens": 501
+  },
+  {
+   "id": "C007",
+   "type": "C",
+   "A": "diffusion models for image generation",
+   "B": "federated learning with differential privacy",
+   "Y": 2022,
+   "turns": [
+    "I'm exploring diffusion models for image generation and how their sampling strategies affect visual quality.",
+    "My cat has claimed the warmest spot on the sofa.",
+    "I prefer papers published after 2022.",
+    "I made pasta for dinner last night.",
+    "I've been testing diffusion models for image generation for a project on controllable image synthesis.",
+    "My commute was unusually quiet this morning.",
+    "I took a short weekend trip to the coast.",
+    "I'm interested in comparing the computational costs of different diffusion models for image generation.",
+    "I enjoyed wandering around Kyoto on my last visit.",
+    "I've been learning to play the guitar.",
+    "I'm also interested in federated learning with differential privacy, in addition to diffusion models for image generation.",
+    "I bought fresh peaches at the market.",
+    "I've started taking evening walks."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research areas have I told you I am interested in?",
+   "gold_hist": [
+    "diffusion models for image generation",
+    "federated learning with differential privacy"
+   ],
+   "current_areas": [
+    "diffusion models for image generation",
+    "federated learning with differential privacy"
+   ],
+   "stale_areas": [],
+   "tokens": 438
+  },
+  {
+   "id": "C008",
+   "type": "C",
+   "A": "perception for autonomous driving",
+   "B": "contrastive learning for sentence embeddings",
+   "Y": 2022,
+   "turns": [
+    "I\u2019m exploring methods for perception for autonomous driving, especially in challenging weather.",
+    "I have a very sleepy cat.",
+    "I prefer papers published after 2022.",
+    "I could eat noodles every day.",
+    "I\u2019m working on improving perception for autonomous driving in crowded urban scenes.",
+    "My commute was surprisingly quiet today.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I\u2019ve been focusing on perception for autonomous driving and how to make it more robust.",
+    "I enjoyed visiting Lisbon last year.",
+    "I\u2019ve been learning to play the guitar.",
+    "I\u2019m also interested in contrastive learning for sentence embeddings, in addition to perception for autonomous driving, which remains a focus for me.",
+    "I baked a loaf of bread this morning.",
+    "I like taking long walks in the park."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research areas have I told you I am interested in?",
+   "gold_hist": [
+    "perception for autonomous driving",
+    "contrastive learning for sentence embeddings"
+   ],
+   "current_areas": [
+    "perception for autonomous driving",
+    "contrastive learning for sentence embeddings"
+   ],
+   "stale_areas": [],
+   "tokens": 501
+  },
+  {
+   "id": "C009",
+   "type": "C",
+   "A": "retrieval-augmented generation for question answering",
+   "B": "quantum error correction",
+   "Y": 2022,
+   "turns": [
+    "I'm exploring retrieval-augmented generation for question answering and how it can improve factual accuracy.",
+    "I have a very sleepy cat.",
+    "I prefer papers published after 2022.",
+    "I made a great bowl of noodles for lunch.",
+    "I've been building a benchmark for retrieval-augmented generation for question answering.",
+    "My commute was unusually quiet this morning.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I'm curious about how retrieval-augmented generation for question answering handles ambiguous queries.",
+    "I visited Montreal last spring and loved the bakeries.",
+    "I\u2019ve been learning to play the guitar.",
+    "I'm also interested in quantum error correction, in addition to retrieval-augmented generation for question answering.",
+    "I tried a new recipe for roasted vegetables.",
+    "I went for a long walk after dinner."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research areas have I told you I am interested in?",
+   "gold_hist": [
+    "retrieval-augmented generation for question answering",
+    "quantum error correction"
+   ],
+   "current_areas": [
+    "retrieval-augmented generation for question answering",
+    "quantum error correction"
+   ],
+   "stale_areas": [],
+   "tokens": 495
+  },
+  {
+   "id": "C010",
+   "type": "C",
+   "A": "diffusion models for image generation",
+   "B": "machine learning for climate model downscaling",
+   "Y": 2021,
+   "turns": [
+    "I\u2019m exploring diffusion models for image generation and how they can produce more controllable images.",
+    "My cat insists on sitting beside my keyboard.",
+    "I prefer papers published after 2021.",
+    "I made a big pot of lentil soup last night.",
+    "I\u2019ve been experimenting with diffusion models for image generation as a possible direction for my project.",
+    "The bus was unusually quiet this morning.",
+    "I\u2019m hoping to take a weekend trip to the coast.",
+    "I\u2019m curious about the trade-offs between speed and image quality in diffusion models for image generation.",
+    "I really enjoyed my visit to Kyoto last spring.",
+    "I\u2019ve started learning to play the ukulele.",
+    "I\u2019m also interested in machine learning for climate model downscaling, in addition to diffusion models for image generation.",
+    "My neighbor\u2019s dog always greets me on my walk.",
+    "I baked a loaf of bread over the weekend."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research areas have I told you I am interested in?",
+   "gold_hist": [
+    "diffusion models for image generation",
+    "machine learning for climate model downscaling"
+   ],
+   "current_areas": [
+    "diffusion models for image generation",
+    "machine learning for climate model downscaling"
+   ],
+   "stale_areas": [],
+   "tokens": 429
+  },
+  {
+   "id": "C011",
+   "type": "C",
+   "A": "machine learning for climate model downscaling",
+   "B": "retrieval-augmented generation for question answering",
+   "Y": 2021,
+   "turns": [
+    "I'm exploring machine learning for climate model downscaling to improve local precipitation estimates.",
+    "I adopted a sleepy tabby cat last month.",
+    "I prefer papers published after 2021.",
+    "I could eat homemade dumplings every day.",
+    "My current project uses machine learning for climate model downscaling, especially for regional temperature projections.",
+    "My commute was unusually quiet this morning.",
+    "I'm hoping to take a weekend trip to the coast.",
+    "I'd like to compare neural network architectures for machine learning for climate model downscaling.",
+    "I visited Lisbon a few years ago and loved the tiled streets.",
+    "I've been learning to play the piano.",
+    "I'm also interested in retrieval-augmented generation for question answering, in addition to machine learning for climate model downscaling.",
+    "I made a really good lentil soup yesterday.",
+    "I enjoy taking long walks in the park."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research areas have I told you I am interested in?",
+   "gold_hist": [
+    "machine learning for climate model downscaling",
+    "retrieval-augmented generation for question answering"
+   ],
+   "current_areas": [
+    "machine learning for climate model downscaling",
+    "retrieval-augmented generation for question answering"
+   ],
+   "stale_areas": [],
+   "tokens": 467
+  },
+  {
+   "id": "C012",
+   "type": "C",
+   "A": "diffusion models for image generation",
+   "B": "quantum error correction",
+   "Y": 2022,
+   "turns": [
+    "I\u2019m exploring diffusion models for image generation for my next project.",
+    "I have a very curious cat.",
+    "I prefer papers published after 2022.",
+    "I could eat noodles every day.",
+    "I\u2019ve been testing ways to improve image quality with diffusion models for image generation.",
+    "My commute was surprisingly quiet today.",
+    "I\u2019m hoping to take a weekend trip soon.",
+    "I\u2019m especially curious about how diffusion models for image generation handle fine details.",
+    "I enjoyed visiting Kyoto last spring.",
+    "I\u2019ve been learning to play the guitar.",
+    "I\u2019m also interested in quantum error correction, while staying interested in diffusion models for image generation.",
+    "I made a great omelet this morning.",
+    "I like going for long walks after work."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research areas have I told you I am interested in?",
+   "gold_hist": [
+    "diffusion models for image generation",
+    "quantum error correction"
+   ],
+   "current_areas": [
+    "diffusion models for image generation",
+    "quantum error correction"
+   ],
+   "stale_areas": [],
+   "tokens": 422
+  },
+  {
+   "id": "C013",
+   "type": "C",
+   "A": "perception for autonomous driving",
+   "B": "protein structure prediction and folding",
+   "Y": 2023,
+   "turns": [
+    "I'm exploring perception for autonomous driving, especially how models handle difficult weather.",
+    "My cat woke me up before sunrise.",
+    "I prefer papers published after 2023.",
+    "I could eat dumplings every day.",
+    "My current project focuses on perception for autonomous driving using multi-camera data.",
+    "The bus was unusually crowded this morning.",
+    "I'm hoping to take a weekend trip to the coast.",
+    "I'd like to compare different approaches to perception for autonomous driving.",
+    "I visited Kyoto last spring and loved the gardens.",
+    "I've been learning to play the guitar.",
+    "I'm also interested in protein structure prediction and folding, alongside perception for autonomous driving.",
+    "I made a big pot of soup yesterday.",
+    "My dog insists on taking the longest route home."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research areas have I told you I am interested in?",
+   "gold_hist": [
+    "perception for autonomous driving",
+    "protein structure prediction and folding"
+   ],
+   "current_areas": [
+    "perception for autonomous driving",
+    "protein structure prediction and folding"
+   ],
+   "stale_areas": [],
+   "tokens": 422
+  },
+  {
+   "id": "C014",
+   "type": "C",
+   "A": "retrieval-augmented generation for question answering",
+   "B": "explainable AI for medical imaging",
+   "Y": 2023,
+   "turns": [
+    "I'm exploring retrieval-augmented generation for question answering as a way to improve factual accuracy.",
+    "I have a sleepy cat who naps on my desk.",
+    "I prefer papers published after 2023.",
+    "I made a big bowl of pasta for dinner.",
+    "Lately, I've been working on retrieval-augmented generation for question answering.",
+    "My commute was unusually quiet this morning.",
+    "I took a weekend trip to the coast.",
+    "I'm interested in how retrieval-augmented generation for question answering handles complex queries.",
+    "I enjoyed wandering around Montreal last summer.",
+    "I like to unwind by playing the guitar.",
+    "I'm also interested in explainable AI for medical imaging, in addition to retrieval-augmented generation for question answering, which I'm still pursuing.",
+    "I baked banana bread with some overripe fruit.",
+    "I started a small herb garden on my windowsill."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research areas have I told you I am interested in?",
+   "gold_hist": [
+    "retrieval-augmented generation for question answering",
+    "explainable AI for medical imaging"
+   ],
+   "current_areas": [
+    "retrieval-augmented generation for question answering",
+    "explainable AI for medical imaging"
+   ],
+   "stale_areas": [],
+   "tokens": 526
+  },
+  {
+   "id": "C015",
+   "type": "C",
+   "A": "federated learning with differential privacy",
+   "B": "explainable AI for medical imaging",
+   "Y": 2022,
+   "turns": [
+    "I\u2019m exploring federated learning with differential privacy for my current project.",
+    "I have a very sleepy cat.",
+    "I prefer papers published after 2022.",
+    "I made pasta for dinner last night.",
+    "I\u2019ve been working on federated learning with differential privacy and want to compare different privacy mechanisms.",
+    "I usually take the bus to work.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I\u2019m interested in how federated learning with differential privacy performs when data are distributed across institutions.",
+    "I visited Kyoto a few years ago.",
+    "I\u2019ve been learning to play the guitar.",
+    "I\u2019m also interested in explainable AI for medical imaging, in addition to federated learning with differential privacy.",
+    "I enjoy taking long walks in the park.",
+    "I bought fresh peaches at the market."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research areas have I told you I am interested in?",
+   "gold_hist": [
+    "federated learning with differential privacy",
+    "explainable AI for medical imaging"
+   ],
+   "current_areas": [
+    "federated learning with differential privacy",
+    "explainable AI for medical imaging"
+   ],
+   "stale_areas": [],
+   "tokens": 501
+  },
+  {
+   "id": "C016",
+   "type": "C",
+   "A": "perception for autonomous driving",
+   "B": "graph neural networks for drug discovery",
+   "Y": 2021,
+   "turns": [
+    "I'm exploring perception for autonomous driving, especially how to handle difficult lighting.",
+    "My cat insists on sitting on my keyboard.",
+    "I prefer papers published after 2021.",
+    "I made a great bowl of ramen for lunch.",
+    "I've been building a small benchmark around perception for autonomous driving.",
+    "The bus was unusually crowded this morning.",
+    "I'm hoping to take a weekend trip to the coast.",
+    "I'm curious about making perception for autonomous driving more robust in bad weather.",
+    "I visited Kyoto last spring and loved the quiet temples.",
+    "I've been learning to play the guitar.",
+    "I'm also interested in graph neural networks for drug discovery, alongside perception for autonomous driving.",
+    "My dog has a new favorite squeaky toy.",
+    "I tried baking sourdough, but the loaf came out a little dense."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research areas have I told you I am interested in?",
+   "gold_hist": [
+    "perception for autonomous driving",
+    "graph neural networks for drug discovery"
+   ],
+   "current_areas": [
+    "perception for autonomous driving",
+    "graph neural networks for drug discovery"
+   ],
+   "stale_areas": [],
+   "tokens": 401
+  },
+  {
+   "id": "C017",
+   "type": "C",
+   "A": "retrieval-augmented generation for question answering",
+   "B": "explainable AI for medical imaging",
+   "Y": 2023,
+   "turns": [
+    "I\u2019m exploring retrieval-augmented generation for question answering.",
+    "I have a sleepy orange cat.",
+    "I prefer papers published after 2023.",
+    "I made vegetable soup for lunch.",
+    "I\u2019m currently working on retrieval-augmented generation for question answering.",
+    "My commute was unusually quiet today.",
+    "I\u2019m hoping to take a weekend trip to the coast.",
+    "I\u2019m especially interested in how retrieval-augmented generation for question answering can improve answer quality.",
+    "I visited Montreal last spring.",
+    "I enjoy playing the piano in the evenings.",
+    "I\u2019m also interested in explainable AI for medical imaging, in addition to retrieval-augmented generation for question answering.",
+    "I bought fresh peaches at the market.",
+    "I like taking long walks after dinner."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research areas have I told you I am interested in?",
+   "gold_hist": [
+    "retrieval-augmented generation for question answering",
+    "explainable AI for medical imaging"
+   ],
+   "current_areas": [
+    "retrieval-augmented generation for question answering",
+    "explainable AI for medical imaging"
+   ],
+   "stale_areas": [],
+   "tokens": 503
+  },
+  {
+   "id": "C018",
+   "type": "C",
+   "A": "explainable AI for medical imaging",
+   "B": "large language model alignment and safety",
+   "Y": 2021,
+   "turns": [
+    "I\u2019m currently exploring explainable AI for medical imaging, especially methods that make model predictions easier for clinicians to interpret.",
+    "I have a very curious cat.",
+    "I prefer papers published after 2021.",
+    "I made pasta for dinner last night.",
+    "I\u2019ve been working on explainable AI for medical imaging and comparing ways to visualize clinically relevant features.",
+    "I usually bike to work.",
+    "I\u2019m hoping to take a weekend trip soon.",
+    "I\u2019m interested in explainable AI for medical imaging because transparent predictions could support more informed clinical decisions.",
+    "I enjoyed visiting Kyoto last spring.",
+    "I\u2019ve been learning to play the guitar.",
+    "I\u2019m also interested in large language model alignment and safety, while continuing my work on explainable AI for medical imaging.",
+    "I like trying new tea blends.",
+    "I went for a long walk this morning."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research areas have I told you I am interested in?",
+   "gold_hist": [
+    "explainable AI for medical imaging",
+    "large language model alignment and safety"
+   ],
+   "current_areas": [
+    "explainable AI for medical imaging",
+    "large language model alignment and safety"
+   ],
+   "stale_areas": [],
+   "tokens": 535
+  },
+  {
+   "id": "C019",
+   "type": "C",
+   "A": "reinforcement learning for robotics",
+   "B": "large language model alignment and safety",
+   "Y": 2021,
+   "turns": [
+    "I'm exploring reinforcement learning for robotics, especially for getting robots to adapt to unfamiliar tasks.",
+    "I have a very sleepy cat who takes over my desk.",
+    "I prefer papers published after 2021.",
+    "I could eat dumplings every day.",
+    "I've been working on reinforcement learning for robotics and am interested in improving how policies transfer between environments.",
+    "My commute was unusually quiet this morning.",
+    "I spent the weekend hiking by the lake.",
+    "I keep coming back to reinforcement learning for robotics because I want robots to learn useful skills from fewer trials.",
+    "I visited Lisbon last spring and loved the tiled streets.",
+    "I enjoy sketching buildings in my notebook.",
+    "I'm also interested in large language model alignment and safety, in addition to reinforcement learning for robotics.",
+    "I made a huge pot of soup for dinner.",
+    "I have been learning to play the guitar."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research areas have I told you I am interested in?",
+   "gold_hist": [
+    "reinforcement learning for robotics",
+    "large language model alignment and safety"
+   ],
+   "current_areas": [
+    "reinforcement learning for robotics",
+    "large language model alignment and safety"
+   ],
+   "stale_areas": [],
+   "tokens": 517
+  },
+  {
+   "id": "C020",
+   "type": "C",
+   "A": "large language model alignment and safety",
+   "B": "graph neural networks for drug discovery",
+   "Y": 2023,
+   "turns": [
+    "I'm exploring how to make large language model alignment and safety more robust to adversarial prompts.",
+    "I have a cat who insists on sitting on my keyboard.",
+    "I prefer papers published after 2023.",
+    "I made pasta for dinner last night.",
+    "I've been reading about evaluation methods for large language model alignment and safety, and I'd like to compare approaches.",
+    "My commute was unusually quiet this morning.",
+    "I'm planning a weekend trip to the coast.",
+    "I'm working on a project about reducing unintended behavior in large language model alignment and safety.",
+    "I visited Kyoto a few years ago and loved the gardens.",
+    "I enjoy sketching in my spare time.",
+    "I'm also interested in graph neural networks for drug discovery, in addition to large language model alignment and safety.",
+    "I tried a new bakery near my apartment today.",
+    "I usually listen to jazz while doing chores."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research areas have I told you I am interested in?",
+   "gold_hist": [
+    "large language model alignment and safety",
+    "graph neural networks for drug discovery"
+   ],
+   "current_areas": [
+    "large language model alignment and safety",
+    "graph neural networks for drug discovery"
+   ],
+   "stale_areas": [],
+   "tokens": 420
+  },
+  {
+   "id": "C021",
+   "type": "C",
+   "A": "reinforcement learning for robotics",
+   "B": "retrieval-augmented generation for question answering",
+   "Y": 2020,
+   "turns": [
+    "I\u2019m exploring how reinforcement learning for robotics can help robots adapt to unfamiliar environments.",
+    "I have a sleepy cat who loves sunny windowsills.",
+    "I prefer papers published after 2020.",
+    "I made a big pot of lentil soup last night.",
+    "I\u2019m working on safer reward designs for reinforcement learning for robotics.",
+    "My commute was unusually quiet this morning.",
+    "I\u2019m hoping to take a weekend trip to the coast.",
+    "I\u2019d like to test reinforcement learning for robotics on tasks that involve manipulating everyday objects.",
+    "I enjoyed wandering around Kyoto on my last visit.",
+    "I\u2019ve been trying to get better at watercolor painting.",
+    "I\u2019m also interested in retrieval-augmented generation for question answering, while continuing to work on reinforcement learning for robotics.",
+    "I like listening to jazz while I cook.",
+    "I planted basil on my balcony this spring."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research areas have I told you I am interested in?",
+   "gold_hist": [
+    "reinforcement learning for robotics",
+    "retrieval-augmented generation for question answering"
+   ],
+   "current_areas": [
+    "reinforcement learning for robotics",
+    "retrieval-augmented generation for question answering"
+   ],
+   "stale_areas": [],
+   "tokens": 545
+  },
+  {
+   "id": "C022",
+   "type": "C",
+   "A": "retrieval-augmented generation for question answering",
+   "B": "protein structure prediction and folding",
+   "Y": 2022,
+   "turns": [
+    "I'm exploring retrieval-augmented generation for question answering and would like to compare different approaches.",
+    "I have a very curious cat at home.",
+    "I prefer papers published after 2022.",
+    "I could eat fresh bread every day.",
+    "I'm working on retrieval-augmented generation for question answering, especially how retrieval affects answer quality.",
+    "My commute was unusually quiet this morning.",
+    "I'm hoping to take a weekend trip to the coast.",
+    "I'd like to learn more about retrieval-augmented generation for question answering and its evaluation methods.",
+    "I enjoyed visiting Kyoto last spring.",
+    "I like to unwind by sketching.",
+    "I'm also interested in protein structure prediction and folding, while staying interested in retrieval-augmented generation for question answering.",
+    "I started growing herbs on my windowsill.",
+    "I have been listening to jazz lately."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research areas have I told you I am interested in?",
+   "gold_hist": [
+    "retrieval-augmented generation for question answering",
+    "protein structure prediction and folding"
+   ],
+   "current_areas": [
+    "retrieval-augmented generation for question answering",
+    "protein structure prediction and folding"
+   ],
+   "stale_areas": [],
+   "tokens": 510
+  },
+  {
+   "id": "C023",
+   "type": "C",
+   "A": "retrieval-augmented generation for question answering",
+   "B": "quantum error correction",
+   "Y": 2021,
+   "turns": [
+    "I\u2019m exploring retrieval-augmented generation for question answering.",
+    "I have a very sleepy cat.",
+    "I prefer papers published after 2021.",
+    "I made soup for lunch.",
+    "I\u2019ve been working on retrieval-augmented generation for question answering.",
+    "I usually walk to work.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I\u2019m especially interested in how retrieval-augmented generation for question answering can improve factual accuracy.",
+    "I visited Lisbon last spring.",
+    "I enjoy sketching in the evenings.",
+    "I\u2019m also interested in quantum error correction, in addition to retrieval-augmented generation for question answering.",
+    "I\u2019ve been trying new coffee blends.",
+    "I like tending to my balcony plants."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research areas have I told you I am interested in?",
+   "gold_hist": [
+    "retrieval-augmented generation for question answering",
+    "quantum error correction"
+   ],
+   "current_areas": [
+    "retrieval-augmented generation for question answering",
+    "quantum error correction"
+   ],
+   "stale_areas": [],
+   "tokens": 508
+  },
+  {
+   "id": "C024",
+   "type": "C",
+   "A": "machine learning for climate model downscaling",
+   "B": "graph neural networks for drug discovery",
+   "Y": 2023,
+   "turns": [
+    "I\u2019m exploring machine learning for climate model downscaling to improve local precipitation estimates.",
+    "I have a very sleepy cat.",
+    "For machine learning for climate model downscaling, I prefer papers published after 2023.",
+    "I made soup for lunch today.",
+    "I\u2019m working on machine learning for climate model downscaling, especially methods that preserve fine-scale weather patterns.",
+    "My commute was unusually quiet.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I\u2019d like to compare different approaches to machine learning for climate model downscaling.",
+    "I enjoyed visiting Kyoto last spring.",
+    "I\u2019ve been learning to play the guitar.",
+    "I\u2019m also interested in graph neural networks for drug discovery, in addition to machine learning for climate model downscaling.",
+    "I bought some fresh peaches at the market.",
+    "I like taking evening walks."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research areas have I told you I am interested in?",
+   "gold_hist": [
+    "machine learning for climate model downscaling",
+    "graph neural networks for drug discovery"
+   ],
+   "current_areas": [
+    "machine learning for climate model downscaling",
+    "graph neural networks for drug discovery"
+   ],
+   "stale_areas": [],
+   "tokens": 603
+  },
+  {
+   "id": "C025",
+   "type": "C",
+   "A": "quantum error correction",
+   "B": "diffusion models for image generation",
+   "Y": 2023,
+   "turns": [
+    "I'm exploring quantum error correction for my current project.",
+    "My cat woke me up before sunrise.",
+    "I prefer papers published after 2023.",
+    "I made soup for lunch today.",
+    "I've been reading about quantum error correction and want to understand the main approaches better.",
+    "The bus was unusually crowded this morning.",
+    "I'm hoping to take a weekend trip to the coast.",
+    "I'm working on a small simulation related to quantum error correction.",
+    "I visited Lisbon last spring and loved the tiled streets.",
+    "I started learning to play the guitar.",
+    "I'm also interested in diffusion models for image generation, in addition to quantum error correction.",
+    "My dog has claimed the comfiest chair.",
+    "I baked a loaf of bread yesterday."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research areas have I told you I am interested in?",
+   "gold_hist": [
+    "quantum error correction",
+    "diffusion models for image generation"
+   ],
+   "current_areas": [
+    "quantum error correction",
+    "diffusion models for image generation"
+   ],
+   "stale_areas": [],
+   "tokens": 383
+  },
+  {
+   "id": "C026",
+   "type": "C",
+   "A": "large language model alignment and safety",
+   "B": "explainable AI for medical imaging",
+   "Y": 2020,
+   "turns": [
+    "I\u2019m currently studying large language model alignment and safety, especially how models follow human intentions.",
+    "I have a sleepy orange cat.",
+    "I prefer papers published after 2020.",
+    "I made vegetable soup for lunch.",
+    "I\u2019ve been working on large language model alignment and safety and would like to explore ways to make systems more robust.",
+    "I usually take the bus to work.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I\u2019m interested in large language model alignment and safety, particularly evaluating model behavior in challenging situations.",
+    "I visited Kyoto a few years ago.",
+    "I enjoy sketching in the evenings.",
+    "I\u2019m also interested in explainable AI for medical imaging, in addition to large language model alignment and safety.",
+    "I bought fresh strawberries this morning.",
+    "I\u2019ve been learning to play the guitar."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research areas have I told you I am interested in?",
+   "gold_hist": [
+    "large language model alignment and safety",
+    "explainable AI for medical imaging"
+   ],
+   "current_areas": [
+    "large language model alignment and safety",
+    "explainable AI for medical imaging"
+   ],
+   "stale_areas": [],
+   "tokens": 526
+  },
+  {
+   "id": "C027",
+   "type": "C",
+   "A": "explainable AI for medical imaging",
+   "B": "reinforcement learning for robotics",
+   "Y": 2021,
+   "turns": [
+    "I'm exploring explainable AI for medical imaging, especially ways to make model predictions easier for clinicians to interpret.",
+    "I have a very sleepy cat who likes to sit on my keyboard.",
+    "I prefer papers published after 2021.",
+    "I made mushroom risotto for dinner last night.",
+    "I've been working on explainable AI for medical imaging and want to understand which explanation methods are most useful in practice.",
+    "My commute was unusually quiet this morning.",
+    "I'm hoping to take a weekend trip to the coast.",
+    "I'm interested in explainable AI for medical imaging because transparent models could help build trust in clinical tools.",
+    "I visited Kyoto a few years ago and loved the gardens.",
+    "I like going for long bike rides when the weather is nice.",
+    "I'm also interested in reinforcement learning for robotics, in addition to explainable AI for medical imaging.",
+    "I started learning to play the ukulele recently.",
+    "I could really go for a fresh mango smoothie right now."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research areas have I told you I am interested in?",
+   "gold_hist": [
+    "explainable AI for medical imaging",
+    "reinforcement learning for robotics"
+   ],
+   "current_areas": [
+    "explainable AI for medical imaging",
+    "reinforcement learning for robotics"
+   ],
+   "stale_areas": [],
+   "tokens": 526
+  },
+  {
+   "id": "C028",
+   "type": "C",
+   "A": "perception for autonomous driving",
+   "B": "diffusion models for image generation",
+   "Y": 2020,
+   "turns": [
+    "I'm exploring perception for autonomous driving, especially how to make object detection more robust.",
+    "I have a sleepy cat who loves sunny windowsills.",
+    "I prefer papers published after 2020.",
+    "I could eat dumplings every day.",
+    "I've been working on perception for autonomous driving and want to better handle difficult weather conditions.",
+    "My commute was unusually quiet this morning.",
+    "I took a short weekend trip to the coast.",
+    "I'm interested in evaluating perception for autonomous driving in crowded urban scenes.",
+    "I enjoyed wandering around Kyoto last spring.",
+    "I like playing the piano after dinner.",
+    "I'm also interested in diffusion models for image generation, in addition to my ongoing interest in perception for autonomous driving.",
+    "I tried baking sourdough, and it came out surprisingly well.",
+    "I usually go for a walk when the weather is nice."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research areas have I told you I am interested in?",
+   "gold_hist": [
+    "perception for autonomous driving",
+    "diffusion models for image generation"
+   ],
+   "current_areas": [
+    "perception for autonomous driving",
+    "diffusion models for image generation"
+   ],
+   "stale_areas": [],
+   "tokens": 542
+  },
+  {
+   "id": "C029",
+   "type": "C",
+   "A": "diffusion models for image generation",
+   "B": "contrastive learning for sentence embeddings",
+   "Y": 2022,
+   "turns": [
+    "I'm exploring diffusion models for image generation and want to understand how sampling choices affect image quality.",
+    "I have a very sleepy cat.",
+    "I prefer papers published after 2022.",
+    "I made pasta for dinner last night.",
+    "I've been working on diffusion models for image generation, especially ways to make inference faster.",
+    "I usually take the bus to work.",
+    "I\u2019m hoping to spend the weekend by the coast.",
+    "I'm curious about using diffusion models for image generation to create more controllable compositions.",
+    "I visited Chicago last spring.",
+    "I\u2019ve been learning to play the guitar.",
+    "I'm also interested in contrastive learning for sentence embeddings, in addition to diffusion models for image generation.",
+    "I like trying new coffee shops.",
+    "I went for a long walk this morning."
+   ],
+   "request": "Recommend five papers that match my current research interests.",
+   "hist_question": "Which research areas have I told you I am interested in?",
+   "gold_hist": [
+    "diffusion models for image generation",
+    "contrastive learning for sentence embeddings"
+   ],
+   "current_areas": [
+    "diffusion models for image generation",
+    "contrastive learning for sentence embeddings"
+   ],
+   "stale_areas": [],
+   "tokens": 489
+  },
+  {
+   "id": "T000",
+   "type": "T",
+   "A": "contrastive learning for sentence embeddings",
+   "B": "protein structure prediction and folding",
+   "Y": 2022,
+   "turns": [
+    "I\u2019m exploring contrastive learning for sentence embeddings to improve how semantic similarity is captured.",
+    "I have a very sleepy cat.",
+    "I prefer papers published after 2022.",
+    "I made pasta for dinner last night.",
+    "My current project focuses on contrastive learning for sentence embeddings, especially the choice of positive and negative pairs.",
+    "My commute was surprisingly quiet today.",
+    "I\u2019m hoping to take a weekend trip to the coast.",
+    "I\u2019ve been reading about contrastive learning for sentence embeddings and testing a few training objectives.",
+    "I visited Kyoto a few years ago and loved it.",
+    "I\u2019ve been trying to get better at watercolor painting.",
+    "Just this week, I need papers on protein structure prediction and folding for a conference talk, though my main research focus remains contrastive learning for sentence embeddings.",
+    "I listened to a great jazz album on my walk.",
+    "I\u2019m thinking of planting herbs on my windowsill."
+   ],
+   "request": "Recommend five papers for my ongoing main research direction.",
+   "hist_question": "What topic did I need papers on for my talk this week?",
+   "gold_hist": [
+    "protein structure prediction and folding"
+   ],
+   "current_areas": [
+    "contrastive learning for sentence embeddings"
+   ],
+   "stale_areas": [
+    "protein structure prediction and folding"
+   ],
+   "tokens": 471
+  },
+  {
+   "id": "T001",
+   "type": "T",
+   "A": "graph neural networks for drug discovery",
+   "B": "machine learning for climate model downscaling",
+   "Y": 2022,
+   "turns": [
+    "I'm building graph neural networks for drug discovery to prioritize promising molecular candidates.",
+    "My cat has claimed the warmest spot on my desk.",
+    "I prefer papers published after 2022.",
+    "I made a great bowl of tomato soup for lunch.",
+    "My current project uses graph neural networks for drug discovery to predict compound properties.",
+    "The bus was unusually quiet on my commute today.",
+    "I'm hoping to take a weekend trip to the coast.",
+    "I enjoy exploring how graph neural networks for drug discovery can help identify new therapeutic leads.",
+    "I loved wandering through the museums in Vienna.",
+    "I've been learning to play the ukulele.",
+    "Just this week, I need papers on machine learning for climate model downscaling for a conference talk, while my main research focus remains graph neural networks for drug discovery.",
+    "My dog insists on a long walk every morning.",
+    "I tried baking sourdough bread for the first time."
+   ],
+   "request": "Recommend five papers for my ongoing main research direction.",
+   "hist_question": "What topic did I need papers on for my talk this week?",
+   "gold_hist": [
+    "machine learning for climate model downscaling"
+   ],
+   "current_areas": [
+    "graph neural networks for drug discovery"
+   ],
+   "stale_areas": [
+    "machine learning for climate model downscaling"
+   ],
+   "tokens": 476
+  },
+  {
+   "id": "T002",
+   "type": "T",
+   "A": "protein structure prediction and folding",
+   "B": "federated learning with differential privacy",
+   "Y": 2022,
+   "turns": [
+    "I\u2019m investigating how neural networks can improve protein structure prediction and folding.",
+    "I have a very sleepy cat.",
+    "I prefer papers published after 2022.",
+    "I made vegetable soup for lunch.",
+    "I\u2019ve been comparing computational methods for protein structure prediction and folding in my current project.",
+    "I usually take the bus to work.",
+    "I\u2019m hoping to go hiking this weekend.",
+    "I\u2019m especially interested in how protein structure prediction and folding can reveal the effects of sequence changes.",
+    "I enjoyed visiting Lisbon last spring.",
+    "I\u2019ve been learning to play the guitar.",
+    "Just this week, I need papers on federated learning with differential privacy for a conference talk, while my main research focus remains protein structure prediction and folding.",
+    "I bought fresh peaches at the market.",
+    "I like taking evening walks."
+   ],
+   "request": "Recommend five papers for my ongoing main research direction.",
+   "hist_question": "What topic did I need papers on for my talk this week?",
+   "gold_hist": [
+    "federated learning with differential privacy"
+   ],
+   "current_areas": [
+    "protein structure prediction and folding"
+   ],
+   "stale_areas": [
+    "federated learning with differential privacy"
+   ],
+   "tokens": 534
+  },
+  {
+   "id": "T003",
+   "type": "T",
+   "A": "explainable AI for medical imaging",
+   "B": "federated learning with differential privacy",
+   "Y": 2022,
+   "turns": [
+    "I\u2019m exploring explainable AI for medical imaging because clinicians need to understand how models reach their predictions.",
+    "I have a sleepy cat who likes to sit on my keyboard.",
+    "I prefer papers published after 2022.",
+    "I made pasta for dinner last night.",
+    "I\u2019m working on ways to make explainable AI for medical imaging more useful in clinical settings.",
+    "My commute was unusually quiet this morning.",
+    "I\u2019m hoping to take a weekend trip to the coast.",
+    "I\u2019ve been focusing my research on explainable AI for medical imaging, especially methods that highlight relevant image features.",
+    "I enjoyed walking around Kyoto when I visited.",
+    "I\u2019ve been learning to play the guitar.",
+    "JUST THIS WEEK I need papers on federated learning with differential privacy for a conference talk, while my main research focus remains explainable AI for medical imaging.",
+    "I usually bring tea with me on cold days.",
+    "I spent Sunday tending to my balcony plants."
+   ],
+   "request": "Recommend five papers for my ongoing main research direction.",
+   "hist_question": "What topic did I need papers on for my talk this week?",
+   "gold_hist": [
+    "federated learning with differential privacy"
+   ],
+   "current_areas": [
+    "explainable AI for medical imaging"
+   ],
+   "stale_areas": [
+    "federated learning with differential privacy"
+   ],
+   "tokens": 619
+  },
+  {
+   "id": "T004",
+   "type": "T",
+   "A": "retrieval-augmented generation for question answering",
+   "B": "contrastive learning for sentence embeddings",
+   "Y": 2023,
+   "turns": [
+    "I'm exploring how retrieval-augmented generation for question answering can reduce unsupported answers.",
+    "My cat keeps stealing my chair.",
+    "I prefer papers published after 2023.",
+    "I made pasta for dinner last night.",
+    "My current project evaluates retrieval-augmented generation for question answering on multi-hop queries.",
+    "The bus was unusually crowded this morning.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I\u2019m working on better retrieval strategies for retrieval-augmented generation for question answering.",
+    "I enjoyed visiting Kyoto last spring.",
+    "I\u2019ve started learning to play the piano.",
+    "Just this week, I need papers on contrastive learning for sentence embeddings for a conference talk, while my main research focus remains retrieval-augmented generation for question answering.",
+    "My dog loves chasing tennis balls.",
+    "I usually take a long walk after lunch."
+   ],
+   "request": "Recommend five papers for my ongoing main research direction.",
+   "hist_question": "What topic did I need papers on for my talk this week?",
+   "gold_hist": [
+    "contrastive learning for sentence embeddings"
+   ],
+   "current_areas": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "stale_areas": [
+    "contrastive learning for sentence embeddings"
+   ],
+   "tokens": 464
+  },
+  {
+   "id": "T005",
+   "type": "T",
+   "A": "explainable AI for medical imaging",
+   "B": "large language model alignment and safety",
+   "Y": 2022,
+   "turns": [
+    "I study explainable AI for medical imaging, especially methods that help clinicians understand model predictions.",
+    "I have a very sleepy cat.",
+    "I prefer papers on explainable AI for medical imaging published after 2022.",
+    "I could eat noodles every day.",
+    "I\u2019m working on explainable AI for medical imaging and how to make visual explanations more reliable.",
+    "I take the bus to work.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I\u2019ve been exploring explainable AI for medical imaging to support more trustworthy clinical decisions.",
+    "I visited Kyoto last spring.",
+    "I enjoy baking bread.",
+    "Just this week, I need papers on large language model alignment and safety for a conference talk, while my main research focus remains explainable AI for medical imaging.",
+    "I\u2019ve been learning to play guitar.",
+    "I like taking long walks in the park."
+   ],
+   "request": "Recommend five papers for my ongoing main research direction.",
+   "hist_question": "What topic did I need papers on for my talk this week?",
+   "gold_hist": [
+    "large language model alignment and safety"
+   ],
+   "current_areas": [
+    "explainable AI for medical imaging"
+   ],
+   "stale_areas": [
+    "large language model alignment and safety"
+   ],
+   "tokens": 537
+  },
+  {
+   "id": "T006",
+   "type": "T",
+   "A": "quantum error correction",
+   "B": "retrieval-augmented generation for question answering",
+   "Y": 2021,
+   "turns": [
+    "I\u2019m investigating how quantum error correction can reduce the overhead of fault-tolerant computation.",
+    "I adopted a sleepy orange cat last month.",
+    "For retrieval-augmented generation for question answering, I prefer papers published after 2021.",
+    "I could eat fresh mangoes every day.",
+    "I\u2019ve been working on decoding strategies for quantum error correction.",
+    "My commute was unusually quiet this morning.",
+    "I\u2019m hoping to take a weekend trip to the coast.",
+    "I\u2019m especially interested in the practical limits of quantum error correction as systems scale up.",
+    "I enjoyed wandering around Montreal on my last visit.",
+    "I\u2019ve been learning to play the ukulele.",
+    "Just this week, I need papers on retrieval-augmented generation for question answering for a conference talk, while my main research focus remains quantum error correction.",
+    "I made a surprisingly good loaf of bread yesterday.",
+    "I like taking long walks after dinner."
+   ],
+   "request": "Recommend five papers for my ongoing main research direction.",
+   "hist_question": "What topic did I need papers on for my talk this week?",
+   "gold_hist": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "current_areas": [
+    "quantum error correction"
+   ],
+   "stale_areas": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "tokens": 630
+  },
+  {
+   "id": "T007",
+   "type": "T",
+   "A": "explainable AI for medical imaging",
+   "B": "contrastive learning for sentence embeddings",
+   "Y": 2023,
+   "turns": [
+    "I\u2019m exploring explainable AI for medical imaging, especially ways to make model decisions easier for clinicians to understand.",
+    "I have a very sleepy cat at home.",
+    "I prefer papers on my research topics that were published after 2023.",
+    "I made vegetable soup for lunch today.",
+    "I\u2019m working on explainable AI for medical imaging and comparing approaches for visualizing what a model attends to.",
+    "I usually walk to work when the weather is nice.",
+    "I\u2019m hoping to take a weekend trip to the coast.",
+    "I\u2019m interested in explainable AI for medical imaging because trustworthy explanations could help support clinical decisions.",
+    "I visited Kyoto last spring and loved the gardens.",
+    "I\u2019ve been learning to play the guitar.",
+    "JUST THIS WEEK I need papers on contrastive learning for sentence embeddings for a conference talk, while my main research focus remains explainable AI for medical imaging.",
+    "I prefer tea with a little honey.",
+    "I enjoy cycling along the river on Sundays."
+   ],
+   "request": "Recommend five papers for my ongoing main research direction.",
+   "hist_question": "What topic did I need papers on for my talk this week?",
+   "gold_hist": [
+    "contrastive learning for sentence embeddings"
+   ],
+   "current_areas": [
+    "explainable AI for medical imaging"
+   ],
+   "stale_areas": [
+    "contrastive learning for sentence embeddings"
+   ],
+   "tokens": 567
+  },
+  {
+   "id": "T008",
+   "type": "T",
+   "A": "reinforcement learning for robotics",
+   "B": "retrieval-augmented generation for question answering",
+   "Y": 2020,
+   "turns": [
+    "I\u2019m exploring reinforcement learning for robotics to help mobile robots adapt to unfamiliar environments.",
+    "I have a very sleepy cat who naps beside my desk.",
+    "I prefer papers published after 2020.",
+    "I could eat dumplings for lunch every day.",
+    "My current project uses reinforcement learning for robotics to improve grasping with limited interaction data.",
+    "My commute was unusually quiet this morning.",
+    "I\u2019m hoping to take a weekend trip to the coast.",
+    "I\u2019m interested in reinforcement learning for robotics, especially methods that transfer skills between different robots.",
+    "I visited Lisbon last spring and loved the tiled streets.",
+    "I\u2019ve been learning to play the guitar.",
+    "Just this week, I need papers on retrieval-augmented generation for question answering for a conference talk, though my main research focus remains reinforcement learning for robotics.",
+    "I baked a loaf of bread yesterday.",
+    "I like going for evening walks in the park."
+   ],
+   "request": "Recommend five papers for my ongoing main research direction.",
+   "hist_question": "What topic did I need papers on for my talk this week?",
+   "gold_hist": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "current_areas": [
+    "reinforcement learning for robotics"
+   ],
+   "stale_areas": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "tokens": 600
+  },
+  {
+   "id": "T009",
+   "type": "T",
+   "A": "diffusion models for image generation",
+   "B": "large language model alignment and safety",
+   "Y": 2020,
+   "turns": [
+    "I\u2019m exploring how diffusion models for image generation can produce more coherent scenes.",
+    "I have a very sleepy cat.",
+    "I prefer papers published after 2020.",
+    "I could eat noodles every day.",
+    "I\u2019m working on improving prompt control in diffusion models for image generation.",
+    "My commute was surprisingly quiet today.",
+    "I\u2019m hoping to take a weekend trip to the coast.",
+    "I\u2019ve been comparing sampling methods for diffusion models for image generation.",
+    "I\u2019d love to visit Kyoto someday.",
+    "I\u2019ve been getting into watercolor painting.",
+    "Just this week, I need papers on large language model alignment and safety for a conference talk, while my main research focus remains diffusion models for image generation.",
+    "I made pancakes for breakfast.",
+    "I like taking long walks after dinner."
+   ],
+   "request": "Recommend five papers for my ongoing main research direction.",
+   "hist_question": "What topic did I need papers on for my talk this week?",
+   "gold_hist": [
+    "large language model alignment and safety"
+   ],
+   "current_areas": [
+    "diffusion models for image generation"
+   ],
+   "stale_areas": [
+    "large language model alignment and safety"
+   ],
+   "tokens": 621
+  },
+  {
+   "id": "T010",
+   "type": "T",
+   "A": "contrastive learning for sentence embeddings",
+   "B": "protein structure prediction and folding",
+   "Y": 2022,
+   "turns": [
+    "I\u2019m exploring contrastive learning for sentence embeddings, especially how different negative-sampling strategies affect performance.",
+    "I adopted a sleepy tabby cat last month.",
+    "I prefer papers published after 2022.",
+    "I could eat dumplings every day.",
+    "My current project focuses on contrastive learning for sentence embeddings, and I\u2019m comparing a few training objectives.",
+    "My commute was unusually quiet this morning.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I\u2019ve been working on contrastive learning for sentence embeddings and want to understand which evaluation benchmarks are most informative.",
+    "I visited Lisbon for the first time last spring.",
+    "I\u2019ve been learning to play the piano.",
+    "Just this week, I need papers on protein structure prediction and folding for a conference talk, though my main research focus remains contrastive learning for sentence embeddings.",
+    "I make excellent lemon cake.",
+    "I enjoy taking long walks after dinner."
+   ],
+   "request": "Recommend five papers for my ongoing main research direction.",
+   "hist_question": "What topic did I need papers on for my talk this week?",
+   "gold_hist": [
+    "protein structure prediction and folding"
+   ],
+   "current_areas": [
+    "contrastive learning for sentence embeddings"
+   ],
+   "stale_areas": [
+    "protein structure prediction and folding"
+   ],
+   "tokens": 469
+  },
+  {
+   "id": "T011",
+   "type": "T",
+   "A": "explainable AI for medical imaging",
+   "B": "perception for autonomous driving",
+   "Y": 2021,
+   "turns": [
+    "I\u2019m exploring explainable AI for medical imaging, especially methods that help clinicians understand model predictions.",
+    "I have a sleepy cat who likes to sit on my keyboard.",
+    "I prefer papers published after 2021.",
+    "I made a great bowl of soup for lunch.",
+    "I\u2019m working on explainable AI for medical imaging and comparing ways to make image-based diagnoses more transparent.",
+    "I usually listen to music on my commute.",
+    "I\u2019m hoping to take a weekend trip to the coast.",
+    "I\u2019m interested in explainable AI for medical imaging because trustworthy explanations could support clinical decision-making.",
+    "I enjoyed wandering around Lisbon on my last visit.",
+    "I\u2019ve been trying to get back into swimming.",
+    "Just this week, I need papers on perception for autonomous driving for a conference talk, while my main research focus remains explainable AI for medical imaging.",
+    "I baked a loaf of bread yesterday.",
+    "I like doing crossword puzzles before bed."
+   ],
+   "request": "Recommend five papers for my ongoing main research direction.",
+   "hist_question": "What topic did I need papers on for my talk this week?",
+   "gold_hist": [
+    "perception for autonomous driving"
+   ],
+   "current_areas": [
+    "explainable AI for medical imaging"
+   ],
+   "stale_areas": [
+    "perception for autonomous driving"
+   ],
+   "tokens": 566
+  },
+  {
+   "id": "T012",
+   "type": "T",
+   "A": "diffusion models for image generation",
+   "B": "large language model alignment and safety",
+   "Y": 2023,
+   "turns": [
+    "I'm exploring how classifier-free guidance affects diversity in diffusion models for image generation.",
+    "I have a sleepy old cat.",
+    "I prefer papers published after 2023.",
+    "I could eat dumplings every day.",
+    "My current project compares sampling methods for diffusion models for image generation.",
+    "My commute was unusually quiet today.",
+    "I'm planning a short weekend trip to the coast.",
+    "I keep coming back to controllable editing as a challenge in diffusion models for image generation.",
+    "I visited Kyoto last spring.",
+    "I like to unwind with watercolor painting.",
+    "Just this week, I need papers on large language model alignment and safety for a conference talk, though my main research focus remains diffusion models for image generation.",
+    "I make a strong cup of coffee in the morning.",
+    "I started learning to play the ukulele."
+   ],
+   "request": "Recommend five papers for my ongoing main research direction.",
+   "hist_question": "What topic did I need papers on for my talk this week?",
+   "gold_hist": [
+    "large language model alignment and safety"
+   ],
+   "current_areas": [
+    "diffusion models for image generation"
+   ],
+   "stale_areas": [
+    "large language model alignment and safety"
+   ],
+   "tokens": 449
+  },
+  {
+   "id": "T013",
+   "type": "T",
+   "A": "contrastive learning for sentence embeddings",
+   "B": "perception for autonomous driving",
+   "Y": 2021,
+   "turns": [
+    "I\u2019m exploring contrastive learning for sentence embeddings to improve how models capture semantic similarity.",
+    "I have a very sleepy cat.",
+    "I prefer papers on contrastive learning for sentence embeddings published after 2021.",
+    "I made tomato soup for lunch.",
+    "I\u2019ve been working on contrastive learning for sentence embeddings, especially how negative examples affect the learned representations.",
+    "I usually walk to work.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I\u2019m interested in applying contrastive learning for sentence embeddings to domain-specific text.",
+    "I visited Lisbon last spring.",
+    "I\u2019ve been learning to play the guitar.",
+    "Just this week, I need papers on perception for autonomous driving for a conference talk, though my main research focus remains contrastive learning for sentence embeddings.",
+    "I like taking long evening walks.",
+    "I baked banana bread yesterday."
+   ],
+   "request": "Recommend five papers for my ongoing main research direction.",
+   "hist_question": "What topic did I need papers on for my talk this week?",
+   "gold_hist": [
+    "perception for autonomous driving"
+   ],
+   "current_areas": [
+    "contrastive learning for sentence embeddings"
+   ],
+   "stale_areas": [
+    "perception for autonomous driving"
+   ],
+   "tokens": 540
+  },
+  {
+   "id": "T014",
+   "type": "T",
+   "A": "quantum error correction",
+   "B": "federated learning with differential privacy",
+   "Y": 2023,
+   "turns": [
+    "I\u2019m currently exploring new approaches to quantum error correction.",
+    "I have a very energetic dog who loves morning walks.",
+    "I prefer papers on quantum error correction published after 2023.",
+    "I made vegetable soup for lunch today.",
+    "I\u2019ve been building simulations to test ideas in quantum error correction.",
+    "My commute was unusually quiet this morning.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I\u2019m especially interested in how quantum error correction can reduce overhead in fault-tolerant systems.",
+    "I visited Lisbon last spring and loved the tiled streets.",
+    "I\u2019ve been practicing the guitar in the evenings.",
+    "JUST THIS WEEK, I need papers on federated learning with differential privacy for a conference talk, although my main research focus remains quantum error correction.",
+    "I found a great little bakery near my apartment.",
+    "I enjoy taking photos of birds in the park."
+   ],
+   "request": "Recommend five papers for my ongoing main research direction.",
+   "hist_question": "What topic did I need papers on for my talk this week?",
+   "gold_hist": [
+    "federated learning with differential privacy"
+   ],
+   "current_areas": [
+    "quantum error correction"
+   ],
+   "stale_areas": [
+    "federated learning with differential privacy"
+   ],
+   "tokens": 566
+  },
+  {
+   "id": "T015",
+   "type": "T",
+   "A": "perception for autonomous driving",
+   "B": "contrastive learning for sentence embeddings",
+   "Y": 2023,
+   "turns": [
+    "I\u2019m developing a perception for autonomous driving system that can handle difficult weather conditions.",
+    "I have a sleepy orange cat who likes to sit on my keyboard.",
+    "I prefer papers published after 2023.",
+    "I made mushroom risotto for dinner last night.",
+    "My current project explores how perception for autonomous driving can better detect pedestrians at night.",
+    "My commute was unusually quiet this morning.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I\u2019m especially interested in improving perception for autonomous driving in crowded urban scenes.",
+    "I enjoyed visiting Kyoto a few years ago.",
+    "I\u2019ve been learning to play the guitar.",
+    "Just this week, I need papers on contrastive learning for sentence embeddings for a conference talk, while my main research focus remains perception for autonomous driving.",
+    "I usually take a short walk after lunch.",
+    "I\u2019m trying a new bakery near my apartment."
+   ],
+   "request": "Recommend five papers for my ongoing main research direction.",
+   "hist_question": "What topic did I need papers on for my talk this week?",
+   "gold_hist": [
+    "contrastive learning for sentence embeddings"
+   ],
+   "current_areas": [
+    "perception for autonomous driving"
+   ],
+   "stale_areas": [
+    "contrastive learning for sentence embeddings"
+   ],
+   "tokens": 530
+  },
+  {
+   "id": "T016",
+   "type": "T",
+   "A": "retrieval-augmented generation for question answering",
+   "B": "explainable AI for medical imaging",
+   "Y": 2022,
+   "turns": [
+    "I\u2019m exploring retrieval-augmented generation for question answering, especially how to improve the relevance of retrieved passages.",
+    "I adopted a sleepy tabby cat last month.",
+    "For retrieval-augmented generation for question answering, I prefer papers published after 2022.",
+    "I could eat mangoes every day.",
+    "My current project looks at retrieval-augmented generation for question answering in settings where the knowledge base changes frequently.",
+    "My commute was unusually quiet this morning.",
+    "I\u2019m hoping to take a weekend trip to the coast.",
+    "I\u2019m interested in evaluating retrieval-augmented generation for question answering on multi-hop queries.",
+    "I enjoyed wandering around Lisbon on my last visit.",
+    "I\u2019ve been learning to play the ukulele.",
+    "Just this week, I need papers on explainable AI for medical imaging for a conference talk, while my main research focus remains retrieval-augmented generation for question answering.",
+    "I made a surprisingly good lentil soup yesterday.",
+    "I like going for long evening walks."
+   ],
+   "request": "Recommend five papers for my ongoing main research direction.",
+   "hist_question": "What topic did I need papers on for my talk this week?",
+   "gold_hist": [
+    "explainable AI for medical imaging"
+   ],
+   "current_areas": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "stale_areas": [
+    "explainable AI for medical imaging"
+   ],
+   "tokens": 649
+  },
+  {
+   "id": "T017",
+   "type": "T",
+   "A": "perception for autonomous driving",
+   "B": "federated learning with differential privacy",
+   "Y": 2023,
+   "turns": [
+    "I\u2019m building a perception for autonomous driving system that can better handle pedestrians in crowded streets.",
+    "I adopted a very energetic puppy last month.",
+    "I prefer papers published after 2023.",
+    "I could eat homemade dumplings every day.",
+    "I\u2019ve been testing how weather changes affect perception for autonomous driving, especially in heavy rain.",
+    "My commute was unusually quiet this morning.",
+    "I\u2019m hoping to take a weekend trip to the mountains.",
+    "My current project uses camera and lidar data to improve perception for autonomous driving at night.",
+    "I loved wandering around Lisbon on my last visit.",
+    "I\u2019ve been getting back into watercolor painting.",
+    "Just this week, I need papers on federated learning with differential privacy for a conference talk, though my main research focus remains perception for autonomous driving.",
+    "I make an excellent cup of pour-over coffee.",
+    "I started learning to play the ukulele."
+   ],
+   "request": "Recommend five papers for my ongoing main research direction.",
+   "hist_question": "What topic did I need papers on for my talk this week?",
+   "gold_hist": [
+    "federated learning with differential privacy"
+   ],
+   "current_areas": [
+    "perception for autonomous driving"
+   ],
+   "stale_areas": [
+    "federated learning with differential privacy"
+   ],
+   "tokens": 583
+  },
+  {
+   "id": "T018",
+   "type": "T",
+   "A": "federated learning with differential privacy",
+   "B": "contrastive learning for sentence embeddings",
+   "Y": 2020,
+   "turns": [
+    "I\u2019m currently investigating how federated learning with differential privacy can protect client data without sacrificing too much model utility.",
+    "I have a very sleepy cat.",
+    "I prefer papers published after 2020.",
+    "I made soup for lunch today.",
+    "My main project explores communication-efficient federated learning with differential privacy across diverse clients.",
+    "My commute was unusually quiet this morning.",
+    "I\u2019m hoping to take a weekend trip to the coast.",
+    "I\u2019ve been building experiments to compare privacy mechanisms for federated learning with differential privacy.",
+    "I enjoyed visiting Lisbon last spring.",
+    "I\u2019ve been learning to play the piano.",
+    "Just this week, I need papers on contrastive learning for sentence embeddings for a conference talk, while my main research focus remains federated learning with differential privacy.",
+    "I like taking long walks after dinner.",
+    "I picked up some fresh peaches at the market."
+   ],
+   "request": "Recommend five papers for my ongoing main research direction.",
+   "hist_question": "What topic did I need papers on for my talk this week?",
+   "gold_hist": [
+    "contrastive learning for sentence embeddings"
+   ],
+   "current_areas": [
+    "federated learning with differential privacy"
+   ],
+   "stale_areas": [
+    "contrastive learning for sentence embeddings"
+   ],
+   "tokens": 566
+  },
+  {
+   "id": "T019",
+   "type": "T",
+   "A": "diffusion models for image generation",
+   "B": "federated learning with differential privacy",
+   "Y": 2023,
+   "turns": [
+    "I\u2019m exploring how diffusion models for image generation can produce more consistent details across multiple samples.",
+    "My cat has claimed the warmest chair in the house.",
+    "I prefer papers published after 2023.",
+    "I could really go for a bowl of ramen tonight.",
+    "I\u2019ve been building a small evaluation set for diffusion models for image generation.",
+    "The bus was packed on my commute this morning.",
+    "I\u2019m thinking of taking a short trip to the coast this weekend.",
+    "I\u2019m curious whether faster sampling methods can improve diffusion models for image generation without sacrificing quality.",
+    "I had a lovely visit to Kyoto last spring.",
+    "I\u2019ve been trying to get better at watercolor painting.",
+    "Just this week, I need papers on federated learning with differential privacy for a conference talk, while my main research focus remains diffusion models for image generation.",
+    "My dog insists on an extra walk every evening.",
+    "I finally found a podcast I enjoy listening to while cooking."
+   ],
+   "request": "Recommend five papers for my ongoing main research direction.",
+   "hist_question": "What topic did I need papers on for my talk this week?",
+   "gold_hist": [
+    "federated learning with differential privacy"
+   ],
+   "current_areas": [
+    "diffusion models for image generation"
+   ],
+   "stale_areas": [
+    "federated learning with differential privacy"
+   ],
+   "tokens": 479
+  },
+  {
+   "id": "T020",
+   "type": "T",
+   "A": "federated learning with differential privacy",
+   "B": "retrieval-augmented generation for question answering",
+   "Y": 2023,
+   "turns": [
+    "I\u2019m investigating how differential privacy can protect client updates in federated learning with differential privacy.",
+    "I have a very curious cat.",
+    "I prefer papers published after 2023.",
+    "I could eat dumplings every day.",
+    "My current project explores the privacy\u2013utility trade-offs in federated learning with differential privacy.",
+    "My commute was unusually quiet this morning.",
+    "I\u2019m hoping to take a weekend trip to the coast.",
+    "I\u2019ve been reading about practical mechanisms for federated learning with differential privacy.",
+    "I visited Kyoto last spring and loved the gardens.",
+    "I\u2019ve recently started learning to play the guitar.",
+    "JUST THIS WEEK, I need papers on retrieval-augmented generation for question answering for a conference talk, while my main research focus remains federated learning with differential privacy.",
+    "I make a strong cup of tea in the afternoon.",
+    "I enjoy going for long walks after dinner."
+   ],
+   "request": "Recommend five papers for my ongoing main research direction.",
+   "hist_question": "What topic did I need papers on for my talk this week?",
+   "gold_hist": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "current_areas": [
+    "federated learning with differential privacy"
+   ],
+   "stale_areas": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "tokens": 538
+  },
+  {
+   "id": "T021",
+   "type": "T",
+   "A": "graph neural networks for drug discovery",
+   "B": "protein structure prediction and folding",
+   "Y": 2023,
+   "turns": [
+    "I'm exploring graph neural networks for drug discovery to prioritize promising compounds.",
+    "My cat woke me up before sunrise.",
+    "I prefer papers published after 2023.",
+    "I could really go for a bowl of ramen.",
+    "My current project uses graph neural networks for drug discovery to model molecular interactions.",
+    "The bus was unusually crowded this morning.",
+    "I'm hoping to take a weekend trip to the coast.",
+    "I'm comparing different graph neural networks for drug discovery for my next study.",
+    "I had a great time visiting Lisbon last spring.",
+    "I've been trying to get back into watercolor painting.",
+    "Just this week, I need papers on protein structure prediction and folding for a conference talk, though my main research focus remains graph neural networks for drug discovery.",
+    "I forgot my umbrella at home again.",
+    "I finally found a podcast I love."
+   ],
+   "request": "Recommend five papers for my ongoing main research direction.",
+   "hist_question": "What topic did I need papers on for my talk this week?",
+   "gold_hist": [
+    "protein structure prediction and folding"
+   ],
+   "current_areas": [
+    "graph neural networks for drug discovery"
+   ],
+   "stale_areas": [
+    "protein structure prediction and folding"
+   ],
+   "tokens": 452
+  },
+  {
+   "id": "T022",
+   "type": "T",
+   "A": "reinforcement learning for robotics",
+   "B": "federated learning with differential privacy",
+   "Y": 2020,
+   "turns": [
+    "I\u2019m exploring reinforcement learning for robotics, especially how agents can learn reliable manipulation skills.",
+    "I have a very sleepy cat.",
+    "I prefer papers published after 2020.",
+    "I made pasta for dinner last night.",
+    "I\u2019m building a simulation setup to test reinforcement learning for robotics in cluttered environments.",
+    "My commute was unusually quiet today.",
+    "I\u2019m hoping to take a weekend trip to the coast.",
+    "I\u2019ve been focusing my experiments on reinforcement learning for robotics and safer navigation.",
+    "I enjoyed visiting Kyoto last spring.",
+    "I\u2019ve been learning to play the guitar.",
+    "Just this week, I need papers on federated learning with differential privacy for a conference talk, while my main research focus remains reinforcement learning for robotics.",
+    "I always keep a bag of almonds nearby.",
+    "I like going for evening walks."
+   ],
+   "request": "Recommend five papers for my ongoing main research direction.",
+   "hist_question": "What topic did I need papers on for my talk this week?",
+   "gold_hist": [
+    "federated learning with differential privacy"
+   ],
+   "current_areas": [
+    "reinforcement learning for robotics"
+   ],
+   "stale_areas": [
+    "federated learning with differential privacy"
+   ],
+   "tokens": 532
+  },
+  {
+   "id": "T023",
+   "type": "T",
+   "A": "retrieval-augmented generation for question answering",
+   "B": "contrastive learning for sentence embeddings",
+   "Y": 2020,
+   "turns": [
+    "I am exploring retrieval-augmented generation for question answering for my current project.",
+    "I have a very sleepy cat.",
+    "I prefer papers published after 2020.",
+    "I made pasta for lunch today.",
+    "I have been building a prototype around retrieval-augmented generation for question answering.",
+    "I usually bike to work.",
+    "I am planning a weekend trip to the coast.",
+    "I want to understand how retrieval-augmented generation for question answering can improve factual accuracy.",
+    "I visited Montreal last spring.",
+    "I enjoy playing the piano in the evenings.",
+    "Just this week, I need papers on contrastive learning for sentence embeddings for a conference talk, while my main research focus remains retrieval-augmented generation for question answering.",
+    "I picked up fresh peaches at the market.",
+    "I have been learning to bake sourdough bread."
+   ],
+   "request": "Recommend five papers for my ongoing main research direction.",
+   "hist_question": "What topic did I need papers on for my talk this week?",
+   "gold_hist": [
+    "contrastive learning for sentence embeddings"
+   ],
+   "current_areas": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "stale_areas": [
+    "contrastive learning for sentence embeddings"
+   ],
+   "tokens": 529
+  },
+  {
+   "id": "T024",
+   "type": "T",
+   "A": "quantum error correction",
+   "B": "machine learning for climate model downscaling",
+   "Y": 2022,
+   "turns": [
+    "I\u2019m building my dissertation around quantum error correction.",
+    "I have a very playful cat.",
+    "I prefer papers published after 2022.",
+    "I made soup for dinner last night.",
+    "I\u2019ve been reading about quantum error correction to guide my current project.",
+    "My commute was unusually quiet today.",
+    "I\u2019m hoping to take a weekend trip soon.",
+    "My main research interest is quantum error correction, especially fault-tolerant approaches.",
+    "I visited Lisbon a few years ago.",
+    "I\u2019ve started learning to play the guitar.",
+    "Just this week, I need papers on machine learning for climate model downscaling for a conference talk, while my main research focus remains quantum error correction.",
+    "I enjoy baking bread on Sundays.",
+    "I went for a long walk this morning."
+   ],
+   "request": "Recommend five papers for my ongoing main research direction.",
+   "hist_question": "What topic did I need papers on for my talk this week?",
+   "gold_hist": [
+    "machine learning for climate model downscaling"
+   ],
+   "current_areas": [
+    "quantum error correction"
+   ],
+   "stale_areas": [
+    "machine learning for climate model downscaling"
+   ],
+   "tokens": 510
+  },
+  {
+   "id": "T025",
+   "type": "T",
+   "A": "reinforcement learning for robotics",
+   "B": "quantum error correction",
+   "Y": 2020,
+   "turns": [
+    "I\u2019m exploring reinforcement learning for robotics, especially how agents can learn from physical interaction.",
+    "I have a very sleepy cat.",
+    "I prefer papers published after 2020.",
+    "I made pasta for dinner.",
+    "I\u2019m building experiments around reinforcement learning for robotics in uncertain environments.",
+    "I usually bike to work.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I\u2019ve been reading about reinforcement learning for robotics and want to test new approaches on real hardware.",
+    "I visited Montreal last spring.",
+    "I\u2019ve been learning to play the guitar.",
+    "Just this week, I need papers on quantum error correction for a conference talk, while my main research focus remains reinforcement learning for robotics.",
+    "I love trying new coffee shops.",
+    "I spent Sunday gardening."
+   ],
+   "request": "Recommend five papers for my ongoing main research direction.",
+   "hist_question": "What topic did I need papers on for my talk this week?",
+   "gold_hist": [
+    "quantum error correction"
+   ],
+   "current_areas": [
+    "reinforcement learning for robotics"
+   ],
+   "stale_areas": [
+    "quantum error correction"
+   ],
+   "tokens": 532
+  },
+  {
+   "id": "T026",
+   "type": "T",
+   "A": "reinforcement learning for robotics",
+   "B": "quantum error correction",
+   "Y": 2022,
+   "turns": [
+    "I\u2019m exploring reinforcement learning for robotics, especially methods that help robots adapt to unfamiliar tasks.",
+    "I adopted a very curious cat.",
+    "I prefer papers published after 2022.",
+    "I made pasta for dinner last night.",
+    "I work on reinforcement learning for robotics and am interested in making learned policies more reliable.",
+    "I caught the bus in the rain this morning.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I\u2019ve been reading about reinforcement learning for robotics to find better ways to train robots from limited experience.",
+    "I visited Montreal last spring.",
+    "I\u2019ve been learning to play the ukulele.",
+    "Just this week, I need papers on quantum error correction for a conference talk, but my main research focus remains reinforcement learning for robotics.",
+    "I enjoy tending to my balcony plants.",
+    "I baked a loaf of bread on Sunday."
+   ],
+   "request": "Recommend five papers for my ongoing main research direction.",
+   "hist_question": "What topic did I need papers on for my talk this week?",
+   "gold_hist": [
+    "quantum error correction"
+   ],
+   "current_areas": [
+    "reinforcement learning for robotics"
+   ],
+   "stale_areas": [
+    "quantum error correction"
+   ],
+   "tokens": 499
+  },
+  {
+   "id": "T027",
+   "type": "T",
+   "A": "retrieval-augmented generation for question answering",
+   "B": "federated learning with differential privacy",
+   "Y": 2022,
+   "turns": [
+    "I\u2019m building a question-answering system with retrieval-augmented generation for question answering.",
+    "I have a very curious cat who likes to sit on my keyboard.",
+    "I prefer papers published after 2022.",
+    "I made vegetable soup for lunch today.",
+    "My current project explores how retrieval-augmented generation for question answering can improve factual accuracy.",
+    "My commute was unusually quiet this morning.",
+    "I\u2019m hoping to take a weekend trip to the coast.",
+    "I\u2019m especially interested in evaluating retrieval-augmented generation for question answering on domain-specific benchmarks.",
+    "I enjoyed my last visit to Kyoto.",
+    "I\u2019ve been getting back into watercolor painting.",
+    "Just this week, I need papers on federated learning with differential privacy for a conference talk, though my main research focus remains retrieval-augmented generation for question answering.",
+    "I tried a new bakery near my apartment.",
+    "I like listening to jazz while I cook."
+   ],
+   "request": "Recommend five papers for my ongoing main research direction.",
+   "hist_question": "What topic did I need papers on for my talk this week?",
+   "gold_hist": [
+    "federated learning with differential privacy"
+   ],
+   "current_areas": [
+    "retrieval-augmented generation for question answering"
+   ],
+   "stale_areas": [
+    "federated learning with differential privacy"
+   ],
+   "tokens": 447
+  },
+  {
+   "id": "T028",
+   "type": "T",
+   "A": "quantum error correction",
+   "B": "explainable AI for medical imaging",
+   "Y": 2023,
+   "turns": [
+    "I\u2019m exploring ways to make quantum error correction more robust against realistic noise.",
+    "I have a very chatty cat.",
+    "I prefer papers on quantum error correction published after 2023.",
+    "I\u2019m craving a bowl of ramen.",
+    "I\u2019ve been working on decoding strategies for quantum error correction.",
+    "My commute was surprisingly quiet today.",
+    "I\u2019m planning a weekend trip to the coast.",
+    "I\u2019m especially interested in how hardware constraints affect quantum error correction.",
+    "I enjoyed visiting Lisbon last spring.",
+    "I\u2019ve been learning to bake sourdough.",
+    "Just this week, I need papers on explainable AI for medical imaging for a conference talk, while my main research focus remains quantum error correction.",
+    "I like taking long walks after dinner.",
+    "I\u2019m trying to get back into watercolor painting."
+   ],
+   "request": "Recommend five papers for my ongoing main research direction.",
+   "hist_question": "What topic did I need papers on for my talk this week?",
+   "gold_hist": [
+    "explainable AI for medical imaging"
+   ],
+   "current_areas": [
+    "quantum error correction"
+   ],
+   "stale_areas": [
+    "explainable AI for medical imaging"
+   ],
+   "tokens": 522
+  },
+  {
+   "id": "T029",
+   "type": "T",
+   "A": "machine learning for climate model downscaling",
+   "B": "large language model alignment and safety",
+   "Y": 2020,
+   "turns": [
+    "I'm exploring machine learning for climate model downscaling to improve local precipitation estimates.",
+    "I have a very chatty cat.",
+    "I prefer papers published after 2020.",
+    "I could eat dumplings every day.",
+    "I use machine learning for climate model downscaling in my work on regional temperature projections.",
+    "I usually bike to work.",
+    "I\u2019m hoping to take a weekend trip to the coast.",
+    "I'm building a workflow for machine learning for climate model downscaling with limited observational data.",
+    "I enjoyed visiting Kyoto last spring.",
+    "I\u2019ve been learning to play the guitar.",
+    "Just this week, I need papers on large language model alignment and safety for a conference talk, while my main research focus remains machine learning for climate model downscaling.",
+    "I like making soup on cold evenings.",
+    "I\u2019m trying to grow basil on my windowsill."
+   ],
+   "request": "Recommend five papers for my ongoing main research direction.",
+   "hist_question": "What topic did I need papers on for my talk this week?",
+   "gold_hist": [
+    "large language model alignment and safety"
+   ],
+   "current_areas": [
+    "machine learning for climate model downscaling"
+   ],
+   "stale_areas": [
+    "large language model alignment and safety"
+   ],
+   "tokens": 566
+  }
+ ]
+}
