@@ -217,9 +217,23 @@ Anchors come from the question-only anchor linker instead of gold entities (`res
 * The "100 % conflict resolution / 0 % false forgetting" claim **does not survive an independent set for the regex router** (P = 0, R = 0). It holds only for learned detectors, and then as ~80–92 % recall with ≈0 % false forgetting — i.e. the defensible claim is "supersession can be made safe (≈0 % false forgetting) with a learned detector, at the price of missing 10–20 % of updates".
 * The closed-schema extractor prompt names the same eight slots as the test set (optimistic); the learned classifiers are trained on slot-/entity-disjoint data and are the better-controlled evidence. Transfer to the third-person blind benchmark is run in the `blindlearned` stage (below).
 
-### 6.6 Pending (filled in as stages finish)
+### 6.6 Exp 7 — matched-budget decomposition control (held-out CWQ items 200–399, n = 200) — answers R5-4 / R4 Maj 2
 
-* Exp 7 matched-budget decomposition (n = 200), blind benchmark with learned / guarded arms, FactConsolidation multi-k, MetaQA 2/3-hop, Exp 2 / Exp 3 scale-up. Not run in any case: GrailQA and QALD-10 (need Freebase/Wikidata endpoints), BEAM, HaluMem (limitations).
+Same retrieval, pruner, generator and strict policy; only the plan (decomposed vs the single question) and the token budget differ. This removes the budget confound found earlier (the adaptive budget grows with plan size). Pre-registered primary family: accuracy on plan ≥ 2 questions (n = 174), decomposition vs no-decomposition at the same budget, Holm over the three budgets.
+
+| Budget | decomp acc | no-decomp acc | A-only / B-only | Holm p | decomp gold-in-ctx | no-decomp gold-in-ctx | ctx A-only / B-only (p) | dense gold-in-ctx |
+|---|---:|---:|---|---:|---:|---:|---|---:|
+| adaptive | 34.0 | 33.5 | 12 / 11 (p = 1.00) | 1.00 | 65.5 | 62.5 | 10 / 4 (p = 0.18) | 56.5 |
+| 600 | 28.5 | 28.5 | 8 / 8 (p = 1.00) | 1.00 | 60.5 | 59.5 | 10 / 8 (p = 0.82) | 51.5 |
+| 1000 | 33.0 | 31.5 | 10 / 7 (p = 0.63) | 1.00 | 66.5 | 63.0 | 12 / 5 (p = 0.14) | 55.5 |
+
+* **Decomposition has no measurable accuracy effect at matched budget** (all three primary tests Holm p = 1.0; IO = 32.5, so strict-with-graph is also indistinguishable from parametric-only on this CWQ slice, 27 / 24, p = 0.78). Direction of the evidence-coverage effect is positive (+3 to +3.5 points gold-in-context at adaptive/1000) but not significant.
+* **Relation-guided, entity-anchored retrieval *does* beat dense retrieval on evidence coverage**: gold-in-context 65.5 vs 56.5 (adaptive, 33 / 15 discordant, p = 0.013) and 66.5 vs 55.5 (budget 1000, 36 / 14, p = 0.003). The accuracy gain over dense is not significant (20 / 12, p = 0.22; plan ≥ 2 subgroup 20 / 9, p = 0.061), because the strict reader abstains on many items whose gold is in context (see §7 attribution).
+* Manuscript consequence: claim *coverage* (retrieval) benefits of relation-guided retrieval, not accuracy benefits of decomposition; keep decomposition as a structuring device whose accuracy value on CWQ is unproven. This is consistent with R5-4's concern that decomposition is not separable from CoT.
+
+### 6.6b Pending (filled in as stages finish)
+
+* Blind benchmark with learned / guarded arms, FactConsolidation multi-k, MetaQA 2/3-hop, Exp 2 / Exp 3 scale-up. Not run in any case: GrailQA and QALD-10 (need Freebase/Wikidata endpoints), BEAM, HaluMem (limitations).
 * v3 (separate implementation, `bench/v3/`): PPAP, evidence-aware source selection, DCM component ablation, joint HDQA–DCM benchmark — see `docs/revision/V3_PREREGISTRATION.md` and `V3_RESULTS.md`.
 
 ### 6.7 Compute and honesty ledger

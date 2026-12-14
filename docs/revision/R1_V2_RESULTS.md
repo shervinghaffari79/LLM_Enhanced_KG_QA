@@ -163,6 +163,62 @@ n=200 (anchor_mode=predicted). Oracle-anchor v1 run: n=80.
 IO (no-KG) EM: 28.0
 
 
+## Exp 7: matched-budget decomposition control (held-out CWQ items 200..)
+
+n=200; cwq (items 200..200+n of seed-13 sample). Same retrieval, pruner, generator and strict policy; only the plan (decomposed vs single question) and the token budget differ.
+
+| Arm | acc | fmt-strict | gold-in-context | avg ctx tokens |
+|---|---:|---:|---:|---:|
+| IO (no-KG) | 32.5 | 30.0 | None | 0 |
+| decomp @adaptive | 34.0 | 33.5 | 65.5 | 820.1 |
+| no-decomp @adaptive (matched) | 33.5 | 33.0 | 62.5 | 755.5 |
+| dense @adaptive (matched) | 30.0 | 29.5 | 56.5 | 939.2 |
+| decomp @600 | 28.5 | 28.0 | 60.5 | 560.9 |
+| no-decomp @600 | 28.5 | 27.5 | 59.5 | 537.0 |
+| dense @600 | 28.5 | 28.5 | 51.5 | 594.0 |
+| decomp @1000 | 33.0 | 32.5 | 66.5 | 843.4 |
+| no-decomp @1000 | 31.5 | 31.0 | 63.0 | 785.6 |
+| dense @1000 | 29.5 | 29.5 | 55.5 | 979.4 |
+
+Paired comparisons (exact McNemar; Holm-adjusted p over the PRE-REGISTERED primary family = plan>=2, accuracy, decomp@{adaptive,600,1000} vs no-decomp at the same budget):
+
+| Subgroup | n | A | B | metric | A-only / B-only | p | Holm p (primary) |
+|---|---:|---|---|---|---|---:|---:|
+| all | 200 | decomp @adaptive | no-decomp @adaptive (matched) | accuracy | 12/11 | 1.000 |  |
+| all | 200 | decomp @adaptive | no-decomp @adaptive (matched) | gold-in-context | 10/4 | 0.180 |  |
+| all | 200 | decomp @600 | no-decomp @600 | accuracy | 8/8 | 1.000 |  |
+| all | 200 | decomp @600 | no-decomp @600 | gold-in-context | 10/8 | 0.815 |  |
+| all | 200 | decomp @1000 | no-decomp @1000 | accuracy | 10/7 | 0.629 |  |
+| all | 200 | decomp @1000 | no-decomp @1000 | gold-in-context | 12/5 | 0.143 |  |
+| all | 200 | decomp @adaptive | dense @adaptive (matched) | accuracy | 20/12 | 0.215 |  |
+| all | 200 | decomp @adaptive | dense @adaptive (matched) | gold-in-context | 33/15 | 0.013 |  |
+| all | 200 | decomp @1000 | dense @1000 | accuracy | 17/10 | 0.248 |  |
+| all | 200 | decomp @1000 | dense @1000 | gold-in-context | 36/14 | 0.003 |  |
+| all | 200 | decomp @adaptive | IO (no-KG) | accuracy | 27/24 | 0.780 |  |
+| plan >= 2 | 174 | decomp @adaptive | no-decomp @adaptive (matched) | accuracy | 12/10 | 0.832 | 1.000 |
+| plan >= 2 | 174 | decomp @adaptive | no-decomp @adaptive (matched) | gold-in-context | 10/4 | 0.180 |  |
+| plan >= 2 | 174 | decomp @600 | no-decomp @600 | accuracy | 8/7 | 1.000 | 1.000 |
+| plan >= 2 | 174 | decomp @600 | no-decomp @600 | gold-in-context | 10/8 | 0.815 |  |
+| plan >= 2 | 174 | decomp @1000 | no-decomp @1000 | accuracy | 10/7 | 0.629 | 1.000 |
+| plan >= 2 | 174 | decomp @1000 | no-decomp @1000 | gold-in-context | 12/5 | 0.143 |  |
+| plan >= 2 | 174 | decomp @adaptive | dense @adaptive (matched) | accuracy | 20/9 | 0.061 |  |
+| plan >= 2 | 174 | decomp @adaptive | dense @adaptive (matched) | gold-in-context | 29/12 | 0.012 |  |
+| plan >= 2 | 174 | decomp @1000 | dense @1000 | accuracy | 17/7 | 0.064 |  |
+| plan >= 2 | 174 | decomp @1000 | dense @1000 | gold-in-context | 32/11 | 0.002 |  |
+| plan >= 2 | 174 | decomp @adaptive | IO (no-KG) | accuracy | 25/18 | 0.360 |  |
+| plan = 1 | 26 | decomp @adaptive | no-decomp @adaptive (matched) | accuracy | 0/1 | 1.000 |  |
+| plan = 1 | 26 | decomp @adaptive | no-decomp @adaptive (matched) | gold-in-context | 0/0 | 1.000 |  |
+| plan = 1 | 26 | decomp @600 | no-decomp @600 | accuracy | 0/1 | 1.000 |  |
+| plan = 1 | 26 | decomp @600 | no-decomp @600 | gold-in-context | 0/0 | 1.000 |  |
+| plan = 1 | 26 | decomp @1000 | no-decomp @1000 | accuracy | 0/0 | 1.000 |  |
+| plan = 1 | 26 | decomp @1000 | no-decomp @1000 | gold-in-context | 0/0 | 1.000 |  |
+| plan = 1 | 26 | decomp @adaptive | dense @adaptive (matched) | accuracy | 0/3 | 0.250 |  |
+| plan = 1 | 26 | decomp @adaptive | dense @adaptive (matched) | gold-in-context | 4/3 | 1.000 |  |
+| plan = 1 | 26 | decomp @1000 | dense @1000 | accuracy | 0/3 | 0.250 |  |
+| plan = 1 | 26 | decomp @1000 | dense @1000 | gold-in-context | 4/3 | 1.000 |  |
+| plan = 1 | 26 | decomp @adaptive | IO (no-KG) | accuracy | 2/6 | 0.289 |  |
+
+
 ## Write-path conflict detection on an independent gpt-6-luna-authored set (Wilson 95% CIs)
 
 Generator: gpt-6-luna; 40 entities, 240 writes (1 update, 3 hard negatives, 1 coexisting fact each). Closed-schema stats {'n': 240, 'parse_failures': 0, 'n_with_slot': 85, 'n_temporary': 89}; open-schema stats {'n': 240, 'n_with_slot': 240, 'n_unique_slots': 169}.
