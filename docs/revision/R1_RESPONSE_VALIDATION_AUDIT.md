@@ -12,10 +12,10 @@ The revision package is **strong on breadth** (3 backbones, 5-stage error decomp
 
 | # | Finding | Severity | Status |
 |---|---|---|---|
-| F1 | **CoT comparator is invalid as run.** `max_tokens=256` truncated 25–37 % of CoT outputs before the `ANSWER:` line, *and* `parse_answer` falls back to the whole text, so 11–18 CoT "hits" come from rambling output matching the gold string by containment. CoT accuracy is simultaneously handicapped and inflated. | 🔴 | code fixed (`max_tok=1024`, `format_ok`/`hit_fmt` fields); **re-run needed** |
-| F2 | **KGQAGen oracle-anchor leakage.** `bench/data.py:91` sets anchors = *subjects of the gold proof* (incl. bridge entities); only the relation-guided arms use anchors, dense RAG gets none. Strict context-recall is 100 % on KGQAGen vs ~77 % on WebQSP with true topic entities. The headline "HDQA 95.2 vs dense 79.4 on KGQAGen-retrieval" (`results/tables.md`) and Exp 4's +7–11 pp are confounded. | 🔴 | control added (`--kgqagen-anchors predicted`); **re-run needed** |
+| F1 | **CoT comparator is invalid as run.** `max_tokens=256` truncated 25–37 % of CoT outputs before the `ANSWER:` line, *and* `parse_answer` falls back to the whole text, so 11–18 CoT "hits" come from rambling output matching the gold string by containment. CoT accuracy is simultaneously handicapped and inflated. | 🔴 | code fixed; **re-run done (n = 200, §6.1)** — CoT deficit holds under a fair budget |
+| F2 | **KGQAGen oracle-anchor leakage.** `bench/data.py:91` sets anchors = *subjects of the gold proof* (incl. bridge entities); only the relation-guided arms use anchors, dense RAG gets none. Strict context-recall is 100 % on KGQAGen vs ~77 % on WebQSP with true topic entities. The headline "HDQA 95.2 vs dense 79.4 on KGQAGen-retrieval" (`results/tables.md`) and Exp 4's +7–11 pp are confounded. | 🔴 | control added; **re-run in progress (§6.4)** |
 | F3 | **Provenance summary mis-states a metric.** Summary says `parametric` = "95.7 % avoided false graph claim". The audit file's own `source_valid` for `parametric` is **34.8 % (8/23)**; 14/23 had PARTIAL graph entailment. 95.7 % is just `1 − %FULL`. Also n = 88 (file says 90), auditor is gpt-6-luna (same vendor as the gpt-5.4-nano generator), no human check. | 🔴 | doc to be corrected; human sheet generated |
-| F4 | **DCM conflict P/R = 100/100 is an artifact of template-matched regexes.** The consolidation benchmark is hand-templated (20 entities × fixed sentences) and the router's slot regexes (`lives in`, `moved to`, `works at`, `joined`) match exactly those templates. *(Correction, verified locally by CPU re-run: the gold `attribute` label is passed to the write path (`colab_qwen_dcm.py:212,717`) but stripping it changes nothing — 60/60 TP, 0 FP either way — so the result is template alignment, not label leakage.)* Coexisting-fact negatives are all affirmative so 0 % false-forgetting is trivial. **On a blind benchmark** (40 entities, 5 paraphrases per event, no labels, 200 hard negatives; `bench/colab_qwen_dcm.py::_build_blind_consolidation_benchmark`) the same write path gets **conflict precision 55.8 %, recall 24.2 %** (29/120 updates caught; 23 hard negatives wrongly retired, all of them "works at X on a short consulting contract"; 0/40 reversals of the form "stopped caring about X"). On real data supersession barely fires (LoCoMo 103/5,882 = 1.8 %; LongMemEval 25/1,829 = 1.4 %), vs the 35–41 % compaction in manuscript Table 15. | 🔴 | **new blind benchmark + real-data runs needed** |
+| F4 | **DCM conflict P/R = 100/100 is an artifact of template-matched regexes.** The consolidation benchmark is hand-templated (20 entities × fixed sentences) and the router's slot regexes (`lives in`, `moved to`, `works at`, `joined`) match exactly those templates. *(Correction, verified locally by CPU re-run: the gold `attribute` label is passed to the write path (`colab_qwen_dcm.py:212,717`) but stripping it changes nothing — 60/60 TP, 0 FP either way — so the result is template alignment, not label leakage.)* Coexisting-fact negatives are all affirmative so 0 % false-forgetting is trivial. **On a blind benchmark** (40 entities, 5 paraphrases per event, no labels, 200 hard negatives; `bench/colab_qwen_dcm.py::_build_blind_consolidation_benchmark`) the same write path gets **conflict precision 55.8 %, recall 24.2 %** (29/120 updates caught; 23 hard negatives wrongly retired, all of them "works at X on a short consulting contract"; 0/40 reversals of the form "stopped caring about X"). On real data supersession barely fires (LoCoMo 103/5,882 = 1.8 %; LongMemEval 25/1,829 = 1.4 %), vs the 35–41 % compaction in manuscript Table 15. | 🔴 | **blind benchmark + real-data runs done (§6.2–6.3)**; claim must be rewritten |
 | F5 | **All new Qwen experiments are under-powered** (n = 60–100; plan said 150–200). Of 18 shipped-vs-alternative comparisons in Exp 2/3, **none** is significant (all p ≥ 0.125). They can support "no evidence higher bounds help", not "shipped setting is validated". | 🟡 | scale-up run |
 
 ---
@@ -126,3 +126,75 @@ Wall-clock figures are scaled from the stored `elapsed_s` of the n = 100 runs (W
 python3 -I bench/audit_revision_claims.py          # all numbers quoted here
 python3 -I bench/audit_revision_claims.py --sheet  # + blind provenance annotation sheet
 ```
+
+---
+
+## 6. v2 re-run results (Colab L4, Qwen3.8-27B Q4_K_M via llama.cpp, thinking off, greedy)
+
+Raw files: `results/v2/*.json`; every table below is regenerated by `python3 -I bench/analyze_v2_results.py` (stdlib, exact McNemar). Provenance of the runs: `bench/colab_run_audit_suite.sh` (+ `bench/colab_run_extra_benchmarks.sh`). Scoring: containment = shipped metric; *format-strict* counts outputs without an `ANSWER:` line as misses. All "Qwen self-judge" numbers are **not** independent (same model grades itself); an independent gpt-6-luna re-judge of the DCM outputs is a separate step (see §6.7).
+
+### 6.1 Exp 1/5 with a fair CoT comparator (F1) — n = 200 per dataset
+
+| Arm | WebQSP acc / fmt-strict | CWQ acc / fmt-strict |
+|---|---:|---:|
+| IO (no-KG) | 69.0 / 66.5 | 34.0 / 31.5 |
+| Dense RAG (matched budget) | 61.0 / 61.0 | 32.0 / 32.0 |
+| No decomposition | 70.0 / 70.0 | 30.5 / 30.5 |
+| **HDQA-strict** | **72.0 / 72.0** | **34.0 / 34.0** |
+| HDQA-complementary | 82.0 / 81.5 | 48.5 / **42.5** (32.5 % non-compliant) |
+| CoT + Dense RAG (1,024 tok) | 59.5 / 59.0 | 28.5 / 25.0 |
+| CoT + Relation-Guided (1,024 tok) | 67.0 / 66.5 | 27.5 / 26.5 |
+
+Paired exact McNemar (a-only / b-only, p):
+
+| Comparison | WebQSP | CWQ |
+|---|---|---|
+| strict vs CoT + Relation-Guided | 14/4, p = 0.031 | 23/10, p = 0.035 |
+| strict vs CoT + Dense | 44/19, p = 0.002 | 23/12, p = 0.090 |
+| strict vs Dense RAG | 40/18, p = 0.005 | 19/15, p = 0.61 |
+| strict vs No decomposition | 6/2, p = 0.29 | 13/6, p = 0.17 |
+| strict vs IO (no-KG) | 35/29, p = 0.53 | 35/35, p = 1.0 |
+| complementary vs strict | 22/2, p < 1e-4 | 34/5, p < 1e-4 |
+| complementary vs IO | 41/15, p = 0.0007 | 44/15, p = 0.0002 |
+
+**Verdict updates.** (a) F1 is closed: with a 1,024-token budget the CoT arms are *not* a straw man (non-compliance 0.5–5 %), and **HDQA-strict still beats CoT + relation-guided retrieval (p ≈ 0.03 on both datasets, also under format-strict scoring)** — R5-Maj-4 can be answered with this. (b) Three claims must be *softened*: **decomposition itself is not significant** (strict vs no-decomposition p = 0.29 / 0.17; the gain over CoT/dense comes from relation-guided anchored retrieval + the two-call strict generator); **strict mode does not beat the no-KG backbone** (p = 0.53 / 1.0) — only complementary does; on **CWQ, matched-budget dense retrieval is statistically indistinguishable from HDQA-strict** (p = 0.61). (c) The CWQ complementary headline (48.5) is inflated by 6 pp of format non-compliance; cite 42.5 (format-strict) or fix the prompt.
+
+### 6.2 Blind consolidation benchmark (F4) — no slot labels, paraphrased, 200 hard negatives (720 writes / 240 QA)
+
+top_k = 3 (tight budget):
+
+| Arm | active/total | conflict P / R | false supersessions | SH-update | MH-update | Hist.-recovery | Retention |
+|---|---|---|---:|---:|---:|---:|---:|
+| Flat-RAG | 720/720 | – | 0 | 76.2 | 7.5 | 92.5 | 60.0 |
+| DCM-Dedup-only | 578/578 | – | 0 | 78.8 | 10.0 | 85.0 | 70.0 |
+| DCM-Supersession-only | 668/720 | 55.8 / 24.2 | 23 | 78.8 | 22.5 | 92.5 | 65.0 |
+| **DCM-Full (shipped)** | 526/578 | 55.8 / 24.2 | 23 | 82.5 | 27.5 | 85.0 | 72.5 |
+| DCM-Full + LLM slot extraction | 433/554 | **100 / 100** | 0 | **97.5** | **57.5** | 85.0 | **97.5** |
+
+top_k = 12: Flat 90.0 / 55.0 / 97.5 / 95.0 (SH / MH / Hist / Retention); DCM-Full 90.0 / 65.0 / 95.0 / 95.0; **DCM-Full + LLM-extract 98.8 / 100 / 77.5 / 97.5**. (n per task: 80 / 40 / 40 / 40 / 40; the 240 QA items give wide CIs on the 40-item tasks.)
+
+**Verdict.** The shipped regex write path reproduces the earlier collapse on blind data (P 55.8 %, R 24.2 %, 23 false retirements) and at a realistic read budget (k = 12) it is **indistinguishable from flat retrieval** on single-slot updates. Replacing the 8 regexes with one LLM call per write restores conflict P/R to 100/100 and gives large gains on multi-hop updates (100 vs 55, k = 12). Two honest caveats: (i) the extractor prompt names the same 8 attributes the benchmark uses (closed slot schema, not open-world extraction) and the benchmark remains synthetic; (ii) **the price is history recovery** (97.5 → 77.5 at k = 12) because superseded entries are hidden unless the question asks about the past — this is a real trade-off to state. The manuscript's "100/100 conflict resolution, 0 % false forgetting" must be re-stated as a *templated-benchmark* result, with the LLM-extractor variant as the method that generalizes.
+
+### 6.3 DCM vs Flat-RAG on real data (same reader, same items, top_k = 20)
+
+| Benchmark | n | DCM self-judge | Flat self-judge | DCM-only / Flat-only | p |
+|---|---:|---:|---:|---:|---:|
+| LoCoMo (answerable) | 307 | 34.2 | 34.5 | 4 / 5 | 1.0 |
+| LongMemEval-S | 144 | 52.8 | 56.9 | 4 / 10 | 0.18 |
+| ↳ knowledge-update | 20 | 80.0 | 70.0 | 2 / 0 | 0.50 |
+| ↳ temporal-reasoning | 32 | 21.9 | 31.2 | 2 / 5 | 0.45 |
+
+LoCoMo adversarial abstention 90.0 % (DCM) vs 91.0 % (Flat), n = 100. Store effect is tiny: LoCoMo 104 / 5,882 writes superseded (store 280.6 KB vs 282.5 KB); LongMemEval 25.5 / 1,829 per question. **Verdict:** on real conversational data the shipped DCM is *neither better nor measurably worse* than flat retrieval (all paired tests n.s.); the efficiency/compaction story is minimal and the accuracy story is null. Claims about DCM improving QA on real benchmarks are **not supported**; claims of "no loss" are supported only with the stated n and wide CIs.
+
+### 6.4 – 6.6 Pending (filled in by the next commit)
+
+* 6.4 **Exp 4, predicted anchors (n = 200)** — closes F2. *(running)*
+* 6.5 **Exp 2 / Exp 3 scale-up (n = 100)** — closes F5 partially (n = 200 does not fit the 40 CU cap). *(queued)*
+* 6.6 **Third-party benchmarks:** MemoryAgentBench *FactConsolidation* (sh/mh, 6k/32k/64k) and MetaQA 2/3-hop (hop-bound test). *(queued)* Not run: GrailQA and QALD-10 (need Freebase/Wikidata endpoints), BEAM, HaluMem (deferred to the response letter as limitations).
+
+### 6.7 Compute and honesty ledger
+
+* Colab: L4, balance 171.13 → 155.8 CU at the time of writing (15.3 CU used of the 40 CU cap). `exp1` took ≈ 3.2 h (CoT arms at 1,024 tokens dominate); the watchdog stops the session at the cap, so later stages may be cut — any cut stage will be listed here.
+* Not independent: all v2 Qwen DCM accuracies use the Qwen self-judge; the independent gpt-6-luna re-judge (cap $4) has not been run yet.
+* Code defects found and fixed while queueing runs: `bench/llm.py` crashed on import without `OPENAI_API_KEY` (would have failed `exp1`/`exp4` on a keyless VM).
+* Unchanged open items: human annotation of the provenance sheet (F3), manuscript/response-letter text (⚪ items).
