@@ -32,6 +32,23 @@ LLM extractor stats: {'n': 720, 'parse_failures': 0, 'n_with_slot': 205, 'n_temp
 per-task n: FC-SH-update=80, FC-polarity=40, FC-MH-update=40, Historical-Recovery=40, FC-Retention=40
 
 
+## Blind consolidation benchmark with a learned write-path classifier, top_k=3 [qwen_dcm_blind_learned_k3.json]
+
+| Arm | active/total | conflict P | conflict R | conflict F1 | false forgetting % (FP / hard negatives+other) | avg reader tokens | FC-SH-update | FC-polarity | FC-MH-update | Historical-Recovery | FC-Retention |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| DCM-Full+dedup-guard (regex router) | 654/706 | 55.8 | 24.2 | 33.8 | 4.11 (23/560) | 215 | 81.2 | 100 | 27.5 | 85.0 | 70.0 |
+| DCM-Full+dedup-guard+learned pair classifier | 375/706 | 42.5 | 89.2 | 57.6 | 25.89 (145/560) | 218 | 92.5 | 100 | 35.0 | 82.5 | 92.5 |
+| DCM-Full+dedup-guard+learned pair classifier+history-aware | 375/706 | 42.5 | 89.2 | 57.6 | 25.89 (145/560) | 434 | 91.2 | 100 | 35.0 | 62.5 | 90.0 |
+
+Paired exact McNemar per task (A-only / B-only; same 240 questions):
+
+| contrast | FC-SH-update | FC-polarity | FC-MH-update | Historical-Recovery | FC-Retention |
+|---|---|---|---|---|---|
+| DCM-Full+dedup-guard+learned pair classifier vs DCM-Full+dedup-guard (regex router) | 9/0 (p=0.004) | 0/0 (p=1.000) | 3/0 (p=0.250) | 0/1 (p=1.000) | 9/0 (p=0.004) |
+| DCM-Full+dedup-guard+learned pair classifier+history-aware vs DCM-Full+dedup-guard+learned pair classifier | 0/1 (p=1.000) | 0/0 (p=1.000) | 0/0 (p=1.000) | 2/10 (p=0.039) | 0/1 (p=1.000) |
+| DCM-Full+dedup-guard+learned pair classifier+history-aware vs DCM-Full+dedup-guard (regex router) | 9/1 (p=0.021) | 0/0 (p=1.000) | 3/0 (p=0.250) | 2/11 (p=0.022) | 8/0 (p=0.008) |
+
+
 ## DCM vs Flat-RAG on real benchmarks (same Qwen reader, same items, top_k=20)
 
 **LoCoMo** answerable n=307
