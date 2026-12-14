@@ -13,6 +13,7 @@ from math import comb
 from pathlib import Path
 
 V3 = Path(os.environ.get("V3_DIR") or Path(__file__).resolve().parent.parent / "results" / "v3")
+V2 = Path(os.environ.get("V2_DIR") or Path(__file__).resolve().parent.parent / "results" / "v2")
 
 
 def mc(a: int, b: int) -> float:
@@ -213,6 +214,110 @@ def sec_joint():
             print(f"| {r[0]} | {r[1]}/{r[2]}, p={r[3]:.4f}{h} | {100*r[4]:+.1f} pp [{100*r[5]:+.1f}, {100*r[6]:+.1f}] | {r[7]}/{r[8]}, p={r[9]:.4f} |")
     print()
 
+# ---------------------------------------------------------------------------------------------------------------
+def sec_counterfactual():
+    d = load("v3_counterfactual.json")
+    if not d:
+        return
+    s = d["summary"]
+    print(f"\n## Counterfactual grounding of the strict vs complementary readers (H9; held-out CWQ items, {s['n_eligible']} eligible of {d['n_scanned']} scanned)\n")
+    print("Eligible = the pruned context contains a gold answer inside a triple. `del_supp` removes every triple that mentions a gold answer; `del_irr` removes the same number of random non-supporting triples; "
+          "`swap` replaces the gold string in the supporting triples by a distractor taken from the same context. Follow = the ANSWER names the planted entity; edit-induced = it did not already name it with the unedited graph.\n")
+    print("| reader | context | n | acc % | acc, format-strict % | abstain % | no `ANSWER:` % | swap: follow % | edit-induced follow % | still names original gold % |\n|---|---|---:|---:|---:|---:|---:|---:|---:|---:|")
+    for pol, v in s["policies"].items():
+        for c in ("full", "del_supp", "del_irr", "swap"):
+            if c in v:
+                x = v[c]
+                print(f"| {pol} | {c} | {x['n']} | {x['acc']} | {x['acc_format_strict']} | {x['abstain']} | {x['unparsed']} | {x.get('follow_distractor', '')} | {x.get('follow_induced', '')} | {x.get('persist_original', '')} |")
+    print(f"\nEvidence-removal effect ERE = acc(del_irr) - acc(del_supp): " + ", ".join(f"{p} {v['ERE_pts']} pts" for p, v in s["policies"].items())
+          + f"; parametric-only accuracy on the same items {s['io_acc_on_same_items']} %.\n")
+    print("| pre-registered test (exact McNemar, Holm over 3) | A-only / B-only | p | Holm p |\n|---|---|---|---|")
+    for k, v in s["tests"].items():
+        print(f"| {k} | {v['a_only']} / {v['b_only']} | {v['p']:.4g} | {v['holm_p']:.4g} |")
+    print()
+
+
+def _cluster_boot(by_conv: dict, B: int = 10000, seed: int = 3):
+    keys = sorted(by_conv)
+    rng = random.Random(seed)
+    tot = {k: (sum(v), len(v)) for k, v in by_conv.items()}
+    stats = []
+    for _ in range(B):
+        a = n = 0
+        for _ in keys:
+            x, m = tot[keys[rng.randrange(len(keys))]]
+            a += x
+            n += m
+        stats.append(a / n)
+    stats.sort()
+    allv = [x for v in by_conv.values() for x in v]
+    return sum(allv) / len(allv), stats[int(0.025 * B)], stats[int(0.975 * B)]
+
+
+def sec_rawrag():
+    d = load("v3_rawrag_lite.json")
+    if not d:
+        return
+    print("\n## RAW-RAG-lite (flat verbatim store + cross-encoder rerank of 60 dense candidates -> top 20) vs the stored flat and DCM arms\n")
+    print("Same items, encoder, reader prompt, top_k = 20 and Qwen self-judge as the stored arms; only the cross-encoder rerank differs from the flat arm.\n")
+    if "locomo" in d:
+        st = json.loads((V2 / "qwen_dcm_locomo.json").read_text())["per_question"]
+        rg = d["locomo"]["per_question"]
+        n_cmp = min(len(st), len(rg))
+        ok = all(a["question"] == b["question"] for a, b in zip(st[:n_cmp], rg[:n_cmp]))
+        print(f"**LoCoMo** ({n_cmp} items paired{'' if ok else ', WARNING: question order differs from the stored file'}).\n")
+        ans = [(a, b) for a, b in zip(st, rg) if not a["is_adversarial"]]
+        n = len(ans)
+        print("| arm | self-judge acc % | token F1 | cluster-bootstrap 95% CI of (arm - RAW-RAG-lite), pp | arm-only / RAW-RAG-only (p) |\n|---|---:|---:|---|---|")
+        arms = {"RAW-RAG-lite": ("rag_judge_self_qwen", "rag_token_f1", 1), "flat": ("flat_judge_self_qwen", "flat_token_f1", 0), "DCM": ("judge_self_qwen", "token_f1", 0)}
+        for name, (jk, fk, from_rag) in arms.items():
+            vals = [(b[jk] if from_rag else a[jk]) for a, b in ans]
+            f1 = [(b[fk] if from_rag else a[fk]) for a, b in ans]
+            cell, ci = "-", "-"
+            if name != "RAW-RAG-lite":
+                x = sum(1 for a, b in ans if a[jk] and not b["rag_judge_self_qwen"])
+                y = sum(1 for a, b in ans if b["rag_judge_self_qwen"] and not a[jk])
+                cell = f"{x}/{y} (p={mc(x, y):.3f})"
+                by = {}
+                for a, b in ans:
+                    by.setdefault(a["conv_id"], []).append(float(a[jk]) - float(b["rag_judge_self_qwen"]))
+                m, lo, hi = _cluster_boot(by)
+                ci = f"{100*m:+.1f} [{100*lo:+.1f}, {100*hi:+.1f}]"
+            print(f"| {name} | {100*sum(vals)/n:.1f} | {statistics.mean(f1):.1f} | {ci} | {cell} |")
+        print(f"\nn = {n} answerable questions in {len({a['conv_id'] for a, _ in ans})} conversations.")
+        adv = [(a, b) for a, b in zip(st, rg) if a["is_adversarial"]]
+        if adv:
+            print(f"Adversarial abstention (n = {len(adv)}): RAW-RAG-lite {100*sum(1 for _, b in adv if b['rag_abstained'])/len(adv):.1f} %, flat {100*sum(1 for a, _ in adv if a['flat_abstained'])/len(adv):.1f} %, DCM {100*sum(1 for a, _ in adv if a['abstained'])/len(adv):.1f} %.")
+        cats = sorted({a["category"] for a, _ in ans})
+        print("\n| category | n | RAW-RAG-lite | flat | DCM |\n|---|---:|---:|---:|---:|")
+        for c in cats:
+            sub = [(a, b) for a, b in ans if a["category"] == c]
+            print(f"| {c} | {len(sub)} | {100*sum(b['rag_judge_self_qwen'] for _, b in sub)/len(sub):.1f} | {100*sum(a['flat_judge_self_qwen'] for a, _ in sub)/len(sub):.1f} | {100*sum(a['judge_self_qwen'] for a, _ in sub)/len(sub):.1f} |")
+        print()
+    if "longmemeval" in d:
+        st = json.loads((V2 / "qwen_dcm_longmemeval.json").read_text())["per_question"]
+        rg = d["longmemeval"]["per_question"]
+        n_cmp = min(len(st), len(rg))
+        pairs = [(a, b) for a, b in zip(st[:n_cmp], rg[:n_cmp]) if a["question_id"] == b["question_id"]]
+        n = len(pairs)
+        print(f"**LongMemEval-S subset** ({n} items paired; independent questions).\n")
+        print("| arm | self-judge acc % | token F1 | arm-only / RAW-RAG-only (p) |\n|---|---:|---:|---|")
+        for name, jk, fk, from_rag in (("RAW-RAG-lite", "rag_judge_self_qwen", "rag_token_f1", 1), ("flat", "flat_judge_self_qwen", "flat_token_f1", 0), ("DCM", "judge_self_qwen", "token_f1", 0)):
+            vals = [(b[jk] if from_rag else a[jk]) for a, b in pairs]
+            f1 = [(b[fk] if from_rag else a[fk]) for a, b in pairs]
+            cell = "-"
+            if not from_rag:
+                x = sum(1 for a, b in pairs if a[jk] and not b["rag_judge_self_qwen"])
+                y = sum(1 for a, b in pairs if b["rag_judge_self_qwen"] and not a[jk])
+                cell = f"{x}/{y} (p={mc(x, y):.3f})"
+            print(f"| {name} | {100*sum(vals)/n:.1f} | {statistics.mean(f1):.1f} | {cell} |")
+        types = sorted({a["question_type"] for a, _ in pairs})
+        print("\n| question type | n | RAW-RAG-lite | flat | DCM |\n|---|---:|---:|---:|---:|")
+        for t in types:
+            sub = [(a, b) for a, b in pairs if a["question_type"] == t]
+            print(f"| {t} | {len(sub)} | {100*sum(b['rag_judge_self_qwen'] for _, b in sub)/len(sub):.1f} | {100*sum(a['flat_judge_self_qwen'] for a, _ in sub)/len(sub):.1f} | {100*sum(a['judge_self_qwen'] for a, _ in sub)/len(sub):.1f} |")
+        print()
+
 
 if __name__ == "__main__":
     print("# v3 results (separate implementation: PPAP, evidence-aware source policy, DCM ablation, joint benchmark)\n\nGenerated by `bench/analyze_v3_results.py` from `results/v3/*.json`; tests pre-registered in `V3_PREREGISTRATION.md`.")
@@ -220,3 +325,5 @@ if __name__ == "__main__":
     sec_exp9()
     sec_dcm_ablation()
     sec_joint()
+    sec_counterfactual()
+    sec_rawrag()

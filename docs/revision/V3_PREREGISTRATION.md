@@ -65,6 +65,16 @@ preferring a tail of the same relation; items whose gold string cannot be fully 
   what makes it wrong when the graph is wrong; the complementary reader trades faithfulness for coverage. Both are reported; neither is
   claimed to be better in general. No claim about hallucination rates in deployed systems is made from this synthetic intervention.
 
+## H10. RAW-RAG-lite vs flat memory and DCM on real conversations (exploratory; `bench/v3/rawrag_lite.py`)
+Added 2026-12-14 ~11:20 UTC, before any RAW-RAG-lite result exists; motivated by the external review's claim that raw history + dense
+retrieval + cross-encoder rerank is the baseline that compacted memories fail to beat. The arm is the stored flat arm with ONE change:
+60 dense candidates are re-ranked by `cross-encoder/ms-marco-MiniLM-L-6-v2` and the top 20 are kept (same encoder, reader prompt, top_k,
+self-judge, items and order as `results/v2/qwen_dcm_locomo.json` n = 407 incl. 100 adversarial, and `qwen_dcm_longmemeval.json` n = 144).
+* Outcomes: self-judge accuracy and token-F1 on answerable items, adversarial abstention, per category / question type.
+* Tests (no confirmatory claim, uncorrected): exact McNemar RAW-RAG-lite vs flat and vs DCM; conversation-level cluster bootstrap on LoCoMo.
+* Reading: if RAW-RAG-lite > DCM the paper must say that write-time compaction is not what carries LoCoMo/LongMemEval accuracy; if
+  RAW-RAG-lite <= DCM the baseline is reported as matched, not as a win (the stored comparison is already a null).
+
 ## Amendments and deviations (chronological; each written before the affected results were seen)
 1. **One GPU, not two.** A second L4 could not be allocated; every stage runs serially on the single L4 `kgqa` (llama.cpp reader
    holds ~17 GB; the encoders and the classifier fine-tune share the remaining ~5 GB). Order is by value per CU because the cap will
@@ -85,6 +95,11 @@ preferring a tail of the same relation; items whose gold string cannot be fully 
    CE-like point; on the 60 dev items scored before the kill, CE top-k reached 83.8% gold-in-context against 83.6% for the chosen
    configuration. H5 is therefore expected to be null; it is run as pre-registered and reported either way.
 
+5. **RAW-RAG-lite added (queue 10).** At 11:20 UTC queue 9 (waiting inside its first stage, blindlearned) was replaced by queue 10, which
+   waits for the running blindlearned process and then runs the same stage order with the RAW-RAG-lite stage inserted after the
+   counterfactual stage. Queue 9's bash parent was killed; the stage process it had started was left running and finished normally.
+   The stored LoCoMo / LongMemEval result files were uploaded to the VM (`/content/stored`) so the new arm is paired with the stored arms.
+
 ## Ledger / stop rules
-Second GPU capped at 14 CU extra (overall cap 54 CU, global balance floor 117.9). Stage order exp8 -> joint -> exp9 -> DCM ablation.
+Second GPU capped at 14 CU extra (overall cap 54 CU, global balance floor 117.93). Stage order (queue 10): blindlearned -> exp8 -> joint -> counterfactual -> RAW-RAG-lite -> exp9 -> DCM ablation -> MetaQA -> FactConsolidation -> exp3 -> blindhist -> exp2.
 Cut stages are reported as not run.
