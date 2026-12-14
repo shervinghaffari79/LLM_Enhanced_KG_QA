@@ -149,6 +149,24 @@ Decomposition vs no decomposition (same retrieval/generator), by subgroup:
 | question >= 14 words | 86 | 30.2 | 23.3 | 7/1, p=0.070 | 9/2, p=0.065 |
 
 
+## Write-path conflict detection on an independent gpt-6-luna-authored set (Wilson 95% CIs)
+
+| Write-path detector | precision | recall | false forgetting | FF on hard negatives | FF on coexisting |
+|---|---|---|---|---|---|
+
+Learned pair classifiers (train: 720 pairs / 48 positives from a slot- and entity-DISJOINT luna set; threshold fixed at 0.5):
+
+| Detector | precision | recall | false forgetting | FF on hard negatives | FF on coexisting |
+|---|---|---|---|---|---|
+| NLI zero-shot (deberta-v3-base, P(contradiction)) | 32.8 [25.0, 41.6] | 97.5 [87.1, 99.6] | 40.0% [33.5, 46.9] | 67/120 | 13/40 |
+| NLI fine-tuned (deberta-v3-base, slot-disjoint train) seed 0 | 100.0 [89.3, 100.0] | 80.0 [65.2, 89.5] | 0.0% [0.0, 1.9] | 0/120 | 0/40 |
+| NLI fine-tuned (deberta-v3-base, slot-disjoint train) seed 1 | 100.0 [90.4, 100.0] | 90.0 [76.9, 96.0] | 0.0% [0.0, 1.9] | 0/120 | 0/40 |
+| NLI fine-tuned (deberta-v3-base, slot-disjoint train) seed 2 | 100.0 [90.6, 100.0] | 92.5 [80.1, 97.4] | 0.0% [0.0, 1.9] | 0/120 | 0/40 |
+| BERT fine-tuned (bert-base-uncased, slot-disjoint train) seed 0 | 100.0 [89.0, 100.0] | 77.5 [62.5, 87.7] | 0.0% [0.0, 1.9] | 0/120 | 0/40 |
+| BERT fine-tuned (bert-base-uncased, slot-disjoint train) seed 1 | 97.2 [85.8, 99.5] | 87.5 [73.9, 94.5] | 0.5% [0.1, 2.8] | 1/120 | 0/40 |
+| BERT fine-tuned (bert-base-uncased, slot-disjoint train) seed 2 | 97.1 [85.5, 99.5] | 85.0 [70.9, 92.9] | 0.5% [0.1, 2.8] | 1/120 | 0/40 |
+
+
 ## Error attribution from the SHIPPED pipeline's own logs (v2 harness)
 
 Each stage flag (`gold_in_retrieved`, `gold_in_context`) is logged inside the same `_retrieve_and_prune` call that produced the answer, so unlike `bench/revision_diagnostics.py` (which re-runs `typed_retrieve` on the full question only, not per sub-question, and calls the pruner separately) it cannot diverge from the decomposed pipeline. Hierarchical first-failure attribution; n=200 per dataset.
