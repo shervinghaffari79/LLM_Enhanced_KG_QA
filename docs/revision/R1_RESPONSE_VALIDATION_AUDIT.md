@@ -268,7 +268,7 @@ Same retrieval, pruner, generator and strict policy; only the plan (decomposed v
 
 ### 6.6b Still pending at the time of writing (filled in as stages finish)
 
-* Done since the first draft of this section: blind benchmark with learned / guarded arms (§6.5b, k = 3 and 12), independent judge of DCM vs flat (§6.8), strict re-scoring and power (§6.8). Queue 10 on the single L4 (in order): `v3exp8` (PPAP + evidence-aware source selection, format retry on), `v3joint`, `v3cf` (counterfactual grounding, H9), `rawrag` (H10), `v3exp9`, `v3dcmabl`, `metaqa`, `fc`, `exp3`, `blindhist`, `exp2`. Whatever the CU cap cuts is listed in §6.7.
+* Done since the first draft of this section: blind benchmark with learned / guarded arms (§6.5b, k = 3 and 12), independent judge of DCM vs flat (§6.8), strict re-scoring and power (§6.8). Queue 11 on the single L4 (in order; replaces queue 10 after the measured cost of the exp8 accuracy test): `v3exp8` (PPAP test, retrieval-only), `rawrag` (H10), `v3joint` (H8), `v3dcmabl` (H7), `v3exp9` (H6), `v3cf` (counterfactual grounding, H9), `blindhist`, `metaqa`, `fc`, `exp3`, `exp2`; the queue skips any stage that cannot finish before the cap deadline. Whatever the CU cap cuts is listed in §6.7.
 * Not run in any case: GrailQA and QALD-10 (need Freebase/Wikidata endpoints), BEAM, HaluMem, external KG-RAG comparators (RoG, SubgraphRAG, G-Retriever, COSMOS), human audit of provenance, multi-user integration benchmark (limitations).
 * v3 (separate implementation, `bench/v3/`): see `docs/revision/V3_PREREGISTRATION.md` and `V3_RESULTS.md`.
 

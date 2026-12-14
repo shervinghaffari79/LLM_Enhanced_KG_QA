@@ -128,9 +128,18 @@ def tune_ppap(outdir: Path, n_cwq: int = 120, n_meta: int = 40, workers: int = 4
     return best
 
 
-def run_exp8_ppap(outdir: Path, n_cwq: int = 200, n_meta: int = 100, workers: int = 4, n_dev_cwq: int = 120, n_dev_meta: int = 40):
-    prm = tune_ppap(outdir, n_dev_cwq, n_dev_meta, workers, n_meta)
-    print(f"\n=== EXP 8 / TEST: PPAP{prm.as_dict()} vs CE top-k, strict policy ===", flush=True)
+def run_exp8_ppap(outdir: Path, n_cwq: int = 200, n_meta: int = 100, workers: int = 4, n_dev_cwq: int = 120, n_dev_meta: int = 40,
+                  no_answer: bool = False, reuse_dev: str = ""):
+    """no_answer: retrieval-only TEST (gold-in-context / tokens; the pre-registered primary family needs no reader).
+    reuse_dev: path of a finished v3_exp8_dev_grid.json; its frozen `chosen` configuration is used and DEV is not re-run."""
+    if reuse_dev and Path(reuse_dev).exists():
+        g = json.loads(Path(reuse_dev).read_text())
+        prm = PPAPParams(**g["chosen"])
+        print(f"\n=== EXP 8 / DEV: re-using the frozen configuration from {reuse_dev} (n_dev={g.get('n_dev')}; CE top-k "
+              f"{g['baseline_ce_topk']['dev_gold_in_context']} vs chosen {g['grid'][g['chosen_index']]['dev_gold_in_context']}) ===", flush=True)
+    else:
+        prm = tune_ppap(outdir, n_dev_cwq, n_dev_meta, workers, n_meta)
+    print(f"\n=== EXP 8 / TEST: PPAP{prm.as_dict()} vs CE top-k, {'RETRIEVAL-ONLY (gold-in-context, no reader)' if no_answer else 'strict policy'} ===", flush=True)
     budgets = ("adaptive", 600, 1000)
     arms = [f"{sel} @{b}" for b in budgets for sel in ("CE-topk", "PPAP")]
 
@@ -149,8 +158,8 @@ def run_exp8_ppap(outdir: Path, n_cwq: int = 200, n_meta: int = 100, workers: in
                         ctx = ce_topk(P["cands"], P["s_q"], B, K._est_tokens)
                     else:
                         ctx = ppap_select(P["cands"], P["s_q"], P["s_sub"], P["anchors"], B, K._est_tokens, prm, prep=prep) if prep else []
-                    res[f"{sel} @{b}"] = {**K._answer_cfg(P["q"], P["gold"], ctx, policy="strict", decomp_meta=P["d_meta"] if len(P["sub_qs"]) > 1 else None),
-                                          **_ctx_stats(ctx, P["gold"]), "n_retrieved": P["n_ret"], "plan_size": len(P["sub_qs"]), "budget": B}
+                    ans = {} if no_answer else K._answer_cfg(P["q"], P["gold"], ctx, policy="strict", decomp_meta=P["d_meta"] if len(P["sub_qs"]) > 1 else None)
+                    res[f"{sel} @{b}"] = {**ans, **_ctx_stats(ctx, P["gold"]), "n_retrieved": P["n_ret"], "plan_size": len(P["sub_qs"]), "budget": B}
             return {"id": row["id"], "question": P["q"], "gold": P["gold"], "sub_questions": P["sub_qs"], "results": res}
         recs = []
         with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
@@ -158,10 +167,14 @@ def run_exp8_ppap(outdir: Path, n_cwq: int = 200, n_meta: int = 100, workers: in
                 recs.append(rec)
                 if i % 25 == 0 or i == len(rows):
                     print(f"  [exp8 {label}] {i}/{len(rows)} ({time.time()-t0:.0f}s)", flush=True)
-        summ = K._summarize_records(recs, arms)
+        if no_answer:
+            summ = {a: {"acc": None, "gold_recall_context": round(100 * float(np.mean([r["results"][a]["gold_in_context"] for r in recs])), 1),
+                        "avg_context_tokens": round(float(np.mean([r["results"][a]["context_tokens"] for r in recs])), 1)} for a in arms}
+        else:
+            summ = K._summarize_records(recs, arms)
         return {"n": len(recs), "summary": summ, "per_question": recs}
 
-    out = {"model": K._vllm_model, "ppap_params": prm.as_dict(), "sets": {}}
+    out = {"model": K._vllm_model, "mode": "retrieval_only" if no_answer else "full", "ppap_params": prm.as_dict(), "sets": {}}
     out["sets"]["cwq_test"] = run_set(data.sample("cwq", 200 + n_cwq, seed=13)[200:], 2, "cwq")
     for hop in (2, 3):
         out["sets"][f"metaqa{hop}_test"] = run_set(data.sample_metaqa(hop, n_meta, seed=13), hop, f"metaqa{hop}")
@@ -169,7 +182,8 @@ def run_exp8_ppap(outdir: Path, n_cwq: int = 200, n_meta: int = 100, workers: in
     (outdir / "v3_exp8_ppap.json").write_text(json.dumps(out, indent=1))
     for k, v in out["sets"].items():
         for a in arms:
-            print(f"    {k:12s} {a:20s} acc={v['summary'][a]['acc']:5.1f} ctx_recall={v['summary'][a].get('gold_recall_context')} tok={v['summary'][a]['avg_context_tokens']}", flush=True)
+            acc = v['summary'][a]['acc']
+            print(f"    {k:12s} {a:20s} acc={'n/a' if acc is None else format(acc, '5.1f')} ctx_recall={v['summary'][a].get('gold_recall_context')} tok={v['summary'][a]['avg_context_tokens']}", flush=True)
     return out
 
 
@@ -369,13 +383,16 @@ def main():
     ap.add_argument("--n-dev-meta", type=int, default=40)
     ap.add_argument("--n-dev", type=int, default=100)
     ap.add_argument("--n-test", type=int, default=200)
+    ap.add_argument("--exp8-no-answer", action="store_true", help="exp8 TEST retrieval-only: gold-in-context and tokens, no reader calls")
+    ap.add_argument("--exp8-reuse-dev", default="", help="path of a finished v3_exp8_dev_grid.json; use its frozen configuration, skip DEV")
     a = ap.parse_args()
     outdir = Path(a.outdir)
     outdir.mkdir(parents=True, exist_ok=True)
     K.init_models(a.base_url, a.model, device=a.encoder_device)
     want = {x.strip() for x in a.only.split(",")}
     if "exp8" in want:
-        run_exp8_ppap(outdir, n_cwq=a.n_cwq, n_meta=a.n_meta, workers=a.workers, n_dev_cwq=a.n_dev_cwq, n_dev_meta=a.n_dev_meta)
+        run_exp8_ppap(outdir, n_cwq=a.n_cwq, n_meta=a.n_meta, workers=a.workers, n_dev_cwq=a.n_dev_cwq, n_dev_meta=a.n_dev_meta,
+                      no_answer=a.exp8_no_answer, reuse_dev=a.exp8_reuse_dev)
     if "exp9" in want:
         run_exp9_policy(outdir, n_dev=a.n_dev, n_test=a.n_test, workers=a.workers)
     print("\n[V3 KGQA COMPLETE]")

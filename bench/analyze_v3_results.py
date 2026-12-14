@@ -62,6 +62,9 @@ def sec_exp8():
               f"[{min(t['dev_gold_in_context'] for t in g['grid'])}, {max(t['dev_gold_in_context'] for t in g['grid'])}].\n")
     if not d:
         return
+    if d.get("mode") == "retrieval_only":
+        print("**TEST mode: retrieval-only.** The pre-registered primary family (gold-in-context) needs no reader; the secondary accuracy comparison was not run "
+              "(CU cap; see V3_PREREGISTRATION amendment 8).\n")
     prim = []
     rows = []
     print("| Test set | Budget | CE-topk acc | PPAP acc | acc A/B, p | CE gold-in-ctx | PPAP gold-in-ctx | ctx A/B, p | tokens CE / PPAP |\n|---|---|---:|---:|---|---:|---:|---|---|")
@@ -71,7 +74,9 @@ def sec_exp8():
             ce, pp = f"CE-topk @{b}", f"PPAP @{b}"
             if ce not in pq[0]["results"]:
                 continue
-            aa = sum(1 for q in pq if q["results"][pp]["hit"] and not q["results"][ce]["hit"]); ab = sum(1 for q in pq if q["results"][ce]["hit"] and not q["results"][pp]["hit"])
+            has_acc = "hit" in pq[0]["results"][ce]      # absent in the retrieval-only TEST (no reader calls)
+            aa = sum(1 for q in pq if q["results"][pp]["hit"] and not q["results"][ce]["hit"]) if has_acc else None
+            ab = sum(1 for q in pq if q["results"][ce]["hit"] and not q["results"][pp]["hit"]) if has_acc else None
             ca = sum(1 for q in pq if q["results"][pp]["gold_in_context"] and not q["results"][ce]["gold_in_context"])
             cb = sum(1 for q in pq if q["results"][ce]["gold_in_context"] and not q["results"][pp]["gold_in_context"])
             sm = s["summary"]
@@ -79,7 +84,8 @@ def sec_exp8():
             rows.append((sname, b, sm[ce]["acc"], sm[pp]["acc"], aa, ab, sm[ce]["gold_recall_context"], sm[pp]["gold_recall_context"], ca, cb, sm[ce]["avg_context_tokens"], sm[pp]["avg_context_tokens"]))
     hp = holm([p[2] for p in prim])
     for r, h in zip(rows, hp):
-        print(f"| {r[0]} (n={d['sets'][r[0]]['n']}) | {r[1]} | {r[2]} | {r[3]} | {r[4]}/{r[5]}, p={mc(r[4], r[5]):.3f} | {r[6]} | {r[7]} | {r[8]}/{r[9]}, p={mc(r[8], r[9]):.3f} (Holm {h:.3f}) | {r[10]} / {r[11]} |")
+        acc_cells = f"{r[2]} | {r[3]} | {r[4]}/{r[5]}, p={mc(r[4], r[5]):.3f}" if r[4] is not None else "n/a | n/a | not run (retrieval-only)"
+        print(f"| {r[0]} (n={d['sets'][r[0]]['n']}) | {r[1]} | {acc_cells} | {r[6]} | {r[7]} | {r[8]}/{r[9]}, p={mc(r[8], r[9]):.3f} (Holm {h:.3f}) | {r[10]} / {r[11]} |")
     wins = sum(1 for p in prim if p[3] > p[4])
     print(f"\nPre-registered primary family (gold-in-context, Holm over {len(prim)}): PPAP-only > CE-only in {wins}/{len(prim)} cells; "
           f"Holm-significant cells: {sum(1 for h in hp if h < 0.05)}.\n")
@@ -91,8 +97,11 @@ def sec_exp8():
             for b in ("adaptive", "600", "1000"):
                 ce, pp = f"CE-topk @{b}", f"PPAP @{b}"
                 ca = sum(1 for q in pq if q["results"][pp]["gold_in_context"] and not q["results"][ce]["gold_in_context"]); cb = sum(1 for q in pq if q["results"][ce]["gold_in_context"] and not q["results"][pp]["gold_in_context"])
-                aa = sum(1 for q in pq if q["results"][pp]["hit"] and not q["results"][ce]["hit"]); ab = sum(1 for q in pq if q["results"][ce]["hit"] and not q["results"][pp]["hit"])
-                print(f"- @{b}: gold-in-context {ca}/{cb} (p={mc(ca, cb):.3f}); accuracy {aa}/{ab} (p={mc(aa, ab):.3f})")
+                if "hit" in pq[0]["results"][ce]:
+                    aa = sum(1 for q in pq if q["results"][pp]["hit"] and not q["results"][ce]["hit"]); ab = sum(1 for q in pq if q["results"][ce]["hit"] and not q["results"][pp]["hit"])
+                    print(f"- @{b}: gold-in-context {ca}/{cb} (p={mc(ca, cb):.3f}); accuracy {aa}/{ab} (p={mc(aa, ab):.3f})")
+                else:
+                    print(f"- @{b}: gold-in-context {ca}/{cb} (p={mc(ca, cb):.3f}); accuracy not run (retrieval-only)")
             print()
 
 

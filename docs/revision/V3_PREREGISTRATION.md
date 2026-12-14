@@ -130,6 +130,20 @@ self-judge, items and order as `results/v2/qwen_dcm_locomo.json` n = 407 incl. 1
    cells) is the only pre-registered way to read them; (iii) H8 (n = 90) cannot detect a stale-violation difference below ~16 points at
    psi = 20 %, so a non-significant H8 result must not be read as "memory does not help".
 
+8. **Queue 11 (12:07 UTC): exp8 TEST retrieval-only, new stage order, cap guard.** Measured cost drove this change, not any result: the exp8
+   accuracy TEST ran at 16.5-19 s per CWQ item (six strict reader calls per item at the calibrated 2.7 s per call; 100 of 200 CWQ items were
+   done after 28 min), i.e. about 1.5 h more for the CWQ and MetaQA test sets (about 4-5 CU), while the whole remaining queue needs about
+   32 CU against about 19 CU available under the 54 CU cap (balance 137.18 at 12:06, floor 117.93, 2.73-2.77 CU/h). The pre-registered primary
+   family of H5 is gold-in-context and needs no reader, so the TEST is run **retrieval-only**: same items, same three budgets, the frozen DEV
+   configuration re-used from `v3_exp8_dev_grid.json` (DEV not re-run), no reader calls, about 15 min. The secondary accuracy comparison and the
+   plan >= 2 accuracy subgroup are therefore **not run** and are reported as such. The accuracy run was stopped before it wrote any file; none of
+   its results was seen. Queue 11 also orders the remaining stages by value per CU (RAW-RAG-lite, joint H8, DCM ablation H7, exp9 H6,
+   counterfactual H9, blindhist, then MetaQA, FactConsolidation, exp3, exp2) and **skips** a stage whose conservative duration estimate does not
+   fit before the cap deadline instead of starting a stage that would be cut (estimates in seconds: exp8 1500, RAW-RAG 2700, joint 5400, DCM
+   ablation 4800, exp9 5400, counterfactual 4800, blindhist 1200, MetaQA 3600, FactConsolidation 4800, exp3 3000, exp2 3600; they are guesses
+   from the measured 2.7 s per reader call, not measurements). Expected: the first six stages fit; MetaQA, FactConsolidation, exp3 and exp2
+   (the v2 scale-ups, about 4 h) do not, and are reported as not run unless the cap is raised.
+
 ## Ledger / stop rules
-Second GPU capped at 14 CU extra (overall cap 54 CU, global balance floor 117.93). Stage order (queue 10): blindlearned -> exp8 -> joint -> counterfactual -> RAW-RAG-lite -> exp9 -> DCM ablation -> MetaQA -> FactConsolidation -> exp3 -> blindhist -> exp2.
+Second GPU capped at 14 CU extra (overall cap 54 CU, global balance floor 117.93). Stage order (queue 11, amendment 8): exp8 (retrieval-only) -> RAW-RAG-lite -> joint -> DCM ablation -> exp9 -> counterfactual -> blindhist -> MetaQA -> FactConsolidation -> exp3 -> exp2 (stages that do not fit before the cap deadline are skipped by the queue itself).
 Cut stages are reported as not run.
