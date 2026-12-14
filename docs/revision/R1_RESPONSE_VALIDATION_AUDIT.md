@@ -266,16 +266,19 @@ Same retrieval, pruner, generator and strict policy; only the plan (decomposed v
 * **Relation-guided, entity-anchored retrieval *does* beat dense retrieval on evidence coverage**: gold-in-context 65.5 vs 56.5 (adaptive, 33 / 15 discordant, p = 0.013) and 66.5 vs 55.5 (budget 1000, 36 / 14, p = 0.003). The accuracy gain over dense is not significant (20 / 12, p = 0.22; plan ≥ 2 subgroup 20 / 9, p = 0.061), because the strict reader abstains on many items whose gold is in context (see §7 attribution).
 * Manuscript consequence: claim *coverage* (retrieval) benefits of relation-guided retrieval, not accuracy benefits of decomposition; keep decomposition as a structuring device whose accuracy value on CWQ is unproven. This is consistent with R5-4's concern that decomposition is not separable from CoT.
 
-### 6.6b Pending (filled in as stages finish)
+### 6.6b Still pending at the time of writing (filled in as stages finish)
 
-* Blind benchmark with learned / guarded arms, FactConsolidation multi-k, MetaQA 2/3-hop, Exp 2 / Exp 3 scale-up. Not run in any case: GrailQA and QALD-10 (need Freebase/Wikidata endpoints), BEAM, HaluMem (limitations).
-* v3 (separate implementation, `bench/v3/`): PPAP, evidence-aware source selection, DCM component ablation, joint HDQA–DCM benchmark — see `docs/revision/V3_PREREGISTRATION.md` and `V3_RESULTS.md`.
+* Done since the first draft of this section: blind benchmark with learned / guarded arms (§6.5b, k = 3 and 12), independent judge of DCM vs flat (§6.8), strict re-scoring and power (§6.8). Queue 10 on the single L4 (in order): `v3exp8` (PPAP + evidence-aware source selection, format retry on), `v3joint`, `v3cf` (counterfactual grounding, H9), `rawrag` (H10), `v3exp9`, `v3dcmabl`, `metaqa`, `fc`, `exp3`, `blindhist`, `exp2`. Whatever the CU cap cuts is listed in §6.7.
+* Not run in any case: GrailQA and QALD-10 (need Freebase/Wikidata endpoints), BEAM, HaluMem, external KG-RAG comparators (RoG, SubgraphRAG, G-Retriever, COSMOS), human audit of provenance, multi-user integration benchmark (limitations).
+* v3 (separate implementation, `bench/v3/`): see `docs/revision/V3_PREREGISTRATION.md` and `V3_RESULTS.md`.
 
-### 6.7 Compute and honesty ledger
+### 6.7 Compute and honesty ledger (interim; final numbers are written at the end of the queue)
 
-* Colab: L4, balance 171.13 → 155.8 CU at the time of writing (15.3 CU used of the 40 CU cap). `exp1` took ≈ 3.2 h (CoT arms at 1,024 tokens dominate); the watchdog stops the session at the cap, so later stages may be cut — any cut stage will be listed here.
-* Not independent: all v2 Qwen DCM accuracies use the Qwen self-judge; the independent gpt-6-luna re-judge (cap $4) has not been run yet.
-* Code defects found and fixed while queueing runs: `bench/llm.py` crashed on import without `OPENAI_API_KEY` (would have failed `exp1`/`exp4` on a keyless VM).
+* Colab: one L4 (`kgqa`); the planned second GPU was never allocated, so every stage ran serially. Start balance 171.13 CU; overall cap 54 CU (the user authorised 40 + up to 14 extra), watchdog floor 117.93 CU. At 11:31 UTC the balance was 138.8 CU (32.4 CU used). `exp1` took ≈ 3.2 h (CoT arms at 1,024 tokens dominate). Any stage cut by the cap will be listed here.
+* The independent gpt-6-luna judge of DCM vs flat has been run (902 judge calls, 0 failures; §6.8). OpenAI spend is not metered by the scripts (the key is injected by the proxy); the cap was $4 and the dashboard has the exact figure.
+* Deviations from the pre-registration are itemised in `V3_PREREGISTRATION.md` (amendments 1–5): single GPU; first `exp8` run killed and restarted with `KGQA_FORMAT_RETRY=1`; classifier caching and CPU fallback after a GPU-memory crash; PPAP dev-grid expected null; queue 9 → 10 hand-over (RAW-RAG-lite and H10 added).
+* Code defects found and fixed while queueing runs: `bench/llm.py` crashed on import without `OPENAI_API_KEY` (would have failed `exp1`/`exp4` on a keyless VM); `blindlearned` printed `rc=0` while crashing once (exit codes are not evidence — every stage's output file is checked).
+* Not independent: the v2 Qwen DCM accuracies in §6.3 use the Qwen self-judge; §6.8 gives the independent re-judge and the agreement (κ 0.90–0.96).
 * Unchanged open items: human annotation of the provenance sheet (F3), manuscript/response-letter text (⚪ items).
 
 ### 6.8 Scoring-convention robustness, cluster-aware LoCoMo statistics and power (offline, zero cost)
