@@ -100,12 +100,12 @@ self-judge, items and order as `results/v2/qwen_dcm_locomo.json` n = 407 incl. 1
    counterfactual stage. Queue 9's bash parent was killed; the stage process it had started was left running and finished normally.
    The stored LoCoMo / LongMemEval result files were uploaded to the VM (`/content/stored`) so the new arm is paired with the stored arms.
 
-6. **Exp 8 DEV finished (11:35 UTC, restart with format retry); TEST not yet seen.** n_dev = 200 (CWQ 120, MetaQA 2-hop 40, 3-hop 40),
+6. **Exp 8 DEV finished (~11:33 UTC, restart with format retry); TEST not yet seen.** n_dev = 200 (CWQ 120, MetaQA 2-hop 40, 3-hop 40),
    gold-in-context at the two dev budgets: cross-encoder top-k 84.2 %; best of the 36 grid points 83.9 % (alpha = 1, beta = gamma = delta = 0,
    lambda = 0.5, max_same = 3; per stratum CWQ 59.2, MetaQA-2 97.5, MetaQA-3 95.0); no grid point beats top-k, and the only points that
    change the selection materially (delta > 0, bridge credit) trade CWQ up (60.4) for MetaQA-3 down (88.8). The frozen configuration is
    therefore the cross-encoder-like point and H5 is **expected to be null** (it is still run and reported as pre-registered).
-7. **Power note (computed 11:40 UTC, before any H6-H10 result exists; `bench/v3/power_table.py`).** Exact two-sided McNemar, 80 % power,
+7. **Power note (computed ~11:36 UTC, before any H6-H10 result exists; `bench/v3/power_table.py`).** Exact two-sided McNemar, 80 % power,
    minimum detectable net difference in percentage points for discordance rates 10 / 20 / 30 % (alpha = 0.05 / m for the first step of a
    Holm family of size m; n/a = even a one-sided split of all discordant pairs does not reach 80 % power):
 
