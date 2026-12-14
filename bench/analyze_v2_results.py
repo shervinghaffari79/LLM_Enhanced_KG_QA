@@ -10,7 +10,8 @@ import statistics
 from math import comb
 from pathlib import Path
 
-V2 = Path(__file__).resolve().parent.parent / "results" / "v2"
+import os
+V2 = Path(os.environ.get("V2_DIR") or Path(__file__).resolve().parent.parent / "results" / "v2")
 V1 = Path(__file__).resolve().parent.parent / "results"
 
 
@@ -121,11 +122,11 @@ def sec_dcm_real():
 
 
 def sec_blind():
-    for k in (3, 12):
-        d = load(f"qwen_dcm_blind_consolidation_k{k}.json")
+    for k, fn in [(k, f) for k in (3, 12) for f in (f"qwen_dcm_blind_consolidation_k{k}.json", f"qwen_dcm_blind_history_k{k}.json")]:
+        d = load(fn)
         if not d:
             continue
-        print(f"\n## Blind consolidation benchmark, top_k={k} (no slot labels; hard negatives)\n")
+        print(f"\n## Blind consolidation benchmark, top_k={k} (no slot labels; hard negatives) [{fn}]\n")
         print(f"LLM extractor stats: {d.get('llm_extractor_stats')}\n")
         tasks = list(next(iter(d["arms"].values()))["qa_by_task"].keys())
         print("| Arm | active/total | KB | conflict P | conflict R | FP (hard-neg etc.) | " + " | ".join(tasks) + " |")
@@ -225,10 +226,103 @@ def sec_fc():
     if not d:
         return
     print("\n## MemoryAgentBench FactConsolidation (later fact overrides earlier; sub-EM %)\n")
-    print("| Context | #facts | Arm | single-hop | multi-hop | active/inactive |\n|---|---:|---|---:|---:|---|")
+    tks = d.get("top_ks") or [None]
+    print("| Context | #facts | Arm | k | single-hop | multi-hop | active/inactive |\n|---|---:|---|---:|---:|---:|---|")
     for sz, v in d["sizes"].items():
-        for arm, ss in v["store_stats"].items():
-            print(f"| {sz} | {v['n_facts']} | {arm} | {v['summary'][arm + '__sh']['subem']} | {v['summary'][arm + '__mh']['subem']} | {ss['active_canonical']}/{ss['inactive_superseded']} |")
+        arms = list(v["store_stats"].keys())
+        for arm in arms:
+            ss = v["store_stats"][arm]
+            for k in tks:
+                sfx = f"__k{k}" if k else ""
+                try:
+                    sh, mh = v["summary"][f"{arm}__sh{sfx}"], v["summary"][f"{arm}__mh{sfx}"]
+                except KeyError:
+                    continue
+                print(f"| {sz} | {v['n_facts']} | {arm} | {k} | {sh['subem']} (n={sh['n']}) | {mh['subem']} (n={mh['n']}) | {ss['active_canonical']}/{ss['inactive_superseded']} |")
+    # paired tests vs Flat-RAG, per (size, kind, k)
+    print("\nPaired sub-EM > 0 differences vs Flat-RAG (exact McNemar on correct/incorrect at sub-EM>=1):\n")
+    print("| Context | kind | k | arm | arm acc | Flat acc | a/b | p |\n|---|---|---:|---|---:|---:|---|---:|")
+    for sz, v in d["sizes"].items():
+        rec = {}
+        for r in v["per_question"]:
+            rec.setdefault((r["kind"], r.get("k"), r["arm"]), []).append(r)
+        for (kind, k, arm), rs in sorted(rec.items(), key=lambda x: str(x[0])):
+            if arm == "Flat-RAG":
+                continue
+            base = rec.get((kind, k, "Flat-RAG"))
+            if not base or len(base) != len(rs):
+                continue
+            a = sum(1 for x, y in zip(rs, base) if x["subem"] and not y["subem"]); b = sum(1 for x, y in zip(rs, base) if y["subem"] and not x["subem"])
+            print(f"| {sz} | {kind} | {k} | {arm} | {pct(sum(1 for x in rs if x['subem']), len(rs))} | {pct(sum(1 for x in base if x['subem']), len(base))} | {a}/{b} | {mc(a, b):.3f} |")
+    print()
+
+
+def sec_exp7():
+    d = load("qwen_exp7_decomp_matched.json")
+    if not d:
+        return
+    pq = d["per_question"]
+    print("\n## Exp 7: matched-budget decomposition control (held-out CWQ items 200..)\n")
+    print(f"n={d['n']}; {d.get('dataset')}. Same retrieval, pruner, generator and strict policy; only the plan (decomposed vs single question) and the token budget differ.\n")
+    print("| Arm | acc | fmt-strict | gold-in-context | avg ctx tokens |\n|---|---:|---:|---:|---:|")
+    for a, v in d["summary"].items():
+        print(f"| {a} | {v['acc']} | {v.get('acc_format_strict')} | {v.get('gold_recall_context')} | {v['avg_context_tokens']} |")
+    def sub(pred):
+        return [q for q in pq if pred(q)]
+    groups = [("all", pq), ("plan >= 2", sub(lambda q: len(q["sub_questions"]) >= 2)), ("plan = 1", sub(lambda q: len(q["sub_questions"]) == 1))]
+    pairs = [("decomp @adaptive", "no-decomp @adaptive (matched)"), ("decomp @600", "no-decomp @600"), ("decomp @1000", "no-decomp @1000"),
+             ("decomp @adaptive", "dense @adaptive (matched)"), ("decomp @1000", "dense @1000"), ("decomp @adaptive", "IO (no-KG)")]
+    rows = []
+    for gname, qs in groups:
+        for x_, y_ in pairs:
+            if not qs:
+                continue
+            for key, lab in (("hit", "accuracy"), ("gold_in_context", "gold-in-context")):
+                try:
+                    a = sum(1 for q in qs if q["results"][x_][key] and not q["results"][y_][key]); b = sum(1 for q in qs if q["results"][y_][key] and not q["results"][x_][key])
+                except KeyError:
+                    continue
+                rows.append((gname, len(qs), x_, y_, lab, a, b, mc(a, b)))
+    print("\nPaired comparisons (exact McNemar; Holm-adjusted p over the PRE-REGISTERED primary family = plan>=2, accuracy, "
+          "decomp@{adaptive,600,1000} vs no-decomp at the same budget):\n")
+    prim = [r for r in rows if r[0] == "plan >= 2" and r[4] == "accuracy" and r[3].startswith("no-decomp")]
+    ps = sorted(r[7] for r in prim)
+    def holm(p):
+        m = len(ps); k = ps.index(p)
+        return min(1.0, max((m - i) * ps[i] for i in range(k + 1)))
+    print("| Subgroup | n | A | B | metric | A-only / B-only | p | Holm p (primary) |\n|---|---:|---|---|---|---|---:|---:|")
+    for r in rows:
+        hp = f"{holm(r[7]):.3f}" if r in prim else ""
+        print(f"| {r[0]} | {r[1]} | {r[2]} | {r[3]} | {r[4]} | {r[5]}/{r[6]} | {r[7]:.3f} | {hp} |")
+    print()
+
+
+def sec_luna():
+    d = load("qwen_dcm_luna_conflict.json")
+    l = load("learned_conflict_router.json")
+    if not d and not l:
+        return
+    print("\n## Write-path conflict detection on an independent gpt-6-luna-authored set (Wilson 95% CIs)\n")
+    if d:
+        print(f"Generator: {d['generator']}; {d['n_entities']} entities, {d['n_writes']} writes (1 update, 3 hard negatives, 1 coexisting fact each). "
+              f"Closed-schema stats {d['closed_stats']}; open-schema stats {d['open_stats']}.\n")
+    print("| Write-path detector | precision | recall | false forgetting | FF on hard negatives | FF on coexisting |\n|---|---|---|---|---|---|")
+    def row(name, v):
+        bk = v["by_negative_kind"]
+        print(f"| {name} | {v['precision']} {v['precision_ci95']} | {v['recall']} {v['recall_ci95']} | {v['false_forgetting_pct']}% {v['false_forgetting_ci95']} | "
+              f"{bk['hard_negative']['wrongly_superseded']}/{bk['hard_negative']['n']} | {bk['coexisting']['wrongly_superseded']}/{bk['coexisting']['n']} |")
+    if d:
+        for n_, v in d["arms"].items():
+            row(n_, v)
+    if l:
+        print(f"\nLearned pair classifiers (train: {l['n_train_pairs']} pairs / {l['n_train_positives']} positives from a slot- and entity-DISJOINT luna set; threshold fixed at {l['threshold']}):\n")
+        print("| Detector | precision | recall | false forgetting | FF on hard negatives | FF on coexisting |\n|---|---|---|---|---|---|")
+        for n_, v in l["arms"].items():
+            if "seeds" in v:
+                for r in v["seeds"]:
+                    row(f"{n_} seed {r['seed']}", r)
+            else:
+                row(n_, v)
     print()
 
 
@@ -242,3 +336,5 @@ if __name__ == "__main__":
     sec_exp23()
     sec_metaqa()
     sec_fc()
+    sec_exp7()
+    sec_luna()
