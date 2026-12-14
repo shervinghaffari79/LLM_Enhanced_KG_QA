@@ -328,6 +328,176 @@ def sec_rawrag():
         print()
 
 
+def _wilson(k: int, n: int, z: float = 1.96):
+    if n == 0:
+        return (0.0, 0.0)
+    ph = k / n
+    d = 1 + z * z / n
+    c = (ph + z * z / (2 * n)) / d
+    h = z * (ph * (1 - ph) / n + z * z / (4 * n * n)) ** 0.5 / d
+    return 100 * (c - h), 100 * (c + h)
+
+
+def sec_overlay_real():
+    """H12: DCM overlay (shipped write path + guard, lossless capped read + re-rank) on the RAW-RAG-lite items."""
+    d, rg = load("v3_dcm_overlay_real.json"), load("v3_rawrag_lite.json")
+    if not d:
+        return
+    print("\n## H12: DCM overlay on real conversations (shipped write path + dedup guard; superseded entries kept and tagged, at most 5 in the top 20; cross-encoder re-rank)\n")
+    print("Same items, reader prompt, top_k = 20 and Qwen self-judge as RAW-RAG-lite and the stored flat / DCM arms. Exploratory (pre-registered H12).\n")
+    if "locomo" in d and rg and "locomo" in rg:
+        st = json.loads((V2 / "qwen_dcm_locomo.json").read_text())["per_question"]
+        ov, rr = d["locomo"]["per_question"], rg["locomo"]["per_question"]
+        n = min(len(st), len(ov), len(rr))
+        trip = [(a, b, c) for a, b, c in zip(st[:n], ov[:n], rr[:n]) if a["question"] == b["question"] == c["question"]]
+        ans = [t for t in trip if not t[0]["is_adversarial"]]
+        m = len(ans)
+        print(f"**LoCoMo** ({m} answerable questions, {len({a['conv_id'] for a, _, _ in ans})} conversations; superseded entries in context: mean {statistics.mean(b['n_superseded_in_ctx'] for _, b, _ in trip):.2f}).\n")
+        print("| arm | self-judge acc % | token F1 | DCM-overlay-only : arm-only (p) | cluster-bootstrap 95% CI of (DCM-overlay - arm), pp |\n|---|---:|---:|---|---|")
+        ovj = [b["rag_judge_self_qwen"] for _, b, _ in ans]
+        print(f"| DCM-overlay | {100*sum(ovj)/m:.1f} | {statistics.mean(b['rag_token_f1'] for _, b, _ in ans):.1f} | - | - |")
+        for name, get, f1 in (("RAW-RAG-lite", lambda a, c: c["rag_judge_self_qwen"], lambda a, c: c["rag_token_f1"]),
+                              ("flat (stored)", lambda a, c: a["flat_judge_self_qwen"], lambda a, c: a["flat_token_f1"]),
+                              ("DCM (stored)", lambda a, c: a["judge_self_qwen"], lambda a, c: a["token_f1"])):
+            v = [get(a, c) for a, _, c in ans]
+            x = sum(1 for (a, b, c) in ans if b["rag_judge_self_qwen"] and not get(a, c))
+            y = sum(1 for (a, b, c) in ans if get(a, c) and not b["rag_judge_self_qwen"])
+            by = {}
+            for a, b, c in ans:
+                by.setdefault(a["conv_id"], []).append(float(b["rag_judge_self_qwen"]) - float(get(a, c)))
+            mm, lo, hi = _cluster_boot(by)
+            print(f"| {name} | {100*sum(v)/m:.1f} | {statistics.mean(f1(a, c) for a, _, c in ans):.1f} | {x} : {y} (p={mc(x, y):.3f}) | {100*mm:+.1f} [{100*lo:+.1f}, {100*hi:+.1f}] |")
+        adv = [t for t in trip if t[0]["is_adversarial"]]
+        if adv:
+            print(f"\nAdversarial abstention (n = {len(adv)}): DCM-overlay {100*sum(1 for _, b, _ in adv if b['rag_abstained'])/len(adv):.1f} %, RAW-RAG-lite {100*sum(1 for _, _, c in adv if c['rag_abstained'])/len(adv):.1f} %.")
+        print("\n| category | n | DCM-overlay | RAW-RAG-lite | flat | DCM |\n|---|---:|---:|---:|---:|---:|")
+        for cat in sorted({a["category"] for a, _, _ in ans}):
+            sub = [t for t in ans if t[0]["category"] == cat]
+            k = len(sub)
+            print(f"| {cat} | {k} | {100*sum(b['rag_judge_self_qwen'] for _, b, _ in sub)/k:.1f} | {100*sum(c['rag_judge_self_qwen'] for _, _, c in sub)/k:.1f} | {100*sum(a['flat_judge_self_qwen'] for a, _, _ in sub)/k:.1f} | {100*sum(a['judge_self_qwen'] for a, _, _ in sub)/k:.1f} |")
+        print()
+    if "longmemeval" in d and rg and "longmemeval" in rg:
+        st = json.loads((V2 / "qwen_dcm_longmemeval.json").read_text())["per_question"]
+        ov, rr = d["longmemeval"]["per_question"], rg["longmemeval"]["per_question"]
+        n = min(len(st), len(ov), len(rr))
+        trip = [(a, b, c) for a, b, c in zip(st[:n], ov[:n], rr[:n]) if a["question_id"] == b["question_id"] == c["question_id"]]
+        m = len(trip)
+        print(f"**LongMemEval-S subset** ({m} questions; superseded entries in context: mean {statistics.mean(b['n_superseded_in_ctx'] for _, b, _ in trip):.2f}).\n")
+        print("| arm | self-judge acc % | token F1 | DCM-overlay-only : arm-only (p) |\n|---|---:|---:|---|")
+        print(f"| DCM-overlay | {100*sum(b['rag_judge_self_qwen'] for _, b, _ in trip)/m:.1f} | {statistics.mean(b['rag_token_f1'] for _, b, _ in trip):.1f} | - |")
+        for name, jk, fk, src in (("RAW-RAG-lite", "rag_judge_self_qwen", "rag_token_f1", 2), ("flat (stored)", "flat_judge_self_qwen", "flat_token_f1", 0), ("DCM (stored)", "judge_self_qwen", "token_f1", 0)):
+            g = lambda t: t[src][jk]
+            x = sum(1 for t in trip if t[1]["rag_judge_self_qwen"] and not g(t))
+            y = sum(1 for t in trip if g(t) and not t[1]["rag_judge_self_qwen"])
+            print(f"| {name} | {100*sum(g(t) for t in trip)/m:.1f} | {statistics.mean(t[src][fk] for t in trip):.1f} | {x} : {y} (p={mc(x, y):.3f}) |")
+        print("\n| question type | n | DCM-overlay | RAW-RAG-lite | flat | DCM |\n|---|---:|---:|---:|---:|---:|")
+        for ty in sorted({a["question_type"] for a, _, _ in trip}):
+            sub = [t for t in trip if t[0]["question_type"] == ty]
+            k = len(sub)
+            print(f"| {ty} | {k} | {100*sum(b['rag_judge_self_qwen'] for _, b, _ in sub)/k:.1f} | {100*sum(c['rag_judge_self_qwen'] for _, _, c in sub)/k:.1f} | {100*sum(a['flat_judge_self_qwen'] for a, _, _ in sub)/k:.1f} | {100*sum(a['judge_self_qwen'] for a, _, _ in sub)/k:.1f} |")
+        print()
+
+
+OV_FLAT, OV_REGEX, OV_LCAP, OV_LMIX = ("Flat-RAG+rerank", "DCM-overlay-capped+rerank (regex router + guard)",
+                                       "DCM-overlay-capped+rerank (learned + guard)", "DCM-overlay-uncapped+rerank (learned + guard)")
+
+
+def sec_overlay_blind():
+    """H11: lossless overlay + re-ranking on the blind consolidation benchmark (results/v2/qwen_dcm_blind_overlay_k*.json)."""
+    runs = {k: (json.loads((V2 / f"qwen_dcm_blind_overlay_k{k}.json").read_text()) if (V2 / f"qwen_dcm_blind_overlay_k{k}.json").exists() else None) for k in (3, 12)}
+    if not any(runs.values()):
+        return
+    print("\n## H11: lossless DCM overlay + cross-encoder re-ranking on the blind consolidation benchmark (no oracle flag in any arm)\n")
+    tasks = ("FC-SH-update", "FC-MH-update", "FC-polarity", "Historical-Recovery", "FC-Retention")
+    prim = []
+    for k, d in runs.items():
+        if not d:
+            continue
+        arms = d["arms"]
+        print(f"**k = {k}**\n")
+        print("| arm | active / total | conflict P / R | false forgetting % | SH-update | MH-update | polarity | Historical | Retention | overall (240) | reader tokens |\n|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|")
+        for name, a in arms.items():
+            sm, wd, qt = a["store_metrics"], a["write_diagnostics"], a["qa_by_task"]
+            pq = a["per_question"]
+            print(f"| {name} | {sm['active_canonical']} / {sm['total_stored_entries']} | {wd['conflict_precision']} / {wd['conflict_recall']} | {wd['false_forgetting_rate_pct']} | "
+                  + " | ".join(f"{qt[t]['subem']}" if t in qt else "-" for t in tasks)
+                  + f" | {100*statistics.mean(r['subem'] for r in pq):.1f} | {statistics.mean(r['input_tokens'] for r in pq):.0f} |")
+        if OV_FLAT in arms:
+            base = arms[OV_FLAT]["per_question"]
+            print("\n| comparison vs Flat-RAG+rerank (same questions) | update (SH+MH, n=120) DCM-only : flat-only (p) | Historical (n=40) | Retention (n=40) | overall (n=240) |\n|---|---|---|---|---|")
+            for name in (OV_LCAP, OV_REGEX, OV_LMIX):
+                if name not in arms:
+                    continue
+                pq = arms[name]["per_question"]
+                cells = []
+                for sel in (("FC-SH-update", "FC-MH-update"), ("Historical-Recovery",), ("FC-Retention",), None):
+                    idx = [i for i, r in enumerate(base) if sel is None or r["task"] in sel]
+                    x = sum(1 for i in idx if pq[i]["subem"] and not base[i]["subem"])
+                    y = sum(1 for i in idx if base[i]["subem"] and not pq[i]["subem"])
+                    cells.append(f"{x} : {y} (p={mc(x, y):.3g})")
+                    if name == OV_LCAP and sel == ("FC-SH-update", "FC-MH-update"):
+                        prim.append((k, x, y, mc(x, y)))
+                print(f"| {name} | " + " | ".join(cells) + " |")
+            for t in ("Historical-Recovery", "FC-Retention"):
+                for name in (OV_FLAT, OV_LCAP):
+                    if name in arms:
+                        sub = [r for r in arms[name]["per_question"] if r["task"] == t]
+                        kk = sum(r["subem"] for r in sub)
+                        lo, hi = _wilson(kk, len(sub))
+                        print(f"\n{t} {name}: {100*kk/len(sub):.1f} % (Wilson {lo:.0f}-{hi:.0f})", end="")
+            print("\n")
+    if prim:
+        hp = holm([p for _, _, _, p in prim])
+        print("**Primary (H11): current-state update accuracy, overlay-capped (learned + guard) vs Flat-RAG+rerank, Holm over k.**\n")
+        for (k, x, y, p), h in zip(prim, hp):
+            print(f"* k = {k}: DCM-only {x} vs flat-only {y}, exact p = {p:.4g}, Holm p = {h:.4g} -> {'success' if (h < 0.05 and x > y) else 'not met'}")
+        print()
+
+
+def sec_fc_v3():
+    """C2 (WINNING_REGIMES_PREREGISTRATION) under amendment 11: MemoryAgentBench FactConsolidation, sizes 6k/32k, k = 20."""
+    p = V2 / "qwen_dcm_factconsolidation_v3.json"
+    if not p.exists():
+        return
+    d = json.loads(p.read_text())
+    print("\n## FactConsolidation (MemoryAgentBench, third-party conflict benchmark), plan v3: sizes 6k / 32k, k = 20\n")
+    print("Sub-string EM against the LATEST value. Primary (pre-registered C2): DCM-Full + LLM slots vs Flat-RAG, single-hop, Holm over the two sizes.\n")
+    prim, sec = [], []
+    for sz, x in d["sizes"].items():
+        recs = x["per_question"]
+        arms = sorted({r["arm"] for r in recs}, key=lambda a: ("DCM" in a, "rerank" in a, a))
+        print(f"**{sz}** ({x['n_facts']} facts; LLM slots: {x.get('llm_slot_stats')}).\n")
+        print("| arm | active / inactive | single-hop | multi-hop |\n|---|---|---:|---:|")
+        for a in arms:
+            ss = x["store_stats"][a]
+            cells = []
+            for kind in ("sh", "mh"):
+                sub = [r for r in recs if r["arm"] == a and r["kind"] == kind and r["k"] == 20]
+                cells.append(f"{100*statistics.mean(r['subem'] for r in sub):.1f} (n={len(sub)})" if sub else "-")
+            print(f"| {a} | {ss['active_canonical']} / {ss['inactive_superseded']} | " + " | ".join(cells) + " |")
+        def pair(a1, a2, kind):
+            m1 = {r["question"]: r["subem"] for r in recs if r["arm"] == a1 and r["kind"] == kind and r["k"] == 20}
+            m2 = {r["question"]: r["subem"] for r in recs if r["arm"] == a2 and r["kind"] == kind and r["k"] == 20}
+            qs = [q for q in m1 if q in m2]
+            xx = sum(1 for q in qs if m1[q] and not m2[q])
+            yy = sum(1 for q in qs if m2[q] and not m1[q])
+            return xx, yy, mc(xx, yy)
+        print()
+        for kind in ("sh", "mh"):
+            for a1, a2, bucket in (("DCM-Full+LLM-slot", "Flat-RAG", prim if kind == "sh" else sec),
+                                   ("DCM-Full+LLM-slot+rerank", "Flat-RAG+rerank", sec)):
+                if any(r["arm"] == a1 for r in recs) and any(r["arm"] == a2 for r in recs):
+                    xx, yy, pp = pair(a1, a2, kind)
+                    bucket.append((f"{sz} {kind} {a1} vs {a2}", xx, yy, pp))
+                    print(f"* {kind}: {a1} vs {a2}: {xx} : {yy} (exact p = {pp:.4g})")
+        print()
+    if prim:
+        print("**Primary family (Holm over sizes):**\n")
+        for (lab, xx, yy, pp), h in zip(prim, holm([q[3] for q in prim])):
+            print(f"* {lab}: {xx} : {yy}, Holm p = {h:.4g} -> {'success' if (h < 0.05 and xx > yy) else 'not met'}")
+        print()
+
+
 if __name__ == "__main__":
     print("# v3 results (separate implementation: PPAP, evidence-aware source policy, DCM ablation, joint benchmark)\n\nGenerated by `bench/analyze_v3_results.py` from `results/v3/*.json`; tests pre-registered in `V3_PREREGISTRATION.md`.")
     sec_exp8()
@@ -336,3 +506,6 @@ if __name__ == "__main__":
     sec_joint()
     sec_counterfactual()
     sec_rawrag()
+    sec_overlay_real()
+    sec_overlay_blind()
+    sec_fc_v3()
