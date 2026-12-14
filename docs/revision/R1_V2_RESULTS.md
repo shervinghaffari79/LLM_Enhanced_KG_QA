@@ -165,8 +165,13 @@ IO (no-KG) EM: 28.0
 
 ## Write-path conflict detection on an independent gpt-6-luna-authored set (Wilson 95% CIs)
 
+Generator: gpt-6-luna; 40 entities, 240 writes (1 update, 3 hard negatives, 1 coexisting fact each). Closed-schema stats {'n': 240, 'parse_failures': 0, 'n_with_slot': 85, 'n_temporary': 89}; open-schema stats {'n': 240, 'n_with_slot': 240, 'n_unique_slots': 169}.
+
 | Write-path detector | precision | recall | false forgetting | FF on hard negatives | FF on coexisting |
 |---|---|---|---|---|---|
+| DCM regex router (shipped) | 0.0 [0.0, 56.2] | 0.0 [-0.0, 8.8] | 1.5% [0.5, 4.3] | 3/120 | 0/40 |
+| DCM + LLM extractor (closed 8-slot schema) | 96.7 [83.3, 99.4] | 72.5 [57.2, 83.9] | 0.5% [0.1, 2.8] | 1/120 | 0/40 |
+| DCM + LLM extractor (open subject|relation) | 47.1 [35.7, 58.8] | 80.0 [65.2, 89.5] | 18.0% [13.3, 23.9] | 34/120 | 2/40 |
 
 Learned pair classifiers (train: 720 pairs / 48 positives from a slot- and entity-DISJOINT luna set; threshold fixed at 0.5):
 
