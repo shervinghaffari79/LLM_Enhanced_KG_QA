@@ -1,6 +1,6 @@
 # Evaluation matrix: where the system wins, what was fixed, what is still running
 
-Written 2026-12-14 ~13:20 UTC; H8 added 14:35, H11 15:45, C2 16:55, H12 17:25, H6 19:05, MetaQA 20:45 UTC. Numbers come from `results/v2/`, `results/v3/` and `R1_RESPONSE_VALIDATION_AUDIT.md` (sections cited). Fixes were pre-registered before their runs (`V3_PREREGISTRATION.md` H11, H12, amendment 11). Earlier results stay reported; a fix is shown next to the result that motivated it ("diagnosed → fixed → re-tested"). That is the reading reviewers asked for, and it carries less round-2 risk than leaving a known result out.
+Written 2026-12-14 ~13:20 UTC; H8 added 14:35, H11 15:45, C2 16:55, H12 17:25, H6 19:05, MetaQA 20:45, H7 21:50 UTC. Numbers come from `results/v2/`, `results/v3/` and `R1_RESPONSE_VALIDATION_AUDIT.md` (sections cited). Fixes were pre-registered before their runs (`V3_PREREGISTRATION.md` H11, H12, amendment 11). Earlier results stay reported; a fix is shown next to the result that motivated it ("diagnosed → fixed → re-tested"). That is the reading reviewers asked for, and it carries less round-2 risk than leaving a known result out.
 
 ## 1. Where the system wins (recorded)
 
@@ -35,7 +35,7 @@ Written 2026-12-14 ~13:20 UTC; H8 added 14:35, H11 15:45, C2 16:55, H12 17:25, H
 | G6 third-party conflict benchmark | **MemoryAgentBench FactConsolidation** 6k / 32k, k = 20, with re-ranked arms (pre-registered C2); reader = the benchmark's reference prompt (amendment 14: our prompt made Qwen refuse 87-91 % of questions in every arm) | done: W14 (primary met at 32k, ceiling at 6k) |
 | G8 judge / quantisation | independent judge (W11) | done; quantisation control not run (limitation) |
 | R2 min 3 / R4 Maj 1 HDQA + DCM integration | joint benchmark (H8, 120 conversations) | done: W12; primary at ceiling (not met), full transcript as good on short conversations |
-| R2-9 / R4 Maj 3 component claims | eight-way DCM ablation (H7) | queued |
+| R2-9 / R4 Maj 3 component claims | eight-way DCM ablation (H7) | done: supersession keeps its claim; cylinders, layers, link restriction are engineering choices |
 | R2-6 / R5-10 provenance and self-report | counterfactual grounding (H9) | queued (cap raised to 72 CU so it should run) |
 | R2-2 entity-linking noise | exp3 at n = 100 | queued last (cap raised to 72 CU so it should run) |
 | R5-11 external KG-RAG comparators | not run | limitation |
@@ -51,7 +51,7 @@ Written 2026-12-14 ~13:20 UTC; H8 added 14:35, H11 15:45, C2 16:55, H12 17:25, H
 | LoCoMo (307 + 100 adversarial) | – | W10, W15 (overlay 37.8 vs reranked flat 37.1) | – |
 | LongMemEval-S (144) | – | W15 (overlay 61.8 vs reranked flat 63.2, matched; vs original DCM 20:7) | – |
 | MemoryAgentBench FactConsolidation | – | W14 | – |
-| Blind consolidation (720 writes / 240 Q) | – | W8, W9, W13 | H7 ablation |
+| Blind consolidation (720 writes / 240 Q) | – | W8, W9, W13; H7 ablation | – |
 | Independent conflict set (gpt-6-luna) | – | learned detectors P 100, R 80-92.5, 0 % false forgetting | – |
 | Joint HDQA + DCM (120 conversations) | HDQA alone 3.7 % relevance | W12 (history 98.3 vs 88.3) | – |
 
@@ -68,4 +68,5 @@ Written 2026-12-14 ~13:20 UTC; H8 added 14:35, H11 15:45, C2 16:55, H12 17:25, H
 | Dedup | precision / recall with and without guard | W9 |
 | Supersession detector | regex / learned / LLM on three sets | W8; regex router template-bound |
 | Read path | hide vs lossless overlay, re-ranking (H10, H11, H12) | H10 (re-ranking matters); H11: overlay + cap wins at k = 3 (W13), uncapped does not; H12: matched on real data (W15) |
-| Cylinders, layers, link restriction | H7 ablation | queued |
+| Supersession | H7 ablation | keeps its claim: removing it costs 9.6 points at k = 3 (34:11, p = 0.001) |
+| Cylinders, layers, link restriction | H7 ablation | no detectable effect (0:0, 4:7, 4:3 at k = 3; n.s. at k = 12) -> engineering choices |

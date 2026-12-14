@@ -56,6 +56,49 @@ By dataset (TEST):
 - webqsp: strict 69.5; complementary 77.5; parametric-only (IO) 65.5; strict -> parametric fallback 79.5; cascade strict -> complementary 75.5; evidence-aware (low -> parametric) 77.5; evidence-aware (low -> abstain) 77.5
 
 
+## DCM component ablation (blind consolidation benchmark; learned supersession; same history-aware read path)
+
+| Configuration | dedup P/R/F1 | false merges | conflict P/R/F1 | false forgetting % | active/total | KB | emb-index KB | k=3: SH-update / History / overall | k=12: SH-update / History / overall |
+|---|---|---:|---|---:|---|---:|---:|---|---|
+| Flat memory | 0.0/0.0/0.0 | 0 | 0.0/0.0/0.0 | 0.0 | 720/720 | 223.16 | 1080.0 | 76.2 / 92.5 / 69.6 | 91.2 / 97.5 / 87.9 |
+| Dedup only (no guard) | 9.9/35.0/15.4 | 128 | 0.0/0.0/0.0 | 0.0 | 578/578 | 181.0 | 867.0 | 77.5 / 85.0 / 69.2 | 90.0 / 90.0 / 87.1 |
+| Dedup only (+numeric guard) | 100.0/35.0/51.9 | 0 | 0.0/0.0/0.0 | 0.0 | 706/706 | 220.45 | 1059.0 | 78.8 / 85.0 / 69.2 | 93.8 / 95.0 / 90.0 |
+| Supersession only (learned) | 0.0/0.0/0.0 | 0 | 42.7/90.0/57.9 | 25.89 | 373/720 | 224.31 | 1080.0 | 91.2 / 65.0 / 78.8 | 96.2 / 65.0 / 87.9 |
+| Single cylinder | 100.0/35.0/51.9 | 0 | 42.5/89.2/57.5 | 25.89 | 375/706 | 220.54 | 1059.0 | 91.2 / 65.0 / 78.8 | 97.5 / 50.0 / 85.8 |
+| Dual cylinder, no layers | 100.0/67.5/80.6 | 0 | 42.5/89.2/57.5 | 25.89 | 377/693 | 216.94 | 1039.5 | 90.0 / 75.0 / 80.0 | 97.5 / 60.0 / 86.7 |
+| Unrestricted semantic links | 100.0/67.5/80.6 | 0 | 42.5/89.2/57.5 | 25.89 | 377/693 | 217.42 | 1039.5 | 88.8 / 67.5 / 78.3 | 97.5 / 60.0 / 87.1 |
+| Full DCM (learned supersession + guard) | 100.0/35.0/51.9 | 0 | 42.5/89.2/57.5 | 25.89 | 375/706 | 220.77 | 1059.0 | 91.2 / 65.0 / 78.8 | 97.5 / 47.5 / 85.0 |
+
+Write-path metrics with the shipped regex router (no QA) for the same structures:
+
+| Configuration | dedup P/R | conflict P/R | false forgetting % |
+|---|---|---|---:|
+| Supersession only (learned) | 0.0/0.0 | 55.8/24.2 | 4.11 |
+| Single cylinder | 100.0/35.0 | 55.8/24.2 | 4.11 |
+| Dual cylinder, no layers | 100.0/67.5 | 55.8/24.2 | 4.11 |
+| Unrestricted semantic links | 100.0/67.5 | 55.8/24.2 | 4.11 |
+| Full DCM (learned supersession + guard) | 100.0/35.0 | 55.8/24.2 | 4.11 |
+
+Paired test of each ablated structure vs Full DCM (all QA items, k=3 and k=12):
+
+| Configuration | k | acc Full | acc config | Full-only / config-only | p |
+|---|---:|---:|---:|---|---:|
+| Flat memory | 3 | 78.8 | 69.6 | 37/15 | 0.003 |
+| Flat memory | 12 | 85.0 | 87.9 | 18/25 | 0.360 |
+| Dedup only (no guard) | 3 | 78.8 | 69.2 | 34/11 | 0.001 |
+| Dedup only (no guard) | 12 | 85.0 | 87.1 | 20/25 | 0.551 |
+| Dedup only (+numeric guard) | 3 | 78.8 | 69.2 | 34/11 | 0.001 |
+| Dedup only (+numeric guard) | 12 | 85.0 | 90.0 | 12/24 | 0.065 |
+| Supersession only (learned) | 3 | 78.8 | 78.8 | 3/3 | 1.000 |
+| Supersession only (learned) | 12 | 85.0 | 87.9 | 2/9 | 0.065 |
+| Single cylinder | 3 | 78.8 | 78.8 | 0/0 | 1.000 |
+| Single cylinder | 12 | 85.0 | 85.8 | 0/2 | 0.500 |
+| Dual cylinder, no layers | 3 | 78.8 | 80.0 | 4/7 | 0.549 |
+| Dual cylinder, no layers | 12 | 85.0 | 86.7 | 5/9 | 0.424 |
+| Unrestricted semantic links | 3 | 78.8 | 78.3 | 4/3 | 1.000 |
+| Unrestricted semantic links | 12 | 85.0 | 87.1 | 2/7 | 0.180 |
+
+
 ## Joint HDQA + DCM benchmark (120 conversations; real OpenAlex KG)
 
 | System | rec. relevance % | stale-violating conversations % | stale rec rate % | year-violation % | history recovery % | citation support % | tokens in |
