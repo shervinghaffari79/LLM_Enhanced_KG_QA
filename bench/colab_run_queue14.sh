@@ -4,13 +4,14 @@
 # arms), lossless DCM overlay + re-ranking on the blind benchmark (H11) and on LoCoMo / LongMemEval (H12), exp9 with format repair.
 # Dropped: blindhist (superseded by H11), exp2 re-run.  No v3joint line: it runs under queue 13 and a skipped stage line would truncate its log.  Same cap (66 CU) and guard; hand-over via START_FROM as before.
 set -u
+unset FC_MAXQ BLIND_ARMS_ONLY   # smoke-test caps must never reach a real run (FC_MAXQ=2 leaked from a VM smoke test into the first fcv3 start, 14:18 UTC)
 cd /content/repo
 export PYTHONUNBUFFERED=1 TOKENIZERS_PARALLELISM=false PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 OUT=/content/results_v2; O3=/content/results_v3; LOGS=/content/logs; STORED=/content/stored; mkdir -p "$OUT" "$O3" "$LOGS" "$STORED"
 ENC=${ENC:-cuda}; W=${WORKERS:-4}
 DEADLINE=$(( $(date +%s) + ${CAP_SECONDS_LEFT:-21600} ))
 while pgrep -f "bench/(colab_qwen_kgqa|colab_qwen_dcm|v3/[a-z_0-9]+)\.py" >/dev/null; do sleep 10; done
-echo "[$(date +%T)] HAND-OVER queue 13 -> queue 14 (start at ${START_FROM:-fcv3}; cap 66 CU; cap deadline in $((DEADLINE - $(date +%s))) s)" | tee -a $LOGS/suite.log
+echo "[$(date +%T)] HAND-OVER ${HANDOVER_LABEL:-queue 13 -> queue 14} (start at ${START_FROM:-fcv3}; cap 72 CU incl. cap_extra_seconds; cap deadline in $((DEADLINE - $(date +%s))) s)" | tee -a $LOGS/suite.log
 STARTED=0
 # stage NAME EST_SECONDS cmd...   (EST is deliberately conservative; a stage that cannot finish before DEADLINE is skipped, not started)
 stage() {

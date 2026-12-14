@@ -202,6 +202,13 @@ adversarial; LongMemEval-S 144), same reader prompt and Qwen self-judge.
    deadline moves from about 23:19 to about 01:29 UTC; the watcher's balance floor moves to 99.93 (= 171.13 - 72 + 0.8). Purpose: let
    the stages at the end of the queue (counterfactual H9, exp3) run instead of being skipped.
 
+13. **Execution fault, FactConsolidation v3 restarted (~14:30 UTC VM time; no design change).** The first fcv3 start (14:18) inherited
+   `FC_MAXQ=2` from a VM smoke test (the Colab exec kernel keeps environment variables between calls), so it answered 2 of the
+   100 + 100 questions per size and arm. Its output is kept as `results/v2/qwen_dcm_factconsolidation_v3.INVALID_maxq2.json` and is not
+   evidence. The queue script now unsets `FC_MAXQ` and `BLIND_ARMS_ONLY`; the restarted run's process environment was checked (only
+   `FC_PLAN=v3`). `FC_MAXQ` is read only by FactConsolidation, so the joint (H8) and RAW-RAG-lite (H10) results are unaffected. Cost about
+   0.5 CU; expected end of the queue moves by about 25 minutes, still inside the 72 CU cap.
+
 ## Ledger / stop rules
 Second GPU never allocated. Overall compute cap 72 CU (raised from 54 to 66 and then to 72 on 2026-12-14 at the user's request; amendments 10 and 12), global balance floor 99.93. Stage order (queue 14, amendment 11): exp8 (done) -> RAW-RAG-lite (done) -> joint -> FactConsolidation v3 -> H11 blind overlay -> H12 real overlay -> exp9 -> MetaQA -> DCM ablation -> counterfactual -> exp3 (stages that do not fit before the cap deadline are skipped by the queue itself).
 Cut stages are reported as not run.
