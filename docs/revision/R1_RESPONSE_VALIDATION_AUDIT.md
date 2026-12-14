@@ -268,7 +268,7 @@ Same retrieval, pruner, generator and strict policy; only the plan (decomposed v
 
 ### 6.6b Still pending at the time of writing (filled in as stages finish)
 
-* Done since the first draft of this section: blind benchmark with learned / guarded arms (§6.5b, k = 3 and 12), independent judge of DCM vs flat (§6.8), strict re-scoring and power (§6.8). Queue 11 on the single L4 (in order; replaces queue 10 after the measured cost of the exp8 accuracy test): `v3exp8` (PPAP test, retrieval-only), `rawrag` (H10), `v3joint` (H8), `v3dcmabl` (H7), `v3exp9` (H6), `v3cf` (counterfactual grounding, H9), `blindhist`, `metaqa`, `fc`, `exp3`, `exp2`; the queue skips any stage that cannot finish before the cap deadline. Whatever the CU cap cuts is listed in §6.7.
+* Done since the first draft of this section: blind benchmark with learned / guarded arms (§6.5b, k = 3 and 12), independent judge of DCM vs flat (§6.8), strict re-scoring and power (§6.8). H5 (PPAP, §6.9). Queue 11 on the single L4 (in order; replaces queue 10 after the measured cost of the exp8 accuracy test): `v3exp8` (PPAP test, retrieval-only), `rawrag` (H10), `v3joint` (H8), `v3dcmabl` (H7), `v3exp9` (H6), `v3cf` (counterfactual grounding, H9), `blindhist`, `metaqa`, `fc`, `exp3`, `exp2`; the queue skips any stage that cannot finish before the cap deadline. Whatever the CU cap cuts is listed in §6.7.
 * Not run in any case: GrailQA and QALD-10 (need Freebase/Wikidata endpoints), BEAM, HaluMem, external KG-RAG comparators (RoG, SubgraphRAG, G-Retriever, COSMOS), human audit of provenance, multi-user integration benchmark (limitations).
 * v3 (separate implementation, `bench/v3/`): see `docs/revision/V3_PREREGISTRATION.md` and `V3_RESULTS.md`.
 
@@ -293,6 +293,24 @@ Same retrieval, pruner, generator and strict policy; only the plan (decomposed v
 * **Power of the headline nulls (exact McNemar, 80 %, α = .05, observed discordance):** Exp 7 decomposition vs no-decomposition MDE 5.7–6.9 pp (n = 200), HDQA-strict vs IO / dense on WebQSP-CWQ MDE 8–12 pp. State nulls as "no effect larger than ≈ 6–7 pp (Exp 7) / ≈ 8–12 pp (Exp 1) could have been detected", never as "no effect".
 
 ---
+
+### 6.9 v3 results (separate implementation, `bench/v3/`; pre-registered in `V3_PREREGISTRATION.md`; numbers from `V3_RESULTS.md`)
+
+**H5 — Path-Preserving Adaptive Pruning (PPAP) vs cross-encoder top-k: null, as the DEV grid predicted (retrieval-only TEST, `v3_exp8_ppap.json`).**
+
+| Test set | budget | CE top-k gold-in-context | PPAP | PPAP-only : CE-only (exact McNemar p) | context tokens CE / PPAP |
+|---|---|---:|---:|---|---|
+| CWQ (n = 200) | adaptive | 65.5 | 67.0 | 4 : 1 (0.375) | 809 / 783 |
+| CWQ | 600 | 60.5 | 60.5 | 4 : 4 (1.0) | 561 / 546 |
+| CWQ | 1000 | 66.5 | 67.5 | 2 : 0 (0.5) | 843 / 811 |
+| MetaQA 2-hop (n = 100) | all three | 100.0 | 100.0 | 0 : 0 | 313 / 286, 267 / 245, 324 / 293 |
+| MetaQA 3-hop (n = 100) | adaptive / 600 / 1000 | 99.0 / 96.0 / 99.0 | 100.0 / 97.0 / 99.0 | 1:0, 1:0, 0:0 (p = 1.0) | 1274 / 1265, 598 / 597, 993 / 990 |
+
+* Pre-registered primary family (gold-in-context, 9 cells, Holm): PPAP-only > CE-only in **4 of 9** cells (success required ≥ 6 of 9 *and* Holm p < 0.05); **0** Holm-significant cells. The pre-registered conclusion applies: *structure-preserving selection is budget-neutral on these benchmarks*. The CWQ differences (+1.5, 0, +1.0 pp) are inside noise (the CWQ test can detect ≈ 8–11 pp at 80 % power, `V3_PREREGISTRATION` amendment 7).
+* **Six of the nine cells (MetaQA) are at ceiling**: plain top-k already puts the gold answer in context for 96–100 % of the questions, so they could not have shown a gain; CWQ is the only discriminating set. Do not describe the MetaQA cells as evidence of equivalence at hard settings.
+* Descriptive, not tested: at equal coverage PPAP's contexts are 0–9 % shorter (CWQ −3 %, MetaQA 2-hop −9 %, 3-hop ≈ 0 %). The answer-accuracy comparison (secondary) **was not run** (amendment 8); nothing here says whether PPAP changes accuracy.
+* DEV (n = 200, 36-point grid): best configuration 83.9 % vs 84.2 % for top-k; settings with bridge credit (delta > 0) raised CWQ dev coverage (60.4 vs 59.2) but lowered MetaQA 3-hop (88.8 vs 95.0): no setting dominated the plain cross-encoder ranking.
+* Manuscript consequence: PPAP is **not** a contribution. If R5's "pruning breaks bridges" comment is answered with it, say that a structure-preserving selector (anchor connectivity, sub-question coverage, bridge credit, fan-out penalty) did not improve gold coverage over cross-encoder top-k at matched budgets on CWQ and MetaQA, so the loss at the pruner is not recovered by structure-aware selection alone.
 
 ## 7. Five reader-reported discrepancies, checked against the raw files
 
