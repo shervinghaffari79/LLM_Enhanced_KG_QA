@@ -19,6 +19,9 @@ Treat as leads only: EAE-KGQA, DREAM, TEM, AgentMemBench, MemDream, arXiv:2611.0
 
 ## Order of work (after the running suite)
 1. Cascade arm + history-aware retrieval + bridge-preserving expansion (all small, testable on stored data first).
+   *Status (added after the runs):* history-aware retrieval was implemented and tested oracle-free; it **did not** recover history
+   (62.5 % at k = 3, 50.0 % at k = 12 vs 92.5/97.5 % for flat; audit §6.5b). The G6/G7 action "append-only store + read-time
+   [historical] tags" stands as a *design proposal*, not as a validated fix.
 2. Independent luna re-judge of DCM outputs (within $4).
 3. 3-seed repeat on a 100-item slice; BF16/8-bit smaller-model control if CU allows.
 4. Verification pass: open every cited paper; build the bibliography only from opened sources.

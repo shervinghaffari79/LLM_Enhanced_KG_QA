@@ -40,6 +40,12 @@ density**, which we will report as a curve (superseded fraction vs. stream densi
 
 ## C3. "100 % conflict resolution and 0 % false forgetting"  ->  rates with confidence intervals on an independent set
 
+> **Status note (added after the results; the pre-registration text below is unchanged).** The luna set did *not* transfer: on the
+> blind benchmark the regex router has P/R 55.8/24.2 with 4.1 % false forgetting (23/560), and the fine-tuned classifier trained on the luna
+> set has P/R 42.5/89.2 with **25.9 % false forgetting (145/560)** (audit §6.5, §6.5b). "0 % false forgetting" must therefore not be
+> claimed for any detector. Historical-recovery numbers of 85–92 % for the shipped arms rely on a read-time `historical` oracle;
+> oracle-free history-aware retrieval recovers 62.5 % (k = 3) and 50.0 % (k = 12), against 92.5/97.5 % for the flat store (audit §6.5b).
+
 * Data: 40 entities × 6 writes authored by gpt-6-luna (never saw our prompts/regexes), 8 slots, three hard-negative kinds.
   Replaces the original template-aligned benchmark for this claim.
 * Report precision / recall / false forgetting with Wilson CIs for: regex router (shipped), closed-schema LLM extractor, open

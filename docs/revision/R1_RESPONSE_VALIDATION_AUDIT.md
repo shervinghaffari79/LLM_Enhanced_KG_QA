@@ -217,7 +217,7 @@ Anchors come from the question-only anchor linker instead of gold entities (`res
 * The "100 % conflict resolution / 0 % false forgetting" claim **does not survive an independent set for the regex router** (P = 0, R = 0). It holds only for learned detectors, and then as ~80–92 % recall with ≈0 % false forgetting — i.e. the defensible claim is "supersession can be made safe (≈0 % false forgetting) with a learned detector, at the price of missing 10–20 % of updates".
 * The closed-schema extractor prompt names the same eight slots as the test set (optimistic); the learned classifiers are trained on slot-/entity-disjoint data and are the better-controlled evidence. Transfer to the third-person blind benchmark is run in the `blindlearned` stage (below).
 
-### 6.5b Learned write-path classifier on the *blind* consolidation benchmark (k = 3; 720 writes, 240 questions; stage `blindlearned`)
+### 6.5b Learned write-path classifier on the *blind* consolidation benchmark (k = 3 and k = 12; 720 writes, 240 questions; stage `blindlearned`)
 
 The fine-tuned NLI classifier of §6.5 (trained only on the slot-/entity-disjoint luna set, threshold 0.5) replaces the regex router on the write path of the full DCM (+ dedup guard); third arm adds oracle-free history-aware retrieval (no `historical` flag at read time). `*` = those arms' retrieval receives the benchmark's `historical` flag, which switches inactive entries on.
 
@@ -232,6 +232,25 @@ Paired exact McNemar (same 240 questions): learned vs regex — SH-update 9:0 (p
 * **The learned classifier buys recall with precision.** It finds 89 % of the true updates instead of 24 % (the gains in SH-update and Retention come from items where the regex arm kept returning the stale value, e.g. "Sam's permanent home": Tallinn → Porto), but on this third-person, paraphrased benchmark it supersedes 25.9 % of the hard negatives (regex 4.1 %). The "≈ 0 % false forgetting" of §6.5 is a property of the luna test distribution (same author and style as the training set); **it does not transfer to the blind benchmark**.
 * **Superseded entries are retained, so the QA cost of a false supersession is small for current-state questions, but it pollutes the history pool** (331 inactive entries instead of 52). With oracle-free history-aware retrieval the reader answers "I don't know" on 10 historical questions it answered correctly with the oracle flag; historical recovery is 62.5 % (vs 82.5 % with the flag) and reader tokens double (434 vs 218). The earlier historical-recovery numbers (85.0 %) rely on a read-time oracle and must be labelled as such in the manuscript.
 * Defensible DCM claim after this result: *a learned detector makes supersession useful (recall 89 %, update accuracy +11 pp) but not safe (false forgetting 26 % off-distribution)*; the safe variant needs a precision-oriented threshold or a verification step, which has not been run. No claim of "zero false forgetting" should be made for any detector without a held-out set from a different generator.
+
+**k = 12 (≈ 500 reader tokens; `qwen_dcm_blind_learned_k12.json`).** Same stores, same 240 questions, larger reader budget (the write-path numbers — active/total, P/R/F1, false forgetting — do not depend on k and are identical to the k = 3 rows).
+
+| Arm | SH-update | MH-update | Historical recovery | Retention | overall (n = 240) | reader tokens |
+|---|---:|---:|---:|---:|---:|---:|
+| Flat-RAG | 90.0 | 55.0 | 97.5 | 95.0 | 87.9 | 500 |
+| DCM-Full (regex router, no guard) | 90.0 | 65.0 | 95.0 * | 95.0 | 89.2 | 499 |
+| regex router + guard | 88.8 | 57.5 | 92.5 * | 95.0 | 87.1 | 505 |
+| learned classifier + guard | **96.2** | **82.5** | 82.5 * | 90.0 | 91.2 | 507 |
+| learned + oracle-free history-aware retrieval | 97.5 | 72.5 | **50.0** (Wilson 35–65) | 97.5 | 85.8 | 720 |
+| DCM-Full + closed-schema LLM extractor (optimistic) | 98.8 | 100.0 | 77.5 * | 97.5 | **95.4** | 498 |
+
+(`*` as above: the arm's retrieval receives the benchmark's `historical` flag. Per-task numbers are recomputed from the per-question records in `results/v2/qwen_dcm_blind_learned_k12.json` and `qwen_dcm_blind_consolidation_k12.json`; rows 1, 2 and 6 come from the latter.)
+
+Paired exact McNemar at k = 12 (same 240 questions): learned vs regex — SH-update 6:0 (p = 0.031), **MH-update 13:3 (p = 0.021)**, Historical 1:5 (p = 0.22), Retention 1:3 (p = 0.63); oracle-free history-aware vs learned — Historical **0:13 (p = 0.0002)**, MH-update 2:6 (p = 0.29), Retention 3:0 (p = 0.25).
+
+* **The recall gain of the learned classifier carries over to the larger budget and is largest on multi-hop updates** (82.5 vs 57.5 %, 13:3; SH-update 96.2 vs 88.8 %, 6:0). Stale-answer rate on SH-update is 0 % for every DCM arm at k = 12 (flat 1.2 %), i.e. the stale-value advantage of consolidation exists mainly at small budgets (k = 3: flat 20.0 %, regex DCM 11.2 %, learned 2.5 %, LLM-extract 0 %). I did not dissect why multi-hop improves (the mechanism is not tested here).
+* **Oracle-free history-aware retrieval does not rescue historical recovery; it is worse at k = 12 than at k = 3** (50.0 % vs 62.5 %; 0:13 against the learned arm with the oracle flag), and it costs +213 reader tokens. In all 13 lost questions the reader answered "I don't know" (checked in the per-question records). The records do not store the retrieved context, so whether the superseded value was missing from the context or present but not recognised as the previous residence is not established. The flat store, which never forgets, recovers 97.5 % at k = 12 and 92.5 % at k = 3 with no flag. **The honest statement for the manuscript is that consolidation trades historical recall for current-state accuracy, that the trade is only recovered with a read-time oracle, and that the oracle-free variant implemented here does not close the gap.** Do not present history-aware retrieval as an effective remedy.
+* Accuracy at (roughly) fixed reader tokens, all 240 questions: k = 3 (≈ 215 tokens) flat 68.8 / DCM-Full 75.0 / regex + guard 74.2 / learned + guard 82.5 / LLM-extract 89.2; k = 12 (≈ 500 tokens) flat 87.9 / DCM-Full 89.2 / regex + guard 87.1 / learned + guard 91.2 / LLM-extract 95.4. At k = 12 neither regex arm differs from flat (DCM-Full +1.3 pp, regex + guard −0.8 pp; a net difference of ≤ 3 questions out of 240 cannot reach p < 0.25 under any split of the discordant pairs); the benchmark is synthetic and the closed-schema extractor names the same slots as the benchmark, so its 95.4 % is an upper bound, not an estimate of what an open extractor would reach.
 
 ### 6.6 Exp 7 — matched-budget decomposition control (held-out CWQ items 200–399, n = 200) — answers R5-4 / R4 Maj 2
 

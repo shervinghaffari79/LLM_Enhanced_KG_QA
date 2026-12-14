@@ -48,6 +48,22 @@ Paired exact McNemar per task (A-only / B-only; same 240 questions):
 | DCM-Full+dedup-guard+learned pair classifier+history-aware vs DCM-Full+dedup-guard+learned pair classifier | 0/1 (p=1.000) | 0/0 (p=1.000) | 0/0 (p=1.000) | 2/10 (p=0.039) | 0/1 (p=1.000) |
 | DCM-Full+dedup-guard+learned pair classifier+history-aware vs DCM-Full+dedup-guard (regex router) | 9/1 (p=0.021) | 0/0 (p=1.000) | 3/0 (p=0.250) | 2/11 (p=0.022) | 8/0 (p=0.008) |
 
+## Blind consolidation benchmark with a learned write-path classifier, top_k=12 [qwen_dcm_blind_learned_k12.json]
+
+| Arm | active/total | conflict P | conflict R | conflict F1 | false forgetting % (FP / hard negatives+other) | avg reader tokens | FC-SH-update | FC-polarity | FC-MH-update | Historical-Recovery | FC-Retention |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| DCM-Full+dedup-guard (regex router) | 654/706 | 55.8 | 24.2 | 33.8 | 4.11 (23/560) | 505 | 88.8 | 100 | 57.5 | 92.5 | 95.0 |
+| DCM-Full+dedup-guard+learned pair classifier | 375/706 | 42.5 | 89.2 | 57.6 | 25.89 (145/560) | 507 | 96.2 | 100 | 82.5 | 82.5 | 90.0 |
+| DCM-Full+dedup-guard+learned pair classifier+history-aware | 375/706 | 42.5 | 89.2 | 57.6 | 25.89 (145/560) | 720 | 97.5 | 100 | 72.5 | 50.0 | 97.5 |
+
+Paired exact McNemar per task (A-only / B-only; same 240 questions):
+
+| contrast | FC-SH-update | FC-polarity | FC-MH-update | Historical-Recovery | FC-Retention |
+|---|---|---|---|---|---|
+| DCM-Full+dedup-guard+learned pair classifier vs DCM-Full+dedup-guard (regex router) | 6/0 (p=0.031) | 0/0 (p=1.000) | 13/3 (p=0.021) | 1/5 (p=0.219) | 1/3 (p=0.625) |
+| DCM-Full+dedup-guard+learned pair classifier+history-aware vs DCM-Full+dedup-guard+learned pair classifier | 1/0 (p=1.000) | 0/0 (p=1.000) | 2/6 (p=0.289) | 0/13 (p=0.000) | 3/0 (p=0.250) |
+| DCM-Full+dedup-guard+learned pair classifier+history-aware vs DCM-Full+dedup-guard (regex router) | 7/0 (p=0.016) | 0/0 (p=1.000) | 9/3 (p=0.146) | 1/18 (p=0.000) | 1/0 (p=1.000) |
+
 
 ## DCM vs Flat-RAG on real benchmarks (same Qwen reader, same items, top_k=20)
 
