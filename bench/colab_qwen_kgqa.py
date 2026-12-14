@@ -358,6 +358,22 @@ def _answer_cfg(
     }
 
 
+def _derive_cascade(strict: dict, comp: dict) -> dict:
+    """Strict-first cascade: keep the graph-grounded answer if strict answered; otherwise fall back to the
+    complementary answer and tag it. Derived from the two arms' stored records (greedy decoding => the
+    complementary call would be identical), but cost is accounted as if the fallback were lazy:
+    complementary generation is charged only when strict abstained."""
+    answered = bool(strict.get("pred"))
+    src = strict if answered else comp
+    out = dict(src)
+    out["cascade_source"] = "graph_strict" if answered else "fallback_complementary"
+    if not answered:
+        out["llm_calls"] = strict.get("llm_calls", 0) + max(comp.get("llm_calls", 1) - 1, 1)
+        out["input_tokens"] = strict.get("input_tokens", 0) + comp.get("input_tokens", 0)
+        out["latency_s"] = round(strict.get("latency_s", 0) + comp.get("latency_s", 0), 3)
+    return out
+
+
 def _summarize_records(records: list[dict], cfg_names: list[str]) -> dict:
     out = {}
     for cfg in cfg_names:
@@ -421,6 +437,7 @@ def run_exp1_and_5(outdir: Path, n: int = 200, workers: int = 12):
         "No decomposition",
         "HDQA-strict",
         "HDQA-complementary",
+        "HDQA-cascade (strict, then complementary if abstained)",
         "CoT + Dense RAG",
         "CoT + Relation-Guided",
     ]
@@ -468,6 +485,7 @@ def run_exp1_and_5(outdir: Path, n: int = 200, workers: int = 12):
                 "plan_size": len(sub_qs),
                 "gold_in_context": _gold_in_strs(gold, ctx_full),
             }
+            res["HDQA-cascade (strict, then complementary if abstained)"] = _derive_cascade(res["HDQA-strict"], res["HDQA-complementary"])
             res["CoT + Dense RAG"] = {
                 **_answer_cfg(q, gold, ctx_dense, policy="strict", use_cot=True),
                 "context_tokens": st_dense["context_tokens"],
@@ -827,7 +845,8 @@ def run_exp4_kgqagen_stress(outdir: Path, n: int = 200, workers: int = 12, ancho
 def run_exp6_metaqa(outdir: Path, n: int = 100, workers: int = 12):
     print(f"\n=== EXP 6: MetaQA 2-hop / 3-hop (n={n} each) ===")
     cfgs = ["IO (no-KG)", "Dense RAG (matched budget)", "No decomposition", "HDQA-strict (hops=2)",
-            "HDQA-strict (hops=hop)", "HDQA-complementary (hops=hop)"]
+            "HDQA-strict (hops=hop)", "HDQA-complementary (hops=hop)",
+            "HDQA-cascade (hops=hop)"]
     all_out = {}
     for hop in (2, 3):
         t0 = time.time()
@@ -855,6 +874,7 @@ def run_exp6_metaqa(outdir: Path, n: int = 100, workers: int = 12):
                 res[name] = {**_answer_cfg(q, gold, ctx, policy=pol, decomp_meta=d_meta if "HDQA" in name else None),
                              "context_tokens": st["context_tokens"], "n_retrieved": st["n_retrieved"],
                              "gold_in_context": _gold_in_strs(gold, ctx), "plan_size": len(sub_qs)}
+            res["HDQA-cascade (hops=hop)"] = _derive_cascade(res["HDQA-strict (hops=hop)"], res["HDQA-complementary (hops=hop)"])
             return {"id": row["id"], "question": q, "gold": gold, "sub_questions": sub_qs,
                     "graph_size": len(row["graph"]), "results": res}
 

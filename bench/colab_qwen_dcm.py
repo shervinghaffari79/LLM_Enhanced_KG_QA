@@ -348,6 +348,53 @@ class FastDCMStore:
         return out
 
 
+    def retrieve_history_aware(self, query: str, top_k: int = 20, chain_from: int = 3, n_hist: int = 3) -> list[dict]:
+        """
+        Read-time history tagging WITHOUT an oracle "this is a historical question" flag.
+        1) top_k ACTIVE entries by similarity (the normal current-state answer set);
+        2) for the `chain_from` best active hits, append the entries they superseded (transitively), so the
+           previous value of the same slot is always reachable from the current one;
+        3) append the `n_hist` most similar INACTIVE entries overall (catches questions that name the old value).
+        Appended entries keep active=False, so `_format_mem_context` tags them [HISTORICAL/SUPERSEDED].
+        Adds at most chain_from*3 + n_hist entries on top of top_k; never removes an active entry.
+        """
+        base = self.retrieve(query, top_k=top_k, include_inactive=False)
+        all_entries = []
+        for cyl in (self.mem.preference, self.mem.dispreference):
+            all_entries.extend(cyl.read_all(include_inactive=True))
+        by_winner: dict[int, list] = {}
+        for e in all_entries:
+            if (not e.active) and e.superseded_by is not None:
+                by_winner.setdefault(e.superseded_by, []).append(e)
+        seen = {r["entry_id"] for r in base}
+        extra: list = []
+        for r in base[:chain_from]:
+            frontier = [r["entry_id"]]
+            for _ in range(3):
+                nxt = []
+                for wid in frontier:
+                    for e in by_winner.get(wid, []):
+                        if e.entry_id not in seen:
+                            seen.add(e.entry_id)
+                            extra.append(e)
+                            nxt.append(e.entry_id)
+                frontier = nxt
+        inactive = [e for e in all_entries if not e.active and e.entry_id not in seen]
+        if inactive and n_hist > 0:
+            with _enc_lock:
+                q_vec = np.asarray(_encoder.encode([query], show_progress_bar=False)[0], dtype=np.float32)
+            q_vec = q_vec / (np.linalg.norm(q_vec) + 1e-9)
+            sims = np.stack([self._emb_by_id[e.entry_id] for e in inactive]) @ q_vec
+            for idx in np.argsort(-sims)[:n_hist]:
+                extra.append(inactive[int(idx)])
+        out = list(base)
+        for e in extra:
+            d = e.as_dict()
+            d["similarity"] = None
+            out.append(d)
+        return out
+
+
 # ---------------------------------------------------------------------------
 # Reader & Self-Judge Prompts
 # ---------------------------------------------------------------------------
@@ -965,6 +1012,9 @@ def _llm_extract_items(items: list[dict], workers: int = 8) -> tuple[list[dict],
     return new_items, stats
 
 
+HIST_ARM = "DCM-Full+LLM-extract+history-aware"
+
+
 def run_consolidation_ablation(outdir: Path, workers: int = 12, top_k: int = 12, out_name: str = "qwen_dcm_consolidation_ablation.json",
                                blind: bool = False):
     print(f"\n=== PART 6C: Write-Time Consolidation 4-Arm Ablation (top_k={top_k}, blind={blind}) ===")
@@ -991,6 +1041,9 @@ def run_consolidation_ablation(outdir: Path, workers: int = 12, top_k: int = 12,
         ext_writes, extract_stats = _llm_extract_items(writes, workers=workers)
         print(f"  [LLM extractor] {extract_stats}")
         arms.append(("DCM-Full+LLM-extract", True, True, True))
+        arms.append((HIST_ARM, True, True, True))
+    if os.getenv("BLIND_ARMS_ONLY") == "llm":   # cheap re-run: only the two LLM-extractor arms (shared extraction cost)
+        arms = [a for a in arms if a[3]]
     results = {}
 
     for arm_name, do_dedup, do_sup, use_ext in arms:
@@ -1028,8 +1081,11 @@ def run_consolidation_ablation(outdir: Path, workers: int = 12, top_k: int = 12,
 
         def eval_qa(item):
             # Historical queries pass include_inactive=True to test audit-trail recovery!
-            inc_hist = bool(item["historical"])
-            ret = store.retrieve(item["question"], top_k=top_k, include_inactive=inc_hist)
+            if arm_name == HIST_ARM:   # no oracle flag: history is attached to every query at read time
+                ret = store.retrieve_history_aware(item["question"], top_k=top_k)
+            else:
+                inc_hist = bool(item["historical"])
+                ret = store.retrieve(item["question"], top_k=top_k, include_inactive=inc_hist)
             ctx = _format_mem_context(ret)
             ctx_tok = int(len(ctx.split()) * 1.3)
             r = _llm_chat(MEMORY_READER_SYSTEM, f"RETRIEVED MEMORY:\n{ctx}\n\nQUESTION:\n{item['question']}", max_tokens=96)
@@ -1202,6 +1258,7 @@ def main():
     ap.add_argument("--only-blind-consolidation", action="store_true")
     ap.add_argument("--only-consolidation-tight", action="store_true")
     ap.add_argument("--only-factconsolidation", action="store_true")
+    ap.add_argument("--only-blind-history", action="store_true")
     ap.add_argument("--consolidation-topk", type=int, default=3)
     args = ap.parse_args()
 
@@ -1222,6 +1279,13 @@ def main():
             run_consolidation_ablation(outdir, workers=args.workers, top_k=k, blind=True,
                                        out_name=f"qwen_dcm_blind_consolidation_k{k}.json")
         print("\n[BLIND CONSOLIDATION COMPLETE]")
+        return
+    if args.only_blind_history:
+        os.environ["BLIND_ARMS_ONLY"] = "llm"
+        for k in (3, 12):
+            run_consolidation_ablation(outdir, workers=args.workers, top_k=k, blind=True,
+                                       out_name=f"qwen_dcm_blind_history_k{k}.json")
+        print("\n[BLIND HISTORY COMPLETE]")
         return
     if args.only_factconsolidation:
         run_factconsolidation(outdir, workers=args.workers)

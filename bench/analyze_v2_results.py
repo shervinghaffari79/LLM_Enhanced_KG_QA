@@ -159,10 +159,86 @@ def sec_exp23():
             print()
 
 
+def sec_cascade_and_decomp():
+    d = load("qwen_exp1_5_cross_backbone_cot.json")
+    if not d:
+        return
+    print("\n## Strict-first cascade (derived from stored arms) and where decomposition helps\n")
+    print("Cascade = HDQA-strict answer if it answered, else the complementary answer (tagged fallback). Computed post hoc from the n=200 run; "
+          "`_derive_cascade` in `colab_qwen_kgqa.py` produces the same arm in new runs.\n")
+    print("| Dataset | Cascade | Strict | Complementary | IO | cascade-vs-IO (a/b, p) | cascade-vs-strict (a/b, p) | fallback used |\n|---|---:|---:|---:|---:|---|---|---:|")
+    for ds in ("webqsp", "cwq"):
+        pq = d[ds]["per_question"]; n = len(pq)
+        R = lambda q, a: q["results"][a]
+        casc = [R(q, "HDQA-strict")["hit"] if R(q, "HDQA-strict")["pred"] else R(q, "HDQA-complementary")["hit"] for q in pq]
+        io = [R(q, "IO (no-KG)")["hit"] for q in pq]; st = [R(q, "HDQA-strict")["hit"] for q in pq]; cp = [R(q, "HDQA-complementary")["hit"] for q in pq]
+        a = sum(1 for x, y in zip(casc, io) if x and not y); b = sum(1 for x, y in zip(casc, io) if y and not x)
+        a2 = sum(1 for x, y in zip(casc, st) if x and not y); b2 = sum(1 for x, y in zip(casc, st) if y and not x)
+        fb = sum(1 for q in pq if not R(q, "HDQA-strict")["pred"])
+        print(f"| {ds} | {pct(sum(casc), n)} | {pct(sum(st), n)} | {pct(sum(cp), n)} | {pct(sum(io), n)} | {a}/{b}, p={mc(a, b):.4f} | {a2}/{b2}, p={mc(a2, b2):.2g} | {fb}/{n} |")
+    import re as _re
+    rows = []
+    for ds in ("webqsp", "cwq"):
+        for q in d[ds]["per_question"]:
+            R = q["results"]; s_ = R["HDQA-strict"]; n_ = R["No decomposition"]
+            rows.append(dict(ds=ds, q=q["question"], plan=len(q["sub_questions"]), s=s_["hit"], n=n_["hit"],
+                             sc=bool(s_.get("gold_in_context")), nc=bool(n_.get("gold_in_context"))))
+    rel = _re.compile(r"\b(that|which|who|whose|where)\b", _re.I)
+    groups = [("all (WebQSP+CWQ)", rows), ("WebQSP", [r for r in rows if r["ds"] == "webqsp"]), ("CWQ", [r for r in rows if r["ds"] == "cwq"]),
+              ("plan = 1", [r for r in rows if r["plan"] == 1]), ("plan = 2", [r for r in rows if r["plan"] == 2]), ("plan >= 3", [r for r in rows if r["plan"] >= 3]),
+              ("relative clause in question", [r for r in rows if rel.search(r["q"])]),
+              ("question >= 14 words", [r for r in rows if len(r["q"].split()) >= 14])]
+    print("\nDecomposition vs no decomposition (same retrieval/generator), by subgroup:\n")
+    print("| Subgroup | n | strict acc | no-decomp acc | acc a/b, p | gold-in-context a/b, p |\n|---|---:|---:|---:|---|---|")
+    for name, sub in groups:
+        if len(sub) < 8:
+            continue
+        a = sum(1 for r in sub if r["s"] and not r["n"]); b = sum(1 for r in sub if r["n"] and not r["s"])
+        ca = sum(1 for r in sub if r["sc"] and not r["nc"]); cb = sum(1 for r in sub if r["nc"] and not r["sc"])
+        print(f"| {name} | {len(sub)} | {pct(sum(r['s'] for r in sub), len(sub))} | {pct(sum(r['n'] for r in sub), len(sub))} | {a}/{b}, p={mc(a, b):.3f} | {ca}/{cb}, p={mc(ca, cb):.3f} |")
+    print()
+
+
+def sec_metaqa():
+    d = load("qwen_exp6_metaqa.json")
+    if not d:
+        return
+    print("\n## Exp 6: MetaQA 2-hop / 3-hop (controlled hop depth)\n")
+    for k, v in d.items():
+        pq = v["per_question"]; n = len(pq)
+        print(f"**{k}**, n={n}, median graph {sorted(q['graph_size'] for q in pq)[n // 2]} triples\n")
+        print("| Arm | acc | coverage | gold-in-context % | avg ctx tokens |\n|---|---:|---:|---:|---:|")
+        for arm, s_ in v["summary"].items():
+            print(f"| {arm} | {s_['acc']} | {s_['coverage']} | {s_.get('gold_recall_context')} | {s_['avg_context_tokens']} |")
+        print("\n| Comparison | a-only | b-only | p |\n|---|---:|---:|---:|")
+        for a, b in [("HDQA-strict (hops=hop)", "HDQA-strict (hops=2)"), ("HDQA-strict (hops=hop)", "No decomposition"),
+                     ("HDQA-strict (hops=hop)", "Dense RAG (matched budget)"), ("HDQA-strict (hops=hop)", "IO (no-KG)"),
+                     ("HDQA-cascade (hops=hop)", "IO (no-KG)")]:
+            if a in pq[0]["results"] and b in pq[0]["results"]:
+                x, y, p_ = paired(pq, a, b)
+                print(f"| {a} vs {b} | {x} | {y} | {p_:.4f} |")
+        print()
+
+
+def sec_fc():
+    d = load("qwen_dcm_factconsolidation.json")
+    if not d:
+        return
+    print("\n## MemoryAgentBench FactConsolidation (later fact overrides earlier; sub-EM %)\n")
+    print("| Context | #facts | Arm | single-hop | multi-hop | active/inactive |\n|---|---:|---|---:|---:|---|")
+    for sz, v in d["sizes"].items():
+        for arm, ss in v["store_stats"].items():
+            print(f"| {sz} | {v['n_facts']} | {arm} | {v['summary'][arm + '__sh']['subem']} | {v['summary'][arm + '__mh']['subem']} | {ss['active_canonical']}/{ss['inactive_superseded']} |")
+    print()
+
+
 if __name__ == "__main__":
     print("# R1 audit re-run results (v2)\n\nGenerated by `bench/analyze_v2_results.py` from `results/v2/*.json`.")
     sec_blind()
     sec_dcm_real()
     sec_exp1()
+    sec_cascade_and_decomp()
     sec_exp4()
     sec_exp23()
+    sec_metaqa()
+    sec_fc()
