@@ -66,8 +66,21 @@ class FineTunedPair:
         self.ckpt, self.name, self.max_len = ckpt, label, max_len
         self.tok = self.model = None
         self.dev = "cpu"
+        self.force_cpu = False
 
     def fit(self, pairs, epochs=4, lr=3e-5, bs=16, seed=0, pos_weight=3.0):
+        import torch
+        try:
+            return self._fit(pairs, epochs, lr, bs, seed, pos_weight)
+        except torch.cuda.OutOfMemoryError:
+            # The GPU is shared with the llama.cpp server (~16.5 GB of 22 GB): never lose a stage to a CUDA OOM, train on CPU instead.
+            print(f"   [{self.name}] CUDA OOM during fine-tuning -> retrying on CPU", flush=True)
+            self.model = None
+            torch.cuda.empty_cache()
+            self.force_cpu = True
+            return self._fit(pairs, epochs, lr, bs, seed, pos_weight)
+
+    def _fit(self, pairs, epochs, lr, bs, seed, pos_weight):
         import torch
         from transformers import AutoTokenizer, AutoModelForSequenceClassification
         torch.manual_seed(seed); random.seed(seed)
@@ -77,7 +90,7 @@ class FineTunedPair:
         w = torch.tensor([1.0, pos_weight])
         n = len(pairs); steps = epochs * ((n + bs - 1) // bs); step = 0
         sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / (0.1 * steps)) * max(0.0, 1 - s / steps))
-        self.dev = "cuda" if torch.cuda.is_available() else "cpu"
+        self.dev = "cuda" if (torch.cuda.is_available() and not self.force_cpu) else "cpu"
         self.model.to(self.dev).train()
         for ep in range(epochs):
             random.shuffle(pairs)
@@ -95,9 +108,15 @@ class FineTunedPair:
 
     def __call__(self, new_text: str, old_texts: list[str]) -> list[float]:
         import torch
-        with torch.no_grad():
-            enc = self.tok(list(old_texts), [new_text] * len(old_texts), truncation=True, max_length=self.max_len, padding=True, return_tensors="pt").to(self.dev)
-            return torch.softmax(self.model(**enc).logits, -1)[:, 1].tolist()
+        try:
+            with torch.no_grad():
+                enc = self.tok(list(old_texts), [new_text] * len(old_texts), truncation=True, max_length=self.max_len, padding=True, return_tensors="pt").to(self.dev)
+                return torch.softmax(self.model(**enc).logits, -1)[:, 1].tolist()
+        except torch.cuda.OutOfMemoryError:
+            print(f"   [{self.name}] CUDA OOM at inference -> moving the classifier to CPU", flush=True)
+            torch.cuda.empty_cache()
+            self.model.to("cpu"); self.dev = "cpu"; self.force_cpu = True
+            return self(new_text, old_texts)
 
 
 def evaluate(scorer, writes, thr=0.5):

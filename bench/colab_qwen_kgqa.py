@@ -324,6 +324,22 @@ def _answer_cfg(
     user_p = f"KNOWLEDGE GRAPH TRIPLES:\n{kg}\n\nQUESTION:\n{question}"
     r = _llm_chat(sys_p, user_p, max_tokens=max_tok)
     out = r["text"]
+    format_retry = False
+    # OPT-IN (env KGQA_FORMAT_RETRY=1; off for every earlier stage so protocols stay comparable): on multi-hop MetaQA the
+    # reader often writes step-by-step reasoning and is cut off before "ANSWER:".  Retry once with a format-forcing
+    # instruction; both calls are charged to tokens / latency / llm_calls and the record carries format_retry=True.
+    if (not use_cot and os.environ.get("KGQA_FORMAT_RETRY") == "1" and context
+            and not re.search(r"ANSWER:", out or "", flags=re.IGNORECASE)):
+        r2 = _llm_chat(
+            sys_p + "\n6. Never explain or list steps. Your reply must begin with 'ANSWER:' (all matching answers separated by ';').",
+            user_p + "\n\nReply now in exactly this format, with no explanation:\nANSWER: <all answers separated by ';'>\nCITED: <triple numbers>",
+            max_tokens=max_tok + 32,
+        )
+        format_retry = True   # the retry call is always charged, whether or not it repaired the format
+        r = {**(r2 if re.search(r"ANSWER:", r2["text"] or "", flags=re.IGNORECASE) else r),
+             "input_tokens": r["input_tokens"] + r2["input_tokens"], "output_tokens": r["output_tokens"] + r2["output_tokens"],
+             "latency_s": round(r["latency_s"] + r2["latency_s"], 3), "error": r["error"] + r2["error"]}
+        out = r["text"]
     pred = parse_answer(out)
     cited = resolve_citations(out, context)
     n_inv = count_invalid_citations(out, context)
@@ -337,7 +353,7 @@ def _answer_cfg(
 
     in_tok = r["input_tokens"] + (decomp_meta["input_tokens"] if decomp_meta else 0)
     out_tok = r["output_tokens"] + (decomp_meta["output_tokens"] if decomp_meta else 0)
-    calls = 1 + (1 if decomp_meta else 0)
+    calls = 1 + (1 if format_retry else 0) + (1 if decomp_meta else 0)
     lat = round(r["latency_s"] + (decomp_meta["latency_s"] if decomp_meta else 0.0), 3)
     errs = r["error"] + (decomp_meta["error"] if decomp_meta else 0)
 
@@ -356,6 +372,7 @@ def _answer_cfg(
         "groundedness": bench_metrics.answer_groundedness(pred, context),
         "source": src,
         "api_errors": errs,
+        "format_retry": format_retry,
     }
 
 
