@@ -225,6 +225,20 @@ adversarial; LongMemEval-S 144), same reader prompt and Qwen self-judge.
    retrieved, so DCM's room to win at 6k is small; a null C2 is reported as such. Order: H11 (running) -> FactConsolidation -> H12 -> exp9
    -> MetaQA -> H7 -> H9 -> exp3, same cap guard (deadline about 01:29 UTC with `cap_extra_seconds`).
 
+15. **Exp 6b: MetaQA with a non-oracle hop depth and budget-matched baselines (written ~20:40 UTC, before any Exp 6b result;
+   queue 16).** Finding in the stored Exp 6 (MetaQA, seed 13): the winning arms used `hops` = the dataset's hop label, an oracle a
+   deployed system does not have, and the decomposed arm's pruning budget grows with plan size (2.1x the dense arm's context on
+   3-hop). With a fixed default of 2 hops, 3-hop accuracy is 29 % (dense 33 %). Fix (small, non-oracle): hops = 3 if the decomposer's
+   plan has >= 3 sub-questions, else 2; dense retrieval and relation-guided retrieval without decomposition receive the SAME pruning
+   budget as the HDQA arm for each question. Post hoc on the stored items this rule gives 73 % on 3-hop (93 / 100 plans have 3
+   sub-questions); because the rule was derived after seeing those items, it is tested on a **fresh sample** (seed 31, n = 100 per hop,
+   excluding by question text the 400 items of Exp 6 and the exp8 DEV sample). Arms: Dense RAG (budget = HDQA), No decomposition
+   (hops = pred, budget = HDQA), HDQA-strict / complementary / cascade (hops = pred); `KGQA_FORMAT_RETRY=1`. **Primary:** HDQA-strict
+   vs budget-matched dense, 3-hop, exact McNemar (single test). Secondary: the same on 2-hop; HDQA-strict vs no decomposition (both
+   with predicted depth and equal budget) as the decomposition test on multi-hop MetaQA; depth-prediction accuracy. Output
+   `qwen_exp6b_metaqa_predhops.json`. Order (queue 16): H7 (running) -> Exp 6b -> H9 -> exp3; the cap guard skips from the end (exp3
+   is the most likely to be cut).
+
 ## Ledger / stop rules
-Second GPU never allocated. Overall compute cap 72 CU (raised from 54 to 66 and then to 72 on 2026-12-14 at the user's request; amendments 10 and 12), global balance floor 99.93. Stage order (queue 15, amendments 11 and 14): exp8 (done) -> RAW-RAG-lite (done) -> joint (done) -> H11 blind overlay -> FactConsolidation v3 (reference prompt) -> H12 real overlay -> exp9 -> MetaQA -> DCM ablation -> counterfactual -> exp3 (stages that do not fit before the cap deadline are skipped by the queue itself).
+Second GPU never allocated. Overall compute cap 72 CU (raised from 54 to 66 and then to 72 on 2026-12-14 at the user's request; amendments 10 and 12), global balance floor 99.93. Stage order (queue 15, amendments 11 and 14): exp8 (done) -> RAW-RAG-lite (done) -> joint (done) -> H11 blind overlay -> FactConsolidation v3 (reference prompt) -> H12 real overlay -> exp9 -> MetaQA -> DCM ablation -> Exp 6b (amendment 15) -> counterfactual -> exp3 (stages that do not fit before the cap deadline are skipped by the queue itself).
 Cut stages are reported as not run.

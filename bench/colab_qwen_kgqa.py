@@ -921,6 +921,68 @@ def run_exp6_metaqa(outdir: Path, n: int = 100, workers: int = 12):
 
 
 # ---------------------------------------------------------------------------
+# AUDIT ADDITION (Exp 6b, amendment 15): non-oracle hop depth on a FRESH MetaQA sample.
+# Exp 6's winning arms used hops = the dataset's hop label (oracle). Fix: hops = 3 if the decomposer's plan has >= 3 sub-questions
+# else 2 (the system default). Dense and no-decomposition receive the SAME pruning budget as the HDQA arm (per question), so the
+# comparison is budget-matched. Sample: seed 31, excluding the Exp 6 (seed 13) and exp8-DEV (seed 29) items.
+# ---------------------------------------------------------------------------
+def run_exp6b_metaqa_predhops(outdir: Path, n: int = 100, workers: int = 12, seed: int = 31):
+    print(f"\n=== EXP 6b: MetaQA, predicted hop depth, budget-matched baselines (n={n} each, seed {seed}) ===")
+    cfgs = ["Dense RAG (budget = HDQA)", "No decomposition (hops=pred, budget = HDQA)", "HDQA-strict (hops=pred)",
+            "HDQA-complementary (hops=pred)", "HDQA-cascade (hops=pred)"]
+    all_out = {}
+    for hop in (2, 3):
+        t0 = time.time()
+        # ids are positions in each seed's shuffle, so exclude by question text (Exp 6 = seed 13, exp8 DEV = seed 29)
+        excl = {r["question"] for r in data.sample_metaqa(hop, 100, seed=13)} | {r["question"] for r in data.sample_metaqa(hop, 100, seed=29)}
+        rows = [r for r in data.sample_metaqa(hop, n + 80, seed=seed) if r["question"] not in excl][:n]
+        print(f"  [metaqa{hop}] {len(rows)} fresh questions ({len(excl)} excluded questions)", flush=True)
+
+        def eval_one(row):
+            q, gold = row["question"], row["answer"]
+            g = build_graph(row["graph"])
+            anchors = link_entities(g, row.get("q_entity", []))
+            sub_qs, d_meta = _decompose_qwen(q)
+            hp = 3 if len(sub_qs) >= 3 else 2
+            ctx_hk, st_hk = _retrieve_and_prune(g, anchors, q, sub_qs, mode="relation_guided", hops=hp)
+            b = _adaptive_budget(len(sub_qs))
+            ctx_dense, st_dense = _retrieve_and_prune(g, anchors, q, [q], mode="dense", budget_tokens=b)
+            ctx_nd, st_nd = _retrieve_and_prune(g, anchors, q, [q], mode="relation_guided", hops=hp, budget_tokens=b)
+            res = {}
+            for name, ctx, st, pol in (
+                ("Dense RAG (budget = HDQA)", ctx_dense, st_dense, "strict"),
+                ("No decomposition (hops=pred, budget = HDQA)", ctx_nd, st_nd, "strict"),
+                ("HDQA-strict (hops=pred)", ctx_hk, st_hk, "strict"),
+                ("HDQA-complementary (hops=pred)", ctx_hk, st_hk, "complementary"),
+            ):
+                res[name] = {**_answer_cfg(q, gold, ctx, policy=pol, decomp_meta=d_meta if "HDQA" in name else None),
+                             "context_tokens": st["context_tokens"], "n_retrieved": st["n_retrieved"],
+                             "gold_in_context": _gold_in_strs(gold, ctx), "plan_size": len(sub_qs), "hops_used": hp, "budget": b}
+            res["HDQA-cascade (hops=pred)"] = _derive_cascade(res["HDQA-strict (hops=pred)"], res["HDQA-complementary (hops=pred)"])
+            return {"id": row["id"], "question": q, "gold": gold, "sub_questions": sub_qs, "hops_pred": hp,
+                    "graph_size": len(row["graph"]), "results": res}
+
+        records = []
+        with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
+            for i, rec in enumerate(ex.map(eval_one, rows), 1):
+                records.append(rec)
+                if i % 25 == 0 or i == len(rows):
+                    print(f"  [exp6b metaqa{hop}] {i}/{len(rows)} ({time.time()-t0:.1f}s)", flush=True)
+        summary = _summarize_records(records, cfgs)
+        hk = [r["results"]["HDQA-strict (hops=pred)"]["hit"] for r in records]
+        paired = {f"strict_vs_{k}": bench_metrics.mcnemar(hk, [r["results"][k]["hit"] for r in records])
+                  for k in ("Dense RAG (budget = HDQA)", "No decomposition (hops=pred, budget = HDQA)")}
+        all_out[f"metaqa{hop}"] = {"model": _vllm_model, "n": len(records), "seed": seed, "summary": summary,
+                                   "hops_pred_correct_pct": round(100 * sum(r["hops_pred"] == hop for r in records) / max(len(records), 1), 1),
+                                   "paired_mcnemar": paired, "per_question": records}
+        for c in cfgs:
+            print(f"    {c:44s} acc={summary[c]['acc']:5.1f} ctx_recall={summary[c].get('gold_recall_context')}", flush=True)
+        (outdir / "qwen_exp6b_metaqa_predhops.json").write_text(json.dumps(all_out, indent=2))
+    print(f"[Saved] {outdir/'qwen_exp6b_metaqa_predhops.json'}")
+    return all_out
+
+
+# ---------------------------------------------------------------------------
 # AUDIT ADDITION (Exp 7): decomposition vs no-decomposition at a MATCHED context budget, on held-out CWQ items.
 # Finding behind it: in Exp 1 the pruning budget grows with plan size, so the decomposed arm saw ~50 % more context on CWQ
 # (1,672 vs 1,091 tokens) than "No decomposition" and "Dense RAG (matched budget)". Pre-registered primary test:
@@ -1007,6 +1069,9 @@ def main():
     if "exp6" in want:
         run_exp6_metaqa(outdir, n=args.n_sub, workers=args.workers)
         want.discard("exp6")
+    if "exp6b" in want:
+        run_exp6b_metaqa_predhops(outdir, n=args.n_sub, workers=args.workers)
+        want.discard("exp6b")
         if not want:
             print("\n[EXP 6 COMPLETE]")
             return
