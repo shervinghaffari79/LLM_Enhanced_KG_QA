@@ -101,6 +101,47 @@ Adversarial abstention (n = 100): RAW-RAG-lite 94.0 %, flat 91.0 %, DCM 90.0 %.
 | temporal-reasoning | 32 | 31.2 | 31.2 | 21.9 |
 
 
+## H12: DCM overlay on real conversations (shipped write path + dedup guard; superseded entries kept and tagged, at most 5 in the top 20; cross-encoder re-rank)
+
+Same items, reader prompt, top_k = 20 and Qwen self-judge as RAW-RAG-lite and the stored flat / DCM arms. Exploratory (pre-registered H12).
+
+**LoCoMo** (307 answerable questions, 10 conversations; superseded entries in context: mean 0.41).
+
+| arm | self-judge acc % | token F1 | DCM-overlay-only : arm-only (p) | cluster-bootstrap 95% CI of (DCM-overlay - arm), pp |
+|---|---:|---:|---|---|
+| DCM-overlay | 37.8 | 26.0 | - | - |
+| RAW-RAG-lite | 37.1 | 26.0 | 6 : 4 (p=0.754) | +0.7 [-1.5, +2.8] |
+| flat (stored) | 34.5 | 22.0 | 28 : 18 (p=0.184) | +3.3 [-1.0, +7.2] |
+| DCM (stored) | 34.2 | 23.1 | 31 : 20 (p=0.161) | +3.6 [-1.3, +7.9] |
+
+Adversarial abstention (n = 100): DCM-overlay 94.0 %, RAW-RAG-lite 94.0 %.
+
+| category | n | DCM-overlay | RAW-RAG-lite | flat | DCM |
+|---|---:|---:|---:|---:|---:|
+| multi_hop | 55 | 14.5 | 12.7 | 16.4 | 18.2 |
+| open_domain | 25 | 12.0 | 12.0 | 16.0 | 12.0 |
+| single_hop | 164 | 49.4 | 49.4 | 47.6 | 46.3 |
+| temporal | 63 | 38.1 | 36.5 | 23.8 | 25.4 |
+
+**LongMemEval-S subset** (144 questions; superseded entries in context: mean 0.40).
+
+| arm | self-judge acc % | token F1 | DCM-overlay-only : arm-only (p) |
+|---|---:|---:|---|
+| DCM-overlay | 61.8 | 36.3 | - |
+| RAW-RAG-lite | 63.2 | 35.2 | 4 : 6 (p=0.754) |
+| flat (stored) | 56.9 | 34.8 | 14 : 7 (p=0.189) |
+| DCM (stored) | 52.8 | 32.5 | 20 : 7 (p=0.019) |
+
+| question type | n | DCM-overlay | RAW-RAG-lite | flat | DCM |
+|---|---:|---:|---:|---:|---:|
+| knowledge-update | 20 | 85.0 | 85.0 | 70.0 | 80.0 |
+| multi-session | 32 | 53.1 | 62.5 | 37.5 | 37.5 |
+| single-session-assistant | 20 | 90.0 | 90.0 | 95.0 | 90.0 |
+| single-session-preference | 20 | 40.0 | 40.0 | 45.0 | 40.0 |
+| single-session-user | 20 | 90.0 | 90.0 | 90.0 | 75.0 |
+| temporal-reasoning | 32 | 34.4 | 31.2 | 31.2 | 21.9 |
+
+
 ## H11: lossless DCM overlay + cross-encoder re-ranking on the blind consolidation benchmark (no oracle flag in any arm)
 
 **k = 3**
