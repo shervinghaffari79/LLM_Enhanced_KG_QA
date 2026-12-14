@@ -1,0 +1,1687 @@
+{
+ "model": "gpt-6-luna",
+ "n_entities": 40,
+ "tokens": 19642,
+ "writes": [
+  {
+   "entity": "Uma",
+   "slot": "residence",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Uma: I\u2019m based in Portland, Oregon these days; it\u2019s where I call home."
+  },
+  {
+   "entity": "Uma",
+   "slot": "residence",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Uma: I\u2019ve settled in Denver now, and that\u2019s where I\u2019m putting down roots."
+  },
+  {
+   "entity": "Uma",
+   "slot": "residence",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Uma: I\u2019ll be crashing at my sister\u2019s place in Austin for a long weekend next month."
+  },
+  {
+   "entity": "Uma",
+   "slot": "residence",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Uma: For the six-week theater run, the company has me in a furnished sublet in Chicago."
+  },
+  {
+   "entity": "Uma",
+   "slot": "residence",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Uma: My friend Leila lives in Miami; I\u2019m only considering a move there if I get that job."
+  },
+  {
+   "entity": "Uma",
+   "slot": "residence",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Uma: I work as a civil engineer and spend most weekends hiking."
+  },
+  {
+   "entity": "Jamal",
+   "slot": "employer",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Jamal: I\u2019m a software engineer at Northstar Health; that\u2019s where I work these days."
+  },
+  {
+   "entity": "Jamal",
+   "slot": "employer",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Jamal: I handed in my notice at Northstar and started working for Cedar Labs last month."
+  },
+  {
+   "entity": "Jamal",
+   "slot": "employer",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Jamal: I\u2019ll be at the county library all week helping them with a short-term database migration."
+  },
+  {
+   "entity": "Jamal",
+   "slot": "employer",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Jamal: I picked up a couple of evening shifts at my cousin\u2019s food truck while he\u2019s recovering."
+  },
+  {
+   "entity": "Jamal",
+   "slot": "employer",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Jamal: If Cedar ever folds, I\u2019d probably apply to work at the university."
+  },
+  {
+   "entity": "Jamal",
+   "slot": "employer",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Jamal: My daughter\u2019s name is Leila, and she just started kindergarten."
+  },
+  {
+   "entity": "Zofia",
+   "slot": "job role",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Zofia: I\u2019m a pastry chef at a small hotel in Krak\u00f3w, and I make the breakfast pastries every morning."
+  },
+  {
+   "entity": "Zofia",
+   "slot": "job role",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Zofia: I\u2019ve left the hotel kitchen behind; these days I work as an urban planner for the city."
+  },
+  {
+   "entity": "Zofia",
+   "slot": "job role",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Zofia: While I was visiting my sister in Lisbon, I covered a few shifts as a barista at her caf\u00e9, but I\u2019m back to my regular work now."
+  },
+  {
+   "entity": "Zofia",
+   "slot": "job role",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Zofia: I picked up a one-night gig as a wedding photographer last month to help a friend out. It was just for the evening."
+  },
+  {
+   "entity": "Zofia",
+   "slot": "job role",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Zofia: For a laugh, I imagined being a wildlife veterinarian in a remote mountain clinic, but I\u2019ve never pursued that."
+  },
+  {
+   "entity": "Zofia",
+   "slot": "job role",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Zofia: I\u2019ve been learning Italian for the past year, and I try to practice with my neighbor on Sundays."
+  },
+  {
+   "entity": "Dmitri",
+   "slot": "diet",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Dmitri: I\u2019m vegan these days; no meat, dairy, or eggs for me."
+  },
+  {
+   "entity": "Dmitri",
+   "slot": "diet",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Dmitri: I\u2019ve started eating fish and eggs, though I still steer clear of meat and dairy."
+  },
+  {
+   "entity": "Dmitri",
+   "slot": "diet",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Dmitri: I\u2019m staying with my uncle this weekend, and he\u2019s serving meat at every meal, so I\u2019ll make do."
+  },
+  {
+   "entity": "Dmitri",
+   "slot": "diet",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Dmitri: For the cooking gig next month, I\u2019ll be preparing dairy-heavy dishes for the clients, not eating them myself."
+  },
+  {
+   "entity": "Dmitri",
+   "slot": "diet",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Dmitri: If I ever tried a keto plan, I\u2019d probably rely on meat and cheese, but I\u2019m not doing that."
+  },
+  {
+   "entity": "Dmitri",
+   "slot": "diet",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Dmitri: I live in Montreal now, near the Jean-Talon Market."
+  },
+  {
+   "entity": "Elif",
+   "slot": "phone model",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Elif: I\u2019m using an iPhone 14 these days."
+  },
+  {
+   "entity": "Elif",
+   "slot": "phone model",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Elif: I traded in my iPhone 14 last month, and now I\u2019m carrying a Pixel 9."
+  },
+  {
+   "entity": "Elif",
+   "slot": "phone model",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Elif: I borrowed my sister\u2019s Galaxy S24 for the weekend while mine was being repaired."
+  },
+  {
+   "entity": "Elif",
+   "slot": "phone model",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Elif: The company lent me an iPhone 15 for a work conference, but I returned it afterward."
+  },
+  {
+   "entity": "Elif",
+   "slot": "phone model",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Elif: I\u2019m thinking of trying a OnePlus 12 someday, but I haven\u2019t bought one."
+  },
+  {
+   "entity": "Elif",
+   "slot": "phone model",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Elif: I live in \u0130zmir, near the waterfront."
+  },
+  {
+   "entity": "Ines",
+   "slot": "car",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Ines: I drive a silver 2018 Honda Civic; it\u2019s the car I own and use every day."
+  },
+  {
+   "entity": "Ines",
+   "slot": "car",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Ines: I traded the Civic in last month, and now I get around in a blue Subaru Crosstrek."
+  },
+  {
+   "entity": "Ines",
+   "slot": "car",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Ines: I\u2019m in Boston for the weekend and rented a red Mustang to explore the coast."
+  },
+  {
+   "entity": "Ines",
+   "slot": "car",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Ines: My neighbor\u2019s old Volvo is in my driveway while I help her get it ready to sell."
+  },
+  {
+   "entity": "Ines",
+   "slot": "car",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Ines: For the bakery\u2019s holiday delivery shift, they\u2019ve assigned me a white van until the seasonal rush is over."
+  },
+  {
+   "entity": "Ines",
+   "slot": "car",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Ines: I speak conversational Italian, though I still get nervous ordering at restaurants."
+  },
+  {
+   "entity": "Goran",
+   "slot": "pet",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Goran: My current pet is a tabby cat named Miso."
+  },
+  {
+   "entity": "Goran",
+   "slot": "pet",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Goran: Miso went to live with my sister last spring; nowadays I share my home with a beagle called Beni."
+  },
+  {
+   "entity": "Goran",
+   "slot": "pet",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Goran: I\u2019m looking after my neighbor\u2019s rabbit this weekend while she\u2019s away, but it isn\u2019t mine."
+  },
+  {
+   "entity": "Goran",
+   "slot": "pet",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Goran: My cousin\u2019s parrot is staying at my place for two weeks during his renovation."
+  },
+  {
+   "entity": "Goran",
+   "slot": "pet",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Goran: If I ever had room for another animal, I\u2019d probably choose a tortoise."
+  },
+  {
+   "entity": "Goran",
+   "slot": "pet",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Goran: I work as an architect in Ljubljana."
+  },
+  {
+   "entity": "Xin",
+   "slot": "main programming language",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "I\u2019m Xin, and Python is my main language for programming."
+  },
+  {
+   "entity": "Xin",
+   "slot": "main programming language",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Xin: These days I do most of my coding in Rust; it\u2019s become my go-to."
+  },
+  {
+   "entity": "Xin",
+   "slot": "main programming language",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Xin: I\u2019m covering a short project in JavaScript this week, but it\u2019s just for that assignment."
+  },
+  {
+   "entity": "Xin",
+   "slot": "main programming language",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Xin: I borrowed my colleague\u2019s C++ setup to help debug their app yesterday."
+  },
+  {
+   "entity": "Xin",
+   "slot": "main programming language",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Xin: If I ever built a game engine, I\u2019d probably try it in Go, though that\u2019s only a what-if."
+  },
+  {
+   "entity": "Xin",
+   "slot": "main programming language",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Xin: Outside work, I\u2019m really into weekend hikes."
+  },
+  {
+   "entity": "Keiko",
+   "slot": "residence",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Keiko: I\u2019m based in Portland, Oregon these days; that\u2019s home for me."
+  },
+  {
+   "entity": "Keiko",
+   "slot": "residence",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Keiko: I\u2019ve settled in Montreal now, and I\u2019m making it my home going forward."
+  },
+  {
+   "entity": "Keiko",
+   "slot": "residence",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Keiko: I\u2019ll be in Toronto for four nights next month, just visiting friends."
+  },
+  {
+   "entity": "Keiko",
+   "slot": "residence",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Keiko: My company has me subletting a furnished place in Vancouver for a six-week project, but it\u2019s only temporary."
+  },
+  {
+   "entity": "Keiko",
+   "slot": "residence",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Keiko: If I ever got a remote job, I\u2019d love to try living in Halifax for a year."
+  },
+  {
+   "entity": "Keiko",
+   "slot": "residence",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Keiko: I speak Japanese and French, though I\u2019m still learning French."
+  },
+  {
+   "entity": "Dalia",
+   "slot": "employer",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Dalia: I\u2019m currently at Northstar Labs, mostly handling product analytics."
+  },
+  {
+   "entity": "Dalia",
+   "slot": "employer",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Dalia: I wrapped up at Northstar last month and started a full-time role with Cedar & Finch this week."
+  },
+  {
+   "entity": "Dalia",
+   "slot": "employer",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Dalia: I\u2019m visiting the Brightline Media office for a couple of days to help with their launch, but I\u2019m still based at Cedar & Finch."
+  },
+  {
+   "entity": "Dalia",
+   "slot": "employer",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Dalia: Picked up a one-week freelance project for Harbor Street Design\u2014nice extra cash, but it\u2019s just a side gig."
+  },
+  {
+   "entity": "Dalia",
+   "slot": "employer",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Dalia: My sister works at Juniper Health and keeps telling me I\u2019d love the place; I haven\u2019t applied or anything."
+  },
+  {
+   "entity": "Dalia",
+   "slot": "employer",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Dalia: I\u2019ve also started taking pottery classes on Thursday evenings."
+  },
+  {
+   "entity": "Quynh",
+   "slot": "job role",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Quynh: I\u2019m a registered nurse at a community clinic, and I\u2019ve been in that position for four years."
+  },
+  {
+   "entity": "Quynh",
+   "slot": "job role",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Quynh: I\u2019ve left nursing behind and now teach biology full-time at a high school."
+  },
+  {
+   "entity": "Quynh",
+   "slot": "job role",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Quynh: During the school fundraiser, I\u2019m covering the coffee cart for an hour as a barista, but that\u2019s just a favor for a colleague."
+  },
+  {
+   "entity": "Quynh",
+   "slot": "job role",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Quynh: I\u2019m doing a one-week stint as a tour guide while my cousin recovers from surgery; I\u2019ll be back in my classroom afterward."
+  },
+  {
+   "entity": "Quynh",
+   "slot": "job role",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Quynh: If I ever took a sabbatical, I\u2019d love to try working as a park ranger for a season."
+  },
+  {
+   "entity": "Quynh",
+   "slot": "job role",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Quynh: I moved to Da Nang last spring, and I\u2019m still getting used to the sea air."
+  },
+  {
+   "entity": "Hye-jin",
+   "slot": "diet",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Hye-jin: I\u2019ve been vegetarian for years now; no meat or fish for me."
+  },
+  {
+   "entity": "Hye-jin",
+   "slot": "diet",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Hye-jin: I\u2019m going back to eating everything, meat and fish included. I missed being able to order whatever sounds good."
+  },
+  {
+   "entity": "Hye-jin",
+   "slot": "diet",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Hye-jin: I\u2019m trying vegan meals for the week while I\u2019m at this wellness retreat, but I\u2019ll be back to normal when I get home."
+  },
+  {
+   "entity": "Hye-jin",
+   "slot": "diet",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Hye-jin: My caf\u00e9\u2019s doing a keto menu for a month, so I\u2019m eating low-carb while I test the recipes for work."
+  },
+  {
+   "entity": "Hye-jin",
+   "slot": "diet",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Hye-jin: If I ever did a month-long religious retreat, I\u2019d probably follow the strict Buddhist vegetarian meals they serve there."
+  },
+  {
+   "entity": "Hye-jin",
+   "slot": "diet",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Hye-jin: I started taking pottery classes on Thursday evenings, and I\u2019m completely hooked."
+  },
+  {
+   "entity": "Bruno",
+   "slot": "phone model",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Bruno: I\u2019m using a Google Pixel 8 these days; it\u2019s the phone I carry everywhere."
+  },
+  {
+   "entity": "Bruno",
+   "slot": "phone model",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Bruno: I finally moved over to an iPhone 16 Pro, and that\u2019s my everyday handset now."
+  },
+  {
+   "entity": "Bruno",
+   "slot": "phone model",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Bruno: My sister left her Samsung Galaxy S24 with me for the weekend while she\u2019s out of town."
+  },
+  {
+   "entity": "Bruno",
+   "slot": "phone model",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Bruno: For the film shoot, the production crew issued me a Sony Xperia 1 VI to use during filming."
+  },
+  {
+   "entity": "Bruno",
+   "slot": "phone model",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Bruno: If I ever switched, I\u2019d be tempted by the OnePlus 13, but I\u2019m not making a move right now."
+  },
+  {
+   "entity": "Bruno",
+   "slot": "phone model",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Bruno: I live in Brisbane and usually take the train to work."
+  },
+  {
+   "entity": "Chidi",
+   "slot": "car",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Chidi: I drive a blue Toyota Corolla these days; it\u2019s the car I use for my commute."
+  },
+  {
+   "entity": "Chidi",
+   "slot": "car",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Chidi: I finally traded in the Corolla and now get around in a silver Honda Civic."
+  },
+  {
+   "entity": "Chidi",
+   "slot": "car",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Chidi: I\u2019m borrowing my sister\u2019s red Subaru Outback while she\u2019s away this weekend."
+  },
+  {
+   "entity": "Chidi",
+   "slot": "car",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Chidi: For the film shoot, I\u2019ll be driving a black Mercedes for the day, but it\u2019s just a rental."
+  },
+  {
+   "entity": "Chidi",
+   "slot": "car",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Chidi: If I ever won the lottery, I\u2019d buy a vintage Porsche 911."
+  },
+  {
+   "entity": "Chidi",
+   "slot": "car",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Chidi: I recently started taking pottery classes on Thursday evenings."
+  },
+  {
+   "entity": "Nikhil",
+   "slot": "pet",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Nikhil: I have a golden retriever named Sunny; she\u2019s been with me for years."
+  },
+  {
+   "entity": "Nikhil",
+   "slot": "pet",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Nikhil: Sunny now lives with my sister, and I\u2019ve brought home a tabby cat named Miso."
+  },
+  {
+   "entity": "Nikhil",
+   "slot": "pet",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Nikhil: I\u2019m looking after my neighbor\u2019s parrot for the weekend while they\u2019re away."
+  },
+  {
+   "entity": "Nikhil",
+   "slot": "pet",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Nikhil: My cousin lent me his rabbit carrier because I\u2019m taking his rabbit to the vet this afternoon."
+  },
+  {
+   "entity": "Nikhil",
+   "slot": "pet",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Nikhil: For a photo shoot, I spent the day working with a trained falcon from the local wildlife center."
+  },
+  {
+   "entity": "Nikhil",
+   "slot": "pet",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Nikhil: I started taking evening pottery classes at the community studio last month."
+  },
+  {
+   "entity": "Leila",
+   "slot": "main programming language",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Leila: For my day-to-day coding, I use Python."
+  },
+  {
+   "entity": "Leila",
+   "slot": "main programming language",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Leila: I\u2019ve moved my regular coding work over to Rust; that\u2019s what I use now."
+  },
+  {
+   "entity": "Leila",
+   "slot": "main programming language",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Leila: I\u2019m borrowing a teammate\u2019s Java setup for the afternoon while my laptop gets fixed."
+  },
+  {
+   "entity": "Leila",
+   "slot": "main programming language",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Leila: I picked up a short C++ contract, but it\u2019s just for this one gig."
+  },
+  {
+   "entity": "Leila",
+   "slot": "main programming language",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Leila: If I ever built a game engine, I\u2019d probably try writing it in Zig."
+  },
+  {
+   "entity": "Leila",
+   "slot": "main programming language",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Leila: I live in Montreal and usually bike to the office."
+  },
+  {
+   "entity": "Amara",
+   "slot": "residence",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Amara: I\u2019m based in Chicago these days."
+  },
+  {
+   "entity": "Amara",
+   "slot": "residence",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Amara: I packed up and settled in Seattle last month; that\u2019s home for me now."
+  },
+  {
+   "entity": "Amara",
+   "slot": "residence",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Amara: I\u2019m spending a week in Portland to visit my cousin, then I\u2019m heading back to Seattle."
+  },
+  {
+   "entity": "Amara",
+   "slot": "residence",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Amara: I rented a place in Denver for two months while my apartment was being repaired, but Seattle is still home."
+  },
+  {
+   "entity": "Amara",
+   "slot": "residence",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Amara: My sister lives in Austin; I\u2019m just there for a few days helping her unpack."
+  },
+  {
+   "entity": "Amara",
+   "slot": "residence",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Amara: I\u2019ve been taking pottery classes on Thursday nights."
+  },
+  {
+   "entity": "Hana",
+   "slot": "employer",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Hana: I work for Northstar Analytics; I\u2019ve been on their research team since last spring."
+  },
+  {
+   "entity": "Hana",
+   "slot": "employer",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Hana: I\u2019m moving on from Northstar\u2014my new job is with Cedar & Finch, starting Monday."
+  },
+  {
+   "entity": "Hana",
+   "slot": "employer",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Hana: I\u2019m spending two weeks at Brightline Media to learn their workflow, then I\u2019m back to my regular job."
+  },
+  {
+   "entity": "Hana",
+   "slot": "employer",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Hana: For a friend\u2019s short film, I picked up a weekend gig with Lantern Studios, but it\u2019s just a one-off."
+  },
+  {
+   "entity": "Hana",
+   "slot": "employer",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Hana: If I ever left Cedar & Finch, I\u2019d be tempted to join Atlas Robotics; their projects sound fascinating."
+  },
+  {
+   "entity": "Hana",
+   "slot": "employer",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Hana: My sister Maya and I are planning a trip to Kyoto in April."
+  },
+  {
+   "entity": "Gustavo",
+   "slot": "job role",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Gustavo: I\u2019m a civil engineer at a small firm in Quito."
+  },
+  {
+   "entity": "Gustavo",
+   "slot": "job role",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Gustavo: I left the engineering firm last month, and now I work as a high-school math teacher."
+  },
+  {
+   "entity": "Gustavo",
+   "slot": "job role",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Gustavo: I filled in as a bartender for a friend\u2019s restaurant over one busy weekend, but I\u2019m back to teaching now."
+  },
+  {
+   "entity": "Gustavo",
+   "slot": "job role",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Gustavo: For a short film we made, I played a police officer; that was just an acting gig."
+  },
+  {
+   "entity": "Gustavo",
+   "slot": "job role",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Gustavo: If I ever took a year off, I\u2019d love to try being a baker, but I\u2019m not leaving the classroom."
+  },
+  {
+   "entity": "Gustavo",
+   "slot": "job role",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Gustavo: I recently adopted a sleepy orange cat named Momo."
+  },
+  {
+   "entity": "Rashid",
+   "slot": "diet",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Rashid: I follow a vegetarian diet; I don\u2019t eat meat or fish."
+  },
+  {
+   "entity": "Rashid",
+   "slot": "diet",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Rashid: These days I\u2019ve started eating chicken and fish again, though I still avoid red meat."
+  },
+  {
+   "entity": "Rashid",
+   "slot": "diet",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Rashid: I\u2019m visiting my cousin in Seoul for a week, and I\u2019ll eat vegan while I\u2019m staying with her."
+  },
+  {
+   "entity": "Rashid",
+   "slot": "diet",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Rashid: For the catering gig this weekend, I have to serve a keto menu, but that\u2019s just the client\u2019s brief."
+  },
+  {
+   "entity": "Rashid",
+   "slot": "diet",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Rashid: If I ever ran a marathon, I\u2019d probably try a high-carb meal plan during training."
+  },
+  {
+   "entity": "Rashid",
+   "slot": "diet",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Rashid: I work as a civil engineer in Amman."
+  },
+  {
+   "entity": "Yusuf",
+   "slot": "phone model",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Yusuf: I'm using a Google Pixel 8 these days."
+  },
+  {
+   "entity": "Yusuf",
+   "slot": "phone model",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Yusuf: I finally switched over to an iPhone 15 Pro last month, and that's what I carry now."
+  },
+  {
+   "entity": "Yusuf",
+   "slot": "phone model",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Yusuf: While I was in Tokyo, I borrowed my cousin's Samsung Galaxy S24 for navigating around."
+  },
+  {
+   "entity": "Yusuf",
+   "slot": "phone model",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Yusuf: For the film shoot, the production crew issued me a OnePlus 12 to use during the weekend."
+  },
+  {
+   "entity": "Yusuf",
+   "slot": "phone model",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Yusuf: If I ever went back to Android, the Nothing Phone (2) would be tempting, but I'm sticking with what I have."
+  },
+  {
+   "entity": "Yusuf",
+   "slot": "phone model",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Yusuf: My birthday is in November."
+  },
+  {
+   "entity": "Bao",
+   "slot": "car",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Bao: I drive a blue Honda Civic these days; it\u2019s been reliable for my commute."
+  },
+  {
+   "entity": "Bao",
+   "slot": "car",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Bao: I traded the Civic in last month, and now I\u2019m driving a Subaru Outback."
+  },
+  {
+   "entity": "Bao",
+   "slot": "car",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Bao: I\u2019m in Seattle for the weekend and picked up a little Nissan Versa at the airport."
+  },
+  {
+   "entity": "Bao",
+   "slot": "car",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Bao: My neighbor lent me her Tesla Model 3 while my Outback was in the shop."
+  },
+  {
+   "entity": "Bao",
+   "slot": "car",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Bao: If I ever won the lottery, I\u2019d splurge on a vintage Porsche 911."
+  },
+  {
+   "entity": "Bao",
+   "slot": "car",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Bao: I\u2019ve been taking evening pottery classes at the community studio."
+  },
+  {
+   "entity": "Freya",
+   "slot": "pet",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Freya: I share my apartment with Juniper, a brindle greyhound."
+  },
+  {
+   "entity": "Freya",
+   "slot": "pet",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Freya: I found Juniper a lovely home last spring, and now Nori the cat is the animal I keep at home."
+  },
+  {
+   "entity": "Freya",
+   "slot": "pet",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Freya: I\u2019m looking after my neighbor\u2019s parrot, Pico, while they\u2019re away for the weekend."
+  },
+  {
+   "entity": "Freya",
+   "slot": "pet",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Freya: I\u2019m temporarily fostering a rabbit called Button until the rescue finds a permanent home."
+  },
+  {
+   "entity": "Freya",
+   "slot": "pet",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Freya: My brother just adopted a turtle, and I helped him set up its tank."
+  },
+  {
+   "entity": "Freya",
+   "slot": "pet",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Freya: I\u2019ve been learning Italian in the evenings, and I can finally follow a simple conversation."
+  },
+  {
+   "entity": "Wanjiru",
+   "slot": "main programming language",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "I\u2019m Wanjiru, and Python is what I use for most of my programming work."
+  },
+  {
+   "entity": "Wanjiru",
+   "slot": "main programming language",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Wanjiru: Lately I\u2019ve moved my everyday coding over to Rust; that\u2019s what I reach for now."
+  },
+  {
+   "entity": "Wanjiru",
+   "slot": "main programming language",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Wanjiru: I\u2019m covering a two-week client gig in Java, but I\u2019ll go back to my usual setup when it wraps up."
+  },
+  {
+   "entity": "Wanjiru",
+   "slot": "main programming language",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Wanjiru: I borrowed my teammate\u2019s Go project for the afternoon to help debug it; I\u2019m not switching my own work over."
+  },
+  {
+   "entity": "Wanjiru",
+   "slot": "main programming language",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Wanjiru: If I ever build a game engine for fun, I\u2019d probably try C++, but that\u2019s just a hypothetical."
+  },
+  {
+   "entity": "Wanjiru",
+   "slot": "main programming language",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Wanjiru: I live in Nairobi and usually take the matatu to work."
+  },
+  {
+   "entity": "Saoirse",
+   "slot": "residence",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Saoirse: I\u2019m currently based in Cork, and that\u2019s where I call home."
+  },
+  {
+   "entity": "Saoirse",
+   "slot": "residence",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Saoirse: I\u2019ve settled in Galway now; I moved there last month and it\u2019s home for me."
+  },
+  {
+   "entity": "Saoirse",
+   "slot": "residence",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Saoirse: I\u2019m spending a long weekend in Limerick, just visiting an old friend."
+  },
+  {
+   "entity": "Saoirse",
+   "slot": "residence",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Saoirse: I\u2019ve rented a room in Dublin for three weeks while I\u2019m on a theatre gig, but I\u2019ll be heading back afterward."
+  },
+  {
+   "entity": "Saoirse",
+   "slot": "residence",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Saoirse: If I got that job in Belfast, I might consider moving there, but it\u2019s only a possibility."
+  },
+  {
+   "entity": "Saoirse",
+   "slot": "residence",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Saoirse: I\u2019ve started learning the fiddle, and I practice most evenings."
+  },
+  {
+   "entity": "Mateo",
+   "slot": "employer",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Mateo: I\u2019m a software engineer at Northstar Analytics in Seattle."
+  },
+  {
+   "entity": "Mateo",
+   "slot": "employer",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Mateo: I handed in my notice at Northstar and started working for Cedar Labs last month."
+  },
+  {
+   "entity": "Mateo",
+   "slot": "employer",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Mateo: I\u2019m spending two weeks embedded with the team at Harbor Systems, but that\u2019s just a client visit."
+  },
+  {
+   "entity": "Mateo",
+   "slot": "employer",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Mateo: I picked up a weekend barista gig at Juniper Cafe to help out while they\u2019re short-staffed."
+  },
+  {
+   "entity": "Mateo",
+   "slot": "employer",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Mateo: My sister works at Brightline Robotics; she keeps trying to convince me to apply there."
+  },
+  {
+   "entity": "Mateo",
+   "slot": "employer",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Mateo: I moved into a small apartment in Ballard this spring."
+  },
+  {
+   "entity": "Oksana",
+   "slot": "job role",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Oksana: I\u2019m a high school chemistry teacher in Portland, and I\u2019ve been at the same school for four years."
+  },
+  {
+   "entity": "Oksana",
+   "slot": "job role",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Oksana: I left the classroom last spring and now work full-time as a laboratory technician at a food-testing company."
+  },
+  {
+   "entity": "Oksana",
+   "slot": "job role",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Oksana: I\u2019m covering the front desk as a receptionist for my friend\u2019s salon this week while she\u2019s away."
+  },
+  {
+   "entity": "Oksana",
+   "slot": "job role",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Oksana: I picked up a one-night gig as a wedding photographer on Saturday; it was fun, but I\u2019m back at the lab on Monday."
+  },
+  {
+   "entity": "Oksana",
+   "slot": "job role",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Oksana: If I ever left the lab, I think I\u2019d enjoy being a park ranger, especially somewhere near the coast."
+  },
+  {
+   "entity": "Oksana",
+   "slot": "job role",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Oksana: I moved to Portland three years ago, and my sister still lives back in Kyiv."
+  },
+  {
+   "entity": "Callum",
+   "slot": "diet",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Callum: I\u2019m vegetarian these days; I don\u2019t eat meat or fish."
+  },
+  {
+   "entity": "Callum",
+   "slot": "diet",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Callum: I\u2019ve started eating fish again, and I\u2019m fine with meat now too."
+  },
+  {
+   "entity": "Callum",
+   "slot": "diet",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Callum: While I\u2019m staying with my sister this week, I\u2019m eating vegan since that\u2019s how she cooks, but it\u2019s just for the visit."
+  },
+  {
+   "entity": "Callum",
+   "slot": "diet",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Callum: For the cooking gig on Saturday, I\u2019ll be preparing keto meals for the clients; that\u2019s their menu, not mine."
+  },
+  {
+   "entity": "Callum",
+   "slot": "diet",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Callum: If I ever needed to try an elimination plan, I might go gluten-free for a while, but I haven\u2019t done that."
+  },
+  {
+   "entity": "Callum",
+   "slot": "diet",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Callum: I\u2019ve been taking evening pottery classes at the community studio."
+  },
+  {
+   "entity": "Ananya",
+   "slot": "phone model",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Ananya: I\u2019m using a Google Pixel 8 these days; it\u2019s the phone I carry everywhere."
+  },
+  {
+   "entity": "Ananya",
+   "slot": "phone model",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Ananya: Finally replaced my Pixel 8\u2014my everyday handset is now an iPhone 16."
+  },
+  {
+   "entity": "Ananya",
+   "slot": "phone model",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Ananya: Borrowed my brother\u2019s Samsung Galaxy S24 for the weekend while mine was being repaired, but I gave it back Monday."
+  },
+  {
+   "entity": "Ananya",
+   "slot": "phone model",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Ananya: For the film shoot, the production crew issued me a Nothing Phone (2) to use on set; it stayed with the equipment afterward."
+  },
+  {
+   "entity": "Ananya",
+   "slot": "phone model",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Ananya: If I ever switch to a OnePlus 13, I\u2019d want the blue one, though I\u2019m not shopping for one right now."
+  },
+  {
+   "entity": "Ananya",
+   "slot": "phone model",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Ananya: I moved to a flat near the river last month, so my commute is much shorter now."
+  },
+  {
+   "entity": "Noor",
+   "slot": "car",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Noor: I drive a blue 2018 Honda Civic; it\u2019s the car I use every day."
+  },
+  {
+   "entity": "Noor",
+   "slot": "car",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Noor: I traded the Civic in last month, and now I\u2019m driving a white Subaru Outback."
+  },
+  {
+   "entity": "Noor",
+   "slot": "car",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Noor: I borrowed my sister\u2019s red Mini Cooper for the weekend while she was out of town."
+  },
+  {
+   "entity": "Noor",
+   "slot": "car",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Noor: For a two-day shoot, the production company rented me a black Tesla Model 3 to get between locations."
+  },
+  {
+   "entity": "Noor",
+   "slot": "car",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Noor: If I ever had the budget for it, I\u2019d love to own a vintage Porsche 911."
+  },
+  {
+   "entity": "Noor",
+   "slot": "car",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Noor: I\u2019ve been taking evening pottery classes at the community studio."
+  },
+  {
+   "entity": "Lars",
+   "slot": "pet",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Lars: I\u2019ve got a ginger cat called Miso who\u2019s been with me for years."
+  },
+  {
+   "entity": "Lars",
+   "slot": "pet",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Lars: Miso went to live with my sister last spring; these days I\u2019m the proud owner of a scruffy little terrier named Pip."
+  },
+  {
+   "entity": "Lars",
+   "slot": "pet",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Lars: I\u2019m looking after my neighbor\u2019s rabbit, Clover, while they\u2019re away for the weekend."
+  },
+  {
+   "entity": "Lars",
+   "slot": "pet",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Lars: For the theater gig, I\u2019m pretending to be a falconer and carrying around a trained hawk."
+  },
+  {
+   "entity": "Lars",
+   "slot": "pet",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Lars: If I ever had a dog, I\u2019d probably choose a greyhound, but I\u2019m not getting one right now."
+  },
+  {
+   "entity": "Lars",
+   "slot": "pet",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Lars: I recently moved into a flat in Bergen with a tiny balcony."
+  },
+  {
+   "entity": "Ilya",
+   "slot": "main programming language",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Ilya here\u2014Python is what I use for my regular coding these days."
+  },
+  {
+   "entity": "Ilya",
+   "slot": "main programming language",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Ilya: I\u2019ve moved my everyday coding from Python over to Rust; that\u2019s what I write in now."
+  },
+  {
+   "entity": "Ilya",
+   "slot": "main programming language",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Ilya: I\u2019m visiting a team for a week and using Java on their codebase, but I\u2019ll be back to my usual setup afterward."
+  },
+  {
+   "entity": "Ilya",
+   "slot": "main programming language",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Ilya: I picked up a short C# contract; it\u2019s just for that gig, not what I normally use."
+  },
+  {
+   "entity": "Ilya",
+   "slot": "main programming language",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Ilya: If I ever built a tiny game for fun, I\u2019d probably try Go, but that\u2019s only a hypothetical."
+  },
+  {
+   "entity": "Ilya",
+   "slot": "main programming language",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Ilya: Outside work, I\u2019m learning to play the piano."
+  },
+  {
+   "entity": "Viktor",
+   "slot": "residence",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Viktor: I\u2019m currently based in Montreal, and it\u2019s been home for the last few years."
+  },
+  {
+   "entity": "Viktor",
+   "slot": "residence",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Viktor: I\u2019ve settled in Ottawa now; Montreal is behind me, and my place here is where I\u2019m putting down roots."
+  },
+  {
+   "entity": "Viktor",
+   "slot": "residence",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Viktor: I\u2019m staying in Toronto for a week while I help my cousin move, then I\u2019m heading back to Ottawa."
+  },
+  {
+   "entity": "Viktor",
+   "slot": "residence",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Viktor: For the next two months, I\u2019ve rented a tiny place in Halifax for a contract, but Ottawa is still home."
+  },
+  {
+   "entity": "Viktor",
+   "slot": "residence",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Viktor: My sister lives in Calgary\u2014I\u2019m only crashing at her place during this weekend\u2019s wedding."
+  },
+  {
+   "entity": "Viktor",
+   "slot": "residence",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Viktor: I finally started learning to play the cello, though I\u2019m still pretty hopeless at it."
+  },
+  {
+   "entity": "Emeka",
+   "slot": "employer",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Emeka: I\u2019m currently employed by Zenith Bank as a risk analyst."
+  },
+  {
+   "entity": "Emeka",
+   "slot": "employer",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Emeka: I\u2019ve accepted a role at Flutterwave, so that\u2019s where I work now."
+  },
+  {
+   "entity": "Emeka",
+   "slot": "employer",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Emeka: I\u2019ll be spending three weeks at Access Bank helping their team with a systems migration, but I\u2019m still with Flutterwave."
+  },
+  {
+   "entity": "Emeka",
+   "slot": "employer",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Emeka: For a weekend event, I\u2019m picking up a short paid gig at a local radio station; it\u2019s just a one-off."
+  },
+  {
+   "entity": "Emeka",
+   "slot": "employer",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Emeka: If I ever left fintech, I\u2019d probably apply to the African Development Bank, but I haven\u2019t taken a job there."
+  },
+  {
+   "entity": "Emeka",
+   "slot": "employer",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Emeka: My younger sister Chika works as a nurse at Lagos University Teaching Hospital."
+  },
+  {
+   "entity": "Kavya",
+   "slot": "job role",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Kavya: I\u2019m currently a civil engineer at a small firm in Pune."
+  },
+  {
+   "entity": "Kavya",
+   "slot": "job role",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Kavya: I left engineering behind last month and now work as a high school chemistry teacher."
+  },
+  {
+   "entity": "Kavya",
+   "slot": "job role",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Kavya: I\u2019m only filling in as a barista at my cousin\u2019s caf\u00e9 this weekend while she\u2019s away."
+  },
+  {
+   "entity": "Kavya",
+   "slot": "job role",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Kavya: I picked up a one-night gig as a wedding photographer, but that\u2019s just for fun."
+  },
+  {
+   "entity": "Kavya",
+   "slot": "job role",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Kavya: If I ever took a sabbatical, I\u2019d love to try being a wildlife guide for a season."
+  },
+  {
+   "entity": "Kavya",
+   "slot": "job role",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Kavya: I adopted a ginger cat named Miso last spring."
+  },
+  {
+   "entity": "Paolo",
+   "slot": "diet",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Paolo: I\u2019m vegetarian\u2014I don\u2019t eat meat or fish."
+  },
+  {
+   "entity": "Paolo",
+   "slot": "diet",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Paolo: I\u2019ve started eating meat and fish again; I\u2019m not sticking with vegetarian meals anymore."
+  },
+  {
+   "entity": "Paolo",
+   "slot": "diet",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Paolo: For this week\u2019s fitness challenge, I\u2019m trying a keto menu, but it\u2019s just temporary."
+  },
+  {
+   "entity": "Paolo",
+   "slot": "diet",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Paolo: While I\u2019m house-sitting for my vegan sister, I\u2019ll eat the plant-based meals she left in the fridge."
+  },
+  {
+   "entity": "Paolo",
+   "slot": "diet",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Paolo: If I ever ran a survival show, I\u2019d probably have to try a carnivore-only menu for a day, though that\u2019s just a hypothetical."
+  },
+  {
+   "entity": "Paolo",
+   "slot": "diet",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Paolo: I live in Bologna, and I can walk to the train station in about ten minutes."
+  },
+  {
+   "entity": "Tomasz",
+   "slot": "phone model",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Tomasz: I use a Google Pixel 8 as my everyday phone."
+  },
+  {
+   "entity": "Tomasz",
+   "slot": "phone model",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Tomasz: I finally moved over to a Samsung Galaxy S24; that's what I'll be carrying from now on."
+  },
+  {
+   "entity": "Tomasz",
+   "slot": "phone model",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Tomasz: For the weekend in Krak\u00f3w, I borrowed my sister's iPhone 15, but I gave it back Sunday night."
+  },
+  {
+   "entity": "Tomasz",
+   "slot": "phone model",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Tomasz: The production company provided a Nothing Phone (2) for my two-day filming gig; it wasn't mine to keep."
+  },
+  {
+   "entity": "Tomasz",
+   "slot": "phone model",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Tomasz: If I ever switched to an iPhone, I'd probably pick the iPhone 16 Pro, though I'm not planning to."
+  },
+  {
+   "entity": "Tomasz",
+   "slot": "phone model",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Tomasz: I live in Gda\u0144sk and usually take the tram to work."
+  },
+  {
+   "entity": "Mireille",
+   "slot": "car",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Mireille: I drive a blue Toyota Corolla these days."
+  },
+  {
+   "entity": "Mireille",
+   "slot": "car",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Mireille: I traded the Corolla in last week; these days I\u2019m behind the wheel of a Subaru Outback."
+  },
+  {
+   "entity": "Mireille",
+   "slot": "car",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Mireille: While my Outback was in the shop, I borrowed my sister\u2019s Honda Civic for two days."
+  },
+  {
+   "entity": "Mireille",
+   "slot": "car",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Mireille: I rented a bright red Mustang for a weekend road trip, but it was just a rental."
+  },
+  {
+   "entity": "Mireille",
+   "slot": "car",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Mireille: If I ever moved somewhere with terrible winters, I\u2019d consider getting a Jeep Wrangler."
+  },
+  {
+   "entity": "Mireille",
+   "slot": "car",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Mireille: I\u2019ve been taking evening pottery classes at the community studio."
+  },
+  {
+   "entity": "Jorge",
+   "slot": "pet",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Jorge: I have a beagle named Scout, and he\u2019s been with me for years."
+  },
+  {
+   "entity": "Jorge",
+   "slot": "pet",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Jorge: Scout lives with my sister now; these days I share my place with a tabby cat named Miso."
+  },
+  {
+   "entity": "Jorge",
+   "slot": "pet",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Jorge: I\u2019m looking after my neighbor\u2019s rabbit, Clover, while she\u2019s away this weekend."
+  },
+  {
+   "entity": "Jorge",
+   "slot": "pet",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Jorge: I\u2019m fostering a little terrier for the shelter for just two weeks, then he\u2019ll go back."
+  },
+  {
+   "entity": "Jorge",
+   "slot": "pet",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Jorge: My cousin\u2019s parrot is visiting my apartment for the afternoon; I\u2019m not taking him in."
+  },
+  {
+   "entity": "Jorge",
+   "slot": "pet",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Jorge: I moved to Denver last spring, and I\u2019m still getting used to the altitude."
+  },
+  {
+   "entity": "Farah",
+   "slot": "main programming language",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Farah: I mostly write Python these days; it\u2019s the language I use for my work."
+  },
+  {
+   "entity": "Farah",
+   "slot": "main programming language",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Farah: I\u2019ve moved my day-to-day coding from Python to Kotlin, and Kotlin is what I use now."
+  },
+  {
+   "entity": "Farah",
+   "slot": "main programming language",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Farah: I\u2019m visiting my sister\u2019s team this week, so I\u2019m using their Ruby codebase while I\u2019m there."
+  },
+  {
+   "entity": "Farah",
+   "slot": "main programming language",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Farah: A colleague lent me a JavaScript project for the weekend, but it\u2019s just a temporary favor."
+  },
+  {
+   "entity": "Farah",
+   "slot": "main programming language",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Farah: If I ever build a tiny game for fun, I\u2019d probably try Lua; that\u2019s only a hypothetical, though."
+  },
+  {
+   "entity": "Farah",
+   "slot": "main programming language",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Farah: I\u2019m based in Amman and usually work from home."
+  }
+ ]
+}

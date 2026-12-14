@@ -1,0 +1,2023 @@
+{
+ "model": "gpt-6-luna",
+ "n_entities": 48,
+ "tokens": 26335,
+ "writes": [
+  {
+   "entity": "Chiara",
+   "slot": "gym membership",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Chiara: I\u2019m currently a member at Planet Fitness, mostly because it\u2019s close to my apartment."
+  },
+  {
+   "entity": "Chiara",
+   "slot": "gym membership",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Chiara: I let my Planet Fitness pass lapse, and I\u2019m now signed up at the YMCA near work."
+  },
+  {
+   "entity": "Chiara",
+   "slot": "gym membership",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Chiara: I\u2019m doing a one-week trial at Barry\u2019s while I\u2019m visiting my cousin, but I\u2019m not switching my regular place."
+  },
+  {
+   "entity": "Chiara",
+   "slot": "gym membership",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Chiara: My friend lent me a guest pass for Equinox yesterday; it was just a one-day thing."
+  },
+  {
+   "entity": "Chiara",
+   "slot": "gym membership",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Chiara: I picked up a couple of shifts at a climbing gym this month, so I can use their training room while I\u2019m on the job."
+  },
+  {
+   "entity": "Chiara",
+   "slot": "gym membership",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Chiara: I\u2019ve started taking Italian lessons on Thursday evenings."
+  },
+  {
+   "entity": "Joao",
+   "slot": "bank",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Joao: I keep my checking account at Wells Fargo, and that\u2019s where my paycheck goes."
+  },
+  {
+   "entity": "Joao",
+   "slot": "bank",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Joao: I closed my Wells Fargo accounts and now handle my everyday finances through Ally."
+  },
+  {
+   "entity": "Joao",
+   "slot": "bank",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Joao: During my two-week stay in Spain, I opened a temporary account with Santander to make local payments."
+  },
+  {
+   "entity": "Joao",
+   "slot": "bank",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Joao: For a one-off freelance project, the client sent my fee to a Chase account they set up for contractors."
+  },
+  {
+   "entity": "Joao",
+   "slot": "bank",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Joao: I helped my sister compare Bank of America\u2019s savings rates, but she\u2019ll choose her own place to keep her money."
+  },
+  {
+   "entity": "Joao",
+   "slot": "bank",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Joao: I\u2019ve been taking evening Spanish classes twice a week since September."
+  },
+  {
+   "entity": "Dario",
+   "slot": "laptop brand",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "I\u2019m a Dario, and my everyday laptop is a Lenovo ThinkPad."
+  },
+  {
+   "entity": "Dario",
+   "slot": "laptop brand",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Dario: I traded in the ThinkPad last month; these days I do all my work on a Dell XPS."
+  },
+  {
+   "entity": "Dario",
+   "slot": "laptop brand",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Dario: I\u2019m borrowing my sister\u2019s MacBook Air while she\u2019s traveling, but my own setup hasn\u2019t changed."
+  },
+  {
+   "entity": "Dario",
+   "slot": "laptop brand",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Dario: The production company supplied me with an HP laptop for the weekend shoot."
+  },
+  {
+   "entity": "Dario",
+   "slot": "laptop brand",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Dario: If I ever replace this Dell, I might try an Asus Zenbook; I\u2019m only mulling it over."
+  },
+  {
+   "entity": "Dario",
+   "slot": "laptop brand",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Dario: I usually take my coffee without sugar."
+  },
+  {
+   "entity": "Zara",
+   "slot": "commute mode",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Zara: I usually get to work by train; the ride from my stop is about twenty minutes."
+  },
+  {
+   "entity": "Zara",
+   "slot": "commute mode",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Zara: Since moving farther out, I\u2019ve started driving in every day instead."
+  },
+  {
+   "entity": "Zara",
+   "slot": "commute mode",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Zara: I\u2019m in Amsterdam for the weekend, so I rented a bike to get around."
+  },
+  {
+   "entity": "Zara",
+   "slot": "commute mode",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Zara: My car\u2019s in the shop, and I\u2019m borrowing my sister\u2019s scooter just for the next couple of days."
+  },
+  {
+   "entity": "Zara",
+   "slot": "commute mode",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Zara: I picked up a one-night courier gig, and they have me making deliveries on foot downtown."
+  },
+  {
+   "entity": "Zara",
+   "slot": "commute mode",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Zara: My birthday\u2019s in October, and I\u2019m hoping to have a little dinner with friends."
+  },
+  {
+   "entity": "Gael",
+   "slot": "language being learned",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Gael: I\u2019m learning Spanish these days, mostly with podcasts and a tutor."
+  },
+  {
+   "entity": "Gael",
+   "slot": "language being learned",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Gael: I\u2019ve put Spanish aside; from now on, Korean is the one I\u2019m studying."
+  },
+  {
+   "entity": "Gael",
+   "slot": "language being learned",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Gael: I\u2019m in Paris for a week, so I\u2019ve been practicing a little French to get by."
+  },
+  {
+   "entity": "Gael",
+   "slot": "language being learned",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Gael: I picked up a short gig interpreting Arabic menus, but I\u2019m only cramming phrases for the job."
+  },
+  {
+   "entity": "Gael",
+   "slot": "language being learned",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Gael: If I ever moved to Berlin, I\u2019d probably try learning German, but that\u2019s just a hypothetical."
+  },
+  {
+   "entity": "Gael",
+   "slot": "language being learned",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Gael: I work evenings at a neighborhood bookstore."
+  },
+  {
+   "entity": "Lev",
+   "slot": "university major",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Lev: I\u2019m studying biology at Northlake University, and I\u2019m pretty happy with it so far."
+  },
+  {
+   "entity": "Lev",
+   "slot": "university major",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Lev: The paperwork finally went through\u2014I\u2019m pursuing architecture now instead of biology."
+  },
+  {
+   "entity": "Lev",
+   "slot": "university major",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Lev: During my semester in Madrid, I sat in on a chemistry cohort\u2019s lectures, but I was only there as a visiting student."
+  },
+  {
+   "entity": "Lev",
+   "slot": "university major",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Lev: My roommate is a philosophy student, so I\u2019ve heard a lot about that program from them."
+  },
+  {
+   "entity": "Lev",
+   "slot": "university major",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Lev: If I ever went back for another degree, I\u2019d be tempted to study astronomy."
+  },
+  {
+   "entity": "Lev",
+   "slot": "university major",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Lev: I moved to Portland last month, and I\u2019m still getting used to the rain."
+  },
+  {
+   "entity": "Marek",
+   "slot": "dentist clinic",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Marek: I\u2019ve been going to Rosewood Dental on Pine Street for years; that\u2019s where I see my dentist."
+  },
+  {
+   "entity": "Marek",
+   "slot": "dentist clinic",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Marek: I\u2019m switching my regular appointments to Harborview Family Dentistry from now on\u2014their office is much closer to home."
+  },
+  {
+   "entity": "Marek",
+   "slot": "dentist clinic",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Marek: I\u2019m traveling this week, so I had to squeeze in a one-off appointment at Midtown Dental for a chipped filling."
+  },
+  {
+   "entity": "Marek",
+   "slot": "dentist clinic",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Marek: I\u2019m covering the front desk at Bright Smile Dental for two weeks while their receptionist is out, but I\u2019m still a patient at Harborview."
+  },
+  {
+   "entity": "Marek",
+   "slot": "dentist clinic",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Marek: If I ever move across town, Oak Street Dental would be convenient; I haven\u2019t made any plans to leave Harborview."
+  },
+  {
+   "entity": "Marek",
+   "slot": "dentist clinic",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Marek: I finally signed up for a pottery class on Thursday evenings."
+  },
+  {
+   "entity": "Lucia",
+   "slot": "streaming subscription",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Lucia: I\u2019m currently paying for Netflix; it\u2019s the one I use most nights."
+  },
+  {
+   "entity": "Lucia",
+   "slot": "streaming subscription",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Lucia: I canceled Netflix and signed up for Hulu instead\u2014Hulu is what I\u2019m keeping now."
+  },
+  {
+   "entity": "Lucia",
+   "slot": "streaming subscription",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Lucia: I\u2019m staying with my sister for the weekend, and she has Disney+ on the living-room TV, so we\u2019ve been watching that."
+  },
+  {
+   "entity": "Lucia",
+   "slot": "streaming subscription",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Lucia: The production company gave me a one-week Apple TV+ login while I\u2019m working on this shoot, but that access ends when the job wraps."
+  },
+  {
+   "entity": "Lucia",
+   "slot": "streaming subscription",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Lucia: If Hulu ever drops the show I\u2019m watching, I might try Paramount+ for a month, but I haven\u2019t signed up."
+  },
+  {
+   "entity": "Lucia",
+   "slot": "streaming subscription",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Lucia: I\u2019ve also started taking a pottery class on Thursday evenings."
+  },
+  {
+   "entity": "Umar",
+   "slot": "hair salon",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Umar: For the past year, I\u2019ve been getting my hair done at Cedar & Shears."
+  },
+  {
+   "entity": "Umar",
+   "slot": "hair salon",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Umar: I\u2019m leaving Cedar & Shears behind; from now on, I\u2019ll be a regular at Juniper Room."
+  },
+  {
+   "entity": "Umar",
+   "slot": "hair salon",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Umar: I was out of town and got a quick trim at Coastline Studio, just that once."
+  },
+  {
+   "entity": "Umar",
+   "slot": "hair salon",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Umar: My sister asked me to go with her to Velvet Chair, so I sat there while she had her appointment."
+  },
+  {
+   "entity": "Umar",
+   "slot": "hair salon",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Umar: If Juniper Room ever closes, I might try Copper Comb, but I haven\u2019t booked there."
+  },
+  {
+   "entity": "Umar",
+   "slot": "hair salon",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Umar: I\u2019ve started taking the 8:10 train to work instead of driving."
+  },
+  {
+   "entity": "Eman",
+   "slot": "favorite coffee order",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "I\u2019m Eman, and my usual favorite is a flat white with oat milk."
+  },
+  {
+   "entity": "Eman",
+   "slot": "favorite coffee order",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Eman: I\u2019ve moved on from flat whites; these days I\u2019m happiest with an iced Americano, no syrup."
+  },
+  {
+   "entity": "Eman",
+   "slot": "favorite coffee order",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Eman: I\u2019m in Rome for the weekend, so I\u2019ve been ordering cappuccinos while I\u2019m here."
+  },
+  {
+   "entity": "Eman",
+   "slot": "favorite coffee order",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Eman: The caf\u00e9 ran out of espresso today, so I\u2019m temporarily making do with a chai latte."
+  },
+  {
+   "entity": "Eman",
+   "slot": "favorite coffee order",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Eman: My sister always gets a caramel macchiato, even though I find it way too sweet."
+  },
+  {
+   "entity": "Eman",
+   "slot": "favorite coffee order",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Eman: I take the bus to work most mornings because parking near my office is a nightmare."
+  },
+  {
+   "entity": "Nils",
+   "slot": "running route",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "I\u2019m Nils, and my regular running route is the loop around Lake Amstel, starting near the old boathouse."
+  },
+  {
+   "entity": "Nils",
+   "slot": "running route",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Nils: I\u2019ve settled on the canal path through Westerpark as my usual place to run now; the lake loop is behind me."
+  },
+  {
+   "entity": "Nils",
+   "slot": "running route",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Nils: I\u2019m visiting my sister in Utrecht this weekend, so I\u2019ll probably jog along the Oudegracht while I\u2019m there."
+  },
+  {
+   "entity": "Nils",
+   "slot": "running route",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Nils: A friend lent me his race bib for a charity 10K, which follows the route through Vondelpark."
+  },
+  {
+   "entity": "Nils",
+   "slot": "running route",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Nils: If I ever train for a marathon, the coastal road from Zandvoort to Bloemendaal might be a nice route to try."
+  },
+  {
+   "entity": "Nils",
+   "slot": "running route",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Nils: I usually listen to jazz podcasts while I\u2019m out running."
+  },
+  {
+   "entity": "Rhea",
+   "slot": "landlord or housing company",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Rhea: My landlord is Alderstone Properties; they take care of my apartment."
+  },
+  {
+   "entity": "Rhea",
+   "slot": "landlord or housing company",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Rhea: Alderstone is no longer responsible for my place. Since I moved, Juniper Housing has been handling everything."
+  },
+  {
+   "entity": "Rhea",
+   "slot": "landlord or housing company",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Rhea: While my kitchen is being repaired, I\u2019m staying for two weeks in a furnished flat rented from Brook & Vale."
+  },
+  {
+   "entity": "Rhea",
+   "slot": "landlord or housing company",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Rhea: I\u2019m house-sitting for my cousin this weekend; her landlord is Westfield Residential."
+  },
+  {
+   "entity": "Rhea",
+   "slot": "landlord or housing company",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Rhea: If I ever moved to the coast, I\u2019d probably look for a place managed by Harbor Homes."
+  },
+  {
+   "entity": "Rhea",
+   "slot": "landlord or housing company",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Rhea: I adopted a tabby cat last spring and named her Miso."
+  },
+  {
+   "entity": "Greta",
+   "slot": "gym membership",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Greta: My current gym membership is with Planet Fitness; I go to the one near my apartment."
+  },
+  {
+   "entity": "Greta",
+   "slot": "gym membership",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Greta: I\u2019m leaving Planet Fitness behind\u2014starting next month, I\u2019ll be a member at the YMCA instead."
+  },
+  {
+   "entity": "Greta",
+   "slot": "gym membership",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Greta: I\u2019m in Boston for the weekend and picked up a day pass at Equinox, but I still work out at my usual place back home."
+  },
+  {
+   "entity": "Greta",
+   "slot": "gym membership",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Greta: My sister let me use her OrangeTheory membership while I was visiting her; it\u2019s not mine."
+  },
+  {
+   "entity": "Greta",
+   "slot": "gym membership",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Greta: The production company gave me temporary access to an LA Fitness for the two weeks I\u2019m filming there."
+  },
+  {
+   "entity": "Greta",
+   "slot": "gym membership",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Greta: I\u2019ve started taking evening pottery classes at the community center, too."
+  },
+  {
+   "entity": "Vlad",
+   "slot": "bank",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Vlad: I keep my everyday checking account at Wells Fargo."
+  },
+  {
+   "entity": "Vlad",
+   "slot": "bank",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Vlad: I finally moved my checking and savings over to Capital One; that's where I keep my money now."
+  },
+  {
+   "entity": "Vlad",
+   "slot": "bank",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Vlad: I\u2019m in Chicago for a few days, so I\u2019m using a Chase branch while I\u2019m here."
+  },
+  {
+   "entity": "Vlad",
+   "slot": "bank",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Vlad: My freelance gig set me up with a temporary account at U.S. Bank just for payroll."
+  },
+  {
+   "entity": "Vlad",
+   "slot": "bank",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Vlad: If I ever bought a place in Canada, I\u2019d probably open an account with TD there."
+  },
+  {
+   "entity": "Vlad",
+   "slot": "bank",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Vlad: I\u2019ve been taking evening Spanish classes at the community college."
+  },
+  {
+   "entity": "Tariq",
+   "slot": "laptop brand",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Tariq: I\u2019m using a Lenovo ThinkPad for work these days."
+  },
+  {
+   "entity": "Tariq",
+   "slot": "laptop brand",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Tariq: After years with the ThinkPad, I finally went with a Dell XPS for my own machine."
+  },
+  {
+   "entity": "Tariq",
+   "slot": "laptop brand",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Tariq: I\u2019m borrowing my roommate\u2019s MacBook Air while mine\u2019s in the shop."
+  },
+  {
+   "entity": "Tariq",
+   "slot": "laptop brand",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Tariq: The event crew issued me an HP EliteBook just for this weekend\u2019s conference."
+  },
+  {
+   "entity": "Tariq",
+   "slot": "laptop brand",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Tariq: If I ever built a desktop setup, I\u2019d probably pick an ASUS laptop for travel."
+  },
+  {
+   "entity": "Tariq",
+   "slot": "laptop brand",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Tariq: I moved to Toronto last spring and still haven\u2019t learned all the streetcar routes."
+  },
+  {
+   "entity": "Jin",
+   "slot": "commute mode",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "I\u2019m Jin, and I usually commute to work by bicycle."
+  },
+  {
+   "entity": "Jin",
+   "slot": "commute mode",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Jin: Starting this month, I\u2019ll be taking the subway to the office instead."
+  },
+  {
+   "entity": "Jin",
+   "slot": "commute mode",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Jin: When I visited my sister in Portland last weekend, I got around by bus."
+  },
+  {
+   "entity": "Jin",
+   "slot": "commute mode",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Jin: My bike\u2019s in the shop, so I\u2019ve rented a car for the next two days."
+  },
+  {
+   "entity": "Jin",
+   "slot": "commute mode",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Jin: If I ever move closer to work, I might just walk there."
+  },
+  {
+   "entity": "Jin",
+   "slot": "commute mode",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Jin: I usually have lunch around 12:30."
+  },
+  {
+   "entity": "Fadi",
+   "slot": "language being learned",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Fadi: I\u2019ve been learning Italian lately; I practice with a podcast on my commute."
+  },
+  {
+   "entity": "Fadi",
+   "slot": "language being learned",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Fadi: I\u2019m leaving Italian behind and putting my study time into Japanese now."
+  },
+  {
+   "entity": "Fadi",
+   "slot": "language being learned",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Fadi: I\u2019m taking a French crash course while I\u2019m in Paris for the next ten days, but that\u2019s just for the trip."
+  },
+  {
+   "entity": "Fadi",
+   "slot": "language being learned",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Fadi: My cousin asked me to help him rehearse his German presentation, so I\u2019ve been brushing up on a few phrases for him."
+  },
+  {
+   "entity": "Fadi",
+   "slot": "language being learned",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Fadi: If I ever got a job in Lisbon, I\u2019d probably try learning Portuguese, but I haven\u2019t started."
+  },
+  {
+   "entity": "Fadi",
+   "slot": "language being learned",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Fadi: I\u2019ve started making pour-over coffee at home, and cardamom is my favorite thing to add."
+  },
+  {
+   "entity": "Carmen",
+   "slot": "university major",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Carmen: I\u2019m currently a biology major at State, and I\u2019m really enjoying the lab work."
+  },
+  {
+   "entity": "Carmen",
+   "slot": "university major",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Carmen: I left biology behind and enrolled in economics instead; that\u2019s what I\u2019m pursuing now."
+  },
+  {
+   "entity": "Carmen",
+   "slot": "university major",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Carmen: I keep daydreaming about having studied astronomy, but I\u2019m happy with the path I\u2019m on."
+  },
+  {
+   "entity": "Carmen",
+   "slot": "university major",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Carmen: During my month-long exchange in Lyon, the program listed me as a French major for administrative purposes, even though I\u2019m only visiting."
+  },
+  {
+   "entity": "Carmen",
+   "slot": "university major",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Carmen: My younger brother is a nursing major, so I\u2019ve heard a lot about his clinical rotations."
+  },
+  {
+   "entity": "Carmen",
+   "slot": "university major",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Carmen: I moved to Portland last spring and love being able to bike to work."
+  },
+  {
+   "entity": "Zane",
+   "slot": "dentist clinic",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Zane: I\u2019ve been going to Harborview Dental in Seattle for years; that\u2019s my dentist."
+  },
+  {
+   "entity": "Zane",
+   "slot": "dentist clinic",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Zane: I\u2019m switching my regular dental care to Northgate Family Dentistry from now on."
+  },
+  {
+   "entity": "Zane",
+   "slot": "dentist clinic",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Zane: I\u2019ll be at a conference in Portland next week, so I booked a one-off cleaning at Rose City Dental while I\u2019m there."
+  },
+  {
+   "entity": "Zane",
+   "slot": "dentist clinic",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Zane: My usual dentist is away, and I\u2019m borrowing my sister\u2019s clinic for an emergency checkup\u2014she goes to Maple Street Dental."
+  },
+  {
+   "entity": "Zane",
+   "slot": "dentist clinic",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Zane: I\u2019m doing a weekend receptionist gig at BrightSmile Dental, but I\u2019m not a patient there."
+  },
+  {
+   "entity": "Zane",
+   "slot": "dentist clinic",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Zane: I moved to a new apartment in Ballard last month."
+  },
+  {
+   "entity": "Olga",
+   "slot": "streaming subscription",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Olga: I\u2019m subscribed to Netflix right now; I mostly use it for documentaries."
+  },
+  {
+   "entity": "Olga",
+   "slot": "streaming subscription",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Olga: I finally canceled Netflix and signed up for Max instead."
+  },
+  {
+   "entity": "Olga",
+   "slot": "streaming subscription",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Olga: I\u2019ll have access to Disney+ for the weekend while I\u2019m staying at my sister\u2019s place."
+  },
+  {
+   "entity": "Olga",
+   "slot": "streaming subscription",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Olga: The production company gave me a month of Apple TV+ while I\u2019m working on their shoot."
+  },
+  {
+   "entity": "Olga",
+   "slot": "streaming subscription",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Olga: If I ever got a Hulu subscription, I\u2019d probably watch all those cooking shows."
+  },
+  {
+   "entity": "Olga",
+   "slot": "streaming subscription",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Olga: I moved into a little apartment in Portland last month."
+  },
+  {
+   "entity": "Omar",
+   "slot": "hair salon",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Omar: I usually book at Cedar & Stone on 8th for haircuts."
+  },
+  {
+   "entity": "Omar",
+   "slot": "hair salon",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Omar: I\u2019m switching my regular appointments over to Juniper Studio from now on."
+  },
+  {
+   "entity": "Omar",
+   "slot": "hair salon",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Omar: I\u2019m in Boston this week, so I grabbed a trim at Harbor Cuts near the hotel."
+  },
+  {
+   "entity": "Omar",
+   "slot": "hair salon",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Omar: My cousin lent me her salon chair for a charity styling event on Saturday."
+  },
+  {
+   "entity": "Omar",
+   "slot": "hair salon",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Omar: If I ever moved to Portland, I\u2019d probably try Moss & Mane."
+  },
+  {
+   "entity": "Omar",
+   "slot": "hair salon",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Omar: I\u2019ve been taking beginner pottery classes on Tuesday evenings."
+  },
+  {
+   "entity": "Ulrik",
+   "slot": "favorite coffee order",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Ulrik: I\u2019m a cappuccino person\u2014one shot, oat milk, no sugar. That\u2019s what I order every time."
+  },
+  {
+   "entity": "Ulrik",
+   "slot": "favorite coffee order",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Ulrik: Lately I\u2019ve moved on from cappuccinos; these days I always get a flat white."
+  },
+  {
+   "entity": "Ulrik",
+   "slot": "favorite coffee order",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Ulrik: I\u2019m in Rome for the weekend, so I\u2019ve been ordering little espressos while I\u2019m here."
+  },
+  {
+   "entity": "Ulrik",
+   "slot": "favorite coffee order",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Ulrik: Borrowed my roommate\u2019s fancy machine this morning and made myself a mocha, just for a change of pace."
+  },
+  {
+   "entity": "Ulrik",
+   "slot": "favorite coffee order",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Ulrik: If I ever need a late-night pick-me-up, I might try an iced Americano, but I haven\u2019t ordered one yet."
+  },
+  {
+   "entity": "Ulrik",
+   "slot": "favorite coffee order",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Ulrik: Outside work, I\u2019ve been learning to play the bass guitar."
+  },
+  {
+   "entity": "Ximena",
+   "slot": "running route",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "I\u2019m Ximena, and these days I run the loop around Lake Merritt before work."
+  },
+  {
+   "entity": "Ximena",
+   "slot": "running route",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Ximena: I\u2019ve started doing my morning miles on the Bay Trail from Emeryville instead; the lake loop just isn\u2019t working for me anymore."
+  },
+  {
+   "entity": "Ximena",
+   "slot": "running route",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Ximena: I\u2019m visiting my sister in Portland this weekend, so I\u2019ll jog along the Willamette while I\u2019m there."
+  },
+  {
+   "entity": "Ximena",
+   "slot": "running route",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Ximena: The gym lent me a treadmill for a few days during the renovation, and I\u2019ve been using that for my runs."
+  },
+  {
+   "entity": "Ximena",
+   "slot": "running route",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Ximena: I\u2019m covering a charity 5K as a pacer tomorrow, so I\u2019ll be running the route through Golden Gate Park with the group."
+  },
+  {
+   "entity": "Ximena",
+   "slot": "running route",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Ximena: I\u2019ve also been taking evening pottery classes at the community studio."
+  },
+  {
+   "entity": "Yuki",
+   "slot": "landlord or housing company",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Yuki: I\u2019m renting my place from Mr. Sato right now; he owns the building and handles the lease himself."
+  },
+  {
+   "entity": "Yuki",
+   "slot": "landlord or housing company",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Yuki: Starting in April, I\u2019ll send rent to Maple Gate Property Management instead of Mr. Sato\u2014they\u2019re taking over the lease."
+  },
+  {
+   "entity": "Yuki",
+   "slot": "landlord or housing company",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Yuki: I\u2019m staying at my cousin\u2019s place for a couple of weeks while my apartment gets painted; her landlord is Cedar Row Rentals."
+  },
+  {
+   "entity": "Yuki",
+   "slot": "landlord or housing company",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Yuki: If I ever moved across town, I\u2019d probably look at apartments managed by Harbor Homes, but I\u2019m not moving."
+  },
+  {
+   "entity": "Yuki",
+   "slot": "landlord or housing company",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Yuki: My friend Hana says her landlord is Mr. Kuroda, and she\u2019s having a hard time getting the heater fixed."
+  },
+  {
+   "entity": "Yuki",
+   "slot": "landlord or housing company",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Yuki: I\u2019ve started taking evening pottery classes at the community studio on Thursdays."
+  },
+  {
+   "entity": "Kira",
+   "slot": "gym membership",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Kira: I\u2019m currently a member at Harbor Strength on Pine Street."
+  },
+  {
+   "entity": "Kira",
+   "slot": "gym membership",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Kira: I finally switched over to the Northside YMCA; that\u2019s where I\u2019m signed up now."
+  },
+  {
+   "entity": "Kira",
+   "slot": "gym membership",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Kira: I\u2019ll be dropping into Iron House for a week while I\u2019m visiting my sister."
+  },
+  {
+   "entity": "Kira",
+   "slot": "gym membership",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Kira: My friend lent me her pass for Metro Fitness, so I can use their weight room tonight."
+  },
+  {
+   "entity": "Kira",
+   "slot": "gym membership",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Kira: If I ever moved downtown, I\u2019d probably join Atlas Athletic Club."
+  },
+  {
+   "entity": "Kira",
+   "slot": "gym membership",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Kira: I work as a graphic designer for a small publishing company."
+  },
+  {
+   "entity": "Hiro",
+   "slot": "bank",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Hiro: I do my everyday banking with Chase these days."
+  },
+  {
+   "entity": "Hiro",
+   "slot": "bank",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Hiro: I moved my direct deposit from Chase over to Wells Fargo, so that\u2019s where I handle my accounts now."
+  },
+  {
+   "entity": "Hiro",
+   "slot": "bank",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Hiro: I\u2019m in Toronto for a week and opened a temporary account with TD just to avoid foreign transaction fees."
+  },
+  {
+   "entity": "Hiro",
+   "slot": "bank",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Hiro: For a freelance gig, the client asked me to use their project account at Citi to receive the reimbursement."
+  },
+  {
+   "entity": "Hiro",
+   "slot": "bank",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Hiro: If I ever bought a place in Japan, I\u2019d probably look into MUFG, but that\u2019s just a hypothetical."
+  },
+  {
+   "entity": "Hiro",
+   "slot": "bank",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Hiro: I recently started taking evening Japanese classes at the community center."
+  },
+  {
+   "entity": "Alma",
+   "slot": "laptop brand",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "I\u2019m Alma, and my everyday laptop is a Lenovo ThinkPad."
+  },
+  {
+   "entity": "Alma",
+   "slot": "laptop brand",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Alma: I finally replaced my ThinkPad with a MacBook Air; that\u2019s what I use now."
+  },
+  {
+   "entity": "Alma",
+   "slot": "laptop brand",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Alma: I\u2019m borrowing my sister\u2019s Dell XPS for the weekend while mine is being repaired."
+  },
+  {
+   "entity": "Alma",
+   "slot": "laptop brand",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Alma: For a two-week work trip, the production company rented me an HP laptop."
+  },
+  {
+   "entity": "Alma",
+   "slot": "laptop brand",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Alma: If I ever set up a home server, I might buy a Framework laptop, but I haven\u2019t decided."
+  },
+  {
+   "entity": "Alma",
+   "slot": "laptop brand",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Alma: My favorite way to unwind is baking sourdough bread."
+  },
+  {
+   "entity": "Aiko",
+   "slot": "commute mode",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Aiko: I usually take the bus to work; it\u2019s the easiest way from my place."
+  },
+  {
+   "entity": "Aiko",
+   "slot": "commute mode",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Aiko: I\u2019ve started cycling in every day instead\u2014the new route has a protected lane most of the way."
+  },
+  {
+   "entity": "Aiko",
+   "slot": "commute mode",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Aiko: While I\u2019m visiting my sister in Boston this weekend, I\u2019ll probably use the subway to get around."
+  },
+  {
+   "entity": "Aiko",
+   "slot": "commute mode",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Aiko: My bike\u2019s in the shop, so I rented a car for the next two days to get to the office."
+  },
+  {
+   "entity": "Aiko",
+   "slot": "commute mode",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Aiko: For the film shoot, I\u2019m doing a one-night gig as a ferry commuter; it\u2019s just for the scene."
+  },
+  {
+   "entity": "Aiko",
+   "slot": "commute mode",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Aiko: I make a big pot of miso soup every Sunday so I have lunches ready for the week."
+  },
+  {
+   "entity": "Quentin",
+   "slot": "language being learned",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Quentin: I\u2019m learning Italian these days; I\u2019ve been working through an online course after dinner."
+  },
+  {
+   "entity": "Quentin",
+   "slot": "language being learned",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Quentin: I\u2019ve decided to focus on Japanese instead, and I\u2019m starting lessons next week."
+  },
+  {
+   "entity": "Quentin",
+   "slot": "language being learned",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Quentin: I\u2019ll be in Madrid for a few days next month, so I\u2019m brushing up on Spanish phrases for the trip."
+  },
+  {
+   "entity": "Quentin",
+   "slot": "language being learned",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Quentin: My roommate lent me her German workbook for the weekend, and I\u2019m trying a few exercises out of curiosity."
+  },
+  {
+   "entity": "Quentin",
+   "slot": "language being learned",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Quentin: If I ever took that job in Seoul, I\u2019d probably study Korean, but I haven\u2019t made any plans to do that."
+  },
+  {
+   "entity": "Quentin",
+   "slot": "language being learned",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Quentin: I usually go bouldering on Thursday evenings with my friend Priya."
+  },
+  {
+   "entity": "Pavel",
+   "slot": "university major",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "I\u2019m Pavel, and I\u2019m studying history at university."
+  },
+  {
+   "entity": "Pavel",
+   "slot": "university major",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Pavel: I\u2019ve decided to leave history behind and pursue computer science instead."
+  },
+  {
+   "entity": "Pavel",
+   "slot": "university major",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Pavel: I\u2019m sitting in on a couple of architecture lectures this week, just to see what they\u2019re like."
+  },
+  {
+   "entity": "Pavel",
+   "slot": "university major",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Pavel: My friend asked me to cover a shift at the campus radio station, so I\u2019m doing a bit of journalism work tonight."
+  },
+  {
+   "entity": "Pavel",
+   "slot": "university major",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Pavel: If I ever went back for another degree, linguistics would be tempting, but that\u2019s only a what-if."
+  },
+  {
+   "entity": "Pavel",
+   "slot": "university major",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Pavel: Outside classes, I play goalkeeper for our university\u2019s futsal team."
+  },
+  {
+   "entity": "Bashir",
+   "slot": "dentist clinic",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Bashir: I\u2019ve been going to Harborview Dental on King Street for my checkups."
+  },
+  {
+   "entity": "Bashir",
+   "slot": "dentist clinic",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Bashir: I\u2019ve decided to make Maple Leaf Family Dentistry my regular place from now on; Harborview is no longer where I go."
+  },
+  {
+   "entity": "Bashir",
+   "slot": "dentist clinic",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Bashir: I was in Calgary for a conference and got a one-off cleaning at Prairie Sky Dental while I was there."
+  },
+  {
+   "entity": "Bashir",
+   "slot": "dentist clinic",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Bashir: My sister had an appointment at Rosewood Dental, so I went along to keep her company."
+  },
+  {
+   "entity": "Bashir",
+   "slot": "dentist clinic",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Bashir: If I ever moved closer to downtown, I\u2019d consider switching to Central Park Smiles."
+  },
+  {
+   "entity": "Bashir",
+   "slot": "dentist clinic",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Bashir: I take the number 14 bus to work most mornings."
+  },
+  {
+   "entity": "Boris",
+   "slot": "streaming subscription",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Boris: I\u2019m paying for Netflix at the moment; that\u2019s the only streaming service I subscribe to."
+  },
+  {
+   "entity": "Boris",
+   "slot": "streaming subscription",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Boris: I let Netflix lapse last month and signed up for Disney+ instead. That\u2019s what I\u2019m keeping now."
+  },
+  {
+   "entity": "Boris",
+   "slot": "streaming subscription",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Boris: I\u2019m at my sister\u2019s place this week, and she\u2019s letting me use her Max account while I\u2019m here."
+  },
+  {
+   "entity": "Boris",
+   "slot": "streaming subscription",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Boris: The production company gave me a temporary Apple TV+ login for the shoot; it expires when filming wraps."
+  },
+  {
+   "entity": "Boris",
+   "slot": "streaming subscription",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Boris: If I ever move to Japan, I might try Hulu Japan, but I\u2019m not making any changes right now."
+  },
+  {
+   "entity": "Boris",
+   "slot": "streaming subscription",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Boris: I usually stream movies on my laptop because I still haven\u2019t bought a television."
+  },
+  {
+   "entity": "Thea",
+   "slot": "hair salon",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Thea: I get my hair done at Marigold Studio on Pine Street; it\u2019s been my regular place for years."
+  },
+  {
+   "entity": "Thea",
+   "slot": "hair salon",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Thea: I\u2019ve left Marigold behind and will be going to The Copper Comb on 8th Avenue from now on."
+  },
+  {
+   "entity": "Thea",
+   "slot": "hair salon",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Thea: I\u2019m in town for the weekend, so I booked a quick trim at Bluebird Beauty near the hotel."
+  },
+  {
+   "entity": "Thea",
+   "slot": "hair salon",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Thea: If I ever move across town, I might try Velvet Room, but I\u2019m not making any plans yet."
+  },
+  {
+   "entity": "Thea",
+   "slot": "hair salon",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Thea: My sister swears by Little Fox Salon, so I went along when she had an appointment there; I still go to my usual place."
+  },
+  {
+   "entity": "Thea",
+   "slot": "hair salon",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Thea: I take the 7:40 train to work most mornings."
+  },
+  {
+   "entity": "Hugo",
+   "slot": "favorite coffee order",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "I\u2019m Hugo, and my go-to at the caf\u00e9 is a flat white with oat milk."
+  },
+  {
+   "entity": "Hugo",
+   "slot": "favorite coffee order",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Hugo: I\u2019ve moved on from that\u2014these days I always get a double espresso, no sugar."
+  },
+  {
+   "entity": "Hugo",
+   "slot": "favorite coffee order",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Hugo: I\u2019m visiting my sister in Seattle this week, and the little place near her only does decent drip coffee, so that\u2019s what I\u2019ve been having here."
+  },
+  {
+   "entity": "Hugo",
+   "slot": "favorite coffee order",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Hugo: I picked up a barista shift for the weekend; for the staff tasting I made myself a caramel latte, even though it\u2019s not what I usually order."
+  },
+  {
+   "entity": "Hugo",
+   "slot": "favorite coffee order",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Hugo: If I ever need something cold on a hot day, I might try a vanilla iced latte, but I haven\u2019t actually switched to that."
+  },
+  {
+   "entity": "Hugo",
+   "slot": "favorite coffee order",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Hugo: I live in Wellington now, and I\u2019m still getting used to the wind."
+  },
+  {
+   "entity": "Wei",
+   "slot": "running route",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Wei: I\u2019m based in Seattle these days, and my regular running route is the Burke-Gilman Trail."
+  },
+  {
+   "entity": "Wei",
+   "slot": "running route",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Wei: I\u2019ve settled in Portland now; for my usual runs, I stick to the Springwater Corridor."
+  },
+  {
+   "entity": "Wei",
+   "slot": "running route",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Wei: I\u2019m in Eugene for a few days visiting my sister, so I\u2019ll jog around Alton Baker Park while I\u2019m there."
+  },
+  {
+   "entity": "Wei",
+   "slot": "running route",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Wei: My company hired me for a month-long project in Denver, and I\u2019ll use the Cherry Creek path during that stint."
+  },
+  {
+   "entity": "Wei",
+   "slot": "running route",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Wei: If I ever do that race in Chicago, I\u2019d probably train on the Lakefront Trail\u2014but that\u2019s just a maybe."
+  },
+  {
+   "entity": "Wei",
+   "slot": "running route",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Wei: My favorite way to unwind after a run is making dumplings with friends."
+  },
+  {
+   "entity": "Soren",
+   "slot": "landlord or housing company",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Soren: Quick life admin: my current lease is through Northstar Residential."
+  },
+  {
+   "entity": "Soren",
+   "slot": "landlord or housing company",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Soren: I just signed for a place managed by Cedar Key Properties instead; that\u2019s who I\u2019ll be paying from next month on."
+  },
+  {
+   "entity": "Soren",
+   "slot": "landlord or housing company",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Soren: While my kitchen gets fixed, I\u2019m staying for two weeks in a unit rented from Elm Street Rentals\u2014just a temporary sublet."
+  },
+  {
+   "entity": "Soren",
+   "slot": "landlord or housing company",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Soren: If I ever moved across town, I\u2019d probably look for a building run by Harborview Living, but I\u2019m not moving right now."
+  },
+  {
+   "entity": "Soren",
+   "slot": "landlord or housing company",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Soren: My sister\u2019s apartment is rented from Maple Court Management; she\u2019s been there for years."
+  },
+  {
+   "entity": "Soren",
+   "slot": "landlord or housing company",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Soren: Unrelated, I finally learned to make decent sourdough, and I\u2019m keeping my starter on the kitchen counter."
+  },
+  {
+   "entity": "Vera",
+   "slot": "gym membership",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Vera: I\u2019m currently a member at Harbor Fitness on 8th Street."
+  },
+  {
+   "entity": "Vera",
+   "slot": "gym membership",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Vera: I canceled at Harbor Fitness and signed up with Summit Athletic Club instead."
+  },
+  {
+   "entity": "Vera",
+   "slot": "gym membership",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Vera: While I was visiting my sister, I bought a one-day pass at her neighborhood YMCA."
+  },
+  {
+   "entity": "Vera",
+   "slot": "gym membership",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Vera: My friend lent me a guest pass for Ironworks Gym, so I tried it once with her."
+  },
+  {
+   "entity": "Vera",
+   "slot": "gym membership",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Vera: I\u2019m covering a few evening shifts at Pulse Fitness this month, but that\u2019s just the temporary job."
+  },
+  {
+   "entity": "Vera",
+   "slot": "gym membership",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Vera: I\u2019ve started taking the bus to work instead of driving."
+  },
+  {
+   "entity": "Yara",
+   "slot": "bank",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Yara: My everyday accounts are with Chase."
+  },
+  {
+   "entity": "Yara",
+   "slot": "bank",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Yara: I moved everything I use day to day from Chase over to Capital One."
+  },
+  {
+   "entity": "Yara",
+   "slot": "bank",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Yara: During my week in London, I used Barclays to get cash and pay for things."
+  },
+  {
+   "entity": "Yara",
+   "slot": "bank",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Yara: I helped my dad compare offers, and he ended up opening an account with Wells Fargo."
+  },
+  {
+   "entity": "Yara",
+   "slot": "bank",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Yara: If I ever moved to Canada, I\u2019d probably try TD for my checking account."
+  },
+  {
+   "entity": "Yara",
+   "slot": "bank",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Yara: I live in Oakland now, close to the lake."
+  },
+  {
+   "entity": "Nadia",
+   "slot": "laptop brand",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Nadia: My current machine is a Lenovo, and it\u2019s been reliable for years."
+  },
+  {
+   "entity": "Nadia",
+   "slot": "laptop brand",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Nadia: I traded the Lenovo in last week; these days I do all my work on a Dell."
+  },
+  {
+   "entity": "Nadia",
+   "slot": "laptop brand",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Nadia: I\u2019m borrowing my sister\u2019s HP for a couple of days while mine gets repaired."
+  },
+  {
+   "entity": "Nadia",
+   "slot": "laptop brand",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Nadia: For this weekend\u2019s editing gig, they\u2019ve issued me an Apple MacBook to use on set."
+  },
+  {
+   "entity": "Nadia",
+   "slot": "laptop brand",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Nadia: If I ever replace this Dell, I might consider an Asus, but I\u2019m not shopping right now."
+  },
+  {
+   "entity": "Nadia",
+   "slot": "laptop brand",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Nadia: I\u2019ve started taking the bus to work instead of driving."
+  },
+  {
+   "entity": "Imani",
+   "slot": "commute mode",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "I\u2019m Imani, and these days I get to work by bicycle."
+  },
+  {
+   "entity": "Imani",
+   "slot": "commute mode",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Imani: Starting Monday, I\u2019ll be taking the bus in; it\u2019s my regular way to get to the office now."
+  },
+  {
+   "entity": "Imani",
+   "slot": "commute mode",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Imani: Last week, while my bike was in the shop, I borrowed my sister\u2019s car to get to work."
+  },
+  {
+   "entity": "Imani",
+   "slot": "commute mode",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Imani: I rented a scooter to get around Lisbon on vacation, but that was just for the trip."
+  },
+  {
+   "entity": "Imani",
+   "slot": "commute mode",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Imani: For tomorrow\u2019s early shift only, I\u2019m catching the train instead of my usual bus."
+  },
+  {
+   "entity": "Imani",
+   "slot": "commute mode",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Imani: My office is on the sixth floor, right next to the big conference room."
+  },
+  {
+   "entity": "Dev",
+   "slot": "language being learned",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Dev: I\u2019m learning Spanish these days; I\u2019ve been practicing with podcasts on my commute."
+  },
+  {
+   "entity": "Dev",
+   "slot": "language being learned",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Dev: I\u2019ve decided to focus on Japanese instead\u2014my tutor starts next week."
+  },
+  {
+   "entity": "Dev",
+   "slot": "language being learned",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Dev: I\u2019ll be taking a two-week French course while I\u2019m in Montreal, but Japanese is still my main study."
+  },
+  {
+   "entity": "Dev",
+   "slot": "language being learned",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Dev: My coworker lent me his Italian textbook for a weekend; I\u2019m just helping him check the exercises."
+  },
+  {
+   "entity": "Dev",
+   "slot": "language being learned",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Dev: If I ever got cast in that play, I\u2019d need to pick up some German lines for the role."
+  },
+  {
+   "entity": "Dev",
+   "slot": "language being learned",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Dev: I adopted a gray tabby cat last month and named her Pixel."
+  },
+  {
+   "entity": "Isla",
+   "slot": "university major",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Isla: I\u2019m majoring in marine biology at the University of Maine, and I\u2019m loving the fieldwork."
+  },
+  {
+   "entity": "Isla",
+   "slot": "university major",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Isla: After a lot of thought, I\u2019m switching my studies to environmental engineering; that\u2019s the degree I\u2019m working toward now."
+  },
+  {
+   "entity": "Isla",
+   "slot": "university major",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Isla: I\u2019m sitting in on a few architecture lectures this month while my friend\u2019s away, but it\u2019s just a short visit."
+  },
+  {
+   "entity": "Isla",
+   "slot": "university major",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Isla: For the summer, I landed a temporary gig helping the economics department with survey research\u2014nothing to do with my own degree."
+  },
+  {
+   "entity": "Isla",
+   "slot": "university major",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Isla: If I ever went back for another degree, I\u2019d probably pick anthropology, though that\u2019s only a daydream."
+  },
+  {
+   "entity": "Isla",
+   "slot": "university major",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Isla: I share a little apartment near campus with my older cousin, who has a very noisy parrot."
+  },
+  {
+   "entity": "Kofi",
+   "slot": "dentist clinic",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Kofi: I\u2019ve been going to Cedar Grove Dental on Maple Street for a couple of years."
+  },
+  {
+   "entity": "Kofi",
+   "slot": "dentist clinic",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Kofi: I\u2019m making Northstar Family Dentistry my regular place from now on; their evening hours work much better for me."
+  },
+  {
+   "entity": "Kofi",
+   "slot": "dentist clinic",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Kofi: While I was visiting my sister in Calgary, I had to get a tooth checked at Prairie View Dental. Just a one-off."
+  },
+  {
+   "entity": "Kofi",
+   "slot": "dentist clinic",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Kofi: I\u2019m filling in at the front desk at Brightside Dental this Saturday, but I\u2019m not a patient there."
+  },
+  {
+   "entity": "Kofi",
+   "slot": "dentist clinic",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Kofi: My friend asked me to look up Lakeshore Dental for him, so I might go along to his appointment next week."
+  },
+  {
+   "entity": "Kofi",
+   "slot": "dentist clinic",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Kofi: I\u2019ve started taking evening pottery classes at the community studio near my apartment."
+  },
+  {
+   "entity": "Willa",
+   "slot": "streaming subscription",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Willa: I\u2019m subscribed to Max right now; it\u2019s where I watch most of my shows."
+  },
+  {
+   "entity": "Willa",
+   "slot": "streaming subscription",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Willa: I\u2019m moving my viewing over to Disney+\u2014I let Max lapse and signed up there instead."
+  },
+  {
+   "entity": "Willa",
+   "slot": "streaming subscription",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Willa: I\u2019m visiting my sister for the weekend, and she has Hulu on her TV, so I\u2019ll probably watch that while I\u2019m there."
+  },
+  {
+   "entity": "Willa",
+   "slot": "streaming subscription",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Willa: The production company gave me a temporary Netflix login for the month while I\u2019m working on their project."
+  },
+  {
+   "entity": "Willa",
+   "slot": "streaming subscription",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Willa: If I ever cut back on subscriptions, I\u2019d consider switching to Peacock, but I\u2019m not doing that now."
+  },
+  {
+   "entity": "Willa",
+   "slot": "streaming subscription",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Willa: My go-to drink is an oat-milk latte, usually with an extra shot."
+  },
+  {
+   "entity": "Fiona",
+   "slot": "hair salon",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Fiona: I\u2019ve been getting my cuts and color at Juniper & Slate on Oak Street for the past year."
+  },
+  {
+   "entity": "Fiona",
+   "slot": "hair salon",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Fiona: I\u2019m making Marigold Studio my regular place from now on; Juniper & Slate just isn\u2019t working for me anymore."
+  },
+  {
+   "entity": "Fiona",
+   "slot": "hair salon",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Fiona: I\u2019m in Portland for the weekend, so I booked a trim at Rosehip Salon near the hotel."
+  },
+  {
+   "entity": "Fiona",
+   "slot": "hair salon",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Fiona: My usual stylist was away, so I used a one-day voucher at Studio Finch rather than wait for an opening."
+  },
+  {
+   "entity": "Fiona",
+   "slot": "hair salon",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Fiona: If I ever move across town, I might try Clementine House\u2014it looks lovely, but I haven\u2019t booked there."
+  },
+  {
+   "entity": "Fiona",
+   "slot": "hair salon",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Fiona: I adopted a shy little tabby last month and named her Miso."
+  },
+  {
+   "entity": "Mina",
+   "slot": "favorite coffee order",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "I\u2019m Mina, and my usual coffee order is an oat latte with one shot of vanilla."
+  },
+  {
+   "entity": "Mina",
+   "slot": "favorite coffee order",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Mina: Lately I\u2019ve been getting a plain cappuccino instead; that\u2019s become my go-to."
+  },
+  {
+   "entity": "Mina",
+   "slot": "favorite coffee order",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Mina: On the weekend trip, I grabbed a mocha each morning since the little caf\u00e9 didn\u2019t have cappuccinos."
+  },
+  {
+   "entity": "Mina",
+   "slot": "favorite coffee order",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Mina: I\u2019m covering the espresso bar for a friend tonight, and they asked me to make myself an iced americano during the shift."
+  },
+  {
+   "entity": "Mina",
+   "slot": "favorite coffee order",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Mina: If I ever need an afternoon pick-me-up, I might try a flat white, but I haven\u2019t switched from my usual."
+  },
+  {
+   "entity": "Mina",
+   "slot": "favorite coffee order",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Mina: My favorite way to unwind after work is listening to old jazz records."
+  },
+  {
+   "entity": "Petra",
+   "slot": "running route",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Petra: I\u2019m currently training on the loop around Green Lake; it\u2019s my usual running route."
+  },
+  {
+   "entity": "Petra",
+   "slot": "running route",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Petra: I\u2019ve settled into the Burke-Gilman Trail from Fremont to Gas Works Park as my regular course now."
+  },
+  {
+   "entity": "Petra",
+   "slot": "running route",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Petra: While I\u2019m visiting my sister in Portland this weekend, I\u2019ll probably jog along the waterfront."
+  },
+  {
+   "entity": "Petra",
+   "slot": "running route",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Petra: The running club hired me for a one-off race, so I\u2019ll be pacing people on the Boston Common loop that day."
+  },
+  {
+   "entity": "Petra",
+   "slot": "running route",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Petra: If I ever move to Chicago, I\u2019d love to make the Lakefront Trail my go-to."
+  },
+  {
+   "entity": "Petra",
+   "slot": "running route",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Petra: I\u2019m learning Italian before my trip next spring."
+  },
+  {
+   "entity": "Rosa",
+   "slot": "landlord or housing company",
+   "order": 0,
+   "gt_type": "initial",
+   "text": "Rosa: My landlord is Cedar Ridge Properties; I send my rent to them each month."
+  },
+  {
+   "entity": "Rosa",
+   "slot": "landlord or housing company",
+   "order": 1,
+   "gt_type": "update",
+   "text": "Rosa: I moved out of Cedar Ridge and signed a new lease with Harborview Homes, so they\u2019re who I rent from now."
+  },
+  {
+   "entity": "Rosa",
+   "slot": "landlord or housing company",
+   "order": 2,
+   "gt_type": "hard_negative",
+   "text": "Rosa: I\u2019m staying at my cousin\u2019s place for a few nights while my apartment gets fumigated; her landlord is Westgate Rentals."
+  },
+  {
+   "entity": "Rosa",
+   "slot": "landlord or housing company",
+   "order": 3,
+   "gt_type": "hard_negative",
+   "text": "Rosa: For a month this summer I sublet a room from someone whose place was managed by Maple Court Housing."
+  },
+  {
+   "entity": "Rosa",
+   "slot": "landlord or housing company",
+   "order": 4,
+   "gt_type": "hard_negative",
+   "text": "Rosa: If I ever buy a condo, I\u2019d probably look at buildings run by Summit Residential, but I\u2019m not moving."
+  },
+  {
+   "entity": "Rosa",
+   "slot": "landlord or housing company",
+   "order": 5,
+   "gt_type": "coexisting",
+   "text": "Rosa: I\u2019ve started taking evening Spanish classes at the community center."
+  }
+ ]
+}

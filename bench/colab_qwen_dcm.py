@@ -161,7 +161,17 @@ class FastDCMStore:
         enable_supersession: bool = True,
         dedup_threshold: float = 0.85,
         conflict_threshold: float = 0.60,
+        pair_scorer=None,
+        pair_threshold: float = 0.5,
+        pair_cand_cos: float = 0.25,
+        pair_topn: int = 3,
     ):
+        # pair_scorer(new_text, [old_text,...]) -> [P(new supersedes old)]. When given, it REPLACES the regex-attribute and
+        # polarity-overlap supersession rules (learned conflict detector; see bench/learned_conflict_router.py).
+        self.pair_scorer = pair_scorer
+        self.pair_threshold = pair_threshold
+        self.pair_cand_cos = pair_cand_cos
+        self.pair_topn = pair_topn
         self.enable_dedup = enable_dedup
         self.enable_supersession = enable_supersession
         self.canon = Canonicalizer(
@@ -238,7 +248,33 @@ class FastDCMStore:
             # 2. Conflict / attribute-update supersession across cylinders on same layer
             superseded: list[int] = []
             sa = self.canon.subject_tokens(norm)
-            if self.enable_supersession:
+            stale_layers: dict[int, str] = {}
+            if self.enable_supersession and self.pair_scorer is not None:
+                sp = (it.get("speaker") or "").lower()
+                cands = []
+                for cyl in (self.mem.preference, self.mem.dispreference):
+                    for lyr in LAYERS:
+                        for e in cyl.layers[lyr]:
+                            if not e.active or e.content == norm:
+                                continue
+                            if sp and (e.metadata.get("speaker") or "").lower() != sp:
+                                continue
+                            ev = self._emb_by_id.get(e.entry_id)
+                            if ev is None:
+                                continue
+                            c = float(ev @ vec)
+                            if c >= self.pair_cand_cos:
+                                cands.append((c, e, lyr))
+                cands.sort(key=lambda x: -x[0])
+                cands = cands[: self.pair_topn]
+                if cands:
+                    probs = self.pair_scorer(raw, [e.metadata.get("last_raw", e.content) for _, e, _ in cands])
+                    for (c, e, lyr), p in zip(cands, probs):
+                        if p >= self.pair_threshold:
+                            e.active = False
+                            superseded.append(e.entry_id)
+                            stale_layers[e.entry_id] = lyr
+            elif self.enable_supersession:
                 sp = (it.get("speaker") or "").lower()
                 if attr:
                     for cyl in (self.mem.preference, self.mem.dispreference):
@@ -287,7 +323,7 @@ class FastDCMStore:
             buf_cnt[key] = c_idx + 1
 
             for sid in superseded:
-                self.mem._mark_superseded(layer, sid, entry.entry_id)
+                self.mem._mark_superseded(stale_layers.get(sid, layer), sid, entry.entry_id)
 
             if superseded:
                 n_superseded += 1
@@ -1192,9 +1228,9 @@ def _llm_slot_items(items: list[dict], workers: int = 8) -> tuple[list[dict], di
             {"n": len(items), "n_with_slot": sum(1 for a in attrs if a), "n_unique_slots": len(set(a for a in attrs if a))})
 
 
-def run_factconsolidation(outdir: Path, workers: int = 12, top_k: int = 20,
+def run_factconsolidation(outdir: Path, workers: int = 12, top_ks: tuple = (5, 20),
                           sizes: tuple = ("6k", "32k", "64k"), llm_sizes: tuple = ("6k", "32k")):
-    print(f"\n=== MemoryAgentBench FactConsolidation (sizes={sizes}, top_k={top_k}) ===")
+    print(f"\n=== MemoryAgentBench FactConsolidation (sizes={sizes}, top_k={top_ks}) ===")
     t0 = time.time()
     path = hf_hub_download("ai-hyz/MemoryAgentBench", "data/Conflict_Resolution-00000-of-00001.parquet", repo_type="dataset")
     import pyarrow.parquet as pq
@@ -1223,24 +1259,75 @@ def run_factconsolidation(outdir: Path, workers: int = 12, top_k: int = 20,
             print(f"  [{sz}] {name}: {stats[name]['active_canonical']} active / {stats[name]['inactive_superseded']} inactive ({time.time()-t0:.0f}s)", flush=True)
 
         def answer(args):
-            kind, q, golds, name = args
-            ret = stores[name].retrieve(q, top_k=top_k)
+            kind, q, golds, name, kk = args
+            ret = stores[name].retrieve(q, top_k=kk)
             r = _llm_chat(FC_READER_SYSTEM, f"RETRIEVED FACTS:\n{_format_mem_context(ret)}\n\nQUESTION:\n{q}", max_tokens=48)
-            return {"kind": kind, "arm": name, "question": q, "gold": golds, "pred": r["text"], "subem": _sub_em(r["text"], golds)}
+            return {"kind": kind, "arm": name, "k": kk, "question": q, "gold": golds, "pred": r["text"], "subem": _sub_em(r["text"], golds)}
 
         mq = int(os.getenv("FC_MAXQ", "0")) or None   # smoke-test cap; unset = all 100+100 questions
-        jobs = [(k, q, a, n) for k, rw in (("sh", sh), ("mh", mh)) for q, a in list(zip(rw["questions"], rw["answers"]))[:mq] for n in stores]
+        jobs = [(k, q, a, n, kk) for kk in top_ks for k, rw in (("sh", sh), ("mh", mh))
+                for q, a in list(zip(rw["questions"], rw["answers"]))[:mq] for n in stores]
         with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
             recs = list(ex.map(answer, jobs))
         summ = {}
         for name in stores:
             for k in ("sh", "mh"):
-                sub = [r for r in recs if r["arm"] == name and r["kind"] == k]
-                summ[f"{name}__{k}"] = {"n": len(sub), "subem": round(100 * statistics.mean(r["subem"] for r in sub), 1)}
+                for kk in top_ks:
+                    sub = [r for r in recs if r["arm"] == name and r["kind"] == k and r["k"] == kk]
+                    summ[f"{name}__{k}__k{kk}"] = {"n": len(sub), "subem": round(100 * statistics.mean(r["subem"] for r in sub), 1)}
         print(f"  [{sz}] SUMMARY {json.dumps(summ)}", flush=True)
         out_sizes[sz] = {"n_facts": len(facts), "store_stats": stats, "llm_slot_stats": slot_stats, "summary": summ, "per_question": recs}
-        (outdir / "qwen_dcm_factconsolidation.json").write_text(json.dumps({"model": _vllm_model, "top_k": top_k, "sizes": out_sizes}, indent=2))
+        (outdir / "qwen_dcm_factconsolidation.json").write_text(json.dumps({"model": _vllm_model, "top_ks": list(top_ks), "sizes": out_sizes}, indent=2))
     print(f"[Saved] {outdir/'qwen_dcm_factconsolidation.json'}")
+
+
+def _wilson(k: int, n: int, z: float = 1.96) -> list:
+    if n == 0:
+        return [None, None]
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return [round(100 * (c - h), 1), round(100 * (c + h), 1)]
+
+
+def run_luna_conflict(outdir: Path, path: str = "/content/luna_conflict_set.json", workers: int = 8):
+    """Write-path conflict precision/recall with Wilson CIs on an INDEPENDENT set authored by gpt-6-luna.
+    Arms: regex router (shipped), closed-schema LLM extractor, open-schema LLM extractor (subject|relation)."""
+    print("\n=== Independent (luna-authored) conflict set ===")
+    data_ = json.loads(Path(path).read_text())
+    writes = [{"text": w["text"], "timestamp": f"{w['entity']}:{w['order']}", "speaker": w["entity"], "gt_type": w["gt_type"], "attribute": None}
+              for w in data_["writes"]]
+    ext_closed, st_closed = _llm_extract_items(writes, workers=workers)
+    ext_open, st_open = _llm_slot_items(writes, workers=workers)
+    for it, w in zip(ext_open, writes):
+        it["gt_type"] = w["gt_type"]
+    out = {}
+    for name, items in (("DCM regex router (shipped)", writes), ("DCM + LLM extractor (closed 8-slot schema)", ext_closed),
+                        ("DCM + LLM extractor (open subject|relation)", ext_open)):
+        st = FastDCMStore(enable_dedup=True, enable_supersession=True)
+        st.batch_ingest(items)
+        tp = fp = fn = tn = 0
+        for lg in st.write_log:
+            fired = lg["action"] == "superseded"
+            if lg["gt_type"] == "update":
+                tp, fn = (tp + 1, fn) if fired else (tp, fn + 1)
+            else:
+                fp, tn = (fp + 1, tn) if fired else (fp, tn + 1)
+        by_kind = {}
+        for kind in ("hard_negative", "coexisting", "initial"):
+            tot = sum(1 for lg in st.write_log if lg["gt_type"] == kind)
+            bad = sum(1 for lg in st.write_log if lg["gt_type"] == kind and lg["action"] == "superseded")
+            by_kind[kind] = {"n": tot, "wrongly_superseded": bad, "fp_rate_ci95": _wilson(bad, tot)}
+        out[name] = {"tp": tp, "fp": fp, "fn": fn, "tn": tn,
+                     "precision": round(100 * tp / max(tp + fp, 1), 1), "precision_ci95": _wilson(tp, tp + fp),
+                     "recall": round(100 * tp / max(tp + fn, 1), 1), "recall_ci95": _wilson(tp, tp + fn),
+                     "false_forgetting_pct": round(100 * fp / max(fp + tn, 1), 2), "false_forgetting_ci95": _wilson(fp, fp + tn),
+                     "by_negative_kind": by_kind}
+        print(f"  {name}: P={out[name]['precision']} {out[name]['precision_ci95']} R={out[name]['recall']} {out[name]['recall_ci95']} FF={out[name]['false_forgetting_pct']}% {out[name]['false_forgetting_ci95']}", flush=True)
+    (outdir / "qwen_dcm_luna_conflict.json").write_text(json.dumps(
+        {"generator": data_["model"], "n_writes": len(writes), "n_entities": data_["n_entities"], "closed_stats": st_closed, "open_stats": st_open, "arms": out}, indent=2))
+    print(f"[Saved] {outdir/'qwen_dcm_luna_conflict.json'}")
 
 
 def main():
@@ -1259,6 +1346,7 @@ def main():
     ap.add_argument("--only-consolidation-tight", action="store_true")
     ap.add_argument("--only-factconsolidation", action="store_true")
     ap.add_argument("--only-blind-history", action="store_true")
+    ap.add_argument("--only-luna-conflict", action="store_true")
     ap.add_argument("--consolidation-topk", type=int, default=3)
     args = ap.parse_args()
 
@@ -1279,6 +1367,10 @@ def main():
             run_consolidation_ablation(outdir, workers=args.workers, top_k=k, blind=True,
                                        out_name=f"qwen_dcm_blind_consolidation_k{k}.json")
         print("\n[BLIND CONSOLIDATION COMPLETE]")
+        return
+    if args.only_luna_conflict:
+        run_luna_conflict(outdir, workers=args.workers)
+        print("\n[LUNA CONFLICT COMPLETE]")
         return
     if args.only_blind_history:
         os.environ["BLIND_ARMS_ONLY"] = "llm"

@@ -103,10 +103,10 @@ def _cosine_topk(q_emb: np.ndarray, cand_emb: np.ndarray, k: int) -> list[int]:
     return np.argsort(-sims)[:k].tolist()
 
 
-def _prune(triples: list[str], query: str, plan_size: int = 1) -> tuple[list[str], dict]:
+def _prune(triples: list[str], query: str, plan_size: int = 1, budget_override: int | None = None) -> tuple[list[str], dict]:
     if not triples:
         return [], {"full_tokens": 0, "pruned_tokens": 0, "budget": 0, "n_kept": 0}
-    budget = _adaptive_budget(plan_size)
+    budget = int(budget_override) if budget_override else _adaptive_budget(plan_size)
     full_tok = sum(_est_tokens(t) for t in triples)
     with _ce_lock:
         scores = _ce_encoder.predict([(query, t) for t in triples]).tolist()
@@ -222,6 +222,7 @@ def _retrieve_and_prune(
     hops: int = 2,
     max_rel: int = 12,
     max_triples: int = 800,
+    budget_tokens: int | None = None,
 ) -> tuple[list[str], dict]:
     all_e = all_edges(graph)
     all_s = linearize(graph, all_e)
@@ -260,7 +261,7 @@ def _retrieve_and_prune(
             top = _cosine_topk(q_emb, c_emb, N_CANDIDATES)
             cand = [cand[i] for i in top]
 
-    ctx, pstats = _prune(cand, question, plan_size=plan_size)
+    ctx, pstats = _prune(cand, question, plan_size=plan_size, budget_override=budget_tokens)
     return ctx, {
         "n_retrieved": n_ret,
         "n_candidates": len(cand),
@@ -897,6 +898,58 @@ def run_exp6_metaqa(outdir: Path, n: int = 100, workers: int = 12):
     return all_out
 
 
+# ---------------------------------------------------------------------------
+# AUDIT ADDITION (Exp 7): decomposition vs no-decomposition at a MATCHED context budget, on held-out CWQ items.
+# Finding behind it: in Exp 1 the pruning budget grows with plan size, so the decomposed arm saw ~50 % more context on CWQ
+# (1,672 vs 1,091 tokens) than "No decomposition" and "Dense RAG (matched budget)". Pre-registered primary test:
+# plan>=2 items, HDQA-strict(decomp) vs No-decomposition at the SAME budget as the decomposed arm. Items 200..200+n of the
+# seed-13 sample are NOT in Exp 1 (which used the first 200).
+# ---------------------------------------------------------------------------
+def run_exp7_decomp_matched(outdir: Path, n: int = 200, workers: int = 12):
+    print(f"\n=== EXP 7: matched-budget decomposition control (CWQ held-out n={n}) ===")
+    t0 = time.time()
+    rows = data.sample("cwq", 200 + n, seed=13)[200:]
+    FIX = (600, 1000)
+    arms = ["IO (no-KG)", "decomp @adaptive", "no-decomp @adaptive (matched)", "dense @adaptive (matched)"]
+    for b in FIX:
+        arms += [f"decomp @{b}", f"no-decomp @{b}", f"dense @{b}"]
+
+    def eval_one(row):
+        q, gold = row["question"], row["answer"]
+        g = build_graph(row["graph"])
+        anchors = link_entities(g, row.get("q_entity", []))
+        sub_qs, d_meta = _decompose_qwen(q)
+        B = _adaptive_budget(len(sub_qs))
+        res = {"IO (no-KG)": _answer_cfg(q, gold, [], policy="io")}
+
+        def arm(name, mode, subs, budget):
+            ctx, st = _retrieve_and_prune(g, anchors, q, subs, mode=mode, budget_tokens=budget)
+            res[name] = {**_answer_cfg(q, gold, ctx, policy="strict", decomp_meta=d_meta if (mode != "dense" and len(subs) > 1) else None),
+                         "context_tokens": st["context_tokens"], "n_retrieved": st["n_retrieved"], "gold_in_context": _gold_in_strs(gold, ctx)}
+        arm("decomp @adaptive", "relation_guided", sub_qs, B)
+        arm("no-decomp @adaptive (matched)", "relation_guided", [q], B)
+        arm("dense @adaptive (matched)", "dense", [q], B)
+        for b in FIX:
+            arm(f"decomp @{b}", "relation_guided", sub_qs, b)
+            arm(f"no-decomp @{b}", "relation_guided", [q], b)
+            arm(f"dense @{b}", "dense", [q], b)
+        return {"id": row["id"], "question": q, "gold": gold, "sub_questions": sub_qs, "budget_adaptive": B, "results": res}
+
+    records = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
+        for i, rec in enumerate(ex.map(eval_one, rows), 1):
+            records.append(rec)
+            if i % 25 == 0 or i == len(rows):
+                print(f"  [exp7] {i}/{len(rows)} ({time.time()-t0:.1f}s)", flush=True)
+    summary = _summarize_records(records, arms)
+    out = {"model": _vllm_model, "n": len(records), "dataset": "cwq (items 200..200+n of seed-13 sample)", "summary": summary, "per_question": records}
+    (outdir / "qwen_exp7_decomp_matched.json").write_text(json.dumps(out, indent=2))
+    for a in arms:
+        print(f"    {a:34s} acc={summary[a]['acc']:5.1f} ctx_recall={summary[a].get('gold_recall_context')} tok={summary[a]['avg_context_tokens']}", flush=True)
+    print(f"[Saved] {outdir/'qwen_exp7_decomp_matched.json'}")
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base-url", default="http://127.0.0.1:8000/v1")
@@ -923,6 +976,12 @@ def main():
         return
 
     want = {x.strip() for x in args.only.split(",") if x.strip()} or {"exp1", "exp2", "exp3", "exp4"}
+    if "exp7" in want:
+        run_exp7_decomp_matched(outdir, n=args.n_sub, workers=args.workers)
+        want.discard("exp7")
+        if not want:
+            print("\n[EXP 7 COMPLETE]")
+            return
     if "exp6" in want:
         run_exp6_metaqa(outdir, n=args.n_sub, workers=args.workers)
         want.discard("exp6")
