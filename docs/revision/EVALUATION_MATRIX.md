@@ -1,6 +1,6 @@
 # Evaluation matrix: where the system wins, what was fixed, what is still running
 
-Written 2026-12-14 ~13:20 UTC; H8 added 14:35, H11 15:45, C2 16:55, H12 17:25, H6 19:05, MetaQA 20:45, H7 21:50 UTC. Numbers come from `results/v2/`, `results/v3/` and `R1_RESPONSE_VALIDATION_AUDIT.md` (sections cited). Fixes were pre-registered before their runs (`V3_PREREGISTRATION.md` H11, H12, amendment 11). Earlier results stay reported; a fix is shown next to the result that motivated it ("diagnosed → fixed → re-tested"). That is the reading reviewers asked for, and it carries less round-2 risk than leaving a known result out.
+Written 2026-12-14 ~13:20 UTC; H8 added 14:35, H11 15:45, C2 16:55, H12 17:25, H6 19:05, MetaQA 20:45, H7 21:50, Exp 6b 23:10 UTC. Numbers come from `results/v2/`, `results/v3/` and `R1_RESPONSE_VALIDATION_AUDIT.md` (sections cited). Fixes were pre-registered before their runs (`V3_PREREGISTRATION.md` H11, H12, amendment 11). Earlier results stay reported; a fix is shown next to the result that motivated it ("diagnosed → fixed → re-tested"). That is the reading reviewers asked for, and it carries less round-2 risk than leaving a known result out.
 
 ## 1. Where the system wins (recorded)
 
@@ -21,6 +21,7 @@ Written 2026-12-14 ~13:20 UTC; H8 added 14:35, H11 15:45, C2 16:55, H12 17:25, H
 | W13 | **DCM's fixed read path beats a re-ranked flat store at tight context budgets** (blind consolidation benchmark, no oracle; pre-registered H11) | k = 3: current-state update 15:1 (Holm p = 0.001), overall 82.9 vs 74.2 (25:4), retention 90.0 vs 65.0, history 92.5 vs 100 (was 62.5 with the old read path). k = 12: 14:7 (p = 0.19, not met), history 85.0 vs 97.5 | audit §6.9 H11 |
 | W14 | **On a third-party conflict benchmark DCM beats the same flat store** (MemoryAgentBench FactConsolidation, reference prompt, pre-registered C2) | single-hop 95.0 vs 87.0 at 32k (9:1, Holm p = 0.043; 6k 99 vs 96, ceiling); multi-hop 35.0 vs 5.0 (6k, 30:0), 18.0 vs 6.0 (32k, 13:1); with rerank in both arms 51.0 vs 12.0 (39:0) | audit §6.9 C2 |
 | W15 | **With the fixed read path DCM matches the strongest flat baseline on real conversations** (pre-registered H12, "matched" reading) | LoCoMo 37.8 vs 37.1 (+0.7 pp [−1.5, +2.8]); LongMemEval 61.8 vs 63.2 (4:6); vs the original DCM read path on LongMemEval 61.8 vs 52.8 (20:7, p = 0.019) | audit §6.9 H12 |
+| W16 | **Relation-guided retrieval wins on multi-hop questions over a second, non-Freebase KG, without an oracle** (MetaQA, fresh items, pre-registered amendment 15) | 3-hop HDQA-strict 62.0 vs budget-matched dense 42.0 (26:6, exact p = 0.0005; gold-in-context 95 vs 80 %), hop depth predicted from the plan (94 % correct); 2-hop 98.0 vs 91.0 (7:0, p = 0.016); cascade 71.0 (31:2 vs dense). Decomposition itself adds nothing (strict = no decomposition, 2:2) | audit §6.9 Exp 6b |
 
 ## 2. Gaps (research context and reviewers) → what was done → status
 
@@ -30,7 +31,7 @@ Written 2026-12-14 ~13:20 UTC; H8 added 14:35, H11 15:45, C2 16:55, H12 17:25, H
 | G2 pruning breaks bridges (R5, R2 minor 5) | structure-preserving selector (PPAP, H5) | done: no gain (budget-neutral); pruning is the first failure for only 2.5 % of questions |
 | G3 strict vs fallback | strict-first cascade as a real arm; exp9 adds an evidence-aware policy and **format repair** (`KGQA_FORMAT_RETRY=1`, amendment 11) | done: cascade and complementary confirmed on held-out items (W3); evidence-aware predictor no better than the cascade (H6 not met); format repair +3.0 pp on CWQ complementary |
 | G4 unconditional decomposition | matched-budget control (Exp 7) | done: no accuracy effect; claim moved to coverage (W7) |
-| G5 benchmark validity | containment, format-strict, set-EM and strict parser; KGQAGen as the long-tail benchmark; **MetaQA 2-/3-hop** (non-Freebase KG) | MetaQA done: KG vs IO +79 / +51 pp; 3-hop retrieval win used an oracle hop count -> **Exp 6b** (predicted depth, budget-matched, fresh sample; amendment 15) queued |
+| G5 benchmark validity | containment, format-strict, set-EM and strict parser; KGQAGen as the long-tail benchmark; **MetaQA 2-/3-hop** (non-Freebase KG) | done: MetaQA KG vs IO +79 / +51 pp; the 3-hop retrieval win first used an oracle hop count, then **Exp 6b** (predicted depth, budget-matched, fresh sample; amendment 15) confirmed it without the oracle (W16; 62 vs 42, p = 0.0005) |
 | G6/G7 write-time consolidation vs flat; history loss | **lossless overlay** (superseded entries kept, tagged, capped) **+ cross-encoder re-ranking** on the read path (H11 blind, H12 real) | done: W13 (H11 wins at k = 3, null at k = 12); W15 (H12 matched on real conversations) |
 | G6 third-party conflict benchmark | **MemoryAgentBench FactConsolidation** 6k / 32k, k = 20, with re-ranked arms (pre-registered C2); reader = the benchmark's reference prompt (amendment 14: our prompt made Qwen refuse 87-91 % of questions in every arm) | done: W14 (primary met at 32k, ceiling at 6k) |
 | G8 judge / quantisation | independent judge (W11) | done; quantisation control not run (limitation) |
@@ -47,7 +48,7 @@ Written 2026-12-14 ~13:20 UTC; H8 added 14:35, H11 15:45, C2 16:55, H12 17:25, H
 | WebQSP (n = 200 + held-out 200) | W3 (held-out confirmed), W5, W6 | – | – |
 | CWQ (n = 200 + held-out 200) | W3 (held-out confirmed), W6, W7 | – | – |
 | KGQAGen-10k (n = 200) | W1, W2 | – | – |
-| MetaQA 2-/3-hop | KG vs IO 96 vs 17 (2-hop), 75 vs 24 (3-hop); 3-hop vs dense 75 vs 33 with oracle hop count | – | Exp 6b (non-oracle depth, budget-matched) |
+| MetaQA 2-/3-hop | KG vs IO 96 vs 17 (2-hop), 75 vs 24 (3-hop); W16 (Exp 6b, no oracle, equal budget: 3-hop 62 vs dense 42, 2-hop 98 vs 91) | – | – |
 | LoCoMo (307 + 100 adversarial) | – | W10, W15 (overlay 37.8 vs reranked flat 37.1) | – |
 | LongMemEval-S (144) | – | W15 (overlay 61.8 vs reranked flat 63.2, matched; vs original DCM 20:7) | – |
 | MemoryAgentBench FactConsolidation | – | W14 | – |
@@ -60,8 +61,8 @@ Written 2026-12-14 ~13:20 UTC; H8 added 14:35, H11 15:45, C2 16:55, H12 17:25, H
 | Module | Test | Result |
 |---|---|---|
 | Anchor linking | oracle vs predicted anchors (Exp 4); noise (exp3) | no loss with predicted anchors; exp3 queued |
-| Relation-guided retrieval | vs dense at matched budget (Exp 7, Exp 1) | W7 (coverage); W5 (WebQSP accuracy) |
-| Decomposition | matched budget (Exp 7) | no accuracy effect (coverage only) |
+| Relation-guided retrieval | vs dense at matched budget (Exp 7, Exp 1, Exp 6b) | W7 (coverage); W5 (WebQSP accuracy); W16 (MetaQA 3-hop accuracy) |
+| Decomposition | matched budget (Exp 7); MetaQA at equal depth and budget (Exp 6b) | no accuracy effect (Exp 7; Exp 6b 2:2); its measurable use is the hop-depth signal (plan length, 94 % correct on 3-hop) |
 | Pruner | PPAP vs cross-encoder (H5); stage attribution | budget-neutral; 2.5 % of first failures |
 | Generation policy | strict / complementary / cascade / IO (Exp 1, exp9) | W1, W3, W4; held-out replication in exp9 |
 | Source declaration | provenance audit; H6, H9 | label validity 34.8 % (parametric); H6: retrieval-only predictor (AUC 0.72) no better than the cascade; H9 pending |

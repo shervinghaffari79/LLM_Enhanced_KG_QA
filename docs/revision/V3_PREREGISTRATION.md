@@ -238,6 +238,9 @@ adversarial; LongMemEval-S 144), same reader prompt and Qwen self-judge.
    with predicted depth and equal budget) as the decomposition test on multi-hop MetaQA; depth-prediction accuracy. Output
    `qwen_exp6b_metaqa_predhops.json`. Order (queue 16): H7 (running) -> Exp 6b -> H9 -> exp3; the cap guard skips from the end (exp3
    is the most likely to be cut).
+   **Outcome (recorded 23:10 UTC, file finished 22:57):** primary met: 3-hop HDQA-strict 62.0 vs budget-matched dense 42.0 %
+   (26 : 6, exact p = 0.0005). Secondary: 2-hop 98.0 vs 91.0 (7 : 0, p = 0.016); strict vs no decomposition 2 : 2 (3-hop), 0 : 0 (2-hop);
+   depth predicted correctly for 94 % (3-hop) / 99 % (2-hop). Exploratory: cascade 71.0, complementary 28.0 (77 % format non-compliance).
 
 ## Ledger / stop rules
 Second GPU never allocated. Overall compute cap 72 CU (raised from 54 to 66 and then to 72 on 2026-12-14 at the user's request; amendments 10 and 12), global balance floor 99.93. Stage order (queue 15, amendments 11 and 14): exp8 (done) -> RAW-RAG-lite (done) -> joint (done) -> H11 blind overlay -> FactConsolidation v3 (reference prompt) -> H12 real overlay -> exp9 -> MetaQA -> DCM ablation -> Exp 6b (amendment 15) -> counterfactual -> exp3 (stages that do not fit before the cap deadline are skipped by the queue itself).
