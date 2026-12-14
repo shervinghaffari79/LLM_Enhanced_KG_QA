@@ -254,6 +254,32 @@ def sec_metaqa():
         print()
 
 
+def sec_metaqa_predhops():
+    d = load("qwen_exp6b_metaqa_predhops.json")
+    if not d:
+        return
+    print("\n## Exp 6b: MetaQA with predicted hop depth, budget-matched (amendment 15; fresh seed-31 items)\n")
+    print("Primary (pre-registered, single test): HDQA-strict (hops=pred) vs Dense RAG (budget = HDQA), 3-hop, exact McNemar.\n")
+    for k, v in d.items():
+        pq = v["per_question"]; n = len(pq)
+        print(f"**{k}**, n={n}, hop depth predicted correctly for {v.get('hops_pred_correct_pct')}% of questions\n")
+        print("| Arm | acc | coverage | gold-in-context % | avg ctx tokens |\n|---|---:|---:|---:|---:|")
+        for arm, s_ in v["summary"].items():
+            print(f"| {arm} | {s_['acc']} | {s_['coverage']} | {s_.get('gold_recall_context')} | {s_['avg_context_tokens']} |")
+        print("\n| Comparison | a-only | b-only | p |\n|---|---:|---:|---:|")
+        s = "HDQA-strict (hops=pred)"
+        for b in ["Dense RAG (budget = HDQA)", "No decomposition (hops=pred, budget = HDQA)",
+                  "HDQA-complementary (hops=pred)", "HDQA-cascade (hops=pred)"]:
+            if s in pq[0]["results"] and b in pq[0]["results"]:
+                x, y, p_ = paired(pq, s, b)
+                print(f"| {s} vs {b} | {x} | {y} | {p_:.4f} |")
+        a = "HDQA-cascade (hops=pred)"; b = "Dense RAG (budget = HDQA)"
+        if a in pq[0]["results"] and b in pq[0]["results"]:
+            x, y, p_ = paired(pq, a, b)
+            print(f"| {a} vs {b} | {x} | {y} | {p_:.4f} |")
+        print()
+
+
 def sec_fc():
     d = load("qwen_dcm_factconsolidation.json")
     if not d:
@@ -413,6 +439,7 @@ if __name__ == "__main__":
     sec_exp4()
     sec_exp23()
     sec_metaqa()
+    sec_metaqa_predhops()
     sec_fc()
     sec_exp7()
     sec_luna()
