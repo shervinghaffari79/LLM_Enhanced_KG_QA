@@ -1,6 +1,6 @@
 # Evaluation matrix: where the system wins, what was fixed, what is still running
 
-Written 2026-12-14 ~13:20 UTC; H8 added 14:35, H11 15:45 UTC. Numbers come from `results/v2/`, `results/v3/` and `R1_RESPONSE_VALIDATION_AUDIT.md` (sections cited). Fixes were pre-registered before their runs (`V3_PREREGISTRATION.md` H11, H12, amendment 11). Earlier results stay reported; a fix is shown next to the result that motivated it ("diagnosed → fixed → re-tested"). That is the reading reviewers asked for, and it carries less round-2 risk than leaving a known result out.
+Written 2026-12-14 ~13:20 UTC; H8 added 14:35, H11 15:45, C2 16:55 UTC. Numbers come from `results/v2/`, `results/v3/` and `R1_RESPONSE_VALIDATION_AUDIT.md` (sections cited). Fixes were pre-registered before their runs (`V3_PREREGISTRATION.md` H11, H12, amendment 11). Earlier results stay reported; a fix is shown next to the result that motivated it ("diagnosed → fixed → re-tested"). That is the reading reviewers asked for, and it carries less round-2 risk than leaving a known result out.
 
 ## 1. Where the system wins (recorded)
 
@@ -19,6 +19,7 @@ Written 2026-12-14 ~13:20 UTC; H8 added 14:35, H11 15:45 UTC. Numbers come from 
 | W11 | **The evaluation is judge-robust** | self-judge vs gpt-6-luna κ 0.90-0.96; strict canonical parser flips 0 of 23 contrasts | audit §6.8 |
 | W12 | **HDQA + DCM compose, and DCM's supersession links recover history without an oracle** (joint task, 120 conversations, real OpenAlex KG) | history recovery 98.3 vs 88.3 % for flat memory and for DCM without supersession (12:0, p = 0.0005; switch scenarios 100 vs 80 %); 100 % citation support; no false forgetting on coexist; HDQA alone 3.7 % relevance vs 98.5 % with DCM. Primary (stale violations) not met at ceiling (flat 1.7 %); full transcript matches DCM at equal tokens | audit §6.9 H8 |
 | W13 | **DCM's fixed read path beats a re-ranked flat store at tight context budgets** (blind consolidation benchmark, no oracle; pre-registered H11) | k = 3: current-state update 15:1 (Holm p = 0.001), overall 82.9 vs 74.2 (25:4), retention 90.0 vs 65.0, history 92.5 vs 100 (was 62.5 with the old read path). k = 12: 14:7 (p = 0.19, not met), history 85.0 vs 97.5 | audit §6.9 H11 |
+| W14 | **On a third-party conflict benchmark DCM beats the same flat store** (MemoryAgentBench FactConsolidation, reference prompt, pre-registered C2) | single-hop 95.0 vs 87.0 at 32k (9:1, Holm p = 0.043; 6k 99 vs 96, ceiling); multi-hop 35.0 vs 5.0 (6k, 30:0), 18.0 vs 6.0 (32k, 13:1); with rerank in both arms 51.0 vs 12.0 (39:0) | audit §6.9 C2 |
 
 ## 2. Gaps (research context and reviewers) → what was done → status
 
@@ -30,7 +31,7 @@ Written 2026-12-14 ~13:20 UTC; H8 added 14:35, H11 15:45 UTC. Numbers come from 
 | G4 unconditional decomposition | matched-budget control (Exp 7) | done: no accuracy effect; claim moved to coverage (W7) |
 | G5 benchmark validity | containment, format-strict, set-EM and strict parser; KGQAGen as the long-tail benchmark; **MetaQA 2-/3-hop** (non-Freebase KG) | MetaQA running in queue 14 |
 | G6/G7 write-time consolidation vs flat; history loss | **lossless overlay** (superseded entries kept, tagged, capped) **+ cross-encoder re-ranking** on the read path (H11 blind, H12 real) | H11 done: W13 (wins at k = 3, null at k = 12); H12 queued |
-| G6 third-party conflict benchmark | **MemoryAgentBench FactConsolidation** 6k / 32k, k = 20, with re-ranked arms (pre-registered C2); reader = the benchmark's reference prompt (amendment 14: our prompt made Qwen refuse 87-91 % of questions in every arm) | queued after H11 (queue 15) |
+| G6 third-party conflict benchmark | **MemoryAgentBench FactConsolidation** 6k / 32k, k = 20, with re-ranked arms (pre-registered C2); reader = the benchmark's reference prompt (amendment 14: our prompt made Qwen refuse 87-91 % of questions in every arm) | done: W14 (primary met at 32k, ceiling at 6k) |
 | G8 judge / quantisation | independent judge (W11) | done; quantisation control not run (limitation) |
 | R2 min 3 / R4 Maj 1 HDQA + DCM integration | joint benchmark (H8, 120 conversations) | done: W12; primary at ceiling (not met), full transcript as good on short conversations |
 | R2-9 / R4 Maj 3 component claims | eight-way DCM ablation (H7) | queued |
@@ -48,7 +49,7 @@ Written 2026-12-14 ~13:20 UTC; H8 added 14:35, H11 15:45 UTC. Numbers come from 
 | MetaQA 2-/3-hop | gold-in-context 96-100 % (H5) | – | accuracy (queue 14) |
 | LoCoMo (307 + 100 adversarial) | – | W10; reranked flat store 37.1 vs DCM 34.2 (n.s.) | H12 overlay |
 | LongMemEval-S (144) | – | DCM 52.8 vs flat 56.9 (n.s.); reranked flat 63.2 (6:21 vs DCM, exploratory) | H12 overlay |
-| MemoryAgentBench FactConsolidation | – | – | C2 primary (queue 14) |
+| MemoryAgentBench FactConsolidation | – | W14 | – |
 | Blind consolidation (720 writes / 240 Q) | – | W8, W9, W13 | H7 ablation |
 | Independent conflict set (gpt-6-luna) | – | learned detectors P 100, R 80-92.5, 0 % false forgetting | – |
 | Joint HDQA + DCM (120 conversations) | HDQA alone 3.7 % relevance | W12 (history 98.3 vs 88.3) | – |

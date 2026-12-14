@@ -148,3 +148,43 @@ FC-Retention DCM-overlay-capped+rerank (learned + guard): 97.5 % (Wilson 87-100)
 * k = 3: DCM-only 15 vs flat-only 1, exact p = 0.0005188, Holm p = 0.001038 -> success
 * k = 12: DCM-only 14 vs flat-only 7, exact p = 0.1892, Holm p = 0.1892 -> not met
 
+
+## FactConsolidation (MemoryAgentBench, third-party conflict benchmark), plan v3: sizes 6k / 32k, k = 20
+
+Sub-string EM against the LATEST value. Primary (pre-registered C2): DCM-Full + LLM slots vs Flat-RAG, single-hop, Holm over the two sizes.
+
+**6k** (455 facts; LLM slots: {'n': 455, 'n_with_slot': 455, 'n_unique_slots': 310}).
+
+| arm | active / inactive | single-hop | multi-hop |
+|---|---|---:|---:|
+| Flat-RAG | 455 / 0 | 96.0 (n=100) | 5.0 (n=100) |
+| Flat-RAG+rerank | 455 / 0 | 90.0 (n=100) | 12.0 (n=100) |
+| DCM-Full+LLM-slot | 307 / 104 | 99.0 (n=100) | 35.0 (n=100) |
+| DCM-Full+LLM-slot+rerank | 307 / 104 | 98.0 (n=100) | 51.0 (n=100) |
+
+* sh: DCM-Full+LLM-slot vs Flat-RAG: 3 : 0 (exact p = 0.25)
+* sh: DCM-Full+LLM-slot+rerank vs Flat-RAG+rerank: 9 : 1 (exact p = 0.02148)
+* mh: DCM-Full+LLM-slot vs Flat-RAG: 30 : 0 (exact p = 1.863e-09)
+* mh: DCM-Full+LLM-slot+rerank vs Flat-RAG+rerank: 39 : 0 (exact p = 3.638e-12)
+
+**32k** (2310 facts; LLM slots: {'n': 2310, 'n_with_slot': 2310, 'n_unique_slots': 1553}).
+
+| arm | active / inactive | single-hop | multi-hop |
+|---|---|---:|---:|
+| Flat-RAG | 2310 / 0 | 87.0 (n=100) | 6.0 (n=100) |
+| Flat-RAG+rerank | 2310 / 0 | 89.0 (n=100) | 5.0 (n=100) |
+| DCM-Full+LLM-slot | 1533 / 503 | 95.0 (n=100) | 18.0 (n=100) |
+| DCM-Full+LLM-slot+rerank | 1533 / 503 | 94.0 (n=100) | 19.0 (n=100) |
+
+* sh: DCM-Full+LLM-slot vs Flat-RAG: 9 : 1 (exact p = 0.02148)
+* sh: DCM-Full+LLM-slot+rerank vs Flat-RAG+rerank: 7 : 2 (exact p = 0.1797)
+* mh: DCM-Full+LLM-slot vs Flat-RAG: 13 : 1 (exact p = 0.001831)
+* mh: DCM-Full+LLM-slot+rerank vs Flat-RAG+rerank: 15 : 1 (exact p = 0.0005188)
+
+Protocol finding (amendment 14, not a C2 test): with our own reader prompt the 6k run scored Flat-RAG__sh 10.0, Flat-RAG__mh 0, Flat-RAG+rerank__sh 8.0, Flat-RAG+rerank__mh 0, DCM-Full+LLM-slot__sh 11.0, DCM-Full+LLM-slot__mh 0, DCM-Full+LLM-slot+rerank__sh 12.0, DCM-Full+LLM-slot+rerank__mh 1.0 (n = 100 each; 87-91 % 'I don't know' replies with the gold fact retrieved); the numbers above use the MemoryAgentBench reference prompt.
+
+**Primary family (Holm over sizes):**
+
+* 6k sh DCM-Full+LLM-slot vs Flat-RAG: 3 : 0, Holm p = 0.25 -> not met
+* 32k sh DCM-Full+LLM-slot vs Flat-RAG: 9 : 1, Holm p = 0.04297 -> success
+
