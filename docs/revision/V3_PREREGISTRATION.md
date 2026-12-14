@@ -149,6 +149,20 @@ self-judge, items and order as `results/v2/qwen_dcm_locomo.json` n = 407 incl. 1
    (queue 11 bash parent stopped, its exp8 python left running, queue 12 waits for it and continues at RAW-RAG-lite) changes neither stage
    commands nor the cap deadline (18:57 UTC at the 54 CU cap). Success of every stage is judged from its output file and log, not from rc.
 
+10. **Queue 13 (12:32 UTC): overall compute cap raised from 54 to 66 CU (user-approved, message of 12:28:49 UTC); no change of design.** The user answered
+   the question asked after amendment 8 ("raise the cap to about 66 CU?") with "yes, raise the cap to 66 CU" (verbatim). Consequences: the global balance floor moves
+   from 117.93 to 105.93 (= 171.13 - 66 + 0.8 safety margin; balance at the approval 136.27 at 12:29, 34.9 CU used so far, about 30.3 CU = 10.9 h available at
+   2.77 CU/h), the queue's cap deadline from about 18:57 to about 23:19 UTC (38,800 s counted from 12:32:30), and the four v2 scale-up stages that
+   amendment 8 expected to be skipped (MetaQA, FactConsolidation, exp3, exp2) are expected to fit and are **not** cut in advance. The guard keeps its
+   rule (a stage whose conservative estimate does not fit before the deadline is skipped and reported as not run); `/content/cap_extra_seconds`
+   can only extend the deadline and is used only if the user grants more. Stage commands, sample sizes, hypotheses and the order of amendment 8 are
+   unchanged (RAW-RAG-lite is the stage in flight at the hand-over and finishes under queue 12's command line; queue 13 starts at the joint stage).
+   The estimates of the stages after RAW-RAG-lite (joint ... exp2) sum to 36,600 s, and RAW-RAG-lite still had about 1,900 s of its own estimate to run, against
+   38,800 s available: the schedule is tight and the last stage (exp2) is the most likely to be skipped, although the estimates are conservative
+   (exp8 was estimated at 1,500 s and took about 720 s). Housekeeping
+   found while preparing queue 13: a stage's redirect (`stage ... > log`) truncates the log of a skipped stage as well; the RAW-RAG log is therefore
+   mirrored by a `tail -F` follower into `v3_rawrag.keep.log` and the result files are the evidence (the exp8 result JSON was unaffected).
+
 ## Ledger / stop rules
-Second GPU capped at 14 CU extra (overall cap 54 CU, global balance floor 117.93). Stage order (queue 11, amendment 8): exp8 (retrieval-only) -> RAW-RAG-lite -> joint -> DCM ablation -> exp9 -> counterfactual -> blindhist -> MetaQA -> FactConsolidation -> exp3 -> exp2 (stages that do not fit before the cap deadline are skipped by the queue itself).
+Second GPU never allocated. Overall compute cap 66 CU (raised from 54 on 2026-12-14 at the user's request; amendment 10), global balance floor 105.93. Stage order (queue 13): exp8 (retrieval-only, done) -> RAW-RAG-lite -> joint -> DCM ablation -> exp9 -> counterfactual -> blindhist -> MetaQA -> FactConsolidation -> exp3 -> exp2 (stages that do not fit before the cap deadline are skipped by the queue itself).
 Cut stages are reported as not run.
