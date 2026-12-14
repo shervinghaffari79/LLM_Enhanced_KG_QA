@@ -325,14 +325,18 @@ def _answer_cfg(
     r = _llm_chat(sys_p, user_p, max_tokens=max_tok)
     out = r["text"]
     format_retry = False
+    hit_first_pass = None
     # OPT-IN (env KGQA_FORMAT_RETRY=1; off for every earlier stage so protocols stay comparable): on multi-hop MetaQA the
     # reader often writes step-by-step reasoning and is cut off before "ANSWER:".  Retry once with a format-forcing
     # instruction; both calls are charged to tokens / latency / llm_calls and the record carries format_retry=True.
-    if (not use_cot and os.environ.get("KGQA_FORMAT_RETRY") == "1" and context
+    if (policy in ("strict", "complementary") and not use_cot and os.environ.get("KGQA_FORMAT_RETRY") == "1" and context
             and not re.search(r"ANSWER:", out or "", flags=re.IGNORECASE)):
+        # what the unrepaired first pass would have scored (containment fallback on the raw text), so the no-retry number is recoverable
+        hit_first_pass = int(getattr(metric_defs, ds_metric)(parse_answer(out), gold))
+        fmt_lines = "ANSWER: <all answers separated by ';'>\nCITED: <triple numbers>" + ("\nSOURCE: graph | parametric | mixed" if policy == "complementary" else "")
         r2 = _llm_chat(
             sys_p + "\n6. Never explain or list steps. Your reply must begin with 'ANSWER:' (all matching answers separated by ';').",
-            user_p + "\n\nReply now in exactly this format, with no explanation:\nANSWER: <all answers separated by ';'>\nCITED: <triple numbers>",
+            user_p + "\n\nReply now in exactly this format, with no explanation:\n" + fmt_lines,
             max_tokens=max_tok + 32,
         )
         format_retry = True   # the retry call is always charged, whether or not it repaired the format
@@ -373,6 +377,7 @@ def _answer_cfg(
         "source": src,
         "api_errors": errs,
         "format_retry": format_retry,
+        "hit_first_pass": hit if hit_first_pass is None else hit_first_pass,
     }
 
 
