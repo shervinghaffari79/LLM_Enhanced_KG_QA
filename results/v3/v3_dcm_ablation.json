@@ -1,0 +1,3451 @@
+{
+ "top_ks": [
+  3,
+  12
+ ],
+ "n_writes": 720,
+ "configs": {
+  "Flat memory": {
+   "write_metrics": {
+    "conflict_precision": 0.0,
+    "conflict_recall": 0.0,
+    "conflict_f1": 0.0,
+    "false_forgetting_pct": 0.0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 120,
+    "dedup_precision": 0.0,
+    "dedup_recall": 0.0,
+    "dedup_f1": 0.0,
+    "false_merge_rate_pct": 0.0,
+    "false_merges": 0,
+    "example_false_merges": []
+   },
+   "storage": {
+    "active_entries": 720,
+    "total_stored_entries": 720,
+    "serialized_kb": 223.16,
+    "embedding_index_kb": 1080.0,
+    "active_store_est_tokens": 7062
+   },
+   "qa": {
+    "k3": {
+     "by_task": {
+      "FC-MH-update": {
+       "n": 40,
+       "subem": 7.5
+      },
+      "FC-Retention": {
+       "n": 40,
+       "subem": 65.0
+      },
+      "FC-SH-update": {
+       "n": 80,
+       "subem": 76.2
+      },
+      "FC-polarity": {
+       "n": 40,
+       "subem": 100
+      },
+      "Historical-Recovery": {
+       "n": 40,
+       "subem": 92.5
+      }
+     },
+     "avg_reader_input_tokens": 214.4,
+     "overall_subem": 69.6,
+     "per_item": [
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 204,
+       "pred": "Tokyo",
+       "question": "Where does Quinn currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 215,
+       "pred": "Shopify",
+       "question": "Which company does Quinn currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 213,
+       "pred": "Quinn currently dislikes skiing.",
+       "question": "Does Quinn currently like or dislike skiing?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 1,
+       "input_tokens": 221,
+       "pred": "Based on the retrieved memories, Quinn currently lives in **Tokyo** and works for **Shopify**.",
+       "question": "In which city does Quinn currently live and which company does Quinn work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 209,
+       "pred": "Cork",
+       "question": "Before moving to Tokyo, where did Quinn previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 206,
+       "pred": "Based on the retrieved memories, the most recent entry from February 2025 states that Quinn now lives in Tokyo. Therefore, Quinn's permanent home is **Tokyo**.",
+       "question": "Which city is Quinn's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 0,
+       "input_tokens": 212,
+       "pred": "Tallinn",
+       "question": "Where does Sam currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 219,
+       "pred": "Mistral",
+       "question": "Which company does Sam currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 216,
+       "pred": "Sam currently dislikes rowing.",
+       "question": "Does Sam currently like or dislike rowing?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 223,
+       "pred": "Sam currently lives in Tallinn and works for Skyscanner.",
+       "question": "In which city does Sam currently live and which company does Sam work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 218,
+       "pred": "Tallinn",
+       "question": "Before moving to Porto, where did Sam previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 0,
+       "input_tokens": 217,
+       "pred": "Tallinn",
+       "question": "Which city is Sam's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 207,
+       "pred": "London",
+       "question": "Where does Liam currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 215,
+       "pred": "Naver",
+       "question": "Which company does Liam currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 220,
+       "pred": "Liam currently dislikes chess.",
+       "question": "Does Liam currently like or dislike chess?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 218,
+       "pred": "Based on the retrieved memories, the most recent information indicates that Liam lives in **Tokyo** (from [2024-04]) and works at **Naver** (from [2025-03], which is more recent than the 2024-02 entry stating he was employed by SAP).\n\nAnswer: Tokyo, Naver",
+       "question": "In which city does Liam currently live and which company does Liam work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 212,
+       "pred": "Tokyo",
+       "question": "Before moving to London, where did Liam previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 209,
+       "pred": "London",
+       "question": "Which city is Liam's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 0,
+       "input_tokens": 209,
+       "pred": "Helsinki",
+       "question": "Where does Olga currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 216,
+       "pred": "Klarna",
+       "question": "Which company does Olga currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 220,
+       "pred": "Olga currently dislikes origami.",
+       "question": "Does Olga currently like or dislike origami?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 223,
+       "pred": "Helsinki; Adobe",
+       "question": "In which city does Olga currently live and which company does Olga work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 212,
+       "pred": "Helsinki",
+       "question": "Before moving to Atlanta, where did Olga previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 0,
+       "input_tokens": 208,
+       "pred": "Helsinki",
+       "question": "Which city is Olga's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 207,
+       "pred": "Cork",
+       "question": "Where does Jack currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 218,
+       "pred": "Naver",
+       "question": "Which company does Jack currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 215,
+       "pred": "Jack currently dislikes jazz.",
+       "question": "Does Jack currently like or dislike jazz?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 222,
+       "pred": "Jack currently lives in Tallinn and works for Prada.",
+       "question": "In which city does Jack currently live and which company does Jack work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 0,
+       "input_tokens": 208,
+       "pred": "I don't know.",
+       "question": "Before moving to Cork, where did Jack previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 0,
+       "input_tokens": 212,
+       "pred": "Tallinn",
+       "question": "Which city is Jack's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 213,
+       "pred": "Bergen",
+       "question": "Where does Kira currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 225,
+       "pred": "Samsung",
+       "question": "Which company does Kira currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 220,
+       "pred": "Kira currently dislikes running.",
+       "question": "Does Kira currently like or dislike running?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 229,
+       "pred": "Based on the retrieved memories:\n1.  **City:** Memory [1] states Kira is living in **Tokyo**. There is no subsequent memory indicating a move.\n2.  **Company:** Memory [2] states Kira was employed by Mistral in 2024-02. Memory [3] (dated 2025-03, which is more recent) states Kira left the old job and started at **",
+       "question": "In which city does Kira currently live and which company does Kira work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 218,
+       "pred": "Tokyo",
+       "question": "Before moving to Bergen, where did Kira previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 215,
+       "pred": "Bergen",
+       "question": "Which city is Kira's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 0,
+       "input_tokens": 206,
+       "pred": "Melbourne",
+       "question": "Where does Leo currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 214,
+       "pred": "Booking",
+       "question": "Which company does Leo currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 218,
+       "pred": "Leo currently dislikes rock.",
+       "question": "Does Leo currently like or dislike rock?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 217,
+       "pred": "Leo currently lives in Melbourne and works for Booking.",
+       "question": "In which city does Leo currently live and which company does Leo work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 212,
+       "pred": "Melbourne",
+       "question": "Before moving to Berlin, where did Leo previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 207,
+       "pred": "Berlin",
+       "question": "Which city is Leo's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 203,
+       "pred": "Boston",
+       "question": "Where does Iris currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 215,
+       "pred": "Naver",
+       "question": "Which company does Iris currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 216,
+       "pred": "Iris currently dislikes skiing.",
+       "question": "Does Iris currently like or dislike skiing?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 221,
+       "pred": "Iris currently lives in Sydney and works for Cisco.",
+       "question": "In which city does Iris currently live and which company does Iris work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 208,
+       "pred": "Sydney",
+       "question": "Before moving to Boston, where did Iris previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 212,
+       "pred": "Based on the retrieved memories, the most recent update is from **2025-02**, which states that \"Iris moved to Boston.\" While she was in Sydney in 2024 and stayed in Toronto for a week in 2024, the move to Boston is the latest permanent change recorded.\n\nAnswer: **Boston**",
+       "question": "Which city is Iris's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 204,
+       "pred": "Portland",
+       "question": "Where does Elena currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 216,
+       "pred": "Samsung",
+       "question": "Which company does Elena currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 213,
+       "pred": "Elena currently dislikes hiking.",
+       "question": "Does Elena currently like or dislike hiking?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 222,
+       "pred": "I don't know.",
+       "question": "In which city does Elena currently live and which company does Elena work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 209,
+       "pred": "Vancouver",
+       "question": "Before moving to Portland, where did Elena previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 206,
+       "pred": "Portland",
+       "question": "Which city is Elena's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 207,
+       "pred": "Barcelona",
+       "question": "Where does Rosa currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 213,
+       "pred": "Canva",
+       "question": "Which company does Rosa currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 213,
+       "pred": "Rosa currently dislikes tennis.",
+       "question": "Does Rosa currently like or dislike tennis?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 216,
+       "pred": "Based on the retrieved memories, Rosa currently lives in **Barcelona** (moved there in 2025-02, which is more recent than Krakow in 2024-04). She works for **Ubisoft** (stated in 2024-02, with no subsequent update contradicting this).\n\nAnswer: Barcelona, Ubisoft",
+       "question": "In which city does Rosa currently live and which company does Rosa work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 210,
+       "pred": "Krakow",
+       "question": "Before moving to Barcelona, where did Rosa previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 209,
+       "pred": "Based on the retrieved memories, Rosa's permanent home is **Krakow**.\n\nWhile memory [3] indicates she moved to Barcelona in 2025, memories [1] and [2] explicitly identify Krakow as her home. In the context of \"permanent home\" versus a recent move, the established residence in Krakow is the most fitting answer for her permanent base, unless the move to Barcelona is explicitly stated to be permanent (which it is not,",
+       "question": "Which city is Rosa's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 205,
+       "pred": "Atlanta",
+       "question": "Where does Boris currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 217,
+       "pred": "Booking",
+       "question": "Which company does Boris currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 213,
+       "pred": "Boris currently dislikes opera.",
+       "question": "Does Boris currently like or dislike opera?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 218,
+       "pred": "Boris currently lives in Boston and works for Adyen.",
+       "question": "In which city does Boris currently live and which company does Boris work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 210,
+       "pred": "Boston",
+       "question": "Before moving to Atlanta, where did Boris previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 0,
+       "input_tokens": 213,
+       "pred": "Boston",
+       "question": "Which city is Boris's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 211,
+       "pred": "Oslo",
+       "question": "Where does Grace currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 216,
+       "pred": "Sony",
+       "question": "Which company does Grace currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 216,
+       "pred": "Grace currently dislikes skiing.",
+       "question": "Does Grace currently like or dislike skiing?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 230,
+       "pred": "I don't know.",
+       "question": "In which city does Grace currently live and which company does Grace work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 210,
+       "pred": "Busan",
+       "question": "Before moving to Oslo, where did Grace previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 210,
+       "pred": "Oslo",
+       "question": "Which city is Grace's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 0,
+       "input_tokens": 210,
+       "pred": "Seattle",
+       "question": "Where does Xavier currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 0,
+       "input_tokens": 216,
+       "pred": "Figma",
+       "question": "Which company does Xavier currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 213,
+       "pred": "Xavier currently dislikes pottery.",
+       "question": "Does Xavier currently like or dislike pottery?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 225,
+       "pred": "I don't know.",
+       "question": "In which city does Xavier currently live and which company does Xavier work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 215,
+       "pred": "Seattle",
+       "question": "Before moving to Riga, where did Xavier previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 0,
+       "input_tokens": 212,
+       "pred": "Seattle",
+       "question": "Which city is Xavier's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 205,
+       "pred": "Paris",
+       "question": "Where does Jonas currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 217,
+       "pred": "Cisco",
+       "question": "Which company does Jonas currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 213,
+       "pred": "Jonas currently dislikes golf.",
+       "question": "Does Jonas currently like or dislike golf?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 218,
+       "pred": "Based on the retrieved memories, Jonas currently lives in **Paris** (as of 2025-02, which is the most recent update) and works for **Zalando**.",
+       "question": "In which city does Jonas currently live and which company does Jonas work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 210,
+       "pred": "Tokyo",
+       "question": "Before moving to Paris, where did Jonas previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 207,
+       "pred": "Based on the retrieved memories, the most recent entry is from **2025-02**, which states that \"Jonas has a new home in **Paris**.\"\n\nTherefore, Jonas's permanent home is **Paris**.",
+       "question": "Which city is Jonas's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 205,
+       "pred": "Busan",
+       "question": "Where does Alice currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 212,
+       "pred": "Shopify",
+       "question": "Which company does Alice currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 213,
+       "pred": "Alice currently dislikes running.",
+       "question": "Does Alice currently like or dislike running?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 1,
+       "input_tokens": 218,
+       "pred": "Alice currently lives in Busan and works at Shopify.",
+       "question": "In which city does Alice currently live and which company does Alice work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 211,
+       "pred": "Miami",
+       "question": "Before moving to Busan, where did Alice previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 207,
+       "pred": "Based on the retrieved memories, the most recent information is from [2025-02], which states that \"Alice now lives in Busan.\" Therefore, her current permanent home is **Busan**.",
+       "question": "Which city is Alice's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 211,
+       "pred": "Madrid",
+       "question": "Where does Noah currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 0,
+       "input_tokens": 216,
+       "pred": "I don't know.",
+       "question": "Which company does Noah currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 213,
+       "pred": "Noah currently dislikes tennis.",
+       "question": "Does Noah currently like or dislike tennis?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 220,
+       "pred": "Based on the retrieved memories, the most recent information (from 2025-02) states that Noah lives in **Madrid**. The memory from 2024-02 indicates that Noah has a job at **Skyscanner**.\n\nTherefore, Noah currently lives in **Madrid** and works for **Skyscanner**.",
+       "question": "In which city does Noah currently live and which company does Noah work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 216,
+       "pred": "Seoul",
+       "question": "Before moving to Madrid, where did Noah previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 208,
+       "pred": "Based on the retrieved memories, the most recent information is from [2025-02], which states that \"Noah now lives in Madrid.\" Therefore, Noah's current permanent home is **Madrid**.",
+       "question": "Which city is Noah's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 205,
+       "pred": "Prague",
+       "question": "Where does Felix currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 217,
+       "pred": "Skyscanner",
+       "question": "Which company does Felix currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 213,
+       "pred": "Felix currently dislikes tennis.",
+       "question": "Does Felix currently like or dislike tennis?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 220,
+       "pred": "Felix currently lives in Austin and works full time at Skyscanner.",
+       "question": "In which city does Felix currently live and which company does Felix work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 0,
+       "input_tokens": 214,
+       "pred": "I don't know.",
+       "question": "Before moving to Prague, where did Felix previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 0,
+       "input_tokens": 213,
+       "pred": "Austin",
+       "question": "Which city is Felix's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 204,
+       "pred": "Toronto",
+       "question": "Where does Victor currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 212,
+       "pred": "Siemens",
+       "question": "Which company does Victor currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 216,
+       "pred": "Victor currently dislikes swimming.",
+       "question": "Does Victor currently like or dislike swimming?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 216,
+       "pred": "Victor currently lives in Atlanta and works for Booking.",
+       "question": "In which city does Victor currently live and which company does Victor work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 209,
+       "pred": "Atlanta",
+       "question": "Before moving to Toronto, where did Victor previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 206,
+       "pred": "Toronto",
+       "question": "Which city is Victor's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 203,
+       "pred": "Vancouver",
+       "question": "Where does Tara currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 218,
+       "pred": "Revolut",
+       "question": "Which company does Tara currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 213,
+       "pred": "Tara currently dislikes pottery.",
+       "question": "Does Tara currently like or dislike pottery?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 221,
+       "pred": "Tara currently lives in Athens and works for Revolut.",
+       "question": "In which city does Tara currently live and which company does Tara work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 0,
+       "input_tokens": 209,
+       "pred": "I don't know.",
+       "question": "Before moving to Vancouver, where did Tara previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 205,
+       "pred": "Vancouver",
+       "question": "Which city is Tara's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 214,
+       "pred": "Miami",
+       "question": "Where does Zane currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 0,
+       "input_tokens": 226,
+       "pred": "Cloudflare",
+       "question": "Which company does Zane currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 221,
+       "pred": "Zane currently dislikes chess.",
+       "question": "Does Zane currently like or dislike chess?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 227,
+       "pred": "Zane currently lives in Miami and works for Cloudflare.",
+       "question": "In which city does Zane currently live and which company does Zane work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 219,
+       "pred": "Munich",
+       "question": "Before moving to Miami, where did Zane previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 216,
+       "pred": "Based on the retrieved memories, the most recent information is from **2025-02**, which states that **Zane moved to Miami**. The previous location (Munich) was from 2024-04.\n\nTherefore, Zane's permanent home is **Miami**.",
+       "question": "Which city is Zane's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 0,
+       "input_tokens": 205,
+       "pred": "Geneva",
+       "question": "Where does Gina currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 213,
+       "pred": "Figma",
+       "question": "Which company does Gina currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 216,
+       "pred": "Gina currently dislikes yoga.",
+       "question": "Does Gina currently like or dislike yoga?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 222,
+       "pred": "Geneva; I don't know.",
+       "question": "In which city does Gina currently live and which company does Gina work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 218,
+       "pred": "Geneva",
+       "question": "Before moving to Busan, where did Gina previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 0,
+       "input_tokens": 213,
+       "pred": "Geneva",
+       "question": "Which city is Gina's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 0,
+       "input_tokens": 220,
+       "pred": "Seoul",
+       "question": "Where does Dmitri currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 0,
+       "input_tokens": 221,
+       "pred": "Cisco",
+       "question": "Which company does Dmitri currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 220,
+       "pred": "Dmitri currently dislikes surfing.",
+       "question": "Does Dmitri currently like or dislike surfing?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 232,
+       "pred": "I don't know.",
+       "question": "In which city does Dmitri currently live and which company does Dmitri work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 221,
+       "pred": "Seoul",
+       "question": "Before moving to Busan, where did Dmitri previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 0,
+       "input_tokens": 222,
+       "pred": "Seoul",
+       "question": "Which city is Dmitri's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 207,
+       "pred": "Barcelona",
+       "question": "Where does Carol currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 0,
+       "input_tokens": 216,
+       "pred": "Based on the retrieved memories, Carol's full-time employer is **Adyen** (Memory [2], dated 2024-02). Memory [1] (dated 2024-08) mentions a short consulting contract at Figma, which is not her full-time position.\n\nAnswer: Adyen",
+       "question": "Which company does Carol currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 220,
+       "pred": "Carol currently dislikes origami.",
+       "question": "Does Carol currently like or dislike origami?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 226,
+       "pred": "I don't know.",
+       "question": "In which city does Carol currently live and which company does Carol work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 209,
+       "pred": "Austin",
+       "question": "Before moving to Barcelona, where did Carol previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 209,
+       "pred": "Barcelona",
+       "question": "Which city is Carol's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 206,
+       "pred": "Berlin",
+       "question": "Where does Wendy currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 213,
+       "pred": "Oracle",
+       "question": "Which company does Wendy currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 216,
+       "pred": "Wendy currently dislikes yoga.",
+       "question": "Does Wendy currently like or dislike yoga?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 217,
+       "pred": "Wendy currently lives in Helsinki and works for Oracle.",
+       "question": "In which city does Wendy currently live and which company does Wendy work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 211,
+       "pred": "Helsinki",
+       "question": "Before moving to Berlin, where did Wendy previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 208,
+       "pred": "Berlin",
+       "question": "Which city is Wendy's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 213,
+       "pred": "Paris",
+       "question": "Where does Ines currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 223,
+       "pred": "Siemens",
+       "question": "Which company does Ines currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 221,
+       "pred": "Ines currently dislikes rock.",
+       "question": "Does Ines currently like or dislike rock?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 227,
+       "pred": "Based on the retrieved memories:\n1.  **City:** Ines lives in **Barcelona** (confirmed in entries [1] and [2]).\n2.  **Company:** Ines works for **Siemens** (entry [3] states she started at Siemens in 2025-03, which is the most recent information regarding her employment).\n\nAnswer: Barcelona, Siemens",
+       "question": "In which city does Ines currently live and which company does Ines work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 218,
+       "pred": "Barcelona",
+       "question": "Before moving to Paris, where did Ines previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 215,
+       "pred": "Based on the retrieved memories, the most recent entry from February 2025 states that Ines has a new home in **Paris**. The earlier entries from 2024 indicate she was living in Barcelona, but the 2025 update supersedes this information.\n\nAnswer: **Paris**",
+       "question": "Which city is Ines's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 0,
+       "input_tokens": 213,
+       "pred": "I don't know.",
+       "question": "Where does Hugo currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 0,
+       "input_tokens": 214,
+       "pred": "Based on the retrieved memories, Hugo's employer is **Nvidia** [1]. While he has a short consulting contract at Spotify in August 2024 [2], the memory explicitly identifying his employer as Nvidia [1] represents his primary or full-time employment status, whereas the Spotify role is described as a \"short consulting contract.\"\n\nAnswer: **Nvidia**",
+       "question": "Which company does Hugo currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 220,
+       "pred": "Hugo currently dislikes origami.",
+       "question": "Does Hugo currently like or dislike origami?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 222,
+       "pred": "I don't know.",
+       "question": "In which city does Hugo currently live and which company does Hugo work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 216,
+       "pred": "Denver",
+       "question": "Before moving to Porto, where did Hugo previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 0,
+       "input_tokens": 215,
+       "pred": "Denver",
+       "question": "Which city is Hugo's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 207,
+       "pred": "Dublin",
+       "question": "Where does Chloe currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 213,
+       "pred": "Barclays",
+       "question": "Which company does Chloe currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 216,
+       "pred": "Chloe currently dislikes hiking.",
+       "question": "Does Chloe currently like or dislike hiking?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 217,
+       "pred": "Based on the retrieved memories, the most recent information indicates that Chloe works at Barclays (as of 2025-03) and lives in Austin (as of 2024-04).\n\nAnswer: Austin, Barclays",
+       "question": "In which city does Chloe currently live and which company does Chloe work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 212,
+       "pred": "Austin",
+       "question": "Before moving to Dublin, where did Chloe previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 214,
+       "pred": "Based on the retrieved memories, the most recent entry (2025-02) states that Chloe has a new home in **Dublin**. While she was living in Austin in 2024 and staying in Chicago in 2024, the 2025 entry indicates her current permanent residence.\n\nAnswer: Dublin",
+       "question": "Which city is Chloe's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 210,
+       "pred": "Madrid",
+       "question": "Where does Esme currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 223,
+       "pred": "CERN",
+       "question": "Which company does Esme currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 220,
+       "pred": "Esme currently dislikes skiing.",
+       "question": "Does Esme currently like or dislike skiing?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 233,
+       "pred": "Based on the retrieved memories:\n\n1.  **City:** Memory [3] (dated 2024-04) states that Esme is living in **Austin**. There is no later memory indicating a change in residence.\n2.  **Full-time Company:** Memory [1] (dated 2024-02) states Esme is employed by **Telefonica**. Memory [2] (dated 2024-",
+       "question": "In which city does Esme currently live and which company does Esme work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 215,
+       "pred": "Austin",
+       "question": "Before moving to Madrid, where did Esme previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 212,
+       "pred": "Based on the retrieved memories, the most recent update is from **2025-02**, which states that Esme relocated to **Madrid**.\n\nTherefore, Esme's permanent home is **Madrid**.",
+       "question": "Which city is Esme's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 0,
+       "input_tokens": 211,
+       "pred": "Sydney",
+       "question": "Where does Mina currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 215,
+       "pred": "Cabify",
+       "question": "Which company does Mina currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 216,
+       "pred": "Mina currently dislikes swimming.",
+       "question": "Does Mina currently like or dislike swimming?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 218,
+       "pred": "Based on the retrieved memories, Mina currently lives in **Sydney** (as stated in [3] from 2024-04, with no later update contradicting this) and works for **Cabify** (as stated in [2] from 2025-03, which is more recent than the 2024-02 entry stating she worked at Telefonica).\n\nAnswer: Sydney, Cabify",
+       "question": "In which city does Mina currently live and which company does Mina work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 219,
+       "pred": "Sydney",
+       "question": "Before moving to Prague, where did Mina previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 0,
+       "input_tokens": 213,
+       "pred": "Sydney",
+       "question": "Which city is Mina's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 204,
+       "pred": "Barcelona",
+       "question": "Where does Frank currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 0,
+       "input_tokens": 218,
+       "pred": "Shopify",
+       "question": "Which company does Frank currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 213,
+       "pred": "Frank currently dislikes skiing.",
+       "question": "Does Frank currently like or dislike skiing?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 215,
+       "pred": "Frank currently lives in Austin and works for Shopify.",
+       "question": "In which city does Frank currently live and which company does Frank work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 209,
+       "pred": "Austin",
+       "question": "Before moving to Barcelona, where did Frank previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 206,
+       "pred": "Barcelona",
+       "question": "Which city is Frank's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 207,
+       "pred": "Athens",
+       "question": "Where does David currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 214,
+       "pred": "Mila",
+       "question": "Which company does David currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 216,
+       "pred": "David currently dislikes tennis.",
+       "question": "Does David currently like or dislike tennis?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 224,
+       "pred": "Vienna; Mila",
+       "question": "In which city does David currently live and which company does David work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 212,
+       "pred": "Vienna",
+       "question": "Before moving to Athens, where did David previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 209,
+       "pred": "Athens",
+       "question": "Which city is David's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 210,
+       "pred": "Oslo",
+       "question": "Where does Henry currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 214,
+       "pred": "Cisco",
+       "question": "Which company does Henry currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 222,
+       "pred": "Henry currently dislikes origami.",
+       "question": "Does Henry currently like or dislike origami?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 226,
+       "pred": "Based on the retrieved memories:\n\n1.  **City:** Memory [1] states Henry is living in **Sydney**.\n2.  **Full-time Company:** Memory [2] states Henry has a job at **SAP**. Memory [3] mentions a *short consulting contract* at Skyscanner in August 2024, which is not a full-time position. Therefore, the full-time employer is SAP.\n\n**Answer:** Sydney and",
+       "question": "In which city does Henry currently live and which company does Henry work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 209,
+       "pred": "Sydney",
+       "question": "Before moving to Oslo, where did Henry previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 207,
+       "pred": "Based on the retrieved memories, Henry moved to Oslo in February 2025, which is the most recent update regarding his location. Therefore, his permanent home is currently **Oslo**.",
+       "question": "Which city is Henry's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 213,
+       "pred": "Atlanta",
+       "question": "Where does Yara currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 224,
+       "pred": "Stripe",
+       "question": "Which company does Yara currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 220,
+       "pred": "Yara currently dislikes sailing.",
+       "question": "Does Yara currently like or dislike sailing?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 223,
+       "pred": "Based on the retrieved memories, Yara currently lives in **Atlanta** (as of 2025-02, which is more recent than the 2024-01 entry stating she lives in Munich) and works for **UBS**.\n\nAnswer: Atlanta, UBS",
+       "question": "In which city does Yara currently live and which company does Yara work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 218,
+       "pred": "Munich",
+       "question": "Before moving to Atlanta, where did Yara previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 215,
+       "pred": "Based on the retrieved memories, the most recent entry (2025-02) states that Yara has a new home in **Atlanta**. The earlier entries (2024) mention Munich, but the 2025 entry supersedes them as the current state.\n\nAnswer: Atlanta",
+       "question": "Which city is Yara's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 207,
+       "pred": "London",
+       "question": "Where does Kara currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 216,
+       "pred": "Canva",
+       "question": "Which company does Kara currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 218,
+       "pred": "Kara currently dislikes sailing.",
+       "question": "Does Kara currently like or dislike sailing?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 218,
+       "pred": "I don't know.",
+       "question": "In which city does Kara currently live and which company does Kara work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 212,
+       "pred": "Vancouver",
+       "question": "Before moving to London, where did Kara previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 0,
+       "input_tokens": 209,
+       "pred": "I don't know.",
+       "question": "Which city is Kara's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 0,
+       "input_tokens": 213,
+       "pred": "Seattle",
+       "question": "Where does Maya currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 216,
+       "pred": "Mistral",
+       "question": "Which company does Maya currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 215,
+       "pred": "Maya currently dislikes cycling.",
+       "question": "Does Maya currently like or dislike cycling?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 222,
+       "pred": "Maya currently lives in Seattle and works for Mila.",
+       "question": "In which city does Maya currently live and which company does Maya work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 213,
+       "pred": "Seattle",
+       "question": "Before moving to Berlin, where did Maya previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 0,
+       "input_tokens": 215,
+       "pred": "Seattle",
+       "question": "Which city is Maya's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 208,
+       "pred": "Miami",
+       "question": "Where does Aria currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 214,
+       "pred": "CERN",
+       "question": "Which company does Aria currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 216,
+       "pred": "Aria currently dislikes swimming.",
+       "question": "Does Aria currently like or dislike swimming?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 221,
+       "pred": "I don't know.",
+       "question": "In which city does Aria currently live and which company does Aria work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 213,
+       "pred": "Lyon",
+       "question": "Before moving to Miami, where did Aria previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 210,
+       "pred": "Miami",
+       "question": "Which city is Aria's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 0,
+       "input_tokens": 208,
+       "pred": "Madrid",
+       "question": "Where does Nico currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 219,
+       "pred": "Spotify",
+       "question": "Which company does Nico currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 216,
+       "pred": "Nico currently dislikes swimming.",
+       "question": "Does Nico currently like or dislike swimming?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 220,
+       "pred": "Nico currently lives in Madrid and works for Skyscanner.",
+       "question": "In which city does Nico currently live and which company does Nico work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 214,
+       "pred": "Madrid",
+       "question": "Before moving to Barcelona, where did Nico previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 0,
+       "input_tokens": 210,
+       "pred": "Madrid",
+       "question": "Which city is Nico's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 212,
+       "pred": "Oslo",
+       "question": "Where does Paul currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 212,
+       "pred": "Barclays",
+       "question": "Which company does Paul currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 213,
+       "pred": "Paul currently dislikes hiking.",
+       "question": "Does Paul currently like or dislike hiking?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 216,
+       "pred": "Based on the retrieved memories, Paul currently lives in **Seoul** (as stated in April 2024) and works for **Barclays** (as stated in March 2025, which is the most recent update regarding his employment).",
+       "question": "In which city does Paul currently live and which company does Paul work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 211,
+       "pred": "Seoul",
+       "question": "Before moving to Oslo, where did Paul previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 209,
+       "pred": "Based on the retrieved memories, the most recent entry is from **2025-02**, which states that \"Paul has a new home in **Oslo**.\"\n\nTherefore, Paul's permanent home is **Oslo**.",
+       "question": "Which city is Paul's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 211,
+       "pred": "Seattle",
+       "question": "Where does Uma currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 216,
+       "pred": "Sea",
+       "question": "Which company does Uma currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 216,
+       "pred": "Uma currently dislikes swimming.",
+       "question": "Does Uma currently like or dislike swimming?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 1,
+       "input_tokens": 218,
+       "pred": "Based on the retrieved memories, the most recent information (from 2025-02) states that Uma now lives in **Seattle**. The memory from 2024-02 indicates that Uma has a job at **Atlassian**. There is no information suggesting a change in employment, so the current employer is Atlassian.\n\nAnswer: Seattle, Atlassian",
+       "question": "In which city does Uma currently live and which company does Uma work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 213,
+       "pred": "Prague",
+       "question": "Before moving to Seattle, where did Uma previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 208,
+       "pred": "Based on the retrieved memories, the most recent information (from 2025-02) states that Uma now lives in Seattle. While earlier entries (2024-01 and 2024-04) mention Prague, the 2025 entry indicates a change in residence.\n\nSeattle",
+       "question": "Which city is Uma's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 0,
+       "input_tokens": 208,
+       "pred": "Austin",
+       "question": "Where does Bob currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 0,
+       "input_tokens": 219,
+       "pred": "Based on the retrieved memories, Bob's employer is **Skyscanner** [1]. While he is working at Cabify on a short consulting contract in August 2024 [2], the memory explicitly identifies Skyscanner as his employer, implying it is his primary or full-time role, whereas the Cabify role is described as a short-term contract.\n\nAnswer: Skyscanner",
+       "question": "Which company does Bob currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 215,
+       "pred": "Bob currently dislikes cinema.",
+       "question": "Does Bob currently like or dislike cinema?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 219,
+       "pred": "Bob currently lives in Austin and works for Skyscanner.",
+       "question": "In which city does Bob currently live and which company does Bob work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 213,
+       "pred": "Austin",
+       "question": "Before moving to Lisbon, where did Bob previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 0,
+       "input_tokens": 210,
+       "pred": "Austin",
+       "question": "Which city is Bob's permanent home?"
+      }
+     ]
+    },
+    "k12": {
+     "by_task": {
+      "FC-MH-update": {
+       "n": 40,
+       "subem": 52.5
+      },
+      "FC-Retention": {
+       "n": 40,
+       "subem": 95.0
+      },
+      "FC-SH-update": {
+       "n": 80,
+       "subem": 91.2
+      },
+      "FC-polarity": {
+       "n": 40,
+       "subem": 100
+      },
+      "Historical-Recovery": {
+       "n": 40,
+       "subem": 97.5
+      }
+     },
+     "avg_reader_input_tokens": 500.3,
+     "overall_subem": 87.9,
+     "per_item": [
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 488,
+       "pred": "Tokyo",
+       "question": "Where does Quinn currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 501,
+       "pred": "Shopify",
+       "question": "Which company does Quinn currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 495,
+       "pred": "Quinn currently dislikes skiing.",
+       "question": "Does Quinn currently like or dislike skiing?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 1,
+       "input_tokens": 503,
+       "pred": "Based on the most recent timestamps in the retrieved memory:\n*   **City:** Tokyo (from entry [1], dated 2025-02)\n*   **Company:** Shopify (from entry [2], dated 2025-03)\n\nAnswer: Quinn currently lives in **Tokyo** and works for **Shopify**.",
+       "question": "In which city does Quinn currently live and which company does Quinn work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 485,
+       "pred": "Cork",
+       "question": "Before moving to Tokyo, where did Quinn previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 496,
+       "pred": "Based on the retrieved memories, the most recent information regarding Quinn's residence is from **2025-02**, which states that \"Quinn now lives in Tokyo.\"\n\nWhile earlier entries mention Cork (2024-01, 2024-04) and a temporary stay in Helsinki (2024-07), the 2025 entry is the most recent and indicates a change in permanent residence.\n\nAnswer",
+       "question": "Which city is Quinn's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 509,
+       "pred": "Porto",
+       "question": "Where does Sam currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 505,
+       "pred": "Mistral",
+       "question": "Which company does Sam currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 503,
+       "pred": "Sam currently dislikes rowing.",
+       "question": "Does Sam currently like or dislike rowing?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 517,
+       "pred": "Based on the retrieved memories, the most recent information indicates:\n\n1.  **City:** Memory [8] from **2025-02** states, \"Sam packed up and headed to Porto for good.\" This is the most recent location update, superseding Tallinn (2024) and Lyon (2024).\n2.  **Company:** Memory [5] from **2025-03** states, \"",
+       "question": "In which city does Sam currently live and which company does Sam work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 493,
+       "pred": "Tallinn",
+       "question": "Before moving to Porto, where did Sam previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 510,
+       "pred": "Porto",
+       "question": "Which city is Sam's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 497,
+       "pred": "London",
+       "question": "Where does Liam currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 494,
+       "pred": "Naver",
+       "question": "Which company does Liam currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 503,
+       "pred": "Liam currently dislikes chess.",
+       "question": "Does Liam currently like or dislike chess?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 497,
+       "pred": "Based on the retrieved memories, the most recent information indicates:\n\n1.  **City:** Memory [7] from **2025-02** states, \"Liam packed up and headed to London for good.\" This is the most recent location update, superseding the previous residence in Tokyo (Memories [1] and [5]).\n2.  **Company:** Memory [2] from **2025-03** states, \"",
+       "question": "In which city does Liam currently live and which company does Liam work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 502,
+       "pred": "Tokyo",
+       "question": "Before moving to London, where did Liam previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 488,
+       "pred": "London",
+       "question": "Which city is Liam's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 493,
+       "pred": "Atlanta",
+       "question": "Where does Olga currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 500,
+       "pred": "Klarna",
+       "question": "Which company does Olga currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 504,
+       "pred": "Olga currently dislikes origami.",
+       "question": "Does Olga currently like or dislike origami?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 504,
+       "pred": "Based on the retrieved memories, the most recent information indicates:\n\n1.  **City:** Memory [11] from **2025-02** states that \"Olga packed up and headed to **Atlanta** for good.\" This is more recent than her previous residence in Helsinki (2024-04) or temporary stay in London (2024-07).\n2.  **Company:** Memory [6] from **",
+       "question": "In which city does Olga currently live and which company does Olga work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 496,
+       "pred": "Helsinki",
+       "question": "Before moving to Atlanta, where did Olga previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 494,
+       "pred": "Atlanta",
+       "question": "Which city is Olga's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 498,
+       "pred": "Cork",
+       "question": "Where does Jack currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 515,
+       "pred": "Naver",
+       "question": "Which company does Jack currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 502,
+       "pred": "Jack currently dislikes jazz.",
+       "question": "Does Jack currently like or dislike jazz?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 503,
+       "pred": "Based on the retrieved memories, the most recent information indicates:\n\n1.  **Current City:** Jack relocated to **Cork** in 2025-02 [9]. This is more recent than living in Tallinn (2024-04 [2], 2024-01 [5]) or staying in Lisbon (2024-07 [7]).\n2.  **Current Full-time Company:** Jack",
+       "question": "In which city does Jack currently live and which company does Jack work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 493,
+       "pred": "Tallinn",
+       "question": "Before moving to Cork, where did Jack previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 494,
+       "pred": "Cork",
+       "question": "Which city is Jack's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 520,
+       "pred": "Bergen",
+       "question": "Where does Kira currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 525,
+       "pred": "Samsung",
+       "question": "Which company does Kira currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 517,
+       "pred": "Kira currently dislikes running.",
+       "question": "Does Kira currently like or dislike running?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 1,
+       "input_tokens": 535,
+       "pred": "Based on the most recent timestamps in the retrieved memory:\n\n1.  **Current City:** Entry [4] from **2025-02** states \"Kira now lives in Bergen.\" This is more recent than the 2024 entries mentioning Tokyo or Riga.\n2.  **Current Full-time Company:** Entry [3] from **2025-03** states \"Kira left the old job and started at Samsung",
+       "question": "In which city does Kira currently live and which company does Kira work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 503,
+       "pred": "Tokyo",
+       "question": "Before moving to Bergen, where did Kira previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 521,
+       "pred": "Based on the retrieved memories, the most recent information regarding Kira's residence is from **2025-02**, which states that \"Kira now lives in Bergen.\" This supersedes the earlier information about living in Tokyo (2024-01, 2024-04) and the temporary stay in Riga (2024-07).\n\nTherefore, Kira's permanent home is **Bergen**.",
+       "question": "Which city is Kira's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 491,
+       "pred": "Berlin",
+       "question": "Where does Leo currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 497,
+       "pred": "Booking",
+       "question": "Which company does Leo currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 503,
+       "pred": "Leo currently dislikes rock.",
+       "question": "Does Leo currently like or dislike rock?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 1,
+       "input_tokens": 497,
+       "pred": "Based on the retrieved memories, Leo currently lives in **Berlin** (relocated in 2025-02, which is the most recent location update) and works for **Booking** (updated in 2025-03, which is the most recent employment update).\n\nAnswer: Berlin, Booking",
+       "question": "In which city does Leo currently live and which company does Leo work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 479,
+       "pred": "Melbourne",
+       "question": "Before moving to Berlin, where did Leo previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 488,
+       "pred": "Berlin",
+       "question": "Which city is Leo's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 501,
+       "pred": "Boston",
+       "question": "Where does Iris currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 497,
+       "pred": "Naver",
+       "question": "Which company does Iris currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 502,
+       "pred": "Iris currently dislikes skiing.",
+       "question": "Does Iris currently like or dislike skiing?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 1,
+       "input_tokens": 496,
+       "pred": "Based on the retrieved memories, the most recent information indicates:\n\n1.  **City:** Iris moved to **Boston** in February 2025 [5]. This is more recent than living in Sydney (2024) or staying in Toronto (2024).\n2.  **Company:** Iris switched employers to **Naver** in March 2025 [4]. This is more recent than working at Cisco (202",
+       "question": "In which city does Iris currently live and which company does Iris work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 506,
+       "pred": "Iris previously lived in Sydney.",
+       "question": "Before moving to Boston, where did Iris previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 494,
+       "pred": "Based on the retrieved memories, the most recent information regarding Iris's residence is from **2025-02**, which states that \"Iris moved to Boston.\"\n\nTherefore, Iris's permanent home is **Boston**.",
+       "question": "Which city is Iris's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 488,
+       "pred": "Portland",
+       "question": "Where does Elena currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 496,
+       "pred": "Samsung",
+       "question": "Which company does Elena currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 494,
+       "pred": "Elena currently dislikes hiking.\n\nAccording to the most recent memory entry from April 2025, \"Elena stopped caring about hiking and no longer enjoys it.\" This supersedes the earlier preference from March 2024.",
+       "question": "Does Elena currently like or dislike hiking?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 499,
+       "pred": "Based on the retrieved memories, the most recent information indicates:\n\n1.  **City:** Memory [6] from **2025-02** states that \"Elena relocated to Portland.\" This is more recent than the previous location of Vancouver (Memories [1] and [3] from 2024).\n2.  **Company:** Memory [5] from **2025-03** states that \"Elena left",
+       "question": "In which city does Elena currently live and which company does Elena work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 495,
+       "pred": "Vancouver",
+       "question": "Before moving to Portland, where did Elena previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 489,
+       "pred": "Portland",
+       "question": "Which city is Elena's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 490,
+       "pred": "Barcelona",
+       "question": "Where does Rosa currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 492,
+       "pred": "Canva",
+       "question": "Which company does Rosa currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 494,
+       "pred": "Rosa currently dislikes tennis.",
+       "question": "Does Rosa currently like or dislike tennis?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 1,
+       "input_tokens": 501,
+       "pred": "Based on the retrieved memories, the most recent information indicates:\n\n*   **City:** Rosa moved to **Barcelona** in February 2025 [3]. (This supersedes the earlier information about living in Krakow [1, 4]).\n*   **Company:** Rosa now works at **Canva** as of March 2025 [5]. (This supersedes the earlier information about working at Ubisoft [2] or Sony [",
+       "question": "In which city does Rosa currently live and which company does Rosa work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 485,
+       "pred": "Krakow",
+       "question": "Before moving to Barcelona, where did Rosa previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 497,
+       "pred": "Based on the retrieved memories, Rosa's permanent home is **Krakow**.\n\n*   Memory [1] (2024-04) states: \"Rosa is living in Krakow.\"\n*   Memory [2] (2024-01) states: \"Rosa's home is in Krakow.\"\n*   Memory [3] (2025-02) states: \"Rosa moved to Barcelona.\"",
+       "question": "Which city is Rosa's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 498,
+       "pred": "Atlanta",
+       "question": "Where does Boris currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 504,
+       "pred": "Booking",
+       "question": "Which company does Boris currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 498,
+       "pred": "Boris currently dislikes opera. According to the most recent memory entry from April 2025, he stopped caring about opera and no longer enjoys it.",
+       "question": "Does Boris currently like or dislike opera?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 504,
+       "pred": "Based on the retrieved memories, the most recent information indicates:\n\n1.  **City:** Memory [8] from **2025-02** states that \"Boris relocated to Atlanta.\" This is more recent than the previous location in Boston (Memories [1] and [3] from 2024).\n2.  **Company:** Memory [4] from **2025-03** states that \"Boris left",
+       "question": "In which city does Boris currently live and which company does Boris work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 496,
+       "pred": "Boston",
+       "question": "Before moving to Atlanta, where did Boris previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 494,
+       "pred": "Atlanta",
+       "question": "Which city is Boris's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 503,
+       "pred": "Oslo",
+       "question": "Where does Grace currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 508,
+       "pred": "Sony",
+       "question": "Which company does Grace currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 508,
+       "pred": "Grace currently dislikes skiing.",
+       "question": "Does Grace currently like or dislike skiing?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 1,
+       "input_tokens": 505,
+       "pred": "Based on the retrieved memories, the most recent information indicates:\n\n1.  **City:** Grace relocated to **Oslo** in February 2025 [6]. This is the most recent location mentioned (later than Lisbon in July 2024 [3] and Busan in 2024 [2, 9]).\n2.  **Company:** Grace started at **Sony** in March 2025 [7]. This",
+       "question": "In which city does Grace currently live and which company does Grace work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 505,
+       "pred": "Busan",
+       "question": "Before moving to Oslo, where did Grace previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 502,
+       "pred": "Based on the retrieved memories, the most recent entry regarding Grace's residence is from **2025-02**, which states that \"Grace relocated to Oslo.\"\n\nTherefore, Grace's permanent home is **Oslo**.",
+       "question": "Which city is Grace's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 497,
+       "pred": "Riga",
+       "question": "Where does Xavier currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 497,
+       "pred": "Sea",
+       "question": "Which company does Xavier currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 503,
+       "pred": "Xavier currently dislikes pottery.",
+       "question": "Does Xavier currently like or dislike pottery?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 507,
+       "pred": "Based on the retrieved memories, Xavier lives in **Seattle** (entries [1] and [2] state this, and while he was in Melbourne in July 2024, that was a temporary stay for a conference). Regarding his full-time employment, the most recent entry [8] from **2025-03** states that Xavier **joined Sea**. Previous entries mention Figma (2024-02) and a short consulting contract",
+       "question": "In which city does Xavier currently live and which company does Xavier work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 505,
+       "pred": "Seattle",
+       "question": "Before moving to Riga, where did Xavier previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 0,
+       "input_tokens": 499,
+       "pred": "Based on the retrieved memories, Xavier's permanent home is **Seattle**.\n\n*   Memory [1] (2024-04) states: \"Xavier is living in Seattle.\"\n*   Memory [2] (2024-01) states: \"Xavier lives in Seattle.\"\n*   Memory [3] (2024-07) mentions he was \"staying in Melbourne for a week,\" implying a temporary",
+       "question": "Which city is Xavier's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 0,
+       "input_tokens": 494,
+       "pred": "I don't know.",
+       "question": "Where does Jonas currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 497,
+       "pred": "Cisco",
+       "question": "Which company does Jonas currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 499,
+       "pred": "Jonas currently dislikes golf.",
+       "question": "Does Jonas currently like or dislike golf?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 500,
+       "pred": "Based on the most recent timestamps in the retrieved memory:\n\n1.  **Current City:** Memory [3] from **2025-02** states \"Jonas has a new home in **Paris**.\" This is more recent than the 2024 entries mentioning Tokyo or Austin.\n2.  **Current Full-time Company:** Memory [4] from **2025-03** states \"Jonas left the old job and",
+       "question": "In which city does Jonas currently live and which company does Jonas work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 484,
+       "pred": "Tokyo",
+       "question": "Before moving to Paris, where did Jonas previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 493,
+       "pred": "Paris",
+       "question": "Which city is Jonas's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 0,
+       "input_tokens": 497,
+       "pred": "I don't know.",
+       "question": "Where does Alice currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 497,
+       "pred": "Shopify",
+       "question": "Which company does Alice currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 501,
+       "pred": "Alice currently dislikes running.",
+       "question": "Does Alice currently like or dislike running?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 1,
+       "input_tokens": 495,
+       "pred": "Based on the retrieved memories, the most recent information indicates:\n\n*   **City:** Alice now lives in **Busan** (Memory [2], dated 2025-02).\n*   **Company:** Alice now works at **Shopify** (Memory [3], dated 2025-03).\n\nTherefore, Alice currently lives in **Busan** and works for **Shopify**.",
+       "question": "In which city does Alice currently live and which company does Alice work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 500,
+       "pred": "Miami",
+       "question": "Before moving to Busan, where did Alice previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 496,
+       "pred": "Based on the retrieved memories, the most recent information regarding Alice's residence is from **2025-02**, which states that \"Alice now lives in Busan.\" This supersedes the earlier information from 2024 stating she lived in Miami.\n\nTherefore, Alice's permanent home is **Busan**.",
+       "question": "Which city is Alice's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 499,
+       "pred": "Madrid",
+       "question": "Where does Noah currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 506,
+       "pred": "Ferrari",
+       "question": "Which company does Noah currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 507,
+       "pred": "Noah currently dislikes tennis.",
+       "question": "Does Noah currently like or dislike tennis?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 1,
+       "input_tokens": 507,
+       "pred": "Based on the retrieved memories, the most recent information indicates:\n\n1.  **City:** Memory [1] from **2025-02** states that \"Noah now lives in Madrid.\" This is more recent than the 2024 entries mentioning Seoul or Porto.\n2.  **Company:** Memory [8] from **2025-03** states that \"Noah left the old job and started at Ferrari.\" This",
+       "question": "In which city does Noah currently live and which company does Noah work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 493,
+       "pred": "Seoul",
+       "question": "Before moving to Madrid, where did Noah previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 507,
+       "pred": "Madrid",
+       "question": "Which city is Noah's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 488,
+       "pred": "Prague",
+       "question": "Where does Felix currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 493,
+       "pred": "Skyscanner",
+       "question": "Which company does Felix currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 507,
+       "pred": "Felix currently dislikes tennis.",
+       "question": "Does Felix currently like or dislike tennis?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 500,
+       "pred": "Based on the retrieved memories, the most recent information indicates:\n\n1.  **Current City:** Memory [8] from **2025-02** states that \"Felix moved to Prague.\" This is the most recent location update, superseding the previous residence in Austin (Memories [1] and [3]).\n2.  **Current Full-time Company:** Memory [2] from **2025-03** states that \"F",
+       "question": "In which city does Felix currently live and which company does Felix work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 508,
+       "pred": "Austin",
+       "question": "Before moving to Prague, where did Felix previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 496,
+       "pred": "Prague",
+       "question": "Which city is Felix's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 0,
+       "input_tokens": 487,
+       "pred": "I don't know.",
+       "question": "Where does Victor currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 487,
+       "pred": "Siemens",
+       "question": "Which company does Victor currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 501,
+       "pred": "Victor currently dislikes swimming.",
+       "question": "Does Victor currently like or dislike swimming?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 1,
+       "input_tokens": 494,
+       "pred": "Based on the retrieved memories, the most recent information indicates:\n\n1.  **City:** Victor relocated to **Toronto** in February 2025 [5].\n2.  **Company:** Victor joined **Siemens** in March 2025 [9].\n\nTherefore, Victor currently lives in **Toronto** and works for **Siemens**.",
+       "question": "In which city does Victor currently live and which company does Victor work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 490,
+       "pred": "Atlanta",
+       "question": "Before moving to Toronto, where did Victor previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 492,
+       "pred": "Based on the retrieved memories, Victor's permanent home is **Toronto**.\n\nWhile earlier entries (2024-01 and 2024-04) state he lives in Atlanta, the most recent entry (2025-02) states that \"Victor relocated to Toronto.\" Therefore, Toronto is his current permanent home.",
+       "question": "Which city is Victor's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 0,
+       "input_tokens": 493,
+       "pred": "I don't know.",
+       "question": "Where does Tara currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 494,
+       "pred": "Revolut",
+       "question": "Which company does Tara currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 498,
+       "pred": "Tara currently dislikes pottery. According to the most recent memory entry from April 2025, she stopped caring about pottery and no longer enjoys it.",
+       "question": "Does Tara currently like or dislike pottery?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 1,
+       "input_tokens": 499,
+       "pred": "Based on the retrieved memories, the most recent information indicates:\n\n1.  **City:** Memory [4] from **2025-02** states \"Tara moved to Vancouver.\" This is more recent than the 2024 entries mentioning Athens or Denver.\n2.  **Company:** Memory [3] from **2025-03** states \"Tara left the old job and started at Revolut.\" This is more",
+       "question": "In which city does Tara currently live and which company does Tara work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 486,
+       "pred": "Athens",
+       "question": "Before moving to Vancouver, where did Tara previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 489,
+       "pred": "Based on the retrieved memories, the most recent information regarding Tara's residence is from **2025-02**, which states that \"Tara moved to Vancouver.\"\n\nTherefore, Tara's permanent home is **Vancouver**.",
+       "question": "Which city is Tara's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 528,
+       "pred": "Miami",
+       "question": "Where does Zane currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 518,
+       "pred": "Nvidia",
+       "question": "Which company does Zane currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 510,
+       "pred": "Zane currently dislikes chess.",
+       "question": "Does Zane currently like or dislike chess?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 540,
+       "pred": "Based on the retrieved memories, the most recent information regarding Zane's location is from **February 2025**, stating that **Zane moved to Miami**.\n\nRegarding employment, the most recent job-related entry is from **August 2024**, which mentions a **short consulting contract** at Sony. The entry from **February 2024** states Zane has a job at **Cloudflare**. Since the Sony role is explicitly described as a",
+       "question": "In which city does Zane currently live and which company does Zane work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 518,
+       "pred": "Munich",
+       "question": "Before moving to Miami, where did Zane previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 530,
+       "pred": "Based on the retrieved memories, the most recent information regarding Zane's residence is from **2025-02**, which states that **Zane moved to Miami**.\n\nWhile earlier entries (2024-01 and 2024-04) mention Munich, and 2024-07 mentions a temporary stay in London, the move to Miami is the latest update.\n\nAnswer: **Miami**",
+       "question": "Which city is Zane's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 0,
+       "input_tokens": 482,
+       "pred": "Geneva",
+       "question": "Where does Gina currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 507,
+       "pred": "Figma",
+       "question": "Which company does Gina currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 501,
+       "pred": "Gina currently dislikes yoga.",
+       "question": "Does Gina currently like or dislike yoga?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 509,
+       "pred": "Based on the retrieved memories, Gina currently lives in **Geneva** (entries [1] and [7] state she lives/calls Geneva home, with no later update changing her residence). Regarding her full-time employment, the most recent entry [4] from **2025-03** states that \"Gina now works at **Figma**.\" While entry [3] mentions a short consulting contract at Cisco in 2024-08",
+       "question": "In which city does Gina currently live and which company does Gina work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 493,
+       "pred": "Geneva",
+       "question": "Before moving to Busan, where did Gina previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 498,
+       "pred": "Based on the retrieved memories, Gina's permanent home is **Geneva**.\n\n*   Memory [3] (2024-01) states: \"These days Gina calls Geneva home.\"\n*   Memory [1] (2024-04) states: \"Gina is living in Geneva.\"\n*   Memory [12] (2025-02) states: \"Gina packed up and headed to Busan",
+       "question": "Which city is Gina's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 532,
+       "pred": "Busan",
+       "question": "Where does Dmitri currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 520,
+       "pred": "Cohere",
+       "question": "Which company does Dmitri currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 525,
+       "pred": "Dmitri currently dislikes surfing.",
+       "question": "Does Dmitri currently like or dislike surfing?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 528,
+       "pred": "Based on the retrieved memories, the most recent information indicates:\n\n1.  **City:** Memory [7] from **2025-02** states \"Dmitri moved to Busan.\" This is the most recent location update, superseding Seoul (2024-01/04) and the temporary stay in Berlin (2024-07).\n2.  **Company:** Memory [8] from **20",
+       "question": "In which city does Dmitri currently live and which company does Dmitri work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 538,
+       "pred": "Seoul",
+       "question": "Before moving to Busan, where did Dmitri previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 528,
+       "pred": "Busan",
+       "question": "Which city is Dmitri's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 499,
+       "pred": "Barcelona",
+       "question": "Where does Carol currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 488,
+       "pred": "Atlassian",
+       "question": "Which company does Carol currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 512,
+       "pred": "Carol currently dislikes origami.",
+       "question": "Does Carol currently like or dislike origami?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 1,
+       "input_tokens": 501,
+       "pred": "Based on the retrieved memories, the most recent information indicates:\n\n1.  **City:** Carol relocated to **Barcelona** in February 2025 [5]. This is the most recent location update, superseding previous mentions of Austin [1, 2] and temporary stays in Bergen [6].\n2.  **Company:** Carol joined **Atlassian** in March 2025 [12]. This is the most recent employment update, supers",
+       "question": "In which city does Carol currently live and which company does Carol work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 482,
+       "pred": "Austin",
+       "question": "Before moving to Barcelona, where did Carol previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 504,
+       "pred": "Barcelona",
+       "question": "Which city is Carol's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 489,
+       "pred": "Berlin",
+       "question": "Where does Wendy currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 490,
+       "pred": "Oracle",
+       "question": "Which company does Wendy currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 487,
+       "pred": "Wendy currently dislikes yoga.",
+       "question": "Does Wendy currently like or dislike yoga?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 1,
+       "input_tokens": 500,
+       "pred": "Based on the most recent timestamps in the retrieved memory:\n\n*   **City:** Berlin (from entry [4], dated 2025-02, which is more recent than Helsinki in 2024-04).\n*   **Company:** Oracle (from entry [3], dated 2025-03, which is more recent than Klarna in 2024-02 and the short consulting contract at Sea",
+       "question": "In which city does Wendy currently live and which company does Wendy work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 479,
+       "pred": "Helsinki",
+       "question": "Before moving to Berlin, where did Wendy previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 491,
+       "pred": "Berlin",
+       "question": "Which city is Wendy's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 0,
+       "input_tokens": 518,
+       "pred": "I don't know.",
+       "question": "Where does Ines currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 528,
+       "pred": "Siemens",
+       "question": "Which company does Ines currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 512,
+       "pred": "Ines currently dislikes rock.",
+       "question": "Does Ines currently like or dislike rock?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 1,
+       "input_tokens": 521,
+       "pred": "Based on the retrieved memories, the most recent information indicates:\n\n1.  **City:** Memory [5] from **2025-02** states \"Ines has a new home in **Paris**.\" This is more recent than the 2024 entries mentioning Barcelona.\n2.  **Company:** Memory [3] from **2025-03** states \"Ines left the old job and started at **Siemens",
+       "question": "In which city does Ines currently live and which company does Ines work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 497,
+       "pred": "Barcelona",
+       "question": "Before moving to Paris, where did Ines previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 500,
+       "pred": "Based on the retrieved memories, the most recent information regarding Ines's home is from **2025-02**, which states that \"Ines has a new home in Paris.\" This supersedes the earlier information from 2024 stating she lived in Barcelona.\n\nTherefore, Ines's permanent home is in **Paris**.",
+       "question": "Which city is Ines's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 504,
+       "pred": "Porto",
+       "question": "Where does Hugo currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 493,
+       "pred": "Datadog",
+       "question": "Which company does Hugo currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 510,
+       "pred": "Hugo currently dislikes origami.",
+       "question": "Does Hugo currently like or dislike origami?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 508,
+       "pred": "Based on the retrieved memories, the most recent information (2025-02) states that Hugo moved to **Porto** for good. Regarding employment, the most recent specific job mentioned is a short consulting contract at **Spotify** in 2024-08, while his employer was listed as **Nvidia** in 2024-02. Since the Spotify role was explicitly a \"short consulting contract\" and the move to",
+       "question": "In which city does Hugo currently live and which company does Hugo work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 500,
+       "pred": "Denver",
+       "question": "Before moving to Porto, where did Hugo previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 506,
+       "pred": "Porto",
+       "question": "Which city is Hugo's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 491,
+       "pred": "Dublin",
+       "question": "Where does Chloe currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 504,
+       "pred": "Barclays",
+       "question": "Which company does Chloe currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 499,
+       "pred": "Chloe currently dislikes hiking.",
+       "question": "Does Chloe currently like or dislike hiking?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 1,
+       "input_tokens": 505,
+       "pred": "Based on the retrieved memories, the most recent information indicates:\n\n*   **City:** Dublin (Memory [5] from 2025-02 states \"Chloe has a new home in Dublin,\" which is more recent than Austin in 2024).\n*   **Company:** Barclays (Memory [1] from 2025-03 states \"Chloe now works at Barclays,\" which is more recent than Atlassian in",
+       "question": "In which city does Chloe currently live and which company does Chloe work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 0,
+       "input_tokens": 485,
+       "pred": "I don't know.",
+       "question": "Before moving to Dublin, where did Chloe previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 496,
+       "pred": "Based on the retrieved memories, the most recent information regarding Chloe's home is from **2025-02**, which states that \"Chloe has a new home in **Dublin**.\"\n\nWhile she previously called Austin home (2024-01) and stayed in Chicago (2024-07), the 2025 entry indicates a change to Dublin.\n\nAnswer: **Dublin**",
+       "question": "Which city is Chloe's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 0,
+       "input_tokens": 505,
+       "pred": "I don't know.",
+       "question": "Where does Esme currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 513,
+       "pred": "CERN",
+       "question": "Which company does Esme currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 514,
+       "pred": "Esme currently dislikes skiing.",
+       "question": "Does Esme currently like or dislike skiing?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 1,
+       "input_tokens": 517,
+       "pred": "Based on the most recent timestamps in the retrieved memory:\n\n1.  **City:** Entry [4] from **2025-02** states that \"Esme relocated to Madrid.\" This is the most recent location update, superseding the previous residence in Austin (2024).\n2.  **Company:** Entry [5] from **2025-03** states that \"Esme now works at CERN.\" This is",
+       "question": "In which city does Esme currently live and which company does Esme work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 503,
+       "pred": "Austin",
+       "question": "Before moving to Madrid, where did Esme previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 507,
+       "pred": "Madrid",
+       "question": "Which city is Esme's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 506,
+       "pred": "Prague",
+       "question": "Where does Mina currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 503,
+       "pred": "Cabify",
+       "question": "Which company does Mina currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 502,
+       "pred": "Mina currently dislikes swimming.",
+       "question": "Does Mina currently like or dislike swimming?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 515,
+       "pred": "Based on the retrieved memories, the most recent information indicates:\n\n1.  **City:** Memory [3] from **2024-04** states Mina is living in **Sydney**. There are no later entries indicating a permanent move (Memory [5] mentions a temporary stay in Miami for a week in 2024-07).\n2.  **Company:** Memory [2] from **2025-03**",
+       "question": "In which city does Mina currently live and which company does Mina work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 491,
+       "pred": "Sydney",
+       "question": "Before moving to Prague, where did Mina previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 502,
+       "pred": "Based on the retrieved memories, Mina's permanent home is **Sydney**.\n\n*   Memory [1] (2024-04) states: \"Mina is living in Sydney.\"\n*   Memory [2] (2024-07) mentions she is \"staying in Miami for a week,\" implying a temporary stay.\n*   Memory [8] (2025-02) states she \"headed to Prague",
+       "question": "Which city is Mina's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 491,
+       "pred": "Barcelona",
+       "question": "Where does Frank currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 483,
+       "pred": "Oracle",
+       "question": "Which company does Frank currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 504,
+       "pred": "Frank currently dislikes skiing.",
+       "question": "Does Frank currently like or dislike skiing?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 1,
+       "input_tokens": 496,
+       "pred": "Based on the retrieved memories, the most recent information indicates:\n\n1.  **City:** Frank moved to **Barcelona** in February 2025 [4]. This is the most recent location update (later than Austin in 2024 [2, 3] and Miami in 2024 [5]).\n2.  **Company:** Frank joined **Oracle** in March 2025 [12]. This is the most",
+       "question": "In which city does Frank currently live and which company does Frank work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 476,
+       "pred": "Austin",
+       "question": "Before moving to Barcelona, where did Frank previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 494,
+       "pred": "Barcelona",
+       "question": "Which city is Frank's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 497,
+       "pred": "Athens",
+       "question": "Where does David currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 501,
+       "pred": "Mila",
+       "question": "Which company does David currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 503,
+       "pred": "David currently dislikes tennis.",
+       "question": "Does David currently like or dislike tennis?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 497,
+       "pred": "Based on the retrieved memories, the most recent information indicates:\n\n1.  **City:** Memory [5] from **2025-02** states \"David moved to Athens.\" This is more recent than Memory [1] (2024-04, Vienna) and Memory [9] (2024-01, Vienna).\n2.  **Company:** Memory [2] from **2025-03",
+       "question": "In which city does David currently live and which company does David work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 487,
+       "pred": "Vienna",
+       "question": "Before moving to Athens, where did David previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 495,
+       "pred": "Athens",
+       "question": "Which city is David's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 483,
+       "pred": "Oslo",
+       "question": "Where does Henry currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 483,
+       "pred": "Cisco",
+       "question": "Which company does Henry currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 509,
+       "pred": "Henry currently dislikes origami.",
+       "question": "Does Henry currently like or dislike origami?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 1,
+       "input_tokens": 500,
+       "pred": "Based on the retrieved memories, the most recent information indicates:\n\n1.  **City:** Henry moved to **Oslo** in February 2025 [7]. This is the most recent location update (later than Sydney in 2024 [1, 8] and Porto in 2024 [5]).\n2.  **Company:** Henry joined **Cisco** in March 2025 [4]. This is the most",
+       "question": "In which city does Henry currently live and which company does Henry work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 480,
+       "pred": "Sydney",
+       "question": "Before moving to Oslo, where did Henry previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 488,
+       "pred": "Oslo",
+       "question": "Which city is Henry's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 511,
+       "pred": "Atlanta",
+       "question": "Where does Yara currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 516,
+       "pred": "Stripe",
+       "question": "Which company does Yara currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 528,
+       "pred": "Yara currently dislikes sailing.",
+       "question": "Does Yara currently like or dislike sailing?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 525,
+       "pred": "Based on the retrieved memories, the most recent information indicates:\n\n1.  **City:** Memory [2] from **2025-02** states Yara has a new home in **Atlanta**. This is more recent than the previous residence in Munich (2024-01/04).\n2.  **Company:** Memory [5] from **2025-03** states Yara switched employers and is now at",
+       "question": "In which city does Yara currently live and which company does Yara work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 501,
+       "pred": "Munich",
+       "question": "Before moving to Atlanta, where did Yara previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 513,
+       "pred": "Atlanta",
+       "question": "Which city is Yara's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 491,
+       "pred": "London",
+       "question": "Where does Kara currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 489,
+       "pred": "Canva",
+       "question": "Which company does Kara currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 507,
+       "pred": "Kara currently dislikes sailing.",
+       "question": "Does Kara currently like or dislike sailing?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 1,
+       "input_tokens": 502,
+       "pred": "Based on the retrieved memories, the most recent information indicates:\n\n1.  **City:** Kara moved to **London** in February 2025 [1]. This is more recent than the entries stating she was based in Vancouver in 2024 [2, 3].\n2.  **Company:** Kara switched employers and is now at **Canva** in March 2025 [5]. This is more recent than her work at",
+       "question": "In which city does Kara currently live and which company does Kara work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 498,
+       "pred": "Vancouver",
+       "question": "Before moving to London, where did Kara previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 493,
+       "pred": "London",
+       "question": "Which city is Kara's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 507,
+       "pred": "Berlin",
+       "question": "Where does Maya currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 502,
+       "pred": "Mistral",
+       "question": "Which company does Maya currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 511,
+       "pred": "Maya currently dislikes cycling.",
+       "question": "Does Maya currently like or dislike cycling?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 509,
+       "pred": "Based on the retrieved memories, the most recent information indicates:\n\n1.  **City:** Memory [9] from **2025-02** states, \"Maya packed up and headed to Berlin for good.\" This is the most recent location update, superseding Seattle (2024-04) and Chicago (2024-07).\n2.  **Company:** Memory [4] from **2025-",
+       "question": "In which city does Maya currently live and which company does Maya work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 495,
+       "pred": "Seattle",
+       "question": "Before moving to Berlin, where did Maya previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 503,
+       "pred": "Berlin",
+       "question": "Which city is Maya's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 498,
+       "pred": "Miami",
+       "question": "Where does Aria currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 492,
+       "pred": "CERN",
+       "question": "Which company does Aria currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 497,
+       "pred": "Aria currently dislikes swimming.",
+       "question": "Does Aria currently like or dislike swimming?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 503,
+       "pred": "Based on the retrieved memories, the most recent information indicates:\n\n1.  **City:** Memory [8] from **2025-02** states that \"Aria packed up and headed to Miami for good.\" This is the most recent location update, superseding the previous residence in Lyon (Memories [4] and [5]).\n2.  **Company:** Memory [3] from **2025-03** states that \"",
+       "question": "In which city does Aria currently live and which company does Aria work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 501,
+       "pred": "Lyon",
+       "question": "Before moving to Miami, where did Aria previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 499,
+       "pred": "Miami",
+       "question": "Which city is Aria's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 496,
+       "pred": "Barcelona",
+       "question": "Where does Nico currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 500,
+       "pred": "Spotify",
+       "question": "Which company does Nico currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 502,
+       "pred": "Nico currently dislikes swimming.",
+       "question": "Does Nico currently like or dislike swimming?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 0,
+       "input_tokens": 507,
+       "pred": "Based on the retrieved memories, the most recent information indicates:\n\n1.  **City:** Memory [8] from **2025-02** states that Nico \"packed up and headed to Barcelona for good.\" This is more recent than the previous residence in Madrid (Memories [2] and [3]).\n2.  **Company:** Memory [5] from **2025-03** states that Nico \"left the old job and",
+       "question": "In which city does Nico currently live and which company does Nico work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 483,
+       "pred": "Madrid",
+       "question": "Before moving to Barcelona, where did Nico previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 501,
+       "pred": "Barcelona",
+       "question": "Which city is Nico's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 493,
+       "pred": "Oslo",
+       "question": "Where does Paul currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 497,
+       "pred": "Barclays",
+       "question": "Which company does Paul currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 502,
+       "pred": "Paul currently dislikes hiking.",
+       "question": "Does Paul currently like or dislike hiking?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 1,
+       "input_tokens": 501,
+       "pred": "Based on the retrieved memories, the most recent information indicates:\n\n*   **City:** Paul has a new home in **Oslo** (as of 2025-02).\n*   **Company:** Paul now works at **Barclays** (as of 2025-03).\n\nTherefore, Paul currently lives in **Oslo** and works for **Barclays**.",
+       "question": "In which city does Paul currently live and which company does Paul work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 477,
+       "pred": "Seoul",
+       "question": "Before moving to Oslo, where did Paul previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 495,
+       "pred": "Oslo",
+       "question": "Which city is Paul's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 487,
+       "pred": "Seattle",
+       "question": "Where does Uma currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 485,
+       "pred": "Sea",
+       "question": "Which company does Uma currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 495,
+       "pred": "Uma currently dislikes swimming.",
+       "question": "Does Uma currently like or dislike swimming?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 1,
+       "input_tokens": 495,
+       "pred": "Based on the retrieved memories, the most recent information indicates:\n\n*   **City:** Seattle (Memory [3], dated 2025-02, states \"Uma now lives in Seattle,\" which is more recent than Prague in 2024-04).\n*   **Company:** Sea (Memory [5], dated 2025-03, states \"Uma switched employers and is now at Sea,\" which is the most recent",
+       "question": "In which city does Uma currently live and which company does Uma work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 491,
+       "pred": "Prague",
+       "question": "Before moving to Seattle, where did Uma previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 0,
+       "input_tokens": 486,
+       "pred": "I don't know.",
+       "question": "Which city is Uma's permanent home?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 498,
+       "pred": "Lisbon",
+       "question": "Where does Bob currently live?"
+      },
+      {
+       "task": "FC-SH-update",
+       "subem": 1,
+       "input_tokens": 498,
+       "pred": "Booking",
+       "question": "Which company does Bob currently work for full time?"
+      },
+      {
+       "task": "FC-polarity",
+       "subem": 1,
+       "input_tokens": 498,
+       "pred": "Bob currently dislikes cinema.",
+       "question": "Does Bob currently like or dislike cinema?"
+      },
+      {
+       "task": "FC-MH-update",
+       "subem": 1,
+       "input_tokens": 498,
+       "pred": "Based on the retrieved memories, the most recent information indicates:\n\n1.  **City:** Memory [8] from **2025-02** states \"Bob moved to Lisbon.\" This is more recent than the previous location in Austin (Memories [1] and [2] from 2024).\n2.  **Company:** Memory [9] from **2025-03** states \"Bob joined Booking.\" This is",
+       "question": "In which city does Bob currently live and which company does Bob work for full time?"
+      },
+      {
+       "task": "Historical-Recovery",
+       "subem": 1,
+       "input_tokens": 478,
+       "pred": "Austin",
+       "question": "Before moving to Lisbon, where did Bob previously live?"
+      },
+      {
+       "task": "FC-Retention",
+       "subem": 1,
+       "input_tokens": 498,
+       "pred": "Based on the retrieved memories, Bob's most recent location is Lisbon, where he moved in February 2025 [4]. Prior to that, he was living in Austin [1, 2]. Therefore, his current permanent home is Lisbon.\n\nLisbon",
+       "question": "Which city is Bob's permanent home?"
+      }
+     ]
+    }
+   }
+  }
+ }
+}
