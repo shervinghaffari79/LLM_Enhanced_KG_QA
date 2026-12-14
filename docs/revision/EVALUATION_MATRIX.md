@@ -32,8 +32,8 @@ Written 2026-12-14 ~13:20 UTC. Numbers come from `results/v2/`, `results/v3/` an
 | G8 judge / quantisation | independent judge (W11) | done; quantisation control not run (limitation) |
 | R2 min 3 / R4 Maj 1 HDQA + DCM integration | joint benchmark (H8, 120 conversations) | running |
 | R2-9 / R4 Maj 3 component claims | eight-way DCM ablation (H7) | queued |
-| R2-6 / R5-10 provenance and self-report | counterfactual grounding (H9) | queued (may be cut by the cap) |
-| R2-2 entity-linking noise | exp3 at n = 100 | queued last (may be cut by the cap) |
+| R2-6 / R5-10 provenance and self-report | counterfactual grounding (H9) | queued (cap raised to 72 CU so it should run) |
+| R2-2 entity-linking noise | exp3 at n = 100 | queued last (cap raised to 72 CU so it should run) |
 | R5-11 external KG-RAG comparators | not run | limitation |
 
 ## 3. Established benchmarks × system (status)

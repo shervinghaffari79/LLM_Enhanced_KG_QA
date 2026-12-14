@@ -197,6 +197,11 @@ adversarial; LongMemEval-S 144), same reader prompt and Qwen self-judge.
    (vi) Order: joint (running) -> FactConsolidation v3 -> H11 -> H12 -> exp9 -> MetaQA -> DCM ablation (H7) -> counterfactual (H9) ->
    exp3; the cap guard (66 CU, deadline 23:19 UTC) skips what does not fit, from the end. All earlier results stay reported.
 
+12. **Cap 66 -> 72 CU (user message of 2026-12-14 ~13:20 UTC, before any queue-14 result).** No hypothesis, arm, metric, stage
+   or order changes. The queue's guard reads `/content/cap_extra_seconds` = 7,800 s (6 CU at the measured ~2.77 CU/h), so the cap
+   deadline moves from about 23:19 to about 01:29 UTC; the watcher's balance floor moves to 99.93 (= 171.13 - 72 + 0.8). Purpose: let
+   the stages at the end of the queue (counterfactual H9, exp3) run instead of being skipped.
+
 ## Ledger / stop rules
-Second GPU never allocated. Overall compute cap 66 CU (raised from 54 on 2026-12-14 at the user's request; amendment 10), global balance floor 105.93. Stage order (queue 14, amendment 11): exp8 (done) -> RAW-RAG-lite (done) -> joint -> FactConsolidation v3 -> H11 blind overlay -> H12 real overlay -> exp9 -> MetaQA -> DCM ablation -> counterfactual -> exp3 (stages that do not fit before the cap deadline are skipped by the queue itself).
+Second GPU never allocated. Overall compute cap 72 CU (raised from 54 to 66 and then to 72 on 2026-12-14 at the user's request; amendments 10 and 12), global balance floor 99.93. Stage order (queue 14, amendment 11): exp8 (done) -> RAW-RAG-lite (done) -> joint -> FactConsolidation v3 -> H11 blind overlay -> H12 real overlay -> exp9 -> MetaQA -> DCM ablation -> counterfactual -> exp3 (stages that do not fit before the cap deadline are skipped by the queue itself).
 Cut stages are reported as not run.
