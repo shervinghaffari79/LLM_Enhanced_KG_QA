@@ -144,6 +144,11 @@ self-judge, items and order as `results/v2/qwen_dcm_locomo.json` n = 407 incl. 1
    from the measured 2.7 s per reader call, not measurements). Expected: the first six stages fit; MetaQA, FactConsolidation, exp3 and exp2
    (the v2 scale-ups, about 4 h) do not, and are reported as not run unless the cap is raised.
 
+9. **Queue 12 (12:14 UTC): exit-code fix, no change of design.** The stage lines `END rc=0` printed by queues 1-11 were always 0 (`$?` was read
+   after a command substitution in the same `echo`); queue 12 reads the status first and also prints it for skipped stages. The hand-over
+   (queue 11 bash parent stopped, its exp8 python left running, queue 12 waits for it and continues at RAW-RAG-lite) changes neither stage
+   commands nor the cap deadline (18:57 UTC at the 54 CU cap). Success of every stage is judged from its output file and log, not from rc.
+
 ## Ledger / stop rules
 Second GPU capped at 14 CU extra (overall cap 54 CU, global balance floor 117.93). Stage order (queue 11, amendment 8): exp8 (retrieval-only) -> RAW-RAG-lite -> joint -> DCM ablation -> exp9 -> counterfactual -> blindhist -> MetaQA -> FactConsolidation -> exp3 -> exp2 (stages that do not fit before the cap deadline are skipped by the queue itself).
 Cut stages are reported as not run.
