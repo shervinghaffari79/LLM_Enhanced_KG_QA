@@ -29,7 +29,7 @@ Written 2026-12-14 ~13:20 UTC; H8 added 14:35 UTC. Numbers come from `results/v2
 | G4 unconditional decomposition | matched-budget control (Exp 7) | done: no accuracy effect; claim moved to coverage (W7) |
 | G5 benchmark validity | containment, format-strict, set-EM and strict parser; KGQAGen as the long-tail benchmark; **MetaQA 2-/3-hop** (non-Freebase KG) | MetaQA running in queue 14 |
 | G6/G7 write-time consolidation vs flat; history loss | **lossless overlay** (superseded entries kept, tagged, capped) **+ cross-encoder re-ranking** on the read path (H11 blind, H12 real) | running in queue 14 |
-| G6 third-party conflict benchmark | **MemoryAgentBench FactConsolidation** 6k / 32k, k = 20, with re-ranked arms (pre-registered C2) | running in queue 14 |
+| G6 third-party conflict benchmark | **MemoryAgentBench FactConsolidation** 6k / 32k, k = 20, with re-ranked arms (pre-registered C2); reader = the benchmark's reference prompt (amendment 14: our prompt made Qwen refuse 87-91 % of questions in every arm) | queued after H11 (queue 15) |
 | G8 judge / quantisation | independent judge (W11) | done; quantisation control not run (limitation) |
 | R2 min 3 / R4 Maj 1 HDQA + DCM integration | joint benchmark (H8, 120 conversations) | done: W12; primary at ceiling (not met), full transcript as good on short conversations |
 | R2-9 / R4 Maj 3 component claims | eight-way DCM ablation (H7) | queued |

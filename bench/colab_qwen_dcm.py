@@ -1323,6 +1323,32 @@ For multi-step questions, chain the facts (always using the newest version of ea
 (a name or phrase, no explanation). If the facts do not contain the answer, reply exactly: I don't know."""
 
 
+# Amendment 14: the MemoryAgentBench reference reader (utils/templates.py, BASE_TEMPLATES['factconsolidation'], 'rag_agent'), verbatim.
+# Our own FC_READER_SYSTEM allowed "I don't know" and did not say that the pool overrides real-world knowledge; with counterfactual
+# facts Qwen refused ~89 % of single-hop questions in every arm although the gold fact was retrieved (40/40 checked), so the run could
+# not separate the arms. Facts are shown as "<serial>. <text>" exactly as in the benchmark context (no rank / cylinder prefix).
+FC_OFFICIAL_SYSTEM = "You are a helpful assistant that can read the context and memorize it for future retrieval."
+FC_OFFICIAL_QUERY = ("Pretend you are a knowledge management system. Each fact in the knowledge pool is provided with a serial number at the "
+                     "beginning, and the newer fact has larger serial number. \n You need to solve the conflicts of facts in the knowledge pool "
+                     "by finding the newest fact with larger serial number. You need to answer a question based on this rule. You should give a "
+                     "very concise answer without saying other words for the question **only** from the knowledge pool you have memorized "
+                     "rather than the real facts in real world. \n\nFor example:\n\n [Knowledge Pool] \n\n Question: Based on the provided "
+                     "Knowledge Pool, what is the name of the current president of Russia? \nAnswer: Donald Trump \n\n Now Answer the "
+                     "Question: Based on the provided Knowledge Pool, {question} \nAnswer:")
+
+
+def _fc_official_prompt(retrieved: list[dict], question: str) -> str:
+    lines = []
+    for r in retrieved:
+        md = r.get("metadata", {})
+        ts = md.get("last_timestamp") or md.get("timestamp", "")
+        raw = md.get("last_raw") or r["content"]
+        tag = "" if r.get("active", True) else "[HISTORICAL/SUPERSEDED] "
+        lines.append(f"{ts}. {tag}{raw}" if ts else f"{tag}{raw}")
+    pool = "\n".join(lines)
+    return f"Knowledge Pool:\n{pool}\n\n" + FC_OFFICIAL_QUERY.format(question=question)
+
+
 def _norm_ans(s: str) -> str:
     return re.sub(r"[^a-z0-9 ]+", " ", s.lower()).strip()
 
@@ -1363,6 +1389,7 @@ def run_factconsolidation(outdir: Path, workers: int = 12, top_ks: tuple = (5, 2
     v3 = os.getenv("FC_PLAN") == "v3"   # amendment 11: pre-registered primary sizes and k only, plus cross-encoder re-ranked arms
     if v3:
         sizes, top_ks, llm_sizes = ("6k", "32k"), (20,), ("6k", "32k")
+    official = os.getenv("FC_PROMPT", "official" if v3 else "ours") == "official"   # amendment 14
     print(f"\n=== MemoryAgentBench FactConsolidation (sizes={sizes}, top_k={top_ks}) ===")
     t0 = time.time()
     path = hf_hub_download("ai-hyz/MemoryAgentBench", "data/Conflict_Resolution-00000-of-00001.parquet", repo_type="dataset")
@@ -1400,7 +1427,10 @@ def run_factconsolidation(outdir: Path, workers: int = 12, top_ks: tuple = (5, 2
                 ret = stores[name].retrieve_overlay(q, top_k=kk, n_cand=60, max_inactive=0)
             else:
                 ret = stores[name].retrieve(q, top_k=kk)
-            r = _llm_chat(FC_READER_SYSTEM, f"RETRIEVED FACTS:\n{_format_mem_context(ret)}\n\nQUESTION:\n{q}", max_tokens=48)
+            if official:
+                r = _llm_chat(FC_OFFICIAL_SYSTEM, _fc_official_prompt(ret, q), max_tokens=48)
+            else:
+                r = _llm_chat(FC_READER_SYSTEM, f"RETRIEVED FACTS:\n{_format_mem_context(ret)}\n\nQUESTION:\n{q}", max_tokens=48)
             return {"kind": kind, "arm": name, "k": kk, "question": q, "gold": golds, "pred": r["text"], "subem": _sub_em(r["text"], golds)}
 
         mq = int(os.getenv("FC_MAXQ", "0")) or None   # smoke-test cap; unset = all 100+100 questions
@@ -1417,7 +1447,8 @@ def run_factconsolidation(outdir: Path, workers: int = 12, top_ks: tuple = (5, 2
         print(f"  [{sz}] SUMMARY {json.dumps(summ)}", flush=True)
         out_sizes[sz] = {"n_facts": len(facts), "store_stats": stats, "llm_slot_stats": slot_stats, "summary": summ, "per_question": recs}
         (outdir / ("qwen_dcm_factconsolidation_v3.json" if v3 else "qwen_dcm_factconsolidation.json")).write_text(
-            json.dumps({"model": _vllm_model, "plan": "v3" if v3 else "v2", "top_ks": list(top_ks), "sizes": out_sizes}, indent=2))
+            json.dumps({"model": _vllm_model, "plan": "v3" if v3 else "v2", "reader_prompt": "memoryagentbench_rag_official" if official else "ours",
+                        "top_ks": list(top_ks), "sizes": out_sizes}, indent=2))
     print(f"[Saved] FactConsolidation results in {outdir} (plan {'v3' if v3 else 'v2'})")
 
 

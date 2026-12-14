@@ -209,6 +209,22 @@ adversarial; LongMemEval-S 144), same reader prompt and Qwen self-judge.
    `FC_PLAN=v3`). `FC_MAXQ` is read only by FactConsolidation, so the joint (H8) and RAW-RAG-lite (H10) results are unaffected. Cost about
    0.5 CU; expected end of the queue moves by about 25 minutes, still inside the 72 CU cap.
 
+14. **FactConsolidation reader prompt replaced by the benchmark's reference prompt; FC moved after H11 (queue 15; written ~15:10 UTC,
+   before any 6k/32k result under the new prompt).** The restarted fcv3 run (amendment 13) finished 6k under our own reader prompt:
+   sub-EM 8-12 % single-hop and 0-1 % multi-hop in all four arms, with 87-91 % "I don't know" replies. Diagnosis (no test answers used
+   to choose anything): the gold fact was in the top-20 context for 40 / 40 single-hop questions checked, so retrieval was not the
+   cause; our prompt allowed an "I don't know" escape and did not say that the pool overrides real-world knowledge, which the
+   counterfactual facts require. Fix: the reader now uses the MemoryAgentBench reference RAG template verbatim (`utils/templates.py`,
+   `BASE_TEMPLATES['factconsolidation']['query']['rag_agent']`, with its system message) and shows facts as `<serial>. <text>`, as in the
+   benchmark context. It is adopted because it is the benchmark's own protocol, not because of a score; a sanity check on the 64k split
+   with questions disjoint from the 6k/32k test sets (flat store, k = 20; 30 single-hop, 15 multi-hop) gave single-hop 6.7 -> 83.3 %
+   ("I don't know" 93 -> 0 %) and multi-hop 0 -> 20 % (`results/v3/fc_dev64k_promptcheck.json`). Arms, sizes, k, primary test (C2:
+   DCM-Full + LLM slots vs Flat-RAG, single-hop, 6k and 32k, exact McNemar, Holm over 2) and secondary arms are unchanged. The 6k-only
+   run under the old prompt is kept as `qwen_dcm_factconsolidation_v3.PROMPTv1_6k_only.json` and reported as a protocol finding, not as
+   a C2 test. Expectation stated in advance: with the reference prompt the flat store already resolves conflicts when both versions are
+   retrieved, so DCM's room to win at 6k is small; a null C2 is reported as such. Order: H11 (running) -> FactConsolidation -> H12 -> exp9
+   -> MetaQA -> H7 -> H9 -> exp3, same cap guard (deadline about 01:29 UTC with `cap_extra_seconds`).
+
 ## Ledger / stop rules
-Second GPU never allocated. Overall compute cap 72 CU (raised from 54 to 66 and then to 72 on 2026-12-14 at the user's request; amendments 10 and 12), global balance floor 99.93. Stage order (queue 14, amendment 11): exp8 (done) -> RAW-RAG-lite (done) -> joint -> FactConsolidation v3 -> H11 blind overlay -> H12 real overlay -> exp9 -> MetaQA -> DCM ablation -> counterfactual -> exp3 (stages that do not fit before the cap deadline are skipped by the queue itself).
+Second GPU never allocated. Overall compute cap 72 CU (raised from 54 to 66 and then to 72 on 2026-12-14 at the user's request; amendments 10 and 12), global balance floor 99.93. Stage order (queue 15, amendments 11 and 14): exp8 (done) -> RAW-RAG-lite (done) -> joint (done) -> H11 blind overlay -> FactConsolidation v3 (reference prompt) -> H12 real overlay -> exp9 -> MetaQA -> DCM ablation -> counterfactual -> exp3 (stages that do not fit before the cap deadline are skipped by the queue itself).
 Cut stages are reported as not run.
