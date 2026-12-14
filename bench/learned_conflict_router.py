@@ -61,6 +61,14 @@ class ZeroShotNLI:
         return [float(x[0]) for x in p]  # label 0 = contradiction for cross-encoder/nli-*
 
 
+def _is_cuda_alloc_failure(e: BaseException) -> bool:
+    """CUDA out-of-memory shows up as torch.cuda.OutOfMemoryError *or* as a plain RuntimeError (CUBLAS_STATUS_ALLOC_FAILED,
+    'CUDA error: out of memory') when the GPU is shared with the llama.cpp server."""
+    msg = str(e)
+    return type(e).__name__ == "OutOfMemoryError" or (isinstance(e, RuntimeError) and any(
+        k in msg for k in ("CUBLAS_STATUS_ALLOC_FAILED", "out of memory", "CUDA error: out of memory", "CUDNN_STATUS_NOT_INITIALIZED")))
+
+
 class FineTunedPair:
     def __init__(self, ckpt: str, label: str, max_len: int = 96):
         self.ckpt, self.name, self.max_len = ckpt, label, max_len
@@ -71,27 +79,56 @@ class FineTunedPair:
     def fit(self, pairs, epochs=4, lr=3e-5, bs=16, seed=0, pos_weight=3.0):
         import torch
         try:
-            return self._fit(pairs, epochs, lr, bs, seed, pos_weight)
-        except torch.cuda.OutOfMemoryError:
+            out = self._fit(pairs, epochs, lr, bs, seed, pos_weight)
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()   # hand the optimizer / activation memory back to the other components
+            return out
+        except Exception as e:   # noqa: BLE001
+            if not _is_cuda_alloc_failure(e) or self.force_cpu:
+                raise
             # The GPU is shared with the llama.cpp server (~16.5 GB of 22 GB): never lose a stage to a CUDA OOM, train on CPU instead.
-            print(f"   [{self.name}] CUDA OOM during fine-tuning -> retrying on CPU", flush=True)
+            print(f"   [{self.name}] CUDA allocation failure during fine-tuning ({type(e).__name__}) -> retrying on CPU", flush=True)
             self.model = None
             torch.cuda.empty_cache()
             self.force_cpu = True
             return self._fit(pairs, epochs, lr, bs, seed, pos_weight)
+
+    def save(self, path: str):
+        Path(path).mkdir(parents=True, exist_ok=True)
+        self.model.save_pretrained(path); self.tok.save_pretrained(path)
+        (Path(path) / "pair_meta.json").write_text(json.dumps({"ckpt": self.ckpt, "name": self.name, "max_len": self.max_len}))
+
+    @classmethod
+    def load(cls, path: str):
+        import torch
+        from transformers import AutoTokenizer, AutoModelForSequenceClassification
+        meta = json.loads((Path(path) / "pair_meta.json").read_text())
+        self = cls(meta["ckpt"], meta["name"], meta["max_len"])
+        self.tok = AutoTokenizer.from_pretrained(path)
+        self.model = AutoModelForSequenceClassification.from_pretrained(path).eval()
+        self.dev = "cpu"
+        if torch.cuda.is_available():
+            try:
+                self.model.to("cuda"); self.dev = "cuda"
+            except Exception as e:   # noqa: BLE001
+                if not _is_cuda_alloc_failure(e):
+                    raise
+                self.model.to("cpu"); self.force_cpu = True
+        return self
 
     def _fit(self, pairs, epochs, lr, bs, seed, pos_weight):
         import torch
         from transformers import AutoTokenizer, AutoModelForSequenceClassification
         torch.manual_seed(seed); random.seed(seed)
         self.tok = AutoTokenizer.from_pretrained(self.ckpt)
-        self.model = AutoModelForSequenceClassification.from_pretrained(self.ckpt, num_labels=2, ignore_mismatched_sizes=True)
+        self.model = AutoModelForSequenceClassification.from_pretrained(
+            self.ckpt, num_labels=2, id2label={0: "other", 1: "conflict"}, label2id={"other": 0, "conflict": 1}, ignore_mismatched_sizes=True)
         opt = torch.optim.AdamW(self.model.parameters(), lr=lr, weight_decay=0.01)
-        w = torch.tensor([1.0, pos_weight])
         n = len(pairs); steps = epochs * ((n + bs - 1) // bs); step = 0
         sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / (0.1 * steps)) * max(0.0, 1 - s / steps))
         self.dev = "cuda" if (torch.cuda.is_available() and not self.force_cpu) else "cpu"
         self.model.to(self.dev).train()
+        w = torch.tensor([1.0, pos_weight], device=self.dev)   # class weights must live on the same device as the logits
         for ep in range(epochs):
             random.shuffle(pairs)
             tot = 0.0
@@ -112,8 +149,10 @@ class FineTunedPair:
             with torch.no_grad():
                 enc = self.tok(list(old_texts), [new_text] * len(old_texts), truncation=True, max_length=self.max_len, padding=True, return_tensors="pt").to(self.dev)
                 return torch.softmax(self.model(**enc).logits, -1)[:, 1].tolist()
-        except torch.cuda.OutOfMemoryError:
-            print(f"   [{self.name}] CUDA OOM at inference -> moving the classifier to CPU", flush=True)
+        except Exception as e:   # noqa: BLE001
+            if self.dev == "cpu" or not _is_cuda_alloc_failure(e):
+                raise
+            print(f"   [{self.name}] CUDA allocation failure at inference ({type(e).__name__}) -> moving the classifier to CPU", flush=True)
             torch.cuda.empty_cache()
             self.model.to("cpu"); self.dev = "cpu"; self.force_cpu = True
             return self(new_text, old_texts)

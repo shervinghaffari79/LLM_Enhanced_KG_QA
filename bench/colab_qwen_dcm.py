@@ -1081,15 +1081,29 @@ LEARNED_HIST_ARM = "DCM-Full+dedup-guard+learned pair classifier+history-aware"
 _LEARNED = {}
 
 
+LEARNED_CACHE_DIR = os.getenv("LEARNED_PAIR_SCORER_DIR", "/content/learned_pair_scorer")
+
+
 def _get_learned_pair_scorer(train_path: str = "/content/luna_conflict_train.json"):
-    """Fine-tune the NLI cross-encoder ONCE on the slot-/entity-disjoint luna training set (never on the evaluation benchmark)."""
+    """Fine-tune the NLI cross-encoder ONCE on the slot-/entity-disjoint luna training set (never on the evaluation benchmark).
+    The fitted classifier is cached on disk so every later stage (blind benchmark, v3 DCM ablation, v3 joint benchmark) loads the
+    SAME weights instead of retraining while the GPU is shared with the llama.cpp server."""
     if "m" not in _LEARNED:
         from learned_conflict_router import FineTunedPair, build_pairs
+        cache = Path(LEARNED_CACHE_DIR)
+        if (cache / "pair_meta.json").exists():
+            _LEARNED["m"] = FineTunedPair.load(str(cache))
+            print(f"  [learned pair classifier] loaded cached weights from {cache} (device {_LEARNED['m'].dev})", flush=True)
+            return _LEARNED["m"]
         tp = train_path if Path(train_path).exists() else str(Path(__file__).resolve().parent.parent / "results" / "v2" / "luna_conflict_train.json")
         pairs = build_pairs(json.loads(Path(tp).read_text())["writes"])
         t0 = time.time()
         _LEARNED["m"] = FineTunedPair("cross-encoder/nli-deberta-v3-base", "learned").fit(pairs, epochs=4, seed=0)
-        print(f"  [learned pair classifier] trained on {len(pairs)} pairs in {time.time() - t0:.0f}s", flush=True)
+        print(f"  [learned pair classifier] trained on {len(pairs)} pairs in {time.time() - t0:.0f}s (device {_LEARNED['m'].dev})", flush=True)
+        try:
+            _LEARNED["m"].save(str(cache))
+        except Exception as e:   # noqa: BLE001 - caching is an optimisation only
+            print(f"  [learned pair classifier] could not cache weights: {e}", flush=True)
     return _LEARNED["m"]
 
 
