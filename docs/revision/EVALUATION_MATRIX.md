@@ -1,6 +1,6 @@
 # Evaluation matrix: where the system wins, what was fixed, what is still running
 
-Written 2026-12-14 ~13:20 UTC; H8 added 14:35, H11 15:45, C2 16:55, H12 17:25, H6 19:05 UTC. Numbers come from `results/v2/`, `results/v3/` and `R1_RESPONSE_VALIDATION_AUDIT.md` (sections cited). Fixes were pre-registered before their runs (`V3_PREREGISTRATION.md` H11, H12, amendment 11). Earlier results stay reported; a fix is shown next to the result that motivated it ("diagnosed → fixed → re-tested"). That is the reading reviewers asked for, and it carries less round-2 risk than leaving a known result out.
+Written 2026-12-14 ~13:20 UTC; H8 added 14:35, H11 15:45, C2 16:55, H12 17:25, H6 19:05, MetaQA 20:45 UTC. Numbers come from `results/v2/`, `results/v3/` and `R1_RESPONSE_VALIDATION_AUDIT.md` (sections cited). Fixes were pre-registered before their runs (`V3_PREREGISTRATION.md` H11, H12, amendment 11). Earlier results stay reported; a fix is shown next to the result that motivated it ("diagnosed → fixed → re-tested"). That is the reading reviewers asked for, and it carries less round-2 risk than leaving a known result out.
 
 ## 1. Where the system wins (recorded)
 
@@ -30,7 +30,7 @@ Written 2026-12-14 ~13:20 UTC; H8 added 14:35, H11 15:45, C2 16:55, H12 17:25, H
 | G2 pruning breaks bridges (R5, R2 minor 5) | structure-preserving selector (PPAP, H5) | done: no gain (budget-neutral); pruning is the first failure for only 2.5 % of questions |
 | G3 strict vs fallback | strict-first cascade as a real arm; exp9 adds an evidence-aware policy and **format repair** (`KGQA_FORMAT_RETRY=1`, amendment 11) | done: cascade and complementary confirmed on held-out items (W3); evidence-aware predictor no better than the cascade (H6 not met); format repair +3.0 pp on CWQ complementary |
 | G4 unconditional decomposition | matched-budget control (Exp 7) | done: no accuracy effect; claim moved to coverage (W7) |
-| G5 benchmark validity | containment, format-strict, set-EM and strict parser; KGQAGen as the long-tail benchmark; **MetaQA 2-/3-hop** (non-Freebase KG) | MetaQA running in queue 14 |
+| G5 benchmark validity | containment, format-strict, set-EM and strict parser; KGQAGen as the long-tail benchmark; **MetaQA 2-/3-hop** (non-Freebase KG) | MetaQA done: KG vs IO +79 / +51 pp; 3-hop retrieval win used an oracle hop count -> **Exp 6b** (predicted depth, budget-matched, fresh sample; amendment 15) queued |
 | G6/G7 write-time consolidation vs flat; history loss | **lossless overlay** (superseded entries kept, tagged, capped) **+ cross-encoder re-ranking** on the read path (H11 blind, H12 real) | done: W13 (H11 wins at k = 3, null at k = 12); W15 (H12 matched on real conversations) |
 | G6 third-party conflict benchmark | **MemoryAgentBench FactConsolidation** 6k / 32k, k = 20, with re-ranked arms (pre-registered C2); reader = the benchmark's reference prompt (amendment 14: our prompt made Qwen refuse 87-91 % of questions in every arm) | done: W14 (primary met at 32k, ceiling at 6k) |
 | G8 judge / quantisation | independent judge (W11) | done; quantisation control not run (limitation) |
@@ -47,7 +47,7 @@ Written 2026-12-14 ~13:20 UTC; H8 added 14:35, H11 15:45, C2 16:55, H12 17:25, H
 | WebQSP (n = 200 + held-out 200) | W3 (held-out confirmed), W5, W6 | – | – |
 | CWQ (n = 200 + held-out 200) | W3 (held-out confirmed), W6, W7 | – | – |
 | KGQAGen-10k (n = 200) | W1, W2 | – | – |
-| MetaQA 2-/3-hop | gold-in-context 96-100 % (H5) | – | accuracy (queue 14) |
+| MetaQA 2-/3-hop | KG vs IO 96 vs 17 (2-hop), 75 vs 24 (3-hop); 3-hop vs dense 75 vs 33 with oracle hop count | – | Exp 6b (non-oracle depth, budget-matched) |
 | LoCoMo (307 + 100 adversarial) | – | W10, W15 (overlay 37.8 vs reranked flat 37.1) | – |
 | LongMemEval-S (144) | – | W15 (overlay 61.8 vs reranked flat 63.2, matched; vs original DCM 20:7) | – |
 | MemoryAgentBench FactConsolidation | – | W14 | – |

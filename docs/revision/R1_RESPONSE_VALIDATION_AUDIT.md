@@ -325,6 +325,24 @@ Cluster-bootstrap 95 % CI of (arm − RAW-RAG-lite) on LoCoMo: flat −2.6 [−6
 * Limits of the reading: no "DCM + rerank" arm was run, so the result says that a cheap read-time reranker adds more than write-time consolidation did, not that consolidation hurts when a reranker is present; the judge is the Qwen self-judge (§6.8 shows the self-judge agrees with gpt-6-luna, κ 0.90–0.96, on the stored arms but the RAW-RAG-lite answers were not re-judged by luna); one run, greedy decoding.
 * Manuscript consequence: do not present DCM as improving accuracy on real conversations (§6.3, §6.8, and now H10); add RAW-RAG-lite as a baseline row of the DCM real-data table; keep DCM as storage and structure control.
 
+**Exp 6 — MetaQA 2-/3-hop (movie KB, non-Freebase / non-Wikidata; descriptive; `qwen_exp6_metaqa.json`; finished 20:18 UTC).** n = 100 per hop (seed 13), graph = the topic entity's full hop-neighbourhood, topic entity bracketed in the question (standard MetaQA protocol), `KGQA_FORMAT_RETRY=1`.
+
+| arm | 2-hop acc | 3-hop acc | 3-hop gold-in-context | 3-hop context tokens |
+|---|---:|---:|---:|---:|
+| IO (no KG) | 17.0 | 24.0 | – | – |
+| Dense RAG (budget = no-decomposition arm) | 96.0 | 33.0 | 72 % | 598 |
+| No decomposition (hops = label) | 96.0 | 66.0 | 95 % | 597 |
+| HDQA-strict (hops = 2, fixed default) | 96.0 | 29.0 | 39 % | 635 |
+| HDQA-strict (hops = label) | 96.0 | 75.0 | 99 % | 1,274 |
+| HDQA-complementary (hops = label) | 97.0 | 29.0 | 99 % | 1,274 |
+| HDQA-cascade (hops = label) | 96.0 | 77.0 | 99 % | 1,274 |
+
+* Graph grounding vs the backbone: 2-hop 96 vs 17 (80 : 1), 3-hop 75 vs 24 (56 : 5); IO replies miss the `ANSWER:` format in 86-92 % of cases even with the retry (scored by containment; format-strict IO 6 / 5 %).
+* 2-hop: every retrieval arm is at ceiling (96-97 %); no retrieval contrast is measurable.
+* 3-hop: relation-guided retrieval beats dense at equal budget (no decomposition 66 vs 33, 34 : 1, p = 2e-9) and HDQA-strict beats dense 75 vs 33 (43 : 1, p = 5e-12). **Two confounds, disclosed:** (i) the `hops = label` arms receive the dataset's hop count (an oracle); with the fixed default of 2 hops HDQA-strict reaches only 29 % (39 % gold-in-context); (ii) the decomposed arm's pruning budget grows with plan size (1,274 vs 598 context tokens). HDQA-strict vs no decomposition 13 : 4 (exact p = 0.049, uncorrected) is confounded by (ii).
+* HDQA-complementary collapses on 3-hop (29 %, 80 % format non-compliance: long multi-entity answers without an `ANSWER:` line); the cascade avoids it (77 %).
+* Post hoc: a non-oracle depth rule (hops = 3 if the plan has >= 3 sub-questions, else 2; 93 / 100 3-hop plans have 3 sub-questions) gives 73 % on these items. Because it was derived after seeing them, it is tested on a fresh sample with budget-matched baselines in **Exp 6b (amendment 15, queued)**; until then, cite MetaQA 3-hop only with the oracle caveat.
+
 **H6 — evidence-aware source selection, plus a held-out re-test of the policies (Exp 9; pre-registered; `v3_exp9_policy.json`; finished 18:50 UTC).** TEST = WebQSP and CWQ items 200-399 (disjoint from the Exp 1 items 0-199 used for every earlier policy result and from DEV items 400-499); thresholds frozen on DEV; `KGQA_FORMAT_RETRY=1` (amendment 11). Predictor AUC for "strict answer is correct": DEV 0.817, TEST 0.718.
 
 | TEST policy | WebQSP (200) | CWQ (200) | pooled (400) | non-graph answers % |
@@ -502,6 +520,7 @@ How to word each concession (draft response-letter paragraphs and replacement se
 | ⏳ `v3cf` H9 (counterfactual grounding; exploratory) | R5 10, R2-6 | Holm over 3 (manipulation check, abstention on removed evidence, edit-induced follow rate) | Evidence that the strict reader follows its graph and the complementary one rescues from memory (not hallucination rates) |
 | ✅ H11 blind overlay (replaces `blindhist`, amendment 11), done | R2-9, R4 Maj 3, R4 Spec 2 | Current-state update accuracy, overlay-capped learned vs Flat + rerank, Holm over k; history / retention within 10 points | **Result:** met at k = 3 (15 : 1, Holm p = 0.001; retention +25, history −7.5), not met at k = 12 (14 : 7, p = 0.19; history −12.5, outside the margin) |
 | ✅ `fc` C2 (MemoryAgentBench FactConsolidation, 6k / 32k, k = 20, reference prompt), done | R2-7, R2-9, R4 Maj 3 | DCM-Full + LLM slots vs Flat-RAG single-hop, exact McNemar, Holm over sizes | **Result:** met at 32k (9 : 1, Holm p = 0.043), not at 6k (3 : 0, ceiling); multi-hop 30 : 0 and 13 : 1 (secondary) |
-| ⏳ `metaqa` (MetaQA 2-/3-hop, n = 100 each), `exp3` (anchor noise, n = 100), `exp2` (hops / max_rel, n = 60) | R2-1 generalisation beyond Freebase/Wikidata, R2-2, R2-3 | descriptive; no confirmatory family | Only widen the evidence; none is expected to overturn a verdict at these n |
+| ✅ `metaqa` Exp 6 (MetaQA 2-/3-hop, n = 100 each), done; ⏳ Exp 6b (amendment 15) | R2-1 generalisation beyond Freebase/Wikidata, R5-4 decomposition | descriptive; Exp 6b primary: HDQA-strict (predicted depth) vs budget-matched dense on fresh 3-hop items | **Result:** KG vs IO 96 vs 17 / 75 vs 24; 2-hop all retrieval arms at ceiling; 3-hop wins depend on an oracle hop count and a larger budget (fixed 2 hops: 29 %) -> Exp 6b re-tests without either |
+| ⏳ `exp3` (anchor noise, n = 100), `exp2` (hops / max_rel, n = 60) | R2-1 generalisation beyond Freebase/Wikidata, R2-2, R2-3 | descriptive; no confirmatory family | Only widen the evidence; none is expected to overturn a verdict at these n |
 
 Not run in any case (limitations): GrailQA, QALD-10, BEAM, HaluMem, external KG-RAG comparators, human provenance audit, multi-user integration benchmark.
