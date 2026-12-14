@@ -65,6 +65,7 @@ class FineTunedPair:
     def __init__(self, ckpt: str, label: str, max_len: int = 96):
         self.ckpt, self.name, self.max_len = ckpt, label, max_len
         self.tok = self.model = None
+        self.dev = "cpu"
 
     def fit(self, pairs, epochs=4, lr=3e-5, bs=16, seed=0, pos_weight=3.0):
         import torch
@@ -76,14 +77,15 @@ class FineTunedPair:
         w = torch.tensor([1.0, pos_weight])
         n = len(pairs); steps = epochs * ((n + bs - 1) // bs); step = 0
         sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / (0.1 * steps)) * max(0.0, 1 - s / steps))
-        self.model.train()
+        self.dev = "cuda" if torch.cuda.is_available() else "cpu"
+        self.model.to(self.dev).train()
         for ep in range(epochs):
             random.shuffle(pairs)
             tot = 0.0
             for i in range(0, n, bs):
                 b = pairs[i:i + bs]
-                enc = self.tok([x[0] for x in b], [x[1] for x in b], truncation=True, max_length=self.max_len, padding=True, return_tensors="pt")
-                y = torch.tensor([x[2] for x in b])
+                enc = self.tok([x[0] for x in b], [x[1] for x in b], truncation=True, max_length=self.max_len, padding=True, return_tensors="pt").to(self.dev)
+                y = torch.tensor([x[2] for x in b]).to(self.dev)
                 loss = torch.nn.functional.cross_entropy(self.model(**enc).logits, y, weight=w)
                 loss.backward(); torch.nn.utils.clip_grad_norm_(self.model.parameters(), 1.0)
                 opt.step(); sched.step(); opt.zero_grad(); step += 1; tot += float(loss) * len(b)
@@ -94,7 +96,7 @@ class FineTunedPair:
     def __call__(self, new_text: str, old_texts: list[str]) -> list[float]:
         import torch
         with torch.no_grad():
-            enc = self.tok(list(old_texts), [new_text] * len(old_texts), truncation=True, max_length=self.max_len, padding=True, return_tensors="pt")
+            enc = self.tok(list(old_texts), [new_text] * len(old_texts), truncation=True, max_length=self.max_len, padding=True, return_tensors="pt").to(self.dev)
             return torch.softmax(self.model(**enc).logits, -1)[:, 1].tolist()
 
 

@@ -1064,6 +1064,22 @@ def _llm_extract_items(items: list[dict], workers: int = 8) -> tuple[list[dict],
 
 
 HIST_ARM = "DCM-Full+LLM-extract+history-aware"
+GUARD_ARM = "DCM-Full+dedup-guard (regex router)"
+LEARNED_ARM = "DCM-Full+dedup-guard+learned pair classifier"
+LEARNED_HIST_ARM = "DCM-Full+dedup-guard+learned pair classifier+history-aware"
+_LEARNED = {}
+
+
+def _get_learned_pair_scorer(train_path: str = "/content/luna_conflict_train.json"):
+    """Fine-tune the NLI cross-encoder ONCE on the slot-/entity-disjoint luna training set (never on the evaluation benchmark)."""
+    if "m" not in _LEARNED:
+        from learned_conflict_router import FineTunedPair, build_pairs
+        tp = train_path if Path(train_path).exists() else str(Path(__file__).resolve().parent.parent / "results" / "v2" / "luna_conflict_train.json")
+        pairs = build_pairs(json.loads(Path(tp).read_text())["writes"])
+        t0 = time.time()
+        _LEARNED["m"] = FineTunedPair("cross-encoder/nli-deberta-v3-base", "learned").fit(pairs, epochs=4, seed=0)
+        print(f"  [learned pair classifier] trained on {len(pairs)} pairs in {time.time() - t0:.0f}s", flush=True)
+    return _LEARNED["m"]
 
 
 def run_consolidation_ablation(outdir: Path, workers: int = 12, top_k: int = 12, out_name: str = "qwen_dcm_consolidation_ablation.json",
@@ -1087,23 +1103,32 @@ def run_consolidation_ablation(outdir: Path, workers: int = 12, top_k: int = 12,
     ]
     extract_stats = None
     ext_writes = None
-    if blind:
+    if blind and os.getenv("BLIND_ARMS_ONLY") != "learned":
         # AUDIT ADDITION: proposed fix for template-bound slot detection (LLM extraction at write time).
         ext_writes, extract_stats = _llm_extract_items(writes, workers=workers)
         print(f"  [LLM extractor] {extract_stats}")
         arms.append(("DCM-Full+LLM-extract", True, True, True))
         arms.append((HIST_ARM, True, True, True))
-    if os.getenv("BLIND_ARMS_ONLY") == "llm":   # cheap re-run: only the two LLM-extractor arms (shared extraction cost)
+    if blind:
+        arms += [(GUARD_ARM, True, True, False), (LEARNED_ARM, True, True, False), (LEARNED_HIST_ARM, True, True, False)]
+    if os.getenv("BLIND_ARMS_ONLY") == "learned":
+        arms = [a for a in arms if a[0] in (GUARD_ARM, LEARNED_ARM, LEARNED_HIST_ARM)]
+    elif os.getenv("BLIND_ARMS_ONLY") == "llm":   # cheap re-run: only the two LLM-extractor arms (shared extraction cost)
         arms = [a for a in arms if a[3]]
     results = {}
 
     for arm_name, do_dedup, do_sup, use_ext in arms:
-        store = FastDCMStore(enable_dedup=do_dedup, enable_supersession=do_sup)
+        kw = {}
+        if arm_name in (GUARD_ARM, LEARNED_ARM, LEARNED_HIST_ARM):
+            kw["dedup_guard"] = True
+        if arm_name in (LEARNED_ARM, LEARNED_HIST_ARM):
+            kw["pair_scorer"] = _get_learned_pair_scorer()
+        store = FastDCMStore(enable_dedup=do_dedup, enable_supersession=do_sup, **kw)
         st = store.batch_ingest(ext_writes if use_ext else writes)
 
         # Conflict detection precision / recall / F1 & false-forgetting rate
         tp = fp = fn = tn = 0
-        dedup_tp = dedup_fn = 0
+        dedup_tp = dedup_fn = dedup_fp = 0
         for log in store.write_log:
             gt = log["gt_type"]
             fired_sup = log["action"] == "superseded"
@@ -1123,16 +1148,19 @@ def run_consolidation_ablation(outdir: Path, workers: int = 12, top_k: int = 12,
                     dedup_tp += 1
                 else:
                     dedup_fn += 1
+            elif fired_dup:
+                dedup_fp += 1   # a merge of a fact that was NOT a labelled duplicate
 
         prec = round(100 * tp / max(tp + fp, 1), 1)
         rec = round(100 * tp / max(tp + fn, 1), 1)
         f1_c = round(2 * prec * rec / max(prec + rec, 1e-9), 1)
         false_forget_rate = round(100 * fp / max(fp + tn, 1), 2)
         dedup_recall = round(100 * dedup_tp / max(dedup_tp + dedup_fn, 1), 1)
+        dedup_precision = round(100 * dedup_tp / max(dedup_tp + dedup_fp, 1), 1)
 
         def eval_qa(item):
             # Historical queries pass include_inactive=True to test audit-trail recovery!
-            if arm_name == HIST_ARM:   # no oracle flag: history is attached to every query at read time
+            if arm_name in (HIST_ARM, LEARNED_HIST_ARM):   # no oracle flag: history is attached to every query at read time
                 ret = store.retrieve_history_aware(item["question"], top_k=top_k)
             else:
                 inc_hist = bool(item["historical"])
@@ -1179,7 +1207,7 @@ def run_consolidation_ablation(outdir: Path, workers: int = 12, top_k: int = 12,
                 "conflict_recall": rec,
                 "conflict_f1": f1_c,
                 "false_forgetting_rate_pct": false_forget_rate,
-                "dedup_recall_pct": dedup_recall,
+                "dedup_recall_pct": dedup_recall, "dedup_precision_pct": dedup_precision, "dedup_false_merges": dedup_fp,
                 "tp": tp, "fp": fp, "fn": fn, "tn": tn,
             },
             "qa_by_task": by_task,
@@ -1361,6 +1389,7 @@ def main():
     ap.add_argument("--only-consolidation-tight", action="store_true")
     ap.add_argument("--only-factconsolidation", action="store_true")
     ap.add_argument("--only-blind-history", action="store_true")
+    ap.add_argument("--only-blind-learned", action="store_true")
     ap.add_argument("--only-luna-conflict", action="store_true")
     ap.add_argument("--consolidation-topk", type=int, default=3)
     args = ap.parse_args()
@@ -1386,6 +1415,13 @@ def main():
     if args.only_luna_conflict:
         run_luna_conflict(outdir, workers=args.workers)
         print("\n[LUNA CONFLICT COMPLETE]")
+        return
+    if args.only_blind_learned:
+        os.environ["BLIND_ARMS_ONLY"] = "learned"
+        for k in (3, 12):
+            run_consolidation_ablation(outdir, workers=args.workers, top_k=k, blind=True,
+                                       out_name=f"qwen_dcm_blind_learned_k{k}.json")
+        print("\n[BLIND LEARNED COMPLETE]")
         return
     if args.only_blind_history:
         os.environ["BLIND_ARMS_ONLY"] = "llm"
