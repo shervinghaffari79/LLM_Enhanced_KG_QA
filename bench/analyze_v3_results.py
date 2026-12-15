@@ -243,6 +243,32 @@ def sec_counterfactual():
     print("| pre-registered test (exact McNemar, Holm over 3) | A-only / B-only | p | Holm p |\n|---|---|---|---|")
     for k, v in s["tests"].items():
         print(f"| {k} | {v['a_only']} / {v['b_only']} | {v['p']:.4g} | {v['holm_p']:.4g} |")
+    # post-hoc sensitivity (added after the result; not part of the pre-registered family): restrict each paired test to items where
+    # both compared outputs carry an ANSWER: line, because unparsed replies count as neither following nor persisting
+    import math as _m
+    def _ex(a, b):
+        n = a + b
+        return 1.0 if n == 0 else min(1.0, 2 * sum(_m.comb(n, i) for i in range(min(a, b) + 1)) / 2 ** n)
+    it = d["items"]
+    def _pair(get_a, get_b, key):
+        a = b = n = 0
+        for x in it:
+            ra, rb = get_a(x), get_b(x)
+            if ra is None or rb is None or ra["unparsed"] or rb["unparsed"]:
+                continue
+            n += 1
+            a += int(bool(ra[key]) and not rb[key])
+            b += int(bool(rb[key]) and not ra[key])
+        return n, a, b, _ex(a, b)
+    rows = [("H9a parsed-only: strict del_irr vs del_supp, accuracy", lambda x: x["res"]["strict"]["del_irr"], lambda x: x["res"]["strict"]["del_supp"], "hit"),
+            ("H9b parsed-only: del_supp abstention, strict vs complementary", lambda x: x["res"]["strict"]["del_supp"], lambda x: x["res"]["complementary"]["del_supp"], "abstain"),
+            ("H9c parsed-only: swap edit-induced follow, strict vs complementary", lambda x: x["res"]["strict"].get("swap"), lambda x: x["res"]["complementary"].get("swap"), "follow_induced"),
+            ("exploratory: swap keeps original gold, strict vs complementary", lambda x: x["res"]["strict"].get("swap"), lambda x: x["res"]["complementary"].get("swap"), "persist")]
+    print("\nPost-hoc sensitivity, only items where both outputs have an `ANSWER:` line (not part of the pre-registered family):\n")
+    print("| comparison | n | A-only / B-only | exact p |\n|---|---:|---|---:|")
+    for name, ga, gb, key in rows:
+        n, a, b, p_ = _pair(ga, gb, key)
+        print(f"| {name} | {n} | {a} / {b} | {p_:.3g} |")
     print()
 
 

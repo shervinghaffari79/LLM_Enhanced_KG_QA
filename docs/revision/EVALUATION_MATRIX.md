@@ -1,6 +1,6 @@
 # Evaluation matrix: where the system wins, what was fixed, what is still running
 
-Written 2026-12-14 ~13:20 UTC; H8 added 14:35, H11 15:45, C2 16:55, H12 17:25, H6 19:05, MetaQA 20:45, H7 21:50, Exp 6b 23:10 UTC. Numbers come from `results/v2/`, `results/v3/` and `R1_RESPONSE_VALIDATION_AUDIT.md` (sections cited). Fixes were pre-registered before their runs (`V3_PREREGISTRATION.md` H11, H12, amendment 11). Earlier results stay reported; a fix is shown next to the result that motivated it ("diagnosed → fixed → re-tested"). That is the reading reviewers asked for, and it carries less round-2 risk than leaving a known result out.
+Written 2026-12-14 ~13:20 UTC; H8 added 14:35, H11 15:45, C2 16:55, H12 17:25, H6 19:05, MetaQA 20:45, H7 21:50, Exp 6b 23:10, H9 00:15 UTC. Numbers come from `results/v2/`, `results/v3/` and `R1_RESPONSE_VALIDATION_AUDIT.md` (sections cited). Fixes were pre-registered before their runs (`V3_PREREGISTRATION.md` H11, H12, amendment 11). Earlier results stay reported; a fix is shown next to the result that motivated it ("diagnosed → fixed → re-tested"). That is the reading reviewers asked for, and it carries less round-2 risk than leaving a known result out.
 
 ## 1. Where the system wins (recorded)
 
@@ -22,6 +22,7 @@ Written 2026-12-14 ~13:20 UTC; H8 added 14:35, H11 15:45, C2 16:55, H12 17:25, H
 | W14 | **On a third-party conflict benchmark DCM beats the same flat store** (MemoryAgentBench FactConsolidation, reference prompt, pre-registered C2) | single-hop 95.0 vs 87.0 at 32k (9:1, Holm p = 0.043; 6k 99 vs 96, ceiling); multi-hop 35.0 vs 5.0 (6k, 30:0), 18.0 vs 6.0 (32k, 13:1); with rerank in both arms 51.0 vs 12.0 (39:0) | audit §6.9 C2 |
 | W15 | **With the fixed read path DCM matches the strongest flat baseline on real conversations** (pre-registered H12, "matched" reading) | LoCoMo 37.8 vs 37.1 (+0.7 pp [−1.5, +2.8]); LongMemEval 61.8 vs 63.2 (4:6); vs the original DCM read path on LongMemEval 61.8 vs 52.8 (20:7, p = 0.019) | audit §6.9 H12 |
 | W16 | **Relation-guided retrieval wins on multi-hop questions over a second, non-Freebase KG, without an oracle** (MetaQA, fresh items, pre-registered amendment 15) | 3-hop HDQA-strict 62.0 vs budget-matched dense 42.0 (26:6, exact p = 0.0005; gold-in-context 95 vs 80 %), hop depth predicted from the plan (94 % correct); 2-hop 98.0 vs 91.0 (7:0, p = 0.016); cascade 71.0 (31:2 vs dense). Decomposition itself adds nothing (strict = no decomposition, 2:2) | audit §6.9 Exp 6b |
+| W17 | **The strict reader's answers come from the retrieved graph, shown by intervention** (pre-registered H9, exploratory; 130 held-out CWQ items) | removing only the supporting triples: strict 50.8 → 4.6 % (61:1, Holm p = 8e-17) and it abstains 60 % vs 16 % for complementary (58:1); edited graph: strict keeps the original answer 0 / 130 (complementary 7 / 92 parsed, p = 0.016). Not claimed: "follows edits more" (H9c parsed-only 7:3, n.s.) | audit §6.9 H9 |
 
 ## 2. Gaps (research context and reviewers) → what was done → status
 
@@ -37,7 +38,7 @@ Written 2026-12-14 ~13:20 UTC; H8 added 14:35, H11 15:45, C2 16:55, H12 17:25, H
 | G8 judge / quantisation | independent judge (W11) | done; quantisation control not run (limitation) |
 | R2 min 3 / R4 Maj 1 HDQA + DCM integration | joint benchmark (H8, 120 conversations) | done: W12; primary at ceiling (not met), full transcript as good on short conversations |
 | R2-9 / R4 Maj 3 component claims | eight-way DCM ablation (H7) | done: supersession keeps its claim; cylinders, layers, link restriction are engineering choices |
-| R2-6 / R5-10 provenance and self-report | counterfactual grounding (H9) | queued (cap raised to 72 CU so it should run) |
+| R2-6 / R5-10 provenance and self-report | counterfactual grounding (H9) | done: W17 (strict answers vanish when their supporting triples are removed; abstains instead of using memory); H9c not robust |
 | R2-2 entity-linking noise | exp3 at n = 100 | queued last (cap raised to 72 CU so it should run) |
 | R5-11 external KG-RAG comparators | not run | limitation |
 
@@ -65,7 +66,7 @@ Written 2026-12-14 ~13:20 UTC; H8 added 14:35, H11 15:45, C2 16:55, H12 17:25, H
 | Decomposition | matched budget (Exp 7); MetaQA at equal depth and budget (Exp 6b) | no accuracy effect (Exp 7; Exp 6b 2:2); its measurable use is the hop-depth signal (plan length, 94 % correct on 3-hop) |
 | Pruner | PPAP vs cross-encoder (H5); stage attribution | budget-neutral; 2.5 % of first failures |
 | Generation policy | strict / complementary / cascade / IO (Exp 1, exp9) | W1, W3, W4; held-out replication in exp9 |
-| Source declaration | provenance audit; H6, H9 | label validity 34.8 % (parametric); H6: retrieval-only predictor (AUC 0.72) no better than the cascade; H9 pending |
+| Source declaration | provenance audit; H6, H9 | label validity 34.8 % (parametric); H6: retrieval-only predictor (AUC 0.72) no better than the cascade; H9: interventions confirm strict answers depend on the graph (W17) |
 | Dedup | precision / recall with and without guard | W9 |
 | Supersession detector | regex / learned / LLM on three sets | W8; regex router template-bound |
 | Read path | hide vs lossless overlay, re-ranking (H10, H11, H12) | H10 (re-ranking matters); H11: overlay + cap wins at k = 3 (W13), uncapped does not; H12: matched on real data (W15) |

@@ -64,6 +64,10 @@ preferring a tail of the same relation; items whose gold string cannot be fully 
 * Reading: a strict reader that abstains when its evidence is removed and follows an edited graph is *graph-faithful*, which is also
   what makes it wrong when the graph is wrong; the complementary reader trades faithfulness for coverage. Both are reported; neither is
   claimed to be better in general. No claim about hallucination rates in deployed systems is made from this synthetic intervention.
+* **Outcome (recorded ~00:15 UTC 2026-12-15; file finished 23:57):** 130 eligible of 200. H9a 61 : 1 (Holm p = 8e-17), H9b 58 : 1
+  (Holm p = 4e-16), H9c 15 : 3 (Holm p = 0.0075): all pass as specified. Post-hoc sensitivity (not part of the family): restricted to
+  items where both readers produced an `ANSWER:` line, H9c is 7 : 3 (p = 0.34, follow rates 39.0 vs 39.1 %), so H9c reflects
+  complementary format non-compliance; H9a 54 : 1 and H9b 31 : 1 hold under the same restriction.
 
 ## H10. RAW-RAG-lite vs flat memory and DCM on real conversations (exploratory; `bench/v3/rawrag_lite.py`)
 Added 2026-12-14 ~11:20 UTC, before any RAW-RAG-lite result exists; motivated by the external review's claim that raw history + dense

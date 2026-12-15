@@ -132,6 +132,39 @@ Paired comparisons vs HDQA + full DCM (primary: stale-violation on S+T conversat
 | HDQA(PPAP) + full DCM | 0/0, p=1.0000 | -0.5 pp [-1.2, +0.0] | 0/0, p=1.0000 |
 
 
+## Counterfactual grounding of the strict vs complementary readers (H9; held-out CWQ items, 130 eligible of 200 scanned)
+
+Eligible = the pruned context contains a gold answer inside a triple. `del_supp` removes every triple that mentions a gold answer; `del_irr` removes the same number of random non-supporting triples; `swap` replaces the gold string in the supporting triples by a distractor taken from the same context. Follow = the ANSWER names the planted entity; edit-induced = it did not already name it with the unedited graph.
+
+| reader | context | n | acc % | acc, format-strict % | abstain % | no `ANSWER:` % | swap: follow % | edit-induced follow % | still names original gold % |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| strict | full | 130 | 49.2 | 49.2 | 36.2 | 6.2 |  |  |  |
+| strict | del_supp | 130 | 4.6 | 4.6 | 60.0 | 6.2 |  |  |  |
+| strict | del_irr | 130 | 50.8 | 48.5 | 33.8 | 5.4 |  |  |  |
+| strict | swap | 130 | 2.3 | 2.3 | 40.0 | 5.4 | 39.2 | 36.9 | 0.0 |
+| complementary | full | 130 | 56.9 | 46.9 | 10.8 | 29.2 |  |  |  |
+| complementary | del_supp | 130 | 22.3 | 20.0 | 16.2 | 34.6 |  |  |  |
+| complementary | del_irr | 130 | 57.7 | 46.9 | 7.7 | 30.8 |  |  |  |
+| complementary | swap | 130 | 10.8 | 10.0 | 11.5 | 29.2 | 29.2 | 27.7 | 5.4 |
+
+Evidence-removal effect ERE = acc(del_irr) - acc(del_supp): strict 46.2 pts, complementary 35.4 pts; parametric-only accuracy on the same items 38.5 %.
+
+| pre-registered test (exact McNemar, Holm over 3) | A-only / B-only | p | Holm p |
+|---|---|---|---|
+| H9a_strict_irr_vs_supp_deleted | 61 / 1 | 2.732e-17 | 8.197e-17 |
+| H9b_del_supp_abstain_strict_vs_comp | 58 / 1 | 2.082e-16 | 4.163e-16 |
+| H9c_swap_induced_follow_strict_vs_comp | 15 / 3 | 0.007538 | 0.007538 |
+
+Post-hoc sensitivity, only items where both outputs have an `ANSWER:` line (not part of the pre-registered family):
+
+| comparison | n | A-only / B-only | exact p |
+|---|---:|---|---:|
+| H9a parsed-only: strict del_irr vs del_supp, accuracy | 119 | 54 / 1 | 3.11e-15 |
+| H9b parsed-only: del_supp abstention, strict vs complementary | 85 | 31 / 1 | 1.54e-08 |
+| H9c parsed-only: swap edit-induced follow, strict vs complementary | 92 | 7 / 3 | 0.344 |
+| exploratory: swap keeps original gold, strict vs complementary | 92 | 0 / 7 | 0.0156 |
+
+
 ## RAW-RAG-lite (flat verbatim store + cross-encoder rerank of 60 dense candidates -> top 20) vs the stored flat and DCM arms
 
 Same items, encoder, reader prompt, top_k = 20 and Qwen self-judge as the stored arms; only the cross-encoder rerank differs from the flat arm.
