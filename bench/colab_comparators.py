@@ -291,7 +291,6 @@ def tog_preds(text: str) -> tuple[list[str], list[str]]:
 def run_tog(sets, outdir: Path, tog_repo: Path, workers: int, n: int, offset: int = 0, tag: str = ""):
     spec = importlib.util.spec_from_file_location("tog_prompt_list", tog_repo / "ToG" / "prompt_list.py")
     P = importlib.util.module_from_spec(spec); spec.loader.exec_module(P)
-    tog = ToG(P)
     for name in sets:
         t0 = time.time()
         items = build_items(name, n, offset)
@@ -299,7 +298,7 @@ def run_tog(sets, outdir: Path, tog_repo: Path, workers: int, n: int, offset: in
 
         def one(ix_it):
             ix, it = ix_it
-            ans, chains, mode, meter = tog.run(it["question"], it["triples"], it["anchors"], ix)
+            ans, chains, mode, meter = ToG(P).run(it["question"], it["triples"], it["anchors"], ix)   # one instance per item: run() holds the item's graph
             preds, braces = tog_preds(ans)
             ev = ToG.chain_prompt(chains)
             return {"id": it["id"], "question": it["question"], "gold": it["gold"], "n_anchors": len(it["anchors"]),
@@ -311,6 +310,8 @@ def run_tog(sets, outdir: Path, tog_repo: Path, workers: int, n: int, offset: in
         with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
             for i, r in enumerate(ex.map(one, list(enumerate(items))), 1):
                 recs.append(r)
+                if i % 10 == 0:   # checkpoint (see run_rog)
+                    (outdir / f"cmp_tog_{name}{tag}.partial.json").write_text(json.dumps({"partial": True, "n": len(recs), "items": recs}))
                 if i % 10 == 0 or i == len(items):
                     print(f"  [tog {name}] {i}/{len(items)} acc so far {100 * sum(x['hit'] for x in recs) / len(recs):.1f} ({time.time() - t0:.0f}s)", flush=True)
         out = {"system": "ToG (port, Qwen3.8-27B)", "commit": "IDEA-FinAI/ToG@7ccbb92", "set": name, "n": len(recs),
@@ -466,7 +467,7 @@ def run_rog(sets, outdir: Path, n: int, seed: int = 0, offset: int = 0, tag: str
                         Qn = Q / (np.linalg.norm(Q, axis=1, keepdims=True) + 1e-9)
                         mapped.append([kg_rels[int(j)] for j in np.argmax(Qn @ En.T, axis=1)])
             rec = {"id": it["id"], "question": q, "gold": it["gold"], "rules": rules, "rules_mapped": mapped}
-            for tag, rs in (("released", rules), ("relmap", mapped)):
+            for variant, rs in (("released", rules), ("relmap", mapped)):
                 paths = [p for e in it["anchors"] for rule in rs for p in rog_bfs(G, e, rule)]
                 lst = [rog_path_str(p) for p in paths]
                 question = q if q.endswith("?") else q + "?"
@@ -484,9 +485,11 @@ def run_rog(sets, outdir: Path, n: int, seed: int = 0, offset: int = 0, tag: str
                 with torch.inference_mode():
                     txt = gen(prompt, return_full_text=False, max_new_tokens=512)[0]["generated_text"]
                 preds = [ln.strip() for ln in txt.split("\n") if ln.strip()]
-                rec[tag] = {"n_paths": len(paths), "hit": score(it["metric"], preds, it["gold"]), "pred": preds, "answer_text": txt,
+                rec[variant] = {"n_paths": len(paths), "hit": score(it["metric"], preds, it["gold"]), "pred": preds, "answer_text": txt,
                             "gold_in_evidence": gold_in_text(it["gold"], allp), "evidence_chars": len(allp)}
             recs.append(rec)
+            if i % 10 == 0:   # checkpoint: a stage cut by the CU cap still leaves its finished items (reported as partial)
+                (outdir / f"cmp_rog_{name}{tag}.partial.json").write_text(json.dumps({"partial": True, "n": len(recs), "items": recs}))
             if i % 10 == 0 or i == len(items):
                 print(f"  [rog {name}] {i}/{len(items)} released {100 * sum(r['released']['hit'] for r in recs) / len(recs):.1f} "
                       f"relmap {100 * sum(r['relmap']['hit'] for r in recs) / len(recs):.1f} ({time.time() - t0:.0f}s)", flush=True)

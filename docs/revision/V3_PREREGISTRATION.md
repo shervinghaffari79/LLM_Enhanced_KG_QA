@@ -306,6 +306,25 @@ adversarial; LongMemEval-S 144), same reader prompt and Qwen self-judge.
    training one does not fit the cap). **Stage order and cut rule:** C-SGR -> C-ToG (WebQSP, CWQ, MetaQA, KGQAGen) -> C-RoG; the cap
    guard (80 CU, floor 91.93) skips what does not fit, from the end; skipped parts are reported as not run.
 
+17a. **Comparator run: smoke-test findings, fixes and stage order (written 2026-12-15 08:35 UTC, before any of the 100 test items of
+   amendment 17 ran; every smoke test used items after the test items, `--offset 150`, and wrote to a separate directory).** (i) Port
+   bug fixed: the parallel ToG workers shared one object whose `index()` held the current item's graph, so items overwrote each other's
+   adjacency (smoke runs stopped at depth 1 with no candidates); one ToG instance per item now. ToG's relation pruning was checked on raw
+   output (Qwen follows ToG's `{relation (Score: x)}` format; relations match the subgraph exactly). (ii) RoG's tokenizer failed to load
+   under the VM's transformers 5.24 (protobuf runtime older than the SentencePiece gencode); upgrading protobuf fixed it, and the token ids
+   equal SentencePiece's. RoG weights load from safetensors only. (iii) Server throughput: the Qwen llama-server runs with 8 slots
+   sharing the same 32k unified KV pool (was 4 slots x 8k), 8 workers; this changes speed only (greedy reader calls, same prompts).
+   (iv) Two behaviours kept because they are the original systems' own: ToG removes the reverse of the relation just traversed (so
+   "films that share a director with X" cannot go back along `directed_by`), and RoG's undirected `nx.Graph` keeps one relation per node
+   pair (a writer-director loses one of the two edges). Both are reported as properties of the baselines, not fixed. (v) Measured costs
+   (smoke, 8 workers): ToG about 31 s of wall time per item (about 45-50 min per set of 100), RoG about 5-30 s per item, C-SGR about
+   10 min per set. The remaining budget at 08:33 UTC is 8.91 CU (balance 100.84, floor 91.93), about 3.2 h, which does not cover all
+   six stages (about 4 h). **Stage order is therefore set by primary tests per CU, before any test result: C-SGR (P3, two tests) ->
+   C-RoG (P2, two tests) -> C-ToG on WebQSP, CWQ, MetaQA 3-hop, KGQAGen (P1, one test per set, pre-registered set order).** Expected:
+   C-ToG KGQAGen (and possibly MetaQA 3-hop) does not fit and is reported as not run; P1's Holm family is then the ToG sets that ran
+   (stated now, so the family size is not chosen after seeing results). ToG and RoG write a checkpoint every 10 items; a stage cut by the
+   cap is reported as partial and is not used for a primary test.
+
 ## Ledger / stop rules
 Second GPU never allocated. Overall compute cap 72 CU (raised from 54 to 66 and then to 72 on 2026-12-14 at the user's request; amendments 10 and 12), global balance floor 99.93; raised to 80 CU (floor 91.93) on 2026-12-15 at the user's request for amendment 17. Stage order (queue 15, amendments 11 and 14): exp8 (done) -> RAW-RAG-lite (done) -> joint (done) -> H11 blind overlay -> FactConsolidation v3 (reference prompt) -> H12 real overlay -> exp9 -> MetaQA -> DCM ablation -> Exp 6b (amendment 15) -> counterfactual -> exp3 (stages that do not fit before the cap deadline are skipped by the queue itself).
 Cut stages are reported as not run.
