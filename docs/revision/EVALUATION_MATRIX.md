@@ -1,6 +1,6 @@
 # Evaluation matrix: where the system wins, what was fixed, what is still running
 
-Written 2026-12-14 ~13:20 UTC; H8 added 14:35, H11 15:45, C2 16:55, H12 17:25, H6 19:05, MetaQA 20:45, H7 21:50, Exp 6b 23:10, H9 00:15 UTC. Numbers come from `results/v2/`, `results/v3/` and `R1_RESPONSE_VALIDATION_AUDIT.md` (sections cited). Fixes were pre-registered before their runs (`V3_PREREGISTRATION.md` H11, H12, amendment 11). Earlier results stay reported; a fix is shown next to the result that motivated it ("diagnosed → fixed → re-tested"). That is the reading reviewers asked for, and it carries less round-2 risk than leaving a known result out.
+Written 2026-12-14 ~13:20 UTC; H8 added 14:35, H11 15:45, C2 16:55, H12 17:25, H6 19:05, MetaQA 20:45, H7 21:50, Exp 6b 23:10, H9 00:15, exp3 01:15 UTC. Numbers come from `results/v2/`, `results/v3/` and `R1_RESPONSE_VALIDATION_AUDIT.md` (sections cited). Fixes were pre-registered before their runs (`V3_PREREGISTRATION.md` H11, H12, amendment 11). Earlier results stay reported; a fix is shown next to the result that motivated it ("diagnosed → fixed → re-tested"). That is the reading reviewers asked for, and it carries less round-2 risk than leaving a known result out.
 
 ## 1. Where the system wins (recorded)
 
@@ -39,7 +39,7 @@ Written 2026-12-14 ~13:20 UTC; H8 added 14:35, H11 15:45, C2 16:55, H12 17:25, H
 | R2 min 3 / R4 Maj 1 HDQA + DCM integration | joint benchmark (H8, 120 conversations) | done: W12; primary at ceiling (not met), full transcript as good on short conversations |
 | R2-9 / R4 Maj 3 component claims | eight-way DCM ablation (H7) | done: supersession keeps its claim; cylinders, layers, link restriction are engineering choices |
 | R2-6 / R5-10 provenance and self-report | counterfactual grounding (H9) | done: W17 (strict answers vanish when their supporting triples are removed; abstains instead of using memory); H9c not robust |
-| R2-2 entity-linking noise | exp3 at n = 100 | queued last (cap raised to 72 CU so it should run) |
+| R2-2 entity-linking noise | exp3 at n = 100 | done: question-only linker within noise of the benchmark topic entities (WebQSP −4 / −5 pp n.s., CWQ +1 / +1); random anchor loss up to −8 pp, none Holm-significant |
 | R5-11 external KG-RAG comparators | not run | limitation |
 
 ## 3. Established benchmarks × system (status)
@@ -61,7 +61,7 @@ Written 2026-12-14 ~13:20 UTC; H8 added 14:35, H11 15:45, C2 16:55, H12 17:25, H
 
 | Module | Test | Result |
 |---|---|---|
-| Anchor linking | oracle vs predicted anchors (Exp 4); noise (exp3) | no loss with predicted anchors; exp3 queued |
+| Anchor linking | oracle vs predicted anchors (Exp 4); noise and a question-only linker (exp3, n = 100) | no detectable loss with predicted anchors (Exp 4; exp3 question-only linker, 85 % anchor recall); random anchor loss costs up to 8 pp (n.s. after Holm) |
 | Relation-guided retrieval | vs dense at matched budget (Exp 7, Exp 1, Exp 6b) | W7 (coverage); W5 (WebQSP accuracy); W16 (MetaQA 3-hop accuracy) |
 | Decomposition | matched budget (Exp 7); MetaQA at equal depth and budget (Exp 6b) | no accuracy effect (Exp 7; Exp 6b 2:2); its measurable use is the hop-depth signal (plan length, 94 % correct on 3-hop) |
 | Pruner | PPAP vs cross-encoder (H5); stage attribution | budget-neutral; 2.5 % of first failures |

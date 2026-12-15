@@ -72,6 +72,12 @@ Companion to `R1_RESPONSE_VALIDATION_AUDIT.md` §8. For each concession: what th
 
 *Evidence.* Audit §6.4, §6.8; `qwen_exp4_kgqagen_stress_predicted_anchors.json`.
 
+## 6a. Entity linking (R2-2)
+
+*Letter.* "The pipeline does not depend on the benchmark's topic-entity annotations. With a question-only linker (surface match against the subgraph's node labels, bi-encoder fallback; it recovers a gold anchor for 85 % of questions), accuracy is within noise of the annotated anchors on 100 WebQSP and 100 CWQ questions (strict 69 vs 73 and 38 vs 37; complementary 82 vs 87 and 54 vs 53; all p >= 0.23), consistent with KGQAGen (87.0 vs 86.2). Randomly removing 20 or 40 % of the anchors costs up to 6-8 points, none significant after Holm correction over the 12 comparisons." Say that the linker resolves against the benchmark-supplied subgraph and that open-domain linking was not tested, and that differences below about 10 points cannot be excluded at n = 100.
+
+*Evidence.* Audit §6.9 Exp 3, §8.1 R2-2; `qwen_exp3_entity_linking.json`.
+
 ## 7. Decomposition and strict-versus-no-retrieval (R5-4, R2-1, R2-10)
 
 *Letter.* We agree that decomposition cannot be separated from retrieval and generation without a matched control. At matched budgets (Exp 7, n = 200) decomposition changes accuracy by +0.5 / 0.0 / +1.5 pp (Holm p = 1.0 at all three budgets; MDE 5.7-6.9 pp), whereas relation-guided anchored retrieval raises gold-in-context over dense retrieval by 9.0 and 11.0 pp (33:15, p = 0.013; 36:14, p = 0.003). Against a fair chain-of-thought comparator with relation-guided retrieval (1,024-token budget, non-compliance 0.5-5 %), HDQA-strict is higher by 5.0 and 6.5 pp (14:4, p = 0.031; 23:10, p = 0.035; Holm over the two datasets 0.062 and 0.070). We therefore describe HDQA as comparable to or better than chain-of-thought, attribute the gain to relation-guided retrieval and the two-call strict generator, and present decomposition as a structuring device whose accuracy value is unproven. Strict generation does not beat the no-retrieval backbone on accuracy under containment scoring (35:29, p = 0.53; 35:35, p = 1.0); under exact-match scoring it does (WebQSP 70.5 vs 51.0, 58:19, p = 1e-5; CWQ 34.0 vs 21.0, 50:24, p = 0.003) because the parametric reader answers "Persian" where the label is "Persian Language". Strict generation's selling point is provenance, and the complementary policy is the accuracy policy (+8.5 to +43 pp over strict on three backbones; the low end is Qwen CWQ under format-strict scoring).
@@ -88,7 +94,7 @@ Companion to `R1_RESPONSE_VALIDATION_AUDIT.md` §8. For each concession: what th
 
 *Edits.* One appendix table; no change to the method. Do not call `(hops, max_rel) = (2, 12)` optimal.
 
-*Evidence.* Audit §6.9, §7 item 5, §1 R2-3; `v3_exp8_ppap.json`, `v3_exp8_dev_grid.json`. **[pending]** exp2 re-run (n = 60) will add retrieval statistics but cannot fix the power problem.
+*Evidence.* Audit §6.9, §7 item 5, §1 R2-3; `v3_exp8_ppap.json`, `v3_exp8_dev_grid.json`. The exp2 re-run was not run (last in the queue, outside the 72 CU cap); cite the n = 60 run and say it is underpowered.
 
 ## 9. External comparators (R5-11)
 
