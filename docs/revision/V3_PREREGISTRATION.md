@@ -276,7 +276,7 @@ adversarial; LongMemEval-S 144), same reader prompt and Qwen self-judge.
    gold-in-evidence uses the same substring definition as HDQA's stored `gold_in_context` (not a word-boundary match as written), so
    the two sides are scored identically. The controlled follow-up was not run (needs compute and a new Colab sign-in).
 
-17. **Comprehensive comparator evaluation (written 2026-12-15 ~08:20 UTC, before any code for it ran; user approval the same morning:
+17. **Comprehensive comparator evaluation (written 2026-12-15 ~07:30 UTC, before any code for it ran; user approval the same morning:
    GitHub read access, new Colab sign-in, compute cap raised from 72 to 80 CU).** Official code read from the public repositories at
    pinned commits: ToG `IDEA-FinAI/ToG@7ccbb92`, RoG `RManLuo/reasoning-on-graphs@ccf8ec8`, SubgraphRAG `Graph-COM/SubgraphRAG@48eb05e`.
    **Items (n = 100 each):** WebQSP and CWQ held-out items 200-299 (seed 13; disjoint from every tuning set); MetaQA 3-hop = the
