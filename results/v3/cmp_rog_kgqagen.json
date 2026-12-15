@@ -1,0 +1,5614 @@
+{
+ "system": "RoG (released checkpoint rmanluo/RoG)",
+ "commit": "RManLuo/reasoning-on-graphs@ccf8ec8",
+ "set": "kgqagen",
+ "n": 100,
+ "acc_released": 11.0,
+ "acc_relmap": 33.0,
+ "pct_with_paths_released": 0.0,
+ "elapsed_s": 369.9,
+ "items": [
+  {
+   "id": "5883",
+   "question": "Which cricketer who was born in Burnley and attended Blessed Trinity RC College has served as a presenter on the podcast Tailenders?",
+   "gold": [
+    "James Anderson"
+   ],
+   "rules": [
+    [
+     "sports.sports_team_location.teams"
+    ],
+    [
+     "people.person.place_of_birth"
+    ],
+    [
+     "location.location.containedby",
+     "people.person.nationality"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "member of sports team (P54)"
+    ],
+    [
+     "place of birth (P19)"
+    ],
+    [
+     "location (P276)",
+     "significant person (P3342)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Andrew Flintoff"
+    ],
+    "answer_text": "Andrew Flintoff",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Michael Vaughan"
+    ],
+    "answer_text": "Michael Vaughan",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "10291",
+   "question": "Which male actor, who was born in New York City, attended John F. Kennedy High School, and is the father of Mason Gooding and Spencer Gooding?",
+   "gold": [
+    "Cuba Gooding Jr."
+   ],
+   "rules": [
+    [
+     "people.person.place_of_birth"
+    ],
+    [
+     "film.film.featured_film_locations",
+     "film.film.country",
+     "people.person.nationality"
+    ],
+    [
+     "film.film.featured_film_locations",
+     "film.film.featured_film_locations"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "place of birth (P19)"
+    ],
+    [
+     "filming location (P915)",
+     "country (P17)",
+     "ethnic group (P172)"
+    ],
+    [
+     "filming location (P915)",
+     "filming location (P915)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "David Gooding"
+    ],
+    "answer_text": "David Gooding",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 3,
+    "hit": 1,
+    "pred": [
+     "Cuba Gooding Jr."
+    ],
+    "answer_text": "Cuba Gooding Jr.",
+    "gold_in_evidence": 1,
+    "evidence_chars": 217
+   }
+  },
+  {
+   "id": "9100",
+   "question": "Which person worked in a field related to things that are considered both numbers and mathematical concepts?",
+   "gold": [
+    "Ludolph van Ceulen"
+   ],
+   "rules": [
+    [
+     "people.person.profession"
+    ],
+    [
+     "common.topic.notable_types",
+     "common.topic.notable_types"
+    ],
+    [
+     "common.topic.notable_types",
+     "people.person.profession"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "occupation (not directly given, but implied via being a magician)"
+    ],
+    [
+     "category combines topics (P971)",
+     "category combines topics (P971)"
+    ],
+    [
+     "category combines topics (P971)",
+     "occupation (not directly given, but implied via being a magician)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Fibonacci"
+    ],
+    "answer_text": "Fibonacci",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Archimedes"
+    ],
+    "answer_text": "Archimedes",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "6063",
+   "question": "What is the main category for the architecture of Australia that specifically focuses on this topic?",
+   "gold": [
+    "Category:Architecture in Australia"
+   ],
+   "rules": [
+    [
+     "common.topic.notable_types",
+     "common.topic.notable_types"
+    ],
+    [
+     "location.location.containedby"
+    ],
+    [
+     "location.location.containedby",
+     "location.location.containedby"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "category combines topics (P971)",
+     "category combines topics (P971)"
+    ],
+    [
+     "location (P276)"
+    ],
+    [
+     "location (P276)",
+     "location (P276)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Australian architecture"
+    ],
+    "answer_text": "Australian architecture",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Australian architecture"
+    ],
+    "answer_text": "Australian architecture",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "6798",
+   "question": "Which movie that starred Peter Finch won him the Academy Award for Best Actor?",
+   "gold": [
+    "Network"
+   ],
+   "rules": [
+    [
+     "award.award_nomination.award_nominee",
+     "award.award_nomination.nominated_for"
+    ],
+    [
+     "award.award_nomination.award_nominee",
+     "award.award_nominated_work.award_nominations"
+    ],
+    [
+     "people.person.nationality",
+     "film.film.country"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "award received (P166)",
+     "award received (P166)"
+    ],
+    [
+     "award received (P166)",
+     "award received (P166)"
+    ],
+    [
+     "ethnic group (P172)",
+     "country (P17)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "The Paper Chase"
+    ],
+    "answer_text": "The Paper Chase",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "The Paper Chase"
+    ],
+    "answer_text": "The Paper Chase",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "8700",
+   "question": "Which playwright, born in Leicester, is primarily known for the subject portrayed in the work \"Prick Up Your Ears\"?",
+   "gold": [
+    "Joe Orton"
+   ],
+   "rules": [
+    [
+     "people.person.place_of_birth"
+    ],
+    [
+     "film.film.subjects"
+    ],
+    [
+     "film.film_subject.films"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "place of birth (P19)"
+    ],
+    [
+     "main subject (P921)"
+    ],
+    [
+     "main subject (P921)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 1,
+    "pred": [
+     "Joe Orton"
+    ],
+    "answer_text": "Joe Orton",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 3,
+    "hit": 1,
+    "pred": [
+     "Joe Orton (Q368866)"
+    ],
+    "answer_text": "Joe Orton (Q368866)",
+    "gold_in_evidence": 1,
+    "evidence_chars": 217
+   }
+  },
+  {
+   "id": "3316",
+   "question": "Which male photojournalist, born in Dalian, who worked at Peking University, held citizenship in the People's Republic of China, won the Lucie Award, and authored the work titled 'Red-Color News Soldier', is being referred to?",
+   "gold": [
+    "Li Zhensheng"
+   ],
+   "rules": [
+    [
+     "award.award_category.winners",
+     "award.award_winner.awards_won"
+    ],
+    [
+     "award.award_category.winners",
+     "award.award_honor.award_winner"
+    ],
+    [
+     "book.written_work.author"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "award received (P166)",
+     "award received (P166)"
+    ],
+    [
+     "award received (P166)",
+     "award received (P166)"
+    ],
+    [
+     "author (P50)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Liu Xiaobo"
+    ],
+    "answer_text": "Liu Xiaobo",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 1,
+    "hit": 1,
+    "pred": [
+     "Li Zhensheng"
+    ],
+    "answer_text": "Li Zhensheng",
+    "gold_in_evidence": 1,
+    "evidence_chars": 77
+   }
+  },
+  {
+   "id": "5454",
+   "question": "Which department borders the Arica y Parinacota Region, whose capital city is Arica?",
+   "gold": [
+    "La Paz Department",
+    "Oruro Department",
+    "Tacna Department",
+    "Tarapac\u00e1 Region"
+   ],
+   "rules": [
+    [
+     "location.location.containedby",
+     "location.location.containedby"
+    ],
+    [
+     "location.location.partially_contains",
+     "location.location.partially_containedby"
+    ],
+    [
+     "location.location.partially_contains",
+     "location.location.partially_contains"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "location (P276)",
+     "location (P276)"
+    ],
+    [
+     "category contains (P4224)",
+     "location (P276)"
+    ],
+    [
+     "category contains (P4224)",
+     "category contains (P4224)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Department of Arica and Parinacota"
+    ],
+    "answer_text": "Department of Arica and Parinacota",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Arica y Parinacota Region"
+    ],
+    "answer_text": "Arica y Parinacota Region",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "6281",
+   "question": "Which work written by Tacitus was used as the source for 'Caesares'?",
+   "gold": [
+    "Histories"
+   ],
+   "rules": [
+    [
+     "book.author.book_editions_published"
+    ],
+    [
+     "book.book_edition.author_editor"
+    ],
+    [
+     "common.topic.notable_types"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "publisher (P123)"
+    ],
+    [
+     "editor (P98)"
+    ],
+    [
+     "category combines topics (P971)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "The Annals of Tacitus"
+    ],
+    "answer_text": "The Annals of Tacitus",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 1,
+    "pred": [
+     "The Histories"
+    ],
+    "answer_text": "The Histories",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "7625",
+   "question": "Which type of seismic wave is the main focus of the work titled 'Spectral analysis of seismic waves in the northern Indian Ocean region'?",
+   "gold": [
+    "seismic wave"
+   ],
+   "rules": [
+    [
+     "common.topic.notable_types"
+    ],
+    [
+     "book.book_subject.works",
+     "book.written_work.subjects"
+    ],
+    [
+     "common.topic.notable_types",
+     "common.topic.notable_types"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "category combines topics (P971)"
+    ],
+    [
+     "main subject (P921)",
+     "main subject (P921)"
+    ],
+    [
+     "category combines topics (P971)",
+     "category combines topics (P971)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Surface wave"
+    ],
+    "answer_text": "Surface wave",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 2,
+    "hit": 1,
+    "pred": [
+     "Seismic wave"
+    ],
+    "answer_text": "Seismic wave",
+    "gold_in_evidence": 1,
+    "evidence_chars": 421
+   }
+  },
+  {
+   "id": "4229",
+   "question": "Which historical figure, known for founding a major Jewish legal school and for being the namesake of a well-known international Jewish student organization, was born in Babylonia and died in Jerusalem?",
+   "gold": [
+    "Hillel the Elder"
+   ],
+   "rules": [
+    [
+     "people.deceased_person.place_of_death"
+    ],
+    [
+     "location.location.containedby",
+     "people.person.place_of_birth"
+    ],
+    [
+     "people.person.place_of_birth"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "place of death (P20)"
+    ],
+    [
+     "location (P276)",
+     "place of birth (P19)"
+    ],
+    [
+     "place of birth (P19)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Rabbis"
+    ],
+    "answer_text": "Rabbis",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 3,
+    "hit": 1,
+    "pred": [
+     "Hillel the Elder (Q319219)"
+    ],
+    "answer_text": "Hillel the Elder (Q319219)",
+    "gold_in_evidence": 1,
+    "evidence_chars": 226
+   }
+  },
+  {
+   "id": "3414",
+   "question": "Which naval vessels took part in the conflict known as the Gulf of Tonkin incident, which occurred in the Gulf of Tonkin?",
+   "gold": [
+    "USS Maddox",
+    "USS Turner Joy"
+   ],
+   "rules": [
+    [
+     "location.location.events"
+    ],
+    [
+     "base.culturalevent.event.entity_involved"
+    ],
+    [
+     "time.event.locations"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "location (P276)"
+    ],
+    [
+     "Google Arts & Culture entity ID (P10297)"
+    ],
+    [
+     "located in time zone (P421)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 1,
+    "pred": [
+     "USS Maddox",
+     "USS Turner Joy"
+    ],
+    "answer_text": "USS Maddox\nUSS Turner Joy",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 2,
+    "hit": 0,
+    "pred": [
+     "Gulf of Tonkin incident (Q482402) -> location (P276) -> Gulf of Tonkin (Q212428)",
+     "Gulf of Tonkin (Q212428) -> location (P276) -> Gulf of Tonkin incident (Q482402)"
+    ],
+    "answer_text": "Gulf of Tonkin incident (Q482402) -> location (P276) -> Gulf of Tonkin (Q212428)\nGulf of Tonkin (Q212428) -> location (P276) -> Gulf of Tonkin incident (Q482402)",
+    "gold_in_evidence": 0,
+    "evidence_chars": 161
+   }
+  },
+  {
+   "id": "10743",
+   "question": "Which chemical belongs to the omega-6 fatty acid group, has its own subgroup, and that subgroup is also considered an omega-6 fatty acid?",
+   "gold": [
+    "gamolenic acid",
+    "linoleic acid",
+    "linoleic acids"
+   ],
+   "rules": [
+    [
+     "common.topic.notable_types"
+    ],
+    [
+     "common.topic.notable_types",
+     "common.topic.notable_types"
+    ],
+    [
+     "fat.fatty_acid.fatty_acid_group"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "category combines topics (P971)"
+    ],
+    [
+     "category combines topics (P971)",
+     "category combines topics (P971)"
+    ],
+    [
+     "Open Food Facts food category ID (P1821)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Linoleic acid"
+    ],
+    "answer_text": "Linoleic acid",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "linoleic acid"
+    ],
+    "answer_text": "linoleic acid",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "8696",
+   "question": "Which composer is recognized as both the inventor of the twelve-tone technique and a composer who used it?",
+   "gold": [
+    "Arnold Schoenberg"
+   ],
+   "rules": [
+    [
+     "music.composition.composer"
+    ],
+    [
+     "music.compositional_form.composers"
+    ],
+    [
+     "music.compositional_technique.compositions"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "composer (P86)"
+    ],
+    [
+     "composer (P86)"
+    ],
+    [
+     "genre (P136)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 1,
+    "pred": [
+     "Arnold Schoenberg"
+    ],
+    "answer_text": "Arnold Schoenberg",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 1,
+    "pred": [
+     "Arnold Schoenberg"
+    ],
+    "answer_text": "Arnold Schoenberg",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "8080",
+   "question": "Which hypothetical scientific object is considered a type of black hole and is caused by electromagnetic radiation?",
+   "gold": [
+    "kugelblitz"
+   ],
+   "rules": [
+    [
+     "common.topic.notable_types"
+    ],
+    [
+     "sports.sports_team.sport",
+     "sports.sports_team.sport"
+    ],
+    [
+     "sports.sports_team_location.teams",
+     "sports.sports_team_location.teams"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "category combines topics (P971)"
+    ],
+    [
+     "member of sports team (P54)",
+     "member of sports team (P54)"
+    ],
+    [
+     "member of sports team (P54)",
+     "member of sports team (P54)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Magnetic field"
+    ],
+    "answer_text": "Magnetic field",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Black hole"
+    ],
+    "answer_text": "Black hole",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "7515",
+   "question": "Which physicist, who has a type of insulator named after him, is also known as the namesake of the Mott insulator?",
+   "gold": [
+    "Nevill Francis Mott"
+   ],
+   "rules": [
+    [
+     "common.topic.notable_types",
+     "common.topic.notable_types"
+    ],
+    [
+     "people.person.profession"
+    ],
+    [
+     "law.invention.inventor"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "category combines topics (P971)",
+     "category combines topics (P971)"
+    ],
+    [
+     "occupation (not directly given, but implied via being a magician)"
+    ],
+    [
+     "discoverer or inventor (P61)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Mott"
+    ],
+    "answer_text": "Mott",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Mott",
+     "Mott insulator"
+    ],
+    "answer_text": "Mott\nMott insulator",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "4533",
+   "question": "Which composers or artists known for religious music are linked to a musical movement with the same name, and are also connected to works like 'Tiruppavai' and 'Cantiones sacrae'?",
+   "gold": [
+    "Gr\u00e9gory Notebaert",
+    "Jean de Bonmarch\u00e9",
+    "Jeanne Barbey",
+    "Odette Vercruysse"
+   ],
+   "rules": [
+    [
+     "music.composition.composer"
+    ],
+    [
+     "music.composition.composer",
+     "music.composition.composer"
+    ],
+    [
+     "music.composition.composer",
+     "music.composition.lyricist"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "composer (P86)"
+    ],
+    [
+     "composer (P86)",
+     "composer (P86)"
+    ],
+    [
+     "composer (P86)",
+     "lyricist (P676)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Hinduism",
+     "Christianity"
+    ],
+    "answer_text": "Hinduism\nChristianity",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Hildegard of Bingen",
+     "Francesco Landini",
+     "Jean-Fran\u00e7ois Dazie",
+     "Claude Gisbert",
+     "Joseph-Nicolas-Pascale Gisbert",
+     "Jean-Baptiste Lully",
+     "Antoine Forqueray",
+     "Francisco Ximenez",
+     "Domenico Scarlatti",
+     "Giovanni Pico della Mirandola",
+     "Pablo de Sarasate",
+     "Louis-Claude Daquin",
+     "Jean-Philippe Rameau",
+     "Alexandre- Fran\u00e7ois Desportes",
+     "Nicolas-Antoine Leb\u00e8gue",
+     "Antoine Lema\u00eetre",
+     "Charles-Fran\u00e7ois Narcisse Taldi",
+     "Jean-Baptiste Carpeaux",
+     "Ren\u00e9-Edouard Clapar\u00e8de",
+     "Paul Val\u00e9ry",
+     "Edgar Allan Poe",
+     "Jules Superbesse",
+     "Paul Dukas",
+     "Jean-Luc Ponty",
+     "Maurice Ravel",
+     "Henri Pousseur",
+     "Andr\u00e9 Jolivet",
+     "Arthur Honegger",
+     "Paul Claudel",
+     "Jean-Fran\u00e7ois de La Rochefoucauld",
+     "Francisco de Goya",
+     "Alexandre Dumas",
+     "Henri de Regnier",
+     "Georges Bizet",
+     "Anton\u00edn Dvo\u0159\u00e1k",
+     "Maurice Maeterlinck",
+     "Edgar Allan Poe",
+     "Jules Laforgue",
+     "Paul Val\u00e9ry",
+     "Jean-Luc Godard",
+     "Andr\u00e9 Breton",
+     "Paul C\u00e9zanne",
+     "Vincent van Gogh",
+     "Jean-Auguste-Dominique Ingres",
+     "Henri Rousseau",
+     "Francisco Goya",
+     "Sara Teasdale",
+     "Paul Val\u00e9ry",
+     "Jean-Fran\u00e7ois Millet",
+     "Jozef Gregor Titelman",
+     "Paul Val\u00e9ry",
+     "Jean-Fran\u00e7ois Millet",
+     "Paul Val\u00e9ry",
+     "Paul Val\u00e9ry",
+     "Paul Val\u00e9ry",
+     "Paul Val\u00e9ry",
+     "Paul Val\u00e9ry",
+     "Paul Val\u00e9ry"
+    ],
+    "answer_text": "Hildegard of Bingen\nFrancesco Landini\nJean-Fran\u00e7ois Dazie\nClaude Gisbert\nJoseph-Nicolas-Pascale Gisbert\nJean-Baptiste Lully\nAntoine Forqueray\nFrancisco Ximenez\nDomenico Scarlatti\nGiovanni Pico della Mirandola\nPablo de Sarasate\nLouis-Claude Daquin\nJean-Philippe Rameau\nAlexandre- Fran\u00e7ois Desportes\nNicolas-Antoine Leb\u00e8gue\nAntoine Lema\u00eetre\nCharles-Fran\u00e7ois Narcisse Taldi\nJean-Baptiste Carpeaux\nRen\u00e9-Edouard Clapar\u00e8de\nPaul Val\u00e9ry\nEdgar Allan Poe\nJules Superbesse\nPaul Dukas\nJean-Luc Ponty\nMaurice Ravel\nHenri Pousseur\nAndr\u00e9 Jolivet\nArthur Honegger\nPaul Claudel\nJean-Fran\u00e7ois de La Rochefoucauld\nFrancisco de Goya\nAlexandre Dumas\nHenri de Regnier\nGeorges Bizet\nAnton\u00edn Dvo\u0159\u00e1k\nMaurice Maeterlinck\nEdgar Allan Poe\nJules Laforgue\nPaul Val\u00e9ry\nJean-Luc Godard\nAndr\u00e9 Breton\nPaul C\u00e9zanne\nVincent van Gogh\nJean-Auguste-Dominique Ingres\nHenri Rousseau\nFrancisco Goya\nSara Teasdale\nPaul Val\u00e9ry\nJean-Fran\u00e7ois Millet\nJozef Gregor Titelman\nPaul Val\u00e9ry\nJean-Fran\u00e7ois Millet\nPaul Val\u00e9ry\nPaul Val\u00e9ry\nPaul Val\u00e9ry\nPaul Val\u00e9ry\nPaul Val\u00e9ry\nPaul Val\u00e9ry",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "6326",
+   "question": "What method, considered a type of chemical vapor deposition, is also referred to as metalorganic vapour phase epitaxy?",
+   "gold": [
+    "metalorganic vapour phase epitaxy"
+   ],
+   "rules": [
+    [
+     "common.topic.notable_types",
+     "common.topic.notable_types"
+    ],
+    [
+     "film.film.country",
+     "film.film.country"
+    ],
+    [
+     "common.topic.notable_types"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "category combines topics (P971)",
+     "category combines topics (P971)"
+    ],
+    [
+     "country (P17)",
+     "country (P17)"
+    ],
+    [
+     "category combines topics (P971)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Chemical vapor deposition"
+    ],
+    "answer_text": "Chemical vapor deposition",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 1,
+    "pred": [
+     "Metalorganic vapour phase epitaxy"
+    ],
+    "answer_text": "Metalorganic vapour phase epitaxy",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "2407",
+   "question": "What is the name of the festival that began in 1993, is celebrated every year on November 11, and originated in an Asian country where Li Qiang is the head of government?",
+   "gold": [
+    "Singles' Day"
+   ],
+   "rules": [
+    [
+     "government.government_position_held.office_holder",
+     "government.governmental_jurisdiction.governing_officials"
+    ],
+    [
+     "government.government_position_held.basic_title",
+     "government.government_position_held.jurisdiction_of_office",
+     "location.location.containedby",
+     "time.event.locations"
+    ],
+    [
+     "government.government_position_held.office_holder",
+     "government.government_position_held.jurisdiction_of_office"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "head of government (P6)",
+     "head of government (P6)"
+    ],
+    [
+     "head of government (P6)",
+     "head of government (P6)",
+     "location (P276)",
+     "place of birth (P19)"
+    ],
+    [
+     "head of government (P6)",
+     "head of government (P6)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Asia"
+    ],
+    "answer_text": "Asia",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 2,
+    "hit": 0,
+    "pred": [
+     "Asian Moon Festival"
+    ],
+    "answer_text": "Asian Moon Festival",
+    "gold_in_evidence": 0,
+    "evidence_chars": 267
+   }
+  },
+  {
+   "id": "1370",
+   "question": "Which species, identified by the ITIS TSN 575124, serves as the primary focus of research on controlling Rhodnius prolixus populations and also has recognized subspecies classified under it?",
+   "gold": [
+    "Tapinoma melanocephalum"
+   ],
+   "rules": [
+    [
+     "biology.animal_breed.place_of_origin",
+     "biology.animal_breed.place_of_origin"
+    ],
+    [
+     "common.topic.notable_types"
+    ],
+    [
+     "common.topic.notable_types",
+     "common.topic.notable_types"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "taxon found at location (P6803)",
+     "taxon found at location (P6803)"
+    ],
+    [
+     "category combines topics (P971)"
+    ],
+    [
+     "category combines topics (P971)",
+     "category combines topics (P971)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Rhodnius prolixus"
+    ],
+    "answer_text": "Rhodnius prolixus",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Rhodnius prolixus"
+    ],
+    "answer_text": "Rhodnius prolixus",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "2493",
+   "question": "Which French male writer, born in Tr\u00e9vi\u00e8res and who died in Paris, authored both 'The Diary of a Chambermaid' and 'La Mort de Balzac', and was married to Alice Regnault?",
+   "gold": [
+    "Octave Mirbeau"
+   ],
+   "rules": [
+    [
+     "people.marriage.type_of_union",
+     "people.person.spouse_s"
+    ],
+    [
+     "people.person.nationality",
+     "people.person.nationality"
+    ],
+    [
+     "book.written_work.author"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "spouse (P26)",
+     "spouse (P26)"
+    ],
+    [
+     "ethnic group (P172)",
+     "ethnic group (P172)"
+    ],
+    [
+     "author (P50)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Henry Becque"
+    ],
+    "answer_text": "Henry Becque",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 3,
+    "hit": 1,
+    "pred": [
+     "Octave Mirbeau"
+    ],
+    "answer_text": "Octave Mirbeau",
+    "gold_in_evidence": 1,
+    "evidence_chars": 262
+   }
+  },
+  {
+   "id": "1965",
+   "question": "Which species from the genus Ursus was discovered at Dechen Cave and studied as the primary focus in scientific research using stable isotope data to investigate its ancient environment and dormancy patterns?",
+   "gold": [
+    "Ursus spelaeus"
+   ],
+   "rules": [
+    [
+     "biology.animal_breed.place_of_origin",
+     "biology.animal_breed.place_of_origin"
+    ],
+    [
+     "biology.animal_breed.place_of_origin",
+     "biology.breed_origin.breeds_originating_here"
+    ],
+    [
+     "biology.animal_breed.place_of_origin",
+     "base.animalbreed.place_of_origin"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "taxon found at location (P6803)",
+     "taxon found at location (P6803)"
+    ],
+    [
+     "taxon found at location (P6803)",
+     "taxon found at location (P6803)"
+    ],
+    [
+     "taxon found at location (P6803)",
+     "taxon found at location (P6803)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Ursus arctos"
+    ],
+    "answer_text": "Ursus arctos",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Brown bear"
+    ],
+    "answer_text": "Brown bear",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "9379",
+   "question": "What vegetable, derived from Cichorium endivia, is used as an ingredient in both Utica greens and Stamppot?",
+   "gold": [
+    "endive"
+   ],
+   "rules": [
+    [
+     "common.topic.notable_types",
+     "common.topic.notable_types"
+    ],
+    [
+     "common.topic.notable_types",
+     "common.topic.notable_types",
+     "government.governmental_jurisdiction.government_positions",
+     "government.governmental_jurisdiction.government_positions"
+    ],
+    [
+     "common.topic.notable_types",
+     "common.topic.notable_types",
+     "government.governmental_jurisdiction.government_positions",
+     "government.governmental_jurisdiction.government_bodies"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "topic's main category (P910)",
+     "topic's main category (P910)"
+    ],
+    [
+     "topic's main category (P910)",
+     "topic's main category (P910)",
+     "contains the administrative territorial entity (P150)",
+     "contains the administrative territorial entity (P150)"
+    ],
+    [
+     "topic's main category (P910)",
+     "topic's main category (P910)",
+     "contains the administrative territorial entity (P150)",
+     "contains the administrative territorial entity (P150)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Chicory"
+    ],
+    "answer_text": "Chicory",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Chicory"
+    ],
+    "answer_text": "Chicory",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "8769",
+   "question": "Which type of railway line is used for regional rail services?",
+   "gold": [
+    "interurban"
+   ],
+   "rules": [
+    [
+     "common.topic.notable_types",
+     "common.topic.notable_types"
+    ],
+    [
+     "location.location.containedby",
+     "location.location.containedby"
+    ],
+    [
+     "common.topic.notable_types"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "category combines topics (P971)",
+     "category combines topics (P971)"
+    ],
+    [
+     "location (P276)",
+     "location (P276)"
+    ],
+    [
+     "category combines topics (P971)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Standard gauge"
+    ],
+    "answer_text": "Standard gauge",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Light rail",
+     "Regional rail"
+    ],
+    "answer_text": "Light rail\nRegional rail",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "8067",
+   "question": "Which utilitarianism theory serves as the political ideology of Destiny and is also considered a type of utilitarianism?",
+   "gold": [
+    "rule utilitarianism"
+   ],
+   "rules": [
+    [
+     "government.political_ideology.political_parties"
+    ],
+    [
+     "location.location.containedby",
+     "location.location.containedby"
+    ],
+    [
+     "government.political_party.ideology"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "political ideology (P1142)"
+    ],
+    [
+     "location (P276)",
+     "location (P276)"
+    ],
+    [
+     "political ideology (P1142)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Utilitarianism"
+    ],
+    "answer_text": "Utilitarianism",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 2,
+    "hit": 1,
+    "pred": [
+     "rule utilitarianism"
+    ],
+    "answer_text": "rule utilitarianism",
+    "gold_in_evidence": 1,
+    "evidence_chars": 165
+   }
+  },
+  {
+   "id": "4721",
+   "question": "Who is the person who studied at the Massachusetts Institute of Technology, was born in New York, created both the Internet Archive and the Wayback Machine, and serves as a board member and director or manager at Public Knowledge?",
+   "gold": [
+    "Brewster Kahle"
+   ],
+   "rules": [
+    [
+     "organization.organization.founders"
+    ],
+    [
+     "organization.organization_founder.organizations_founded"
+    ],
+    [
+     "people.person.place_of_birth",
+     "people.person.gender",
+     "people.person.gender"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "founded by (P112)"
+    ],
+    [
+     "founded by (P112)"
+    ],
+    [
+     "place of birth (P19)",
+     "significant person (P3342)",
+     "significant person (P3342)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Michael S. Dell"
+    ],
+    "answer_text": "Michael S. Dell",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "John P. Barlett"
+    ],
+    "answer_text": "John P. Barlett",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "81",
+   "question": "Which English-language song, composed by Jerome Kern, appears in both the musical \"Show Boat\" and the album \"Songs by Sam Cooke,\" and has been performed by Judy Garland as well as Frank Sinatra?",
+   "gold": [
+    "Ol' Man River"
+   ],
+   "rules": [
+    [
+     "music.album.artist"
+    ],
+    [
+     "music.album.artist",
+     "music.recording.releases"
+    ],
+    [
+     "music.album.artist",
+     "music.artist.track"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "MusicBrainz artist ID (P434)"
+    ],
+    [
+     "MusicBrainz artist ID (P434)",
+     "record label (P264)"
+    ],
+    [
+     "MusicBrainz artist ID (P434)",
+     "MusicBrainz artist ID (P434)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "\"The Lady Is a Tramp\""
+    ],
+    "answer_text": "\"The Lady Is a Tramp\"",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "\"The Lady Is a Tramp\""
+    ],
+    "answer_text": "\"The Lady Is a Tramp\"",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "9396",
+   "question": "Who is associated with work in Polynesian culture and is also the main subject of a primary category dedicated to Polynesian culture?",
+   "gold": [
+    "Bruno Saura",
+    "Henri Hiro",
+    "Paul Gauguin"
+   ],
+   "rules": [
+    [
+     "people.person.profession"
+    ],
+    [
+     "common.topic.notable_types"
+    ],
+    [
+     "people.person.profession",
+     "people.person.profession"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "significant person (P3342)"
+    ],
+    [
+     "category combines topics (P971)"
+    ],
+    [
+     "significant person (P3342)",
+     "significant person (P3342)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Polynesian culture"
+    ],
+    "answer_text": "Polynesian culture",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Paul Gauguin"
+    ],
+    "answer_text": "Paul Gauguin",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "3791",
+   "question": "Which city is the capital of both Oruro Department and Cercado, is home to the headquarters of CD San Jos\u00e9 and the Roman Catholic Diocese of Oruro, is served by Juan Mendoza International Airport, and is the birthplace of Walter Prudencio Magne Veliz, Juan Evo Morales Ayma, Branko Marinkovic, and Rajka Bakovi\u0107?",
+   "gold": [
+    "Oruro"
+   ],
+   "rules": [
+    [
+     "location.location.containedby"
+    ],
+    [
+     "base.aareas.schema.administrative_area.administrative_parent",
+     "location.country.capital"
+    ],
+    [
+     "base.aareas.schema.administrative_area.administrative_children"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "location (P276)"
+    ],
+    [
+     "contains the administrative territorial entity (P150)",
+     "country (P17)"
+    ],
+    [
+     "contains the administrative territorial entity (P150)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Sucre"
+    ],
+    "answer_text": "Sucre",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 1,
+    "pred": [
+     "Oruro"
+    ],
+    "answer_text": "Oruro",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "3170",
+   "question": "Which book in a series, written by the same author as the original 'The Wonderful Wizard of Oz', comes right before 'The Marvelous Land of Oz'?",
+   "gold": [
+    "The Wonderful Wizard of Oz"
+   ],
+   "rules": [
+    [
+     "book.book_edition.author_editor",
+     "book.written_work.author"
+    ],
+    [
+     "common.topic.notable_types",
+     "common.topic.notable_types"
+    ],
+    [
+     "book.book_edition.author_editor",
+     "book.author.works_written"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "editor (P98)",
+     "author (P50)"
+    ],
+    [
+     "category combines topics (P971)",
+     "category combines topics (P971)"
+    ],
+    [
+     "editor (P98)",
+     "author (P50)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "The Marvelous Land of Oz"
+    ],
+    "answer_text": "The Marvelous Land of Oz",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "The Marvelous Land of Oz"
+    ],
+    "answer_text": "The Marvelous Land of Oz",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "1723",
+   "question": "Which prefecture has an island that is next to both Joetsu and Nagaoka and is located along the Sea of Japan?",
+   "gold": [
+    "Niigata Prefecture"
+   ],
+   "rules": [
+    [
+     "location.location.containedby"
+    ],
+    [
+     "location.location.contains",
+     "location.location.containedby"
+    ],
+    [
+     "location.location.partially_containedby",
+     "location.location.partially_containedby"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "location (P276)"
+    ],
+    [
+     "contains (P4330)",
+     "location (P276)"
+    ],
+    [
+     "contains (P4330)",
+     "contains (P4330)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Ishikawa"
+    ],
+    "answer_text": "Ishikawa",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Ishikawa"
+    ],
+    "answer_text": "Ishikawa",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "10167",
+   "question": "Who was born in Atlanta, became a prominent figure in the Harlem Renaissance, and was married to Henry Lincoln Johnson Sr.?",
+   "gold": [
+    "Georgia Douglas Johnson"
+   ],
+   "rules": [
+    [
+     "book.written_work.subjects",
+     "book.written_work.subjects"
+    ],
+    [
+     "people.marriage.type_of_union",
+     "people.marriage.spouse"
+    ],
+    [
+     "people.person.nationality",
+     "people.person.nationality"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "main subject (P921)",
+     "main subject (P921)"
+    ],
+    [
+     "spouse (P26)",
+     "spouse (P26)"
+    ],
+    [
+     "significant person (P3342)",
+     "significant person (P3342)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Nora Zeale Hurston"
+    ],
+    "answer_text": "Nora Zeale Hurston",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 1,
+    "hit": 1,
+    "pred": [
+     "Georgia Douglas Johnson"
+    ],
+    "answer_text": "Georgia Douglas Johnson",
+    "gold_in_evidence": 1,
+    "evidence_chars": 148
+   }
+  },
+  {
+   "id": "1184",
+   "question": "Which Wikidata category has as its main topic the debate that is a facet of both 'Roe v. Wade' and the 'abortion\u2013breast cancer hypothesis', and is also a main subject of news coverage like 'Ireland Votes to End Abortion Ban, in Rebuke to Catholic Conservatism'?",
+   "gold": [
+    "Category:Abortion debate"
+   ],
+   "rules": [
+    [
+     "law.court.jurisdiction",
+     "government.governmental_jurisdiction.government_bodies"
+    ],
+    [
+     "law.court.jurisdiction",
+     "government.governmental_body.jurisdiction"
+    ],
+    [
+     "law.court.cases",
+     "law.court.jurisdiction",
+     "base.qualia.recreational_disease.disability_in_this_disease"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "judge (P1594)",
+     "contains the administrative territorial entity (P150)"
+    ],
+    [
+     "judge (P1594)",
+     "contains the administrative territorial entity (P150)"
+    ],
+    [
+     "judge (P1594)",
+     "judge (P1594)",
+     "afflicts (P689)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Abortion"
+    ],
+    "answer_text": "Abortion",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Abortion"
+    ],
+    "answer_text": "Abortion",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "7704",
+   "question": "Which company is known for making a dish that originates from both Nepal and Tibet and is recognized as a type of dumpling?",
+   "gold": [
+    "Wow! Momo"
+   ],
+   "rules": [
+    [
+     "location.location.containedby",
+     "location.location.containedby"
+    ],
+    [
+     "food.dumpling.place_of_origin"
+    ],
+    [
+     "food.dumpling_region.dumplings_from_here"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "location (P276)",
+     "location (P276)"
+    ],
+    [
+     "country of origin (P495)"
+    ],
+    [
+     "Open Food Facts food category ID (P1821)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Dumpling"
+    ],
+    "answer_text": "Dumpling",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Dumpling",
+     "Momo"
+    ],
+    "answer_text": "Dumpling\nMomo",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "10458",
+   "question": "What type of clock is shown in 'Hand mit Uhr' and is considered a kind of clock?",
+   "gold": [
+    "digital clock"
+   ],
+   "rules": [
+    [
+     "common.topic.image",
+     "common.image.appears_in_topic_gallery"
+    ],
+    [
+     "common.topic.notable_types"
+    ],
+    [
+     "common.topic.notable_types",
+     "common.topic.notable_types"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "topic's main category (P910)",
+     "Commons gallery (P935)"
+    ],
+    [
+     "category combines topics (P971)"
+    ],
+    [
+     "category combines topics (P971)",
+     "category combines topics (P971)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Analog clock"
+    ],
+    "answer_text": "Analog clock",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Analog clock"
+    ],
+    "answer_text": "Analog clock",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "1886",
+   "question": "Which Japanese footballer, born in Kofu, played for both Parma Calcio 1913 and ACF Fiorentina, participated in Match 28 of the 2006 FIFA World Cup?",
+   "gold": [
+    "Hidetoshi Nakata"
+   ],
+   "rules": [
+    [
+     "sports.sports_team_roster.player",
+     "sports.sports_team_roster.player"
+    ],
+    [
+     "soccer.football_player_match_participation.player",
+     "soccer.football_player_match_participation.player"
+    ],
+    [
+     "soccer.football_player.matches_played",
+     "people.person.nationality"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "member of sports team (P54)",
+     "member of sports team (P54)"
+    ],
+    [
+     "league or competition (P118)",
+     "league or competition (P118)"
+    ],
+    [
+     "league or competition (P118)",
+     "significant person (P3342)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Shinji Kagawa"
+    ],
+    "answer_text": "Shinji Kagawa",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 4,
+    "hit": 1,
+    "pred": [
+     "Hidetoshi Nakata"
+    ],
+    "answer_text": "Hidetoshi Nakata",
+    "gold_in_evidence": 1,
+    "evidence_chars": 575
+   }
+  },
+  {
+   "id": "1195",
+   "question": "Which woman writer, born in the Pitcairn Islands, is a citizen of the United Kingdom and is also the mother of Jayden Jacob Norfolk Warren?",
+   "gold": [
+    "Meralda Warren"
+   ],
+   "rules": [
+    [
+     "people.person.nationality"
+    ],
+    [
+     "people.person.place_of_birth"
+    ],
+    [
+     "people.person.children"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "ethnic group (P172)"
+    ],
+    [
+     "place of birth (P19)"
+    ],
+    [
+     "significant person (P3342)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Margaret Drabble"
+    ],
+    "answer_text": "Margaret Drabble",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 1,
+    "hit": 1,
+    "pred": [
+     "Meralda Warren"
+    ],
+    "answer_text": "Meralda Warren",
+    "gold_in_evidence": 1,
+    "evidence_chars": 79
+   }
+  },
+  {
+   "id": "6619",
+   "question": "Which historian who was born in Bryn Mawr founded the National Book Festival?",
+   "gold": [
+    "James H. Billington"
+   ],
+   "rules": [
+    [
+     "book.written_work.subjects",
+     "book.written_work.author"
+    ],
+    [
+     "location.location.containedby",
+     "people.person.nationality"
+    ],
+    [
+     "people.person.place_of_birth"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "main subject (P921)",
+     "author (P50)"
+    ],
+    [
+     "location (P276)",
+     "ethnic group (P172)"
+    ],
+    [
+     "place of birth (P19)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Pat Nixon"
+    ],
+    "answer_text": "Pat Nixon",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 1,
+    "hit": 1,
+    "pred": [
+     "James H. Billington"
+    ],
+    "answer_text": "James H. Billington",
+    "gold_in_evidence": 1,
+    "evidence_chars": 76
+   }
+  },
+  {
+   "id": "1531",
+   "question": "What egg-based dish, considered a type of food, is made with eggs and butter, belongs to French cuisine, and is also identified as the same dish as kuku from the Persian Empire?",
+   "gold": [
+    "omelette"
+   ],
+   "rules": [
+    [
+     "food.dish.cuisine"
+    ],
+    [
+     "food.diet_follower.follows_diet"
+    ],
+    [
+     "food.diet.dishes"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "Open Food Facts food category ID (P1821)"
+    ],
+    [
+     "Open Food Facts food category ID (P1821)"
+    ],
+    [
+     "Open Food Facts food category ID (P1821)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Kuku"
+    ],
+    "answer_text": "Kuku",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Poulet au naturel"
+    ],
+    "answer_text": "Poulet au naturel",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "3906",
+   "question": "Which Iranian writer, born in Hamadan and later died in Herat, inspired the naming of Al-Hamadhani?",
+   "gold": [
+    "Badi' al-Zaman al-Hamadani"
+   ],
+   "rules": [
+    [
+     "people.deceased_person.place_of_death"
+    ],
+    [
+     "people.person.place_of_birth"
+    ],
+    [
+     "influence.influence_node.influenced"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "place of death (P20)"
+    ],
+    [
+     "place of birth (P19)"
+    ],
+    [
+     "has effect (P1542)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Avicenna"
+    ],
+    "answer_text": "Avicenna",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 1,
+    "hit": 1,
+    "pred": [
+     "Badi' al-Zaman al-Hamadani (Q374608)"
+    ],
+    "answer_text": "Badi' al-Zaman al-Hamadani (Q374608)",
+    "gold_in_evidence": 1,
+    "evidence_chars": 80
+   }
+  },
+  {
+   "id": "5124",
+   "question": "Which Sudanese author wrote a novel first published in Arabic in 1966 that is linked to the entity commonly known as \"Season of Migration to the North\"?",
+   "gold": [
+    "al-Tayyib Salih"
+   ],
+   "rules": [
+    [
+     "book.book_edition.author_editor"
+    ],
+    [
+     "common.topic.notable_types"
+    ],
+    [
+     "book.written_work.author"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "editor (P98)"
+    ],
+    [
+     "category combines topics (P971)"
+    ],
+    [
+     "author (P50)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Tayeb Salih"
+    ],
+    "answer_text": "Tayeb Salih",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 1,
+    "hit": 1,
+    "pred": [
+     "al-Tayyib Salih (Q561434)"
+    ],
+    "answer_text": "al-Tayyib Salih (Q561434)",
+    "gold_in_evidence": 1,
+    "evidence_chars": 87
+   }
+  },
+  {
+   "id": "10035",
+   "question": "What is the class within Mollusca that is the parent group of both Dentaliida and Gadilida?",
+   "gold": [
+    "Scaphopoda"
+   ],
+   "rules": [
+    [
+     "common.topic.notable_types"
+    ],
+    [
+     "biology.animal_breed.place_of_origin",
+     "biology.animal_breed.place_of_origin"
+    ],
+    [
+     "common.topic.notable_types",
+     "common.topic.notable_types"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "category combines topics (P971)"
+    ],
+    [
+     "taxon found at location (P6803)",
+     "taxon found at location (P6803)"
+    ],
+    [
+     "category combines topics (P971)",
+     "category combines topics (P971)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Bivalvia"
+    ],
+    "answer_text": "Bivalvia",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Bivalvia"
+    ],
+    "answer_text": "Bivalvia",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "5768",
+   "question": "Which Indian Muslim actress appeared in the film 'Aap Ki Kasam'?",
+   "gold": [
+    "Mumtaz"
+   ],
+   "rules": [
+    [
+     "people.person.religion"
+    ],
+    [
+     "film.film.country",
+     "people.person.nationality"
+    ],
+    [
+     "film.film.starring",
+     "film.performance.actor"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "religion or worldview (P140)"
+    ],
+    [
+     "country (P17)",
+     "ethnic group (P172)"
+    ],
+    [
+     "screenwriter (P58)",
+     "screenwriter (P58)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Aishwarya Rai Bachchan"
+    ],
+    "answer_text": "Aishwarya Rai Bachchan",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Aap Ki Kasam"
+    ],
+    "answer_text": "Aap Ki Kasam",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "9717",
+   "question": "Who is the person who was born in Brescello, studied at the University of Parma, and later worked at both the British Library and University College London?",
+   "gold": [
+    "Anthony Panizzi"
+   ],
+   "rules": [
+    [
+     "location.location.people_born_here"
+    ],
+    [
+     "people.person.place_of_birth"
+    ],
+    [
+     "people.person.nationality"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "place of birth (P19)"
+    ],
+    [
+     "place of birth (P19)"
+    ],
+    [
+     "significant person (P3342)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Mario Luzzatto Fegiz"
+    ],
+    "answer_text": "Mario Luzzatto Fegiz",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Mario Livio"
+    ],
+    "answer_text": "Mario Livio",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "8643",
+   "question": "Which Italian military figure who was born, educated, and passed away in Milan was also awarded the Nobel Peace Prize?",
+   "gold": [
+    "Ernesto Teodoro Moneta"
+   ],
+   "rules": [
+    [
+     "military.military_person.participated_in_conflicts"
+    ],
+    [
+     "location.location.containedby",
+     "people.person.nationality"
+    ],
+    [
+     "people.person.place_of_birth"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "participated in conflict (P607)"
+    ],
+    [
+     "location (P276)",
+     "ethnic group (P172)"
+    ],
+    [
+     "place of birth (P19)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola"
+    ],
+    "answer_text": "Giovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni Pico della Mirandola",
+     "Giovanni P"
+    ],
+    "answer_text": "Giovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni Pico della Mirandola\nGiovanni P",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "3945",
+   "question": "What activity, classified under both mariculture and algaculture, is primarily studied for its impact on fish communities, climate change mitigation, and sustainable development in the Western Indian Ocean?",
+   "gold": [
+    "seaweed farming"
+   ],
+   "rules": [
+    [
+     "common.topic.notable_types"
+    ],
+    [
+     "location.location.containedby",
+     "location.location.containedby"
+    ],
+    [
+     "location.location.contains"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "category combines topics (P971)"
+    ],
+    [
+     "location (P276)",
+     "location (P276)"
+    ],
+    [
+     "contains (P4330)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Coral reef fisheries"
+    ],
+    "answer_text": "Coral reef fisheries",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Coral reef fisheries"
+    ],
+    "answer_text": "Coral reef fisheries",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "9510",
+   "question": "Which organization is recognized as a law commission and is associated with the ?",
+   "gold": [
+    "law commission"
+   ],
+   "rules": [
+    [
+     "government.governmental_body.members",
+     "government.government_position_held.governmental_body"
+    ],
+    [
+     "government.governmental_body.members",
+     "government.government_position_held.jurisdiction_of_office"
+    ],
+    [
+     "government.governmental_body.members",
+     "government.governmental_body.members"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "head of government (P6)",
+     "head of government (P6)"
+    ],
+    [
+     "head of government (P6)",
+     "head of government (P6)"
+    ],
+    [
+     "head of government (P6)",
+     "head of government (P6)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "United States of America",
+     "United States Department of Justice",
+     "Federal Bureau of Investigation",
+     "Drug Enforcement Administration",
+     "Bureau of Alcohol, Tobacco, Firearms and Explosives"
+    ],
+    "answer_text": "United States of America\nUnited States Department of Justice\nFederal Bureau of Investigation\nDrug Enforcement Administration\nBureau of Alcohol, Tobacco, Firearms and Explosives",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "United States of America"
+    ],
+    "answer_text": "United States of America",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "6467",
+   "question": "Which individual who held citizenship in both Germany and the United States worked as a screenwriter on both 'A Time to Love and a Time to Die' and 'The Last Ten Days'?",
+   "gold": [
+    "Erich Maria Remarque"
+   ],
+   "rules": [
+    [
+     "film.film.country",
+     "people.person.nationality"
+    ],
+    [
+     "film.film.written_by"
+    ],
+    [
+     "people.person.nationality"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "country (P17)",
+     "ethnic group (P172)"
+    ],
+    [
+     "screenwriter (P58)"
+    ],
+    [
+     "ethnic group (P172)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Joseph Schildkraut"
+    ],
+    "answer_text": "Joseph Schildkraut",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 2,
+    "hit": 1,
+    "pred": [
+     "Erich Maria Remarque"
+    ],
+    "answer_text": "Erich Maria Remarque",
+    "gold_in_evidence": 1,
+    "evidence_chars": 180
+   }
+  },
+  {
+   "id": "5823",
+   "question": "Which individual who served as Mayor of Auburn also led the government in at least two separate Lang ministries?",
+   "gold": [
+    "Jack Lang"
+   ],
+   "rules": [
+    [
+     "government.government_position_held.basic_title",
+     "government.government_position_held.office_holder"
+    ],
+    [
+     "government.government_position_held.basic_title",
+     "government.politician.government_positions_held"
+    ],
+    [
+     "government.government_office_category.officeholders",
+     "government.government_position_held.office_holder"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "head of government (P6)",
+     "head of government (P6)"
+    ],
+    [
+     "head of government (P6)",
+     "head of government (P6)"
+    ],
+    [
+     "head of government (P6)",
+     "head of government (P6)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "George Seferis"
+    ],
+    "answer_text": "George Seferis",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "John Biggins"
+    ],
+    "answer_text": "John Biggins",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "8325",
+   "question": "Who discovered Messier 5 and worked for the Royal Prussian Academy of Sciences?",
+   "gold": [
+    "Maria Margaretha Kirch"
+   ],
+   "rules": [
+    [
+     "astronomy.astronomer.astronomical_objects_discovered"
+    ],
+    [
+     "people.person.nationality"
+    ],
+    [
+     "organization.organization.founders"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "site of astronomical discovery (P65)"
+    ],
+    [
+     "ethnic group (P172)"
+    ],
+    [
+     "founded by (P112)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Karl Schwarzschild"
+    ],
+    "answer_text": "Karl Schwarzschild",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Carl Friedrich Gauss",
+     "Friedrich Bessel",
+     "Alexander von Humboldt",
+     "Gottfried Wilhelm Leibniz",
+     "Joseph von Eichendorff",
+     "Fyodor Dostoyevsky",
+     "Georg Cantor",
+     "Hermann Minkowski",
+     "David Hume",
+     "Friedrich Nietzsche",
+     "Arthur Schopenhauer",
+     "Ernst Mach",
+     "Hendrik Lorentz"
+    ],
+    "answer_text": "Carl Friedrich Gauss\nFriedrich Bessel\nAlexander von Humboldt\nGottfried Wilhelm Leibniz\nJoseph von Eichendorff\nFyodor Dostoyevsky\nGeorg Cantor\nHermann Minkowski\nDavid Hume\nFriedrich Nietzsche\nArthur Schopenhauer\nErnst Mach\nHendrik Lorentz",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "2914",
+   "question": "Which fictional character is named after a genus whose type species is Pteranodon sternbergi and that has been found in both South Dakota and Alabama?",
+   "gold": [
+    "Rodan"
+   ],
+   "rules": [
+    [
+     "location.location.containedby"
+    ],
+    [
+     "fictional_universe.fictional_character.place_of_birth"
+    ],
+    [
+     "fictional_universe.fictional_character.found_in_fictional_characters"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "location (P276)"
+    ],
+    [
+     "place of birth (P19)"
+    ],
+    [
+     "from narrative universe (P1080)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Pteranodon"
+    ],
+    "answer_text": "Pteranodon",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Pteranodon"
+    ],
+    "answer_text": "Pteranodon",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "3308",
+   "question": "Which American philosopher and feminist theologian, who studied at The College of Saint Rose and the University of Fribourg, wrote 'Sisterhood is Powerful' and was the primary focus of a news article about her death in Gardner?",
+   "gold": [
+    "Mary Daly"
+   ],
+   "rules": [
+    [
+     "people.deceased_person.place_of_death"
+    ],
+    [
+     "book.written_work.author"
+    ],
+    [
+     "people.person.nationality"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "place of death (P20)"
+    ],
+    [
+     "author (P50)"
+    ],
+    [
+     "ethnic group (P172)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 1,
+    "pred": [
+     "Mary Daly"
+    ],
+    "answer_text": "Mary Daly",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 1,
+    "hit": 1,
+    "pred": [
+     "Mary Daly"
+    ],
+    "answer_text": "Mary Daly",
+    "gold_in_evidence": 1,
+    "evidence_chars": 72
+   }
+  },
+  {
+   "id": "1057",
+   "question": "Who is the person born in Oakland, who worked as a screenwriter for both 'The Valley of Gwangi' and 'King Kong vs. Godzilla', was involved in stop-motion, and also worked as a bartender?",
+   "gold": [
+    "Willis H. O'Brien"
+   ],
+   "rules": [
+    [
+     "people.person.place_of_birth"
+    ],
+    [
+     "film.film_crewmember.films_crewed",
+     "film.film_crew_gig.film",
+     "film.film.country",
+     "people.person.nationality"
+    ],
+    [
+     "film.film_crewmember.films_crewed",
+     "film.film_crew_gig.film",
+     "film.film.film_art_direction_by"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "place of birth (P19)"
+    ],
+    [
+     "crew member (P1029)",
+     "crew member (P1029)",
+     "country (P17)",
+     "ethnic group (P172)"
+    ],
+    [
+     "crew member (P1029)",
+     "crew member (P1029)",
+     "genre (P136)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Ray Harryhausen"
+    ],
+    "answer_text": "Ray Harryhausen",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Ray Harryhausen"
+    ],
+    "answer_text": "Ray Harryhausen",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "8105",
+   "question": "On which operating systems or hardware platforms was the video game that included the Amulet of Yendor and gave its name to the roguelike genre available?",
+   "gold": [
+    "Amstrad CPC",
+    "Atari ST",
+    "Classic Mac OS",
+    "Commodore 64",
+    "Commodore Amiga",
+    "Linux",
+    "Mac OS operating systems",
+    "Microsoft Windows",
+    "ZX Spectrum",
+    "mainframe computer"
+   ],
+   "rules": [
+    [
+     "common.topic.notable_types",
+     "common.topic.notable_types"
+    ],
+    [
+     "common.topic.notable_types"
+    ],
+    [
+     "film.film.country",
+     "film.film.country"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "category combines topics (P971)",
+     "category combines topics (P971)"
+    ],
+    [
+     "category combines topics (P971)"
+    ],
+    [
+     "country (P17)",
+     "country (P17)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Unix",
+     "Linux",
+     "Mac OS X",
+     "Microsoft Windows"
+    ],
+    "answer_text": "Unix\nLinux\nMac OS X\nMicrosoft Windows",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Amiga",
+     "Atari ST",
+     "Commodore 64",
+     "DOS",
+     "Macintosh",
+     "Microsoft Windows",
+     "Nintendo Entertainment System",
+     "Sinclair ZX81",
+     "Sinclair ZX85",
+     "Tandy TRS-80",
+     "Texas Instruments TI-99/4A",
+     "Fujitsu FM-7",
+     "Motorola 68000",
+     "Apple II",
+     "MS-DOS",
+     "PC-8800",
+     "X11",
+     "UNIX",
+     "VMS",
+     "Mainframe computer",
+     "RISC OS",
+     "OS/2",
+     "eComStation",
+     "AmigaOS",
+     "BeOS",
+     "Haiku",
+     "OpenVMS",
+     "VXworks",
+     "UnixWare",
+     "Inferno",
+     "GNU/Linux",
+     "FreeBSD",
+     "NetBSD",
+     "OpenBSD",
+     "StarOffice",
+     "SuiteCRM",
+     "Oracle Solaris",
+     "Mozilla Firefox",
+     "Netscape Navigator",
+     "Chromium",
+     "Firefox",
+     "Safari",
+     "Internet Explorer",
+     "Opera",
+     "MS Edge",
+     "Google Chrome",
+     "Microsoft Internet Explorer",
+     "Samsung Galaxy",
+     "Sony Ericsson",
+     "Motorola",
+     "LG",
+     "Nokia",
+     "BlackBerry",
+     "iOS",
+     "Android"
+    ],
+    "answer_text": "Amiga\nAtari ST\nCommodore 64\nDOS\nMacintosh\nMicrosoft Windows\nNintendo Entertainment System\nSinclair ZX81\nSinclair ZX85\nTandy TRS-80\nTexas Instruments TI-99/4A\nFujitsu FM-7\nMotorola 68000\nApple II\nMS-DOS\nPC-8800\nX11\nUNIX\nVMS\nMainframe computer\nRISC OS\nOS/2\neComStation\nAmigaOS\nBeOS\nHaiku\nOpenVMS\nVXworks\nUnixWare\nInferno\nGNU/Linux\nFreeBSD\nNetBSD\nOpenBSD\nStarOffice\nSuiteCRM\nOracle Solaris\nMozilla Firefox\nNetscape Navigator\nChromium\nFirefox\nSafari\nInternet Explorer\n Opera\nMS Edge\nGoogle Chrome\nMicrosoft Internet Explorer\nSamsung Galaxy\nSony Ericsson\nMotorola\nLG\nNokia\nBlackBerry\niOS\nAndroid",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "933",
+   "question": "Which country, with a form of government that is a type of republic also found in Georgia and France, is linked to the GND code 4539519-6?",
+   "gold": [
+    "semi-presidential system"
+   ],
+   "rules": [
+    [
+     "location.country.form_of_government"
+    ],
+    [
+     "government.form_of_government.countries"
+    ],
+    [
+     "common.topic.notable_types"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "basic form of government (P122)"
+    ],
+    [
+     "basic form of government (P122)"
+    ],
+    [
+     "category combines topics (P971)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "France"
+    ],
+    "answer_text": "France",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 2,
+    "hit": 1,
+    "pred": [
+     "Semi-presidential system"
+    ],
+    "answer_text": "Semi-presidential system",
+    "gold_in_evidence": 1,
+    "evidence_chars": 173
+   }
+  },
+  {
+   "id": "4413",
+   "question": "Which male philosopher, originally from Barcelona and later deceased in Zaragoza, was a native Catalan writer of 'Or Adonai,' who contributed to both Talmud and Halakha, and served as a teacher to Joseph Albo and Joseph ibn Habib?",
+   "gold": [
+    "Hasdai Crescas"
+   ],
+   "rules": [
+    [
+     "people.person.place_of_birth"
+    ],
+    [
+     "people.deceased_person.place_of_death"
+    ],
+    [
+     "people.person.nationality"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "place of birth (P19)"
+    ],
+    [
+     "place of death (P20)"
+    ],
+    [
+     "ethnic group (P172)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Maimonides"
+    ],
+    "answer_text": "Maimonides",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Rabbi Moses Maimonides"
+    ],
+    "answer_text": "Rabbi Moses Maimonides",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "7885",
+   "question": "What is the name of the mineral, named after a British male physicist who served as President of the Royal Society, that was discovered by the same individual who invented palladium?",
+   "gold": [
+    "Wollaston",
+    "Wollaston Foreland",
+    "Wollaston Fund",
+    "Wollaston Medal",
+    "Wollaston landscape lens",
+    "Wollaston prism",
+    "Wollaston wire",
+    "wollastonite"
+   ],
+   "rules": [
+    [
+     "common.topic.notable_types",
+     "common.topic.notable_types"
+    ],
+    [
+     "people.person.nationality",
+     "location.country.administrative_divisions"
+    ],
+    [
+     "people.person.nationality",
+     "location.location.containedby"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "category combines topics (P971)",
+     "category combines topics (P971)"
+    ],
+    [
+     "significant person (P3342)",
+     "contains the administrative territorial entity (P150)"
+    ],
+    [
+     "significant person (P3342)",
+     "location (P276)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Platinum"
+    ],
+    "answer_text": "Platinum",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "platinum"
+    ],
+    "answer_text": "platinum",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "4008",
+   "question": "What is the name of the volcanic mountain made of trachyte rock, located in Africa, that is the highest point in both Chad and the Sahara, and is also the tallest peak in the Tibesti Mountains?",
+   "gold": [
+    "Emi Koussi"
+   ],
+   "rules": [
+    [
+     "location.location.containedby"
+    ],
+    [
+     "common.topic.notable_types"
+    ],
+    [
+     "geography.mountain_range.mountains"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "location (P276)"
+    ],
+    [
+     "category combines topics (P971)"
+    ],
+    [
+     "continent (P30)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 1,
+    "pred": [
+     "Emi Koussi"
+    ],
+    "answer_text": "Emi Koussi",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 3,
+    "hit": 1,
+    "pred": [
+     "Emi Koussi"
+    ],
+    "answer_text": "Emi Koussi",
+    "gold_in_evidence": 1,
+    "evidence_chars": 191
+   }
+  },
+  {
+   "id": "1656",
+   "question": "Which male journalist, educated at Imperial Moscow University, served as both editor and publisher for multiple publications, with each publication having him in both roles?",
+   "gold": [
+    "Nikolay Novikov"
+   ],
+   "rules": [
+    [
+     "education.education.student",
+     "education.education.student"
+    ],
+    [
+     "book.periodical.publisher",
+     "book.periodical_publisher_period.publisher"
+    ],
+    [
+     "book.periodical.publisher",
+     "book.periodical_publisher.periodicals_published"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "student of (P1066)",
+     "student of (P1066)"
+    ],
+    [
+     "publisher (P123)",
+     "publisher (P123)"
+    ],
+    [
+     "publisher (P123)",
+     "publisher (P123)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Sergey Brin"
+    ],
+    "answer_text": "Sergey Brin",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Sergei Brin"
+    ],
+    "answer_text": "Sergei Brin",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "9751",
+   "question": "Which government organization based in the South Seas Mandate also exercised authority over that same region?",
+   "gold": [
+    "South Seas Bureau"
+   ],
+   "rules": [
+    [
+     "location.location.containedby",
+     "location.location.contains"
+    ],
+    [
+     "common.topic.notable_types"
+    ],
+    [
+     "location.location.containedby",
+     "location.location.containedby"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "location (P276)",
+     "category contains (P4224)"
+    ],
+    [
+     "category combines topics (P971)"
+    ],
+    [
+     "location (P276)",
+     "location (P276)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "United Nations",
+     "United Nations Trusteeship Council",
+     "United Nations Security Council",
+     "United Nations Development Programme",
+     "United Nations Population Fund",
+     "United Nations Children's Fund",
+     "United Nations Food and Agriculture Organization",
+     "United Nations Educational, Scientific and Cultural Organization",
+     "United Nations Environment Programme",
+     "United Nations High Commissioner for Refugees",
+     "United Nations Human Settlements Programme",
+     "United Nations Industrial Development Organization",
+     "United Nations Regional Commissions",
+     "United Nations Security Council Counter-Terrorism Committee",
+     "United Nations Special Rapporteur on the situation of human rights in North Korea",
+     "United Nations World Tourism Organization",
+     "United Nations Commission on International Trade Law",
+     "United Nations Commission on Sustainable Development",
+     "United Nations Development Business",
+     "United Nations Enterprise",
+     "United Nations University",
+     "United Nations Women",
+     "United Nations Children's Fund",
+     "United Nations Development Programme",
+     "United Nations Population Fund",
+     "United Nations Refugee Agency",
+     "United Nations Framework Convention on Climate Change",
+     "United Nations Convention to Combat Desertification",
+     "United Nations Convention on the Law of the Sea",
+     "United Nations Paris Agreement",
+     "United Nations Sustainable Development Goals"
+    ],
+    "answer_text": "United Nations\nUnited Nations Trusteeship Council\nUnited Nations Security Council\nUnited Nations Development Programme\nUnited Nations Population Fund\nUnited Nations Children's Fund\nUnited Nations Food and Agriculture Organization\nUnited Nations Educational, Scientific and Cultural Organization\nUnited Nations Environment Programme\nUnited Nations High Commissioner for Refugees\nUnited Nations Human Settlements Programme\nUnited Nations Industrial Development Organization\nUnited Nations Regional Commissions\nUnited Nations Security Council Counter-Terrorism Committee\nUnited Nations Special Rapporteur on the situation of human rights in North Korea\nUnited Nations World Tourism Organization\nUnited Nations Commission on International Trade Law\nUnited Nations Commission on Sustainable Development\nUnited Nations Development Business\nUnited Nations Enterprise\nUnited Nations University\nUnited Nations Women\nUnited Nations Children's Fund\nUnited Nations Development Programme\nUnited Nations Population Fund\nUnited Nations Refugee Agency\nUnited Nations Framework Convention on Climate Change\nUnited Nations Convention to Combat Desertification\nUnited Nations Convention on the Law of the Sea\nUnited Nations Paris Agreement\nUnited Nations Sustainable Development Goals",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "United Nations",
+     "United States of America",
+     "Australia",
+     "New Zealand",
+     "Tuvalu",
+     "Kiribati",
+     "United Kingdom"
+    ],
+    "answer_text": "United Nations\nUnited States of America\nAustralia\nNew Zealand\nTuvalu\nKiribati\nUnited Kingdom",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "6713",
+   "question": "Which pig breed, originally from both Spain and Portugal, is being referred to?",
+   "gold": [
+    "black Iberian pig"
+   ],
+   "rules": [
+    [
+     "biology.animal_breed.place_of_origin"
+    ],
+    [
+     "biology.animal_breed.place_of_origin",
+     "biology.animal_breed.place_of_origin"
+    ],
+    [
+     "biology.breed_origin.breeds_originating_here"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "taxon found at location (P6803)"
+    ],
+    [
+     "taxon found at location (P6803)",
+     "taxon found at location (P6803)"
+    ],
+    [
+     "taxon found at location (P6803)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Iberian pig"
+    ],
+    "answer_text": "Iberian pig",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Iberian pig"
+    ],
+    "answer_text": "Iberian pig",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "2760",
+   "question": "What stylistic device is regarded as the overarching category for both allegory and trope, is synonymous with figure of speech, is linked to Dewey Decimal Classification 808.032, and also refers to the use of a palindrome?",
+   "gold": [
+    "stylistic device"
+   ],
+   "rules": [
+    [
+     "common.topic.notable_types"
+    ],
+    [
+     "language.human_language.main_topic",
+     "language.human_language.main_topic"
+    ],
+    [
+     "common.topic.notable_types",
+     "common.topic.notable_types"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "category combines topics (P971)"
+    ],
+    [
+     "topic's main category (P910)",
+     "topic's main category (P910)"
+    ],
+    [
+     "category combines topics (P971)",
+     "category combines topics (P971)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Palindrome"
+    ],
+    "answer_text": "Palindrome",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Wordplay"
+    ],
+    "answer_text": "Wordplay",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "4861",
+   "question": "Which character appears in a novel published in 2007, written by an American author, that won both the Pulitzer Prize for Fiction and the National Book Critics Circle Award for Fiction?",
+   "gold": [
+    "Yunior de Las Casas"
+   ],
+   "rules": [
+    [
+     "award.award_category.winners",
+     "award.award_honor.award_winner",
+     "people.person.gender",
+     "fictional_universe.fictional_character.gender"
+    ],
+    [
+     "award.award_category.winners",
+     "award.award_winner.awards_won",
+     "people.person.gender",
+     "fictional_universe.fictional_character.gender"
+    ],
+    [
+     "award.award_honor.award",
+     "award.award_winner.awards_won",
+     "people.person.gender",
+     "fictional_universe.fictional_character.gender"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "award received (P166)",
+     "award received (P166)",
+     "significant person (P3342)",
+     "sex or gender (P21)"
+    ],
+    [
+     "award received (P166)",
+     "award received (P166)",
+     "significant person (P3342)",
+     "sex or gender (P21)"
+    ],
+    [
+     "award received (P166)",
+     "award received (P166)",
+     "significant person (P3342)",
+     "sex or gender (P21)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "The Brief Wondrous Life of Oscar Wao"
+    ],
+    "answer_text": "The Brief Wondrous Life of Oscar Wao",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "American Son"
+    ],
+    "answer_text": "American Son",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "8282",
+   "question": "Who is recognized as the discoverer or inventor of a concept that includes 'ocean grabbing' as a type?",
+   "gold": [
+    "Garrett Hardin"
+   ],
+   "rules": [
+    [
+     "common.topic.notable_types",
+     "common.topic.notable_types"
+    ],
+    [
+     "common.topic.notable_types"
+    ],
+    [
+     "law.inventor.inventions",
+     "law.inventor.inventions"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "category combines topics (P971)",
+     "category combines topics (P971)"
+    ],
+    [
+     "category combines topics (P971)"
+    ],
+    [
+     "discoverer or inventor (P61)",
+     "discoverer or inventor (P61)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Hakluyt",
+     "Leonardo da Vinci",
+     "Miguel de Cervantes",
+     "Christopher Columbus",
+     "Sir Francis Bacon",
+     "Niccol\u00f2 Machiavelli",
+     "Thomas Malory",
+     "Sherlock Holmes",
+     "Arthur Conan Doyle",
+     "Edgar Allan Poe",
+     "Jules Verne",
+     "Robert Louis Stevenson",
+     "Walter Scott",
+     "Ibn-e-Safi"
+    ],
+    "answer_text": "Hakluyt\nLeonardo da Vinci\nMiguel de Cervantes\nChristopher Columbus\nSir Francis Bacon\nNiccol\u00f2 Machiavelli\nThomas Malory\nSherlock Holmes\nArthur Conan Doyle\nEdgar Allan Poe\nJules Verne\nRobert Louis Stevenson\nWalter Scott\nIbn-e-Safi",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Herman Minkowski",
+     "David H. Murgatroyd",
+     "Edgar Allan Poe",
+     "Jules Verne",
+     "Robert M. Pirsig",
+     "William Shakespeare",
+     "Edward VII"
+    ],
+    "answer_text": "Herman Minkowski\nDavid H. Murgatroyd\nEdgar Allan Poe\nJules Verne\nRobert M. Pirsig\nWilliam Shakespeare\nEdward VII",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "8905",
+   "question": "Which male poet, born in Cregneash, was a citizen of the United Kingdom of Great Britain and Ireland and died in Alfreton after the year 1900?",
+   "gold": [
+    "Edward Faragher"
+   ],
+   "rules": [
+    [
+     "people.person.nationality"
+    ],
+    [
+     "people.person.place_of_birth"
+    ],
+    [
+     "location.location.people_born_here"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "ethnic group (P172)"
+    ],
+    [
+     "place of birth (P19)"
+    ],
+    [
+     "place of birth (P19)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Seamus Heaney"
+    ],
+    "answer_text": "Seamus Heaney",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Seamus Heaney"
+    ],
+    "answer_text": "Seamus Heaney",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "2883",
+   "question": "What is the name of the residential complex that is named after the larger cultural region encompassing both Armenia and Georgia, and is also known for producing textiles like niche rugs and medallion carpets?",
+   "gold": [
+    "Iran Zamin Boulevard",
+    "Iran Zamin Residential Complex (Shahrak-e Gharb)"
+   ],
+   "rules": [
+    [
+     "location.location.containedby"
+    ],
+    [
+     "location.location.partially_containedby"
+    ],
+    [
+     "location.location.partially_contains",
+     "location.location.containedby"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "location (P276)"
+    ],
+    [
+     "contains (P4330)"
+    ],
+    [
+     "contains (P4330)",
+     "location (P276)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Caucasus"
+    ],
+    "answer_text": "Caucasus",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Caucasus"
+    ],
+    "answer_text": "Caucasus",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "1836",
+   "question": "Which female poet, born in Moscow, had a sister and two daughters\u2014one named Ariadna Efron and the other the child of Marija Aleksandrowna Meyn\u2014and spent her last days in Yelabuga after being married to Sergei Efron?",
+   "gold": [
+    "Marina Tsvetaeva"
+   ],
+   "rules": [
+    [
+     "people.marriage.type_of_union",
+     "people.marriage.spouse"
+    ],
+    [
+     "people.marriage.type_of_union",
+     "people.person.spouse_s"
+    ],
+    [
+     "people.person.children",
+     "people.person.parents"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "spouse (P26)",
+     "spouse (P26)"
+    ],
+    [
+     "spouse (P26)",
+     "spouse (P26)"
+    ],
+    [
+     "significant person (P3342)",
+     "father (P22)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Marija Aleksandrowna Meyn"
+    ],
+    "answer_text": "Marija Aleksandrowna Meyn",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 2,
+    "hit": 1,
+    "pred": [
+     "Marina Tsvetaeva"
+    ],
+    "answer_text": "Marina Tsvetaeva",
+    "gold_in_evidence": 1,
+    "evidence_chars": 221
+   }
+  },
+  {
+   "id": "2169",
+   "question": "Which fish family, known for being the primary focus of research on mucophagy, sexual dichromatism, and reproductive behavior, is classified as a family and is the parent group of both Pomacanthops and Pomacanthodes?",
+   "gold": [
+    "Pomacanthidae"
+   ],
+   "rules": [
+    [
+     "common.topic.notable_types"
+    ],
+    [
+     "common.topic.notable_types",
+     "common.topic.notable_types"
+    ],
+    [
+     "biology.animal_breed.place_of_origin",
+     "biology.animal_breed.place_of_origin"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "category combines topics (P971)"
+    ],
+    [
+     "category combines topics (P971)",
+     "category combines topics (P971)"
+    ],
+    [
+     "taxon found at location (P6803)",
+     "taxon found at location (P6803)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 1,
+    "pred": [
+     "Pomacanthidae"
+    ],
+    "answer_text": "Pomacanthidae",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 1,
+    "pred": [
+     "Pomacanthidae"
+    ],
+    "answer_text": "Pomacanthidae",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "4869",
+   "question": "Which area, explored in quantum foundations, is a part of quantum mechanics and is recognized with both a Stack Exchange tag and a Microsoft Academic listing?",
+   "gold": [
+    "mathematical formulation of quantum mechanics"
+   ],
+   "rules": [
+    [
+     "common.topic.notable_types"
+    ],
+    [
+     "location.location.containedby",
+     "location.location.containedby"
+    ],
+    [
+     "common.topic.notable_types",
+     "common.topic.notable_types"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "category combines topics (P971)"
+    ],
+    [
+     "location (P276)",
+     "location (P276)"
+    ],
+    [
+     "category combines topics (P971)",
+     "category combines topics (P971)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Quantum foundations"
+    ],
+    "answer_text": "Quantum foundations",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Quantum mechanics"
+    ],
+    "answer_text": "Quantum mechanics",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "6097",
+   "question": "Which Dutch female athlete, born in Boekel, won the women's individual pursuit at the 2004 Summer Olympics and also officially opened Nesselande?",
+   "gold": [
+    "Leontien van Moorsel"
+   ],
+   "rules": [
+    [
+     "olympics.olympic_games.host_city",
+     "olympics.olympic_games.host_city"
+    ],
+    [
+     "olympics.olympic_games.host_city",
+     "olympics.olympic_games_host_city.olympics_hosted"
+    ],
+    [
+     "people.person.place_of_birth"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "World Heritage Site ID (P757)",
+     "World Heritage Site ID (P757)"
+    ],
+    [
+     "World Heritage Site ID (P757)",
+     "World Heritage Site ID (P757)"
+    ],
+    [
+     "place of birth (P19)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 1,
+    "pred": [
+     "Leontien van Moorsel"
+    ],
+    "answer_text": "Leontien van Moorsel",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 1,
+    "hit": 1,
+    "pred": [
+     "Leontien van Moorsel"
+    ],
+    "answer_text": "Leontien van Moorsel",
+    "gold_in_evidence": 1,
+    "evidence_chars": 72
+   }
+  },
+  {
+   "id": "6569",
+   "question": "Which type of evolution is recognized by both Microsoft Academic and the Library of Congress authority?",
+   "gold": [
+    "Evolution of reptiles",
+    "convergent evolution",
+    "domestication",
+    "evolution of birds",
+    "evolution of brachiopods",
+    "evolution of insects",
+    "evolution of molluscs",
+    "human evolution"
+   ],
+   "rules": [
+    [
+     "common.topic.notable_types"
+    ],
+    [
+     "organization.organization.headquarters",
+     "location.mailing_address.country",
+     "location.country.languages_spoken"
+    ],
+    [
+     "organization.organization.headquarters",
+     "location.mailing_address.state_province_region"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "category combines topics (P971)"
+    ],
+    [
+     "headquarters location (P159)",
+     "country of origin (P495)",
+     "official language (P37)"
+    ],
+    [
+     "headquarters location (P159)",
+     "located in the administrative territorial entity (P131)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Speciation"
+    ],
+    "answer_text": "Speciation",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Natural evolution"
+    ],
+    "answer_text": "Natural evolution",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "6128",
+   "question": "Who was the son of Israel Stoughton, educated at both Harvard University and New College, who served as Governor of the province of Massachusetts Bay?",
+   "gold": [
+    "William Stoughton"
+   ],
+   "rules": [
+    [
+     "government.government_position_held.basic_title",
+     "government.government_position_held.office_holder"
+    ],
+    [
+     "government.government_position_held.basic_title",
+     "government.politician.government_positions_held"
+    ],
+    [
+     "government.government_position_held.office_position_or_title",
+     "government.government_position_held.office_holder"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "head of government (P6)",
+     "head of government (P6)"
+    ],
+    [
+     "head of government (P6)",
+     "head of government (P6)"
+    ],
+    [
+     "head of government (P6)",
+     "head of government (P6)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "John Adams"
+    ],
+    "answer_text": "John Adams",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "John Adams"
+    ],
+    "answer_text": "John Adams",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "6144",
+   "question": "Which animal species native to a region of Australia is found only on a peninsula adjacent to the Gulf of Carpentaria?",
+   "gold": [
+    "Aglaia cooperae",
+    "Cape York melomys",
+    "Cape York rat",
+    "Cinnamon antechinus",
+    "Hibiscus tozerensis",
+    "Hippocampus hendriki",
+    "Ophiorrhiza australiana subsp. heterostyla"
+   ],
+   "rules": [
+    [
+     "location.location.containedby",
+     "location.location.containedby",
+     "location.location.containedby"
+    ],
+    [
+     "location.location.containedby"
+    ],
+    [
+     "common.topic.notable_types"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "location (P276)",
+     "location (P276)",
+     "location (P276)"
+    ],
+    [
+     "location (P276)"
+    ],
+    [
+     "category combines topics (P971)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Gulf frog"
+    ],
+    "answer_text": "Gulf frog",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Gulf Developmental Area"
+    ],
+    "answer_text": "Gulf Developmental Area",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "1207",
+   "question": "Which island in Galway Bay belongs to the Aran Islands group and is specifically described as being within the Aran Islands?",
+   "gold": [
+    "Inishmore"
+   ],
+   "rules": [
+    [
+     "location.location.contains"
+    ],
+    [
+     "location.location.containedby"
+    ],
+    [
+     "common.topic.notable_types"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "contains (P4330)"
+    ],
+    [
+     "location (P276)"
+    ],
+    [
+     "category combines topics (P971)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Inis Oirr"
+    ],
+    "answer_text": "Inis Oirr",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Inis Mor"
+    ],
+    "answer_text": "Inis Mor",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "1863",
+   "question": "Which type of galaxy is known for displaying the Lyman-alpha line and is also the immediate parent category of Lyman-alpha blobs?",
+   "gold": [
+    "Lyman-alpha emitter"
+   ],
+   "rules": [
+    [
+     "common.topic.notable_types"
+    ],
+    [
+     "common.topic.notable_types",
+     "common.topic.notable_types"
+    ],
+    [
+     "location.location.containedby",
+     "location.location.containedby"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "category combines topics (P971)"
+    ],
+    [
+     "category combines topics (P971)",
+     "category combines topics (P971)"
+    ],
+    [
+     "location (P276)",
+     "location (P276)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Spiral galaxy"
+    ],
+    "answer_text": "Spiral galaxy",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Spiral galaxy"
+    ],
+    "answer_text": "Spiral galaxy",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "2997",
+   "question": "What analytical approach, recognized within social science and referenced by both a MeSH descriptor and a Library of Congress authority, is the primary focus of academic studies on group-based intervention delivery, pig transport data in the UK, and digital communities on Twitter?",
+   "gold": [
+    "social network analysis"
+   ],
+   "rules": [
+    [
+     "common.topic.notable_types"
+    ],
+    [
+     "location.statistical_region.places_imported_from",
+     "location.statistical_region.places_exported_to"
+    ],
+    [
+     "location.statistical_region.places_imported_from",
+     "location.imports_and_exports.imported_from"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "category combines topics (P971)"
+    ],
+    [
+     "taxon found at location (P6803)",
+     "location (P276)"
+    ],
+    [
+     "taxon found at location (P6803)",
+     "taxon found at location (P6803)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 1,
+    "pred": [
+     "Social network analysis"
+    ],
+    "answer_text": "Social network analysis",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 1,
+    "pred": [
+     "Social network analysis"
+    ],
+    "answer_text": "Social network analysis",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "1951",
+   "question": "Which man, who studied at the University of Khartoum and later worked as a poet, novelist, and diplomat, is also a citizen of Ghana?",
+   "gold": [
+    "Salah Ahmed Ibrahim"
+   ],
+   "rules": [
+    [
+     "people.person.nationality"
+    ],
+    [
+     "location.location.containedby",
+     "people.person.nationality"
+    ],
+    [
+     "book.written_work.subjects",
+     "book.written_work.author"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "ethnic group (P172)"
+    ],
+    [
+     "location (P276)",
+     "ethnic group (P172)"
+    ],
+    [
+     "main subject (P921)",
+     "author (P50)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Kofi Annan"
+    ],
+    "answer_text": "Kofi Annan",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Kofi Annan"
+    ],
+    "answer_text": "Kofi Annan",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "6538",
+   "question": "Which city is a US state capital, was where Georgia O'Keeffe worked, and is twinned with Bukhara?",
+   "gold": [
+    "Santa Fe"
+   ],
+   "rules": [
+    [
+     "people.person.nationality",
+     "location.administrative_division.second_level_division_of"
+    ],
+    [
+     "location.location.containedby"
+    ],
+    [
+     "people.person.nationality",
+     "location.administrative_division.country"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "ethnic group (P172)",
+     "contains the administrative territorial entity (P150)"
+    ],
+    [
+     "location (P276)"
+    ],
+    [
+     "ethnic group (P172)",
+     "located in the administrative territorial entity (P131)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Tbilisi"
+    ],
+    "answer_text": "Tbilisi",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Bukhara"
+    ],
+    "answer_text": "Bukhara",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "8020",
+   "question": "Which scientist is recognized for making a major contribution to a mathematical concept that is both a type of scalar quantity and a characteristic state function, and is examined within the field of thermodynamics?",
+   "gold": [
+    "Fran\u00e7ois Massieu"
+   ],
+   "rules": [
+    [
+     "common.topic.notable_types"
+    ],
+    [
+     "book.written_work.subjects",
+     "book.written_work.author"
+    ],
+    [
+     "law.invention.inventor"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "category combines topics (P971)"
+    ],
+    [
+     "main subject (P921)",
+     "author (P50)"
+    ],
+    [
+     "discoverer or inventor (P61)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "William Thomson",
+     "James Clerk Maxwell",
+     "Baruch Spinoza",
+     "Ernst Mach",
+     "Arthur Schopenhauer",
+     "David Hume",
+     "Bernhard Riemann",
+     "Fyodor Dostoyevsky",
+     "George Bernard Shaw",
+     "Isaac Newton",
+     "Mahatma Gandhi",
+     "Riazuddin",
+     "Paul Val\u00e9ry",
+     "Bogdanov",
+     "Victor Hugo",
+     "Thomas Young",
+     "Ernest Rutherford",
+     "Josiah Willard Gibbs",
+     "Rudolf Steiner",
+     "Jean-Baptiste-Joseph Fourier",
+     "Konstantin Tsiolkovsky",
+     "Ilya Prigogine",
+     "Friedrich Nietzsche",
+     "Paul Val\u00e9ry",
+     "Jean-Paul Sartre",
+     "Roger Penrose",
+     "Einstein's field equations",
+     "Stephen Hawking",
+     "Barry Commoner",
+     "Rosalind Franklin",
+     "Felix Bloch",
+     "Edwin Hubble",
+     "George P. Landsberg",
+     "Harlow Shapley",
+     "Heinrich Hertz",
+     "James Clerk Maxwell",
+     "Mahatma Gandhi",
+     "Riazuddin",
+     "Paul Val\u00e9ry",
+     "Bernhard Riemann",
+     "Thomas Young",
+     "Ernst Mach",
+     "Arthur Schopenhauer",
+     "David Hume"
+    ],
+    "answer_text": "William Thomson\nJames Clerk Maxwell\nBaruch Spinoza\nErnst Mach\nArthur Schopenhauer\nDavid Hume\nBernhard Riemann\nFyodor Dostoyevsky\nGeorge Bernard Shaw\nIsaac Newton\nMahatma Gandhi\nRiazuddin\nPaul Val\u00e9ry\nBogdanov\nVictor Hugo\nThomas Young\nErnest Rutherford\nJosiah Willard Gibbs\nRudolf Steiner\nJean-Baptiste-Joseph Fourier\nKonstantin Tsiolkovsky\nIlya Prigogine\nFriedrich Nietzsche\nPaul Val\u00e9ry\nJean-Paul Sartre\nRoger Penrose\nEinstein's field equations\nStephen Hawking\nBarry Commoner\nRosalind Franklin\nFelix Bloch\nEdwin Hubble\nGeorge P. Landsberg\nHarlow Shapley\nHeinrich Hertz\nJames Clerk Maxwell\nMahatma Gandhi\nRiazuddin\nPaul Val\u00e9ry\nBernhard Riemann\nThomas Young\nErnst Mach\nArthur Schopenhauer\nDavid Hume",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "James Clerk Maxwell"
+    ],
+    "answer_text": "James Clerk Maxwell",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "884",
+   "question": "Which system of units is both included in the MKSA system and forms the foundation of the International System of Units?",
+   "gold": [
+    "MKS system of units"
+   ],
+   "rules": [
+    [
+     "common.topic.notable_types",
+     "common.topic.notable_types"
+    ],
+    [
+     "location.country.form_of_government",
+     "location.country.form_of_government"
+    ],
+    [
+     "base.units.units_system.units_of"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "category combines topics (P971)",
+     "category combines topics (P971)"
+    ],
+    [
+     "basic form of government (P122)",
+     "basic form of government (P122)"
+    ],
+    [
+     "unit symbol (P5061)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "meter"
+    ],
+    "answer_text": "meter",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Meter-kilogram-second system of units"
+    ],
+    "answer_text": "Meter-kilogram-second system of units",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "4345",
+   "question": "Which male author, known for writing both 'Alt\u0131n I\u015f\u0131k' and 'T\u00fcrk\u00e7\u00fcl\u00fc\u011f\u00fcn Esaslar\u0131,' studied at Istanbul University, served in the Grand National Assembly of Turkey, and has both a museum and an avenue named in his honor?",
+   "gold": [
+    "Ziya G\u00f6kalp"
+   ],
+   "rules": [
+    [
+     "people.deceased_person.place_of_death",
+     "people.deceased_person.place_of_death"
+    ],
+    [
+     "book.written_work.author"
+    ],
+    [
+     "people.person.nationality"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "place of death (P20)",
+     "place of death (P20)"
+    ],
+    [
+     "author (P50)"
+    ],
+    [
+     "significant person (P3342)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Mustafa Kemal Atat\u00fcrk"
+    ],
+    "answer_text": "Mustafa Kemal Atat\u00fcrk",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 2,
+    "hit": 1,
+    "pred": [
+     "Ziya G\u00f6kalp"
+    ],
+    "answer_text": "Ziya G\u00f6kalp",
+    "gold_in_evidence": 1,
+    "evidence_chars": 133
+   }
+  },
+  {
+   "id": "5324",
+   "question": "Which military aircraft featured in both 'World Combat Aircraft Directory' and 'The Complete Encyclopedia of World Aircraft' includes the F100 as one of its components?",
+   "gold": [
+    "General Dynamics F-16 Fighting Falcon",
+    "McDonnell Douglas F-15 Eagle"
+   ],
+   "rules": [
+    [
+     "book.written_work.subjects",
+     "book.written_work.subjects"
+    ],
+    [
+     "aviation.aircraft_family.members",
+     "aviation.aircraft_family.members"
+    ],
+    [
+     "book.written_work.subjects",
+     "book.book_subject.works"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "main subject (P921)",
+     "main subject (P921)"
+    ],
+    [
+     "crew member (P1029)",
+     "crew member (P1029)"
+    ],
+    [
+     "main subject (P921)",
+     "main subject (P921)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "F-100 Super Sabre"
+    ],
+    "answer_text": "F-100 Super Sabre",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "F-100 Super Sabre"
+    ],
+    "answer_text": "F-100 Super Sabre",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "1499",
+   "question": "What city serves as the capital of both Samoa and Upolu, has English and Samoan as its official languages, is located in Tuamasaga near the Pacific Ocean, and is served by an international airport?",
+   "gold": [
+    "Apia"
+   ],
+   "rules": [
+    [
+     "location.country.official_language"
+    ],
+    [
+     "location.country.languages_spoken"
+    ],
+    [
+     "location.location.containedby"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "official language (P37)"
+    ],
+    [
+     "official language (P37)"
+    ],
+    [
+     "location (P276)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Faleolo"
+    ],
+    "answer_text": "Faleolo",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 2,
+    "hit": 1,
+    "pred": [
+     "Apia"
+    ],
+    "answer_text": "Apia",
+    "gold_in_evidence": 1,
+    "evidence_chars": 119
+   }
+  },
+  {
+   "id": "2184",
+   "question": "Which female economist, born in Paris, who is a citizen of both France and the United States, is married to Abhijit Banerjee and has published research on how education affects fertility and child mortality?",
+   "gold": [
+    "Esther Duflo"
+   ],
+   "rules": [
+    [
+     "people.person.nationality",
+     "people.person.nationality"
+    ],
+    [
+     "people.marriage.spouse",
+     "people.person.spouse_s"
+    ],
+    [
+     "people.marriage.spouse",
+     "people.marriage.spouse"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "significant person (P3342)",
+     "significant person (P3342)"
+    ],
+    [
+     "spouse (P26)",
+     "spouse (P26)"
+    ],
+    [
+     "spouse (P26)",
+     "spouse (P26)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 1,
+    "pred": [
+     "Esther Duflo"
+    ],
+    "answer_text": "Esther Duflo",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 2,
+    "hit": 1,
+    "pred": [
+     "Esther Duflo"
+    ],
+    "answer_text": "Esther Duflo",
+    "gold_in_evidence": 1,
+    "evidence_chars": 229
+   }
+  },
+  {
+   "id": "5181",
+   "question": "Which event featured as the main topic in the 'Timeline of the far future' is also considered an aspect of that timeline?",
+   "gold": [
+    "far future"
+   ],
+   "rules": [
+    [
+     "common.topic.notable_types",
+     "common.topic.notable_types"
+    ],
+    [
+     "common.topic.notable_types"
+    ],
+    [
+     "time.event.included_in_event"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "category combines topics (P971)",
+     "category combines topics (P971)"
+    ],
+    [
+     "category combines topics (P971)"
+    ],
+    [
+     "significant event (P793)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "The Singularity"
+    ],
+    "answer_text": "The Singularity",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "2012-02-07"
+    ],
+    "answer_text": "2012-02-07",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "593",
+   "question": "Which animal, native to both New Guinea and Australia, is housed at Healesville Sanctuary and shares its name with a comedy club?",
+   "gold": [
+    "Dacelo"
+   ],
+   "rules": [
+    [
+     "location.location.containedby",
+     "location.location.containedby",
+     "location.location.containedby"
+    ],
+    [
+     "location.location.containedby"
+    ],
+    [
+     "location.location.containedby",
+     "location.location.containedby"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "location (P276)",
+     "location (P276)",
+     "location (P276)"
+    ],
+    [
+     "location (P276)"
+    ],
+    [
+     "location (P276)",
+     "location (P276)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Kangaroo"
+    ],
+    "answer_text": "Kangaroo",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Kangaroo"
+    ],
+    "answer_text": "Kangaroo",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "3548",
+   "question": "Which article primarily about regular expressions, specifically covering finite state automata, is different from those focused on hypertext, learning algorithms, or tokenization, and is not overseen by WikiProject Mathematics?",
+   "gold": [
+    "DNAid: a Macintosh full screen editor featuring a built-in regular expression interpreter for the search of specific patterns in biological sequences using finite state automata"
+   ],
+   "rules": [
+    [
+     "common.topic.notable_types"
+    ],
+    [
+     "common.topic.notable_types",
+     "common.topic.notable_types"
+    ],
+    [
+     "book.written_work.subjects"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "topic's main category (P910)"
+    ],
+    [
+     "topic's main category (P910)",
+     "topic's main category (P910)"
+    ],
+    [
+     "main subject (P921)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Regular expressions"
+    ],
+    "answer_text": "Regular expressions",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Regular expressions"
+    ],
+    "answer_text": "Regular expressions",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "6951",
+   "question": "Which composer, known for both 'Symphony No. 1' and 'The Lighthouse', also held the position of Master of the King's Music?",
+   "gold": [
+    "Peter Maxwell Davies"
+   ],
+   "rules": [
+    [
+     "music.composition.composer"
+    ],
+    [
+     "music.composition.composer",
+     "music.composition.composer"
+    ],
+    [
+     "music.composition.composer",
+     "music.composition.lyricist"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "composer (P86)"
+    ],
+    [
+     "composer (P86)",
+     "composer (P86)"
+    ],
+    [
+     "composer (P86)",
+     "lyricist (P676)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Edward VII"
+    ],
+    "answer_text": "Edward VII",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 6,
+    "hit": 1,
+    "pred": [
+     "Peter Maxwell Davies (Q139223)"
+    ],
+    "answer_text": "Peter Maxwell Davies (Q139223)",
+    "gold_in_evidence": 1,
+    "evidence_chars": 655
+   }
+  },
+  {
+   "id": "7014",
+   "question": "Which work is about a South African ballet dancer born in Johannesburg in 1943 who studied at the Royal Ballet School?",
+   "gold": [
+    "A Dancer's Tale",
+    "Phyllis Spira, 64, Cape Town Ballerina, Dies"
+   ],
+   "rules": [
+    [
+     "people.person.nationality",
+     "book.written_work.subjects"
+    ],
+    [
+     "people.person.place_of_birth",
+     "book.written_work.subjects"
+    ],
+    [
+     "people.person.place_of_birth"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "ethnic group (P172)",
+     "main subject (P921)"
+    ],
+    [
+     "place of birth (P19)",
+     "main subject (P921)"
+    ],
+    [
+     "place of birth (P19)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "The Nutcracker and the Four Realms"
+    ],
+    "answer_text": "The Nutcracker and the Four Realms",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 2,
+    "hit": 0,
+    "pred": [
+     "A Dancer's Tale"
+    ],
+    "answer_text": "A Dancer's Tale",
+    "gold_in_evidence": 1,
+    "evidence_chars": 201
+   }
+  },
+  {
+   "id": "5340",
+   "question": "Which category primarily focuses on the theatrical era that comes immediately before Twentieth-century theatre?",
+   "gold": [
+    "Category:19th-century theatre"
+   ],
+   "rules": [
+    [
+     "theater.theatrical_period_or_movement.associated_plays",
+     "theater.theatrical_period_movement.associated_plays"
+    ],
+    [
+     "theater.theatrical_period_or_movement.associated_plays",
+     "theater.theatrical_period_or_movement.associated_plays"
+    ],
+    [
+     "common.topic.notable_types"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "genre (P136)",
+     "genre (P136)"
+    ],
+    [
+     "genre (P136)",
+     "genre (P136)"
+    ],
+    [
+     "category combines topics (P971)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Nineteenth-century theatre"
+    ],
+    "answer_text": "Nineteenth-century theatre",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Nineteenth-century theatre"
+    ],
+    "answer_text": "Nineteenth-century theatre",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "4443",
+   "question": "Which biological process is considered a type of embryonic development, is associated with unique identifiers from Microsoft Academic, Freebase, and NL CR AUT, and is also connected as a facet to the hypophysis?",
+   "gold": [
+    "plant embryogenesis"
+   ],
+   "rules": [
+    [
+     "common.topic.notable_types"
+    ],
+    [
+     "organization.organization.founders",
+     "organization.organization_founder.organizations_founded"
+    ],
+    [
+     "common.topic.notable_types",
+     "common.topic.notable_types"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "category combines topics (P971)"
+    ],
+    [
+     "founded by (P112)",
+     "founded by (P112)"
+    ],
+    [
+     "category combines topics (P971)",
+     "category combines topics (P971)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Neurogenesis"
+    ],
+    "answer_text": "Neurogenesis",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Neurogenesis"
+    ],
+    "answer_text": "Neurogenesis",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "9405",
+   "question": "Which musician, born in Glasgow and later employed by Indiana University, has a viola that bears their name?",
+   "gold": [
+    "William Primrose"
+   ],
+   "rules": [
+    [
+     "people.person.place_of_birth"
+    ],
+    [
+     "music.group_member.instruments_played"
+    ],
+    [
+     "music.instrument.family"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "place of birth (P19)"
+    ],
+    [
+     "MusicBrainz series ID (P1407)"
+    ],
+    [
+     "genre (P136)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Joseph G. Butler, Jr.",
+     "Viola Butler"
+    ],
+    "answer_text": "Joseph G. Butler, Jr.\nViola Butler",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 1,
+    "hit": 1,
+    "pred": [
+     "William Primrose"
+    ],
+    "answer_text": "William Primrose",
+    "gold_in_evidence": 1,
+    "evidence_chars": 69
+   }
+  },
+  {
+   "id": "9442",
+   "question": "Who is the ruler, buried at the Qutb complex, who succeeded Nasir-ud-Din Qabacha and is the father of Razia Sultana?",
+   "gold": [
+    "Iltutmish"
+   ],
+   "rules": [
+    [
+     "people.deceased_person.place_of_burial"
+    ],
+    [
+     "people.person.children"
+    ],
+    [
+     "people.person.parents"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "place of burial (P119)"
+    ],
+    [
+     "significant person (P3342)"
+    ],
+    [
+     "father (P22)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 1,
+    "pred": [
+     "Iltutmish"
+    ],
+    "answer_text": "Iltutmish",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 2,
+    "hit": 1,
+    "pred": [
+     "Iltutmish (Q336312)"
+    ],
+    "answer_text": "Iltutmish (Q336312)",
+    "gold_in_evidence": 1,
+    "evidence_chars": 135
+   }
+  },
+  {
+   "id": "1714",
+   "question": "Which male writer, born in Manchester, who studied at Downing College and later worked at the University of Sydney, authored a novel that won the Booker Prize in 2010?",
+   "gold": [
+    "Howard Jacobson"
+   ],
+   "rules": [
+    [
+     "people.person.nationality",
+     "people.person.nationality"
+    ],
+    [
+     "location.location.containedby",
+     "people.person.nationality"
+    ],
+    [
+     "book.written_work.author"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "significant person (P3342)",
+     "significant person (P3342)"
+    ],
+    [
+     "location (P276)",
+     "significant person (P3342)"
+    ],
+    [
+     "author (P50)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Andrew Motion"
+    ],
+    "answer_text": "Andrew Motion",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "The Booker Prize 2010"
+    ],
+    "answer_text": "The Booker Prize 2010",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "4460",
+   "question": "What is the name of the astronomical object in the constellation Serpens that has a galaxy morphological type of '3D', is listed with the catalog codes AGC 250437 and 2MASS J15171440+2135078, was discovered by the person it is named after, and is the main focus of research papers such as 'A peculiar object in Serpens' and 'H i in HO: Hoag's Object revisited'?",
+   "gold": [
+    "Hoag's Object"
+   ],
+   "rules": [
+    [
+     "common.topic.notable_types"
+    ],
+    [
+     "astronomy.astronomer.astronomical_objects_discovered",
+     "astronomy.astronomer.astronomical_objects_discovered"
+    ],
+    [
+     "astronomy.astronomer.astronomical_objects_discovered"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "category combines topics (P971)"
+    ],
+    [
+     "site of astronomical discovery (P65)",
+     "site of astronomical discovery (P65)"
+    ],
+    [
+     "site of astronomical discovery (P65)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 1,
+    "pred": [
+     "Hoag's Object"
+    ],
+    "answer_text": "Hoag's Object",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 1,
+    "pred": [
+     "Hoag's Object"
+    ],
+    "answer_text": "Hoag's Object",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "4029",
+   "question": "Which bronze sculpture was created by the artist famous for a renowned work about the Siege of Calais and was commissioned by Omer Dewavrin?",
+   "gold": [
+    "The Burghers of Calais"
+   ],
+   "rules": [
+    [
+     "visual_art.visual_artist.art_forms",
+     "visual_art.visual_artist.art_forms"
+    ],
+    [
+     "visual_art.visual_artist.art_series",
+     "visual_art.visual_artist.art_series"
+    ],
+    [
+     "visual_art.art_series.artist",
+     "visual_art.art_series.artist"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "cover art by (P736)",
+     "cover art by (P736)"
+    ],
+    [
+     "cover art by (P736)",
+     "cover art by (P736)"
+    ],
+    [
+     "cover art by (P736)",
+     "cover art by (P736)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "The Dying Gaul"
+    ],
+    "answer_text": "The Dying Gaul",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "The Thinker"
+    ],
+    "answer_text": "The Thinker",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "7345",
+   "question": "Which historian who has won the Albert J. Beveridge Award wrote 'The Human Web'?",
+   "gold": [
+    "John Robert McNeill"
+   ],
+   "rules": [
+    [
+     "award.award_category.winners",
+     "award.award_winner.awards_won"
+    ],
+    [
+     "award.award_category.winners",
+     "award.award_honor.award_winner"
+    ],
+    [
+     "book.written_work.author"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "award received (P166)",
+     "award received (P166)"
+    ],
+    [
+     "award received (P166)",
+     "award received (P166)"
+    ],
+    [
+     "author (P50)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "John Henry Clark"
+    ],
+    "answer_text": "John Henry Clark",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 3,
+    "hit": 1,
+    "pred": [
+     "John Robert McNeill"
+    ],
+    "answer_text": "John Robert McNeill",
+    "gold_in_evidence": 1,
+    "evidence_chars": 398
+   }
+  },
+  {
+   "id": "9809",
+   "question": "Which species classified as 'Least Concern' by the IUCN is primarily studied for its eye anatomy and joint angle measurements?",
+   "gold": [
+    "crab-eating fox"
+   ],
+   "rules": [
+    [
+     "biology.animal_breed.place_of_origin",
+     "biology.animal_breed.place_of_origin"
+    ],
+    [
+     "biology.animal_breed.place_of_origin",
+     "biology.breed_origin.breeds_originating_here"
+    ],
+    [
+     "science.animal_breed.place_of_origin",
+     "science.animal_breed.place_of_origin"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "taxon found at location (P6803)",
+     "taxon found at location (P6803)"
+    ],
+    [
+     "taxon found at location (P6803)",
+     "taxon found at location (P6803)"
+    ],
+    [
+     "taxon found at location (P6803)",
+     "taxon found at location (P6803)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Tuatara"
+    ],
+    "answer_text": "Tuatara",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Tuatara"
+    ],
+    "answer_text": "Tuatara",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "7307",
+   "question": "Which biotechnology company is associated with a type of DNA that is classified as DNA and is also researched using recombinant DNA technology?",
+   "gold": [
+    "Shantha Biotechnics"
+   ],
+   "rules": [
+    [
+     "base.reviews.review.reviewed_topic",
+     "base.reviews.review.mentions"
+    ],
+    [
+     "biotechnology.biotechnology_class.biotechnology_factors",
+     "biotechnology.biotechnology_class.biotechnology_factors"
+    ],
+    [
+     "biotechnology.biotechnology_class.biotechnology_of_this_discipline",
+     "biotechnology.biotechnology_discipline.industry"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "topic's main category (P910)",
+     "cites work (P2860)"
+    ],
+    [
+     "ScienceDirect topic ID (P10376)",
+     "ScienceDirect topic ID (P10376)"
+    ],
+    [
+     "ScienceDirect topic ID (P10376)",
+     "industry (P452)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Genentech"
+    ],
+    "answer_text": "Genentech",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Genentech"
+    ],
+    "answer_text": "Genentech",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  },
+  {
+   "id": "1609",
+   "question": "Which Russian man, born in Moscow and educated at the Moscow Institute for History and Archives, who took part in both the Siege of Sloviansk and the annexation of Crimea by Russia, and was a defendant in the MH17 trial, also served as the Minister of Defence of the Donetsk People's Republic?",
+   "gold": [
+    "Igor Girkin"
+   ],
+   "rules": [
+    [
+     "government.government_position_held.basic_title",
+     "government.politician.government_positions_held"
+    ],
+    [
+     "government.government_office_or_title.office_holders",
+     "government.politician.government_positions_held"
+    ],
+    [
+     "people.person.nationality"
+    ]
+   ],
+   "rules_mapped": [
+    [
+     "head of government (P6)",
+     "head of government (P6)"
+    ],
+    [
+     "head of government (P6)",
+     "head of government (P6)"
+    ],
+    [
+     "ethnic group (P172)"
+    ]
+   ],
+   "released": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Sergey Lavrov"
+    ],
+    "answer_text": "Sergey Lavrov",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   },
+   "relmap": {
+    "n_paths": 0,
+    "hit": 0,
+    "pred": [
+     "Sergei Shoygu"
+    ],
+    "answer_text": "Sergei Shoygu",
+    "gold_in_evidence": 0,
+    "evidence_chars": 0
+   }
+  }
+ ]
+}
