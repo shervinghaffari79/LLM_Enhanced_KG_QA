@@ -90,7 +90,9 @@ def main() -> None:
     for name in ("webqsp", "cwq", "metaqa3", "kgqagen"):
         f = R3 / f"cmp_tog_{name}.json"
         if not f.exists():
-            res["not_run"].append(f"C-ToG {name}"); continue
+            invalid = R3 / f"cmp_tog_{name}_INVALID_freebase_mode.json"
+            res["not_run"].append(f"C-ToG {name}" + (" (run invalid: Freebase-mode parser on Wikidata labels; amendment 17c)" if invalid.exists() else ""))
+            continue
         T = json.loads(f.read_text()); H = hdqa(name)
         recs = [r for r in T["items"] if key(name, r) in H]
         a = [H[key(name, r)]["cascade"] for r in recs]; s = [H[key(name, r)]["strict"] for r in recs]
@@ -105,7 +107,9 @@ def main() -> None:
                             "hdqa_calls": round(sum(H[key(name, r)]["calls"] for r in recs) / max(len(recs), 1), 2),
                             "hdqa_in_tok": round(sum(H[key(name, r)]["in_tok"] for r in recs) / max(len(recs), 1))},
                    "tog_stop_modes": T.get("stop_modes"), "tog_llm_errors": sum(r.get("errors", 0) for r in recs)})
-    for row, ph in zip(p1, holm([r["p"] for r in p1])):
+    # P1's pre-registered family is four sets; a set without a valid run enters Holm as p = 1 (conservative)
+    p1_ps = [r["p"] for r in p1] + [1.0] * (4 - len(p1))
+    for row, ph in zip(p1, holm(p1_ps)):
         row["p_holm"] = ph; row["verdict"] = verdict(ph, row["ci_cascade_minus_tog"], row["hdqa_cascade"], row["tog"])
     res["primary"]["P1_cascade_vs_ToG"] = p1
     # ---------------- P2: HDQA-cascade vs RoG (released)

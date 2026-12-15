@@ -330,8 +330,32 @@ adversarial; LongMemEval-S 144), same reader prompt and Qwen self-judge.
    by 9,097 s through `/content/cap_extra_seconds` (7 CU at 2.77 CU/h). Expected effect: C-ToG on CWQ, MetaQA 3-hop and KGQAGen now fit
    after C-ToG WebQSP, so P1 is expected to have its pre-registered family of four. Stage order, items, prompts and tests are unchanged.
 
+17c. **C-ToG on KGQAGen was invalid; corrected port written (2026-12-15 ~12:10 UTC, after queue 17 finished).** Queue 17 ran all six stages
+   (FINAL DONE 11:57 UTC; VM stopped; 79.6 CU used in total of 87). The C-ToG KGQAGen run stopped at depth 1 with no candidates on
+   **all 100 items** (gold in evidence 0 %, accuracy 18 %, every answer from the parametric fallback). Cause, found by inspecting the run:
+   KGQAGen relations are Wikidata labels with property ids ("occupation (P106)"), and ToG's relation parser
+   `{\s*(?P<relation>[^()]+)\s+\(Score: ...)}` cannot match a relation containing parentheses, so no relation was ever selected. This is
+   a fault of our port, not of ToG: ToG has a separate Wikidata mode (`main_wiki.py`, `wiki_func.py`) that shows plain relation labels
+   in a numbered list with the `_wiki` prompts and maps the chosen labels back (`transform_relation`), and amendment 17 should have
+   specified it for KGQAGen. The run is therefore **not used for any test** and is kept, renamed, as
+   `cmp_tog_kgqagen_INVALID_freebase_mode.json`. `ToGWiki` (in `bench/colab_comparators.py`) ports the Wikidata mode: plain labels
+   (property ids stripped) in ToG's numbered wiki relation prompt, `transform_relation` mapping back to the subgraph's relations, entity
+   labels without QIDs, ToG's wiki entity-scoring, sufficiency and answer prompts, and its all-zero-score fallback; the search loop, width,
+   depth, temperatures and parsing are unchanged. P1's Holm family stays the pre-registered four; until a valid KGQAGen run exists it enters
+   as p = 1 (conservative). A re-run of C-ToG KGQAGen with `ToGWiki` (same 100 items, about 25-35 min, about 1.5 CU, within the 87 CU cap)
+   needs a new Colab sign-in and is done only with the user's approval; if it is not run, P1 on KGQAGen is reported as not run.
+   Other sets are unaffected: WebQSP, CWQ (Freebase) and MetaQA (plain relation names) contain no parenthesised relations, and their runs
+   parsed relations normally (checked: a depth-1 stop without usable candidates on 4, 3 and 8 of 100 items respectively).
+   **Outcome of amendment 17 (recorded 2026-12-15 ~12:30 UTC; `v3_comparators_summary.json`).** P3 (HDQA vs SubgraphRAG retrieval, same
+   reader, HDQA budget): **worse** on WebQSP (75 vs 94, 0:19, Holm p < .0001) and CWQ (45 vs 59, 2:16, Holm p = .001). P2 (vs RoG as
+   released): **better** on MetaQA 3-hop (71 vs 32, 45:6, Holm p < 1e-7) and KGQAGen (86 vs 11, 75:0, Holm p < 1e-21). P1 (vs ToG, Holm
+   over 4 with KGQAGen as p = 1): WebQSP 75 vs 80 and CWQ 45 vs 39 **not distinguishable at n = 100**; MetaQA 3-hop 71 vs 51 **better**
+   (25:5, Holm p = .0013); KGQAGen **not validly run** (17c). Secondary: HDQA 2.2-3.4 LLM calls per question vs ToG 6.9-11.8; gold in
+   evidence higher than ToG on every set and lower than SubgraphRAG on both; RoG with relation mapping 32 / 33 %; SubgraphRAG top-100
+   95 / 54 (cascade).
+
 ## Ledger / stop rules
-Second GPU never allocated. Overall compute cap 72 CU (raised from 54 to 66 and then to 72 on 2026-12-14 at the user's request; amendments 10 and 12), global balance floor 99.93; raised to 80 CU (floor 91.93) on 2026-12-15 at the user's request for amendment 17, then to 87 CU (floor 84.93) the same morning (amendment 17b). Stage order (queue 15, amendments 11 and 14): exp8 (done) -> RAW-RAG-lite (done) -> joint (done) -> H11 blind overlay -> FactConsolidation v3 (reference prompt) -> H12 real overlay -> exp9 -> MetaQA -> DCM ablation -> Exp 6b (amendment 15) -> counterfactual -> exp3 (stages that do not fit before the cap deadline are skipped by the queue itself).
+Second GPU never allocated. Overall compute cap 72 CU (raised from 54 to 66 and then to 72 on 2026-12-14 at the user's request; amendments 10 and 12), global balance floor 99.93; raised to 80 CU (floor 91.93) on 2026-12-15 at the user's request for amendment 17, then to 87 CU (floor 84.93) the same morning (amendment 17b). Queue 17 used 11.52 CU (balance 103.03 -> 91.51); total 79.6 CU of 87. Stage order (queue 15, amendments 11 and 14): exp8 (done) -> RAW-RAG-lite (done) -> joint (done) -> H11 blind overlay -> FactConsolidation v3 (reference prompt) -> H12 real overlay -> exp9 -> MetaQA -> DCM ablation -> Exp 6b (amendment 15) -> counterfactual -> exp3 (stages that do not fit before the cap deadline are skipped by the queue itself).
 Cut stages are reported as not run.
 
 **Final ledger (2026-12-15 ~01:05 UTC).** Queue 16 printed FINAL DONE at 00:58:50 VM time; the watcher stopped the VM (`colab usage`: 0 active assignments, rate 0.00/h). Compute: balance 171.13 -> 103.03 CU, i.e. **68.1 of the 72 CU cap** (floor 99.93 never reached). Every queued stage ran (exp8, RAW-RAG-lite, joint H8, H11, FactConsolidation C2, H12, exp9 H6, MetaQA Exp 6, H7, Exp 6b, H9, exp3); **not run:** exp2 re-run and blindhist (blindhist replaced by H11, amendment 11; exp2 never fit the cap). OpenAI: used only for the gpt-6-luna judge, the luna-authored sets and the joint-task conversations under the $4 cap; the key is injected by the proxy, so spend is not metered here (the dashboard has the exact figure).

@@ -280,6 +280,81 @@ class ToG:
         return self.without_paths(q, meter), cluster, "depth_exhausted_cot", meter
 
 
+class ToGWiki(ToG):
+    """ToG's Wikidata mode (main_wiki.py / wiki_func.py), used for KGQAGen, whose graph is Wikidata-labelled ("occupation (P106)",
+    "James Anderson (Q654375)").  As in ToG's wiki client, the LLM sees plain labels: relations are listed by label in ToG's numbered
+    wiki prompt and mapped back with transform_relation; entities are shown by label (QIDs stripped).  Wiki prompts throughout."""
+
+    @staticmethod
+    def name(e):
+        return re.sub(r"\s*\(Q\d+\)$", "", str(e))
+
+    @staticmethod
+    def rel_label(r):
+        return re.sub(r"\s*\(P\d+\)$", "", str(r))
+
+    @staticmethod
+    def transform_relation(r):
+        return r.replace("wiki.relation.", "").replace("_", " ")
+
+    def relation_search_prune(self, eid, ename, pre_relations, pre_head, q, meter):
+        lab2raw = collections.defaultdict(set)
+        for r, _ in self.out.get(eid, []) + self.inn.get(eid, []):
+            lab2raw[self.rel_label(r)].add(r)
+        head_relations = sorted({self.rel_label(r) for r, _ in self.out.get(eid, [])})
+        tail_relations = sorted({self.rel_label(r) for r, _ in self.inn.get(eid, [])})
+        if pre_head:
+            tail_relations = list(set(tail_relations) - set(pre_relations))
+        else:
+            head_relations = list(set(head_relations) - set(pre_relations))
+        total = sorted(set(head_relations)) + sorted(set(tail_relations))
+        total.sort()
+        prompt = (self.P.extract_relation_prompt_wiki % (self.width, self.width) + q + "\nTopic Entity: " + ename + "\nRelations:\n"
+                  + "\n".join(f"{i}. {item}" for i, item in enumerate(total, start=1)) + "A:")
+        res = llm(prompt, self.te, self.max_len, self.system, meter)
+        rels = []
+        for m in re.finditer(r"{\s*(?P<relation>[^()]+)\s+\(Score:\s+(?P<score>[0-9.]+)\)}", res):
+            lab = self.transform_relation(m.group("relation").strip())
+            if ";" in lab:
+                continue
+            try:
+                sc = float(m.group("score"))
+            except ValueError:
+                return []
+            hit = next((l for l in lab2raw if l.lower() == lab.lower()), None)
+            if hit is None:
+                continue
+            rels.append({"entity": eid, "relation": hit, "score": sc, "head": hit in head_relations})
+        return rels
+
+    def entity_search(self, entity, relation, head=True):
+        if head:
+            return [t for r, t in self.out.get(entity, []) if self.rel_label(r) == relation]
+        return [h for r, h in self.inn.get(entity, []) if self.rel_label(r) == relation]
+
+    def entity_score(self, q, cand_ids, sc, relation, meter):
+        cands = [self.name(c) for c in cand_ids]
+        if len(cands) == 1:
+            return [sc], cands, cand_ids
+        pairs = sorted(zip(cands, cand_ids))
+        cands, cand_ids = [p[0] for p in pairs], [p[1] for p in pairs]
+        prompt = self.P.score_entity_candidates_prompt_wiki.format(q, relation) + "; ".join(cands) + "\nScore: "
+        res = llm(prompt, self.te, self.max_len, self.system, meter)
+        scores = self.clean_scores(res, cands)
+        if all(x == 0 for x in scores):
+            return [1 / len(cands) * sc] * len(cands), cands, cand_ids
+        return [float(x) * sc for x in scores], cands, cand_ids
+
+    def generate_answer(self, q, cluster, meter):
+        prompt = self.P.answer_prompt_wiki + q + "\n" + "\nKnowledge Triplets: " + self.chain_prompt(cluster) + "A: "
+        return llm(prompt, self.tr, self.max_len, self.system, meter)
+
+    def reasoning(self, q, cluster, meter):
+        prompt = self.P.prompt_evaluate_wiki + q + "\nKnowledge Triplets: " + self.chain_prompt(cluster) + "A: "
+        resp = llm(prompt, self.tr, self.max_len, self.system, meter)
+        return self.if_true(self.extract_answer(resp)), resp
+
+
 def tog_preds(text: str) -> tuple[list[str], list[str]]:
     """ToG writes answers in braces; returns (preds used for scoring, brace-only preds)."""
     braces = re.findall(r"\{([^{}]+)\}", text or "")
@@ -298,7 +373,8 @@ def run_tog(sets, outdir: Path, tog_repo: Path, workers: int, n: int, offset: in
 
         def one(ix_it):
             ix, it = ix_it
-            ans, chains, mode, meter = ToG(P).run(it["question"], it["triples"], it["anchors"], ix)   # one instance per item: run() holds the item's graph
+            cls = ToGWiki if name == "kgqagen" else ToG   # KGQAGen is Wikidata-labelled: ToG's wiki mode (amendment 17c)
+            ans, chains, mode, meter = cls(P).run(it["question"], it["triples"], it["anchors"], ix)   # one instance per item: run() holds the item's graph
             preds, braces = tog_preds(ans)
             ev = ToG.chain_prompt(chains)
             return {"id": it["id"], "question": it["question"], "gold": it["gold"], "n_anchors": len(it["anchors"]),
@@ -314,7 +390,7 @@ def run_tog(sets, outdir: Path, tog_repo: Path, workers: int, n: int, offset: in
                     (outdir / f"cmp_tog_{name}{tag}.partial.json").write_text(json.dumps({"partial": True, "n": len(recs), "items": recs}))
                 if i % 10 == 0 or i == len(items):
                     print(f"  [tog {name}] {i}/{len(items)} acc so far {100 * sum(x['hit'] for x in recs) / len(recs):.1f} ({time.time() - t0:.0f}s)", flush=True)
-        out = {"system": "ToG (port, Qwen3.8-27B)", "commit": "IDEA-FinAI/ToG@7ccbb92", "set": name, "n": len(recs),
+        out = {"system": "ToG (port, Qwen3.8-27B)" + (", Wikidata mode" if name == "kgqagen" else ""), "commit": "IDEA-FinAI/ToG@7ccbb92", "set": name, "n": len(recs),
                "acc": round(100 * sum(r["hit"] for r in recs) / max(len(recs), 1), 1),
                "mean_calls": round(sum(r["calls"] for r in recs) / max(len(recs), 1), 2),
                "mean_in_tok": round(sum(r["in_tok"] for r in recs) / max(len(recs), 1), 1),
