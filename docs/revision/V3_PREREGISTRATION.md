@@ -325,8 +325,13 @@ adversarial; LongMemEval-S 144), same reader prompt and Qwen self-judge.
    (stated now, so the family size is not chosen after seeing results). ToG and RoG write a checkpoint every 10 items; a stage cut by the
    cap is reported as partial and is not used for a primary test.
 
+17b. **Compute cap raised from 80 to 87 CU (user approval 2026-12-15 ~09:30 UTC, verbatim "yes, raise the cap to 87 CU"; asked after the
+   C-SGR stage, before any ToG or RoG test result).** Global balance floor 84.93 (= 171.13 - 87 + 0.8); the queue's deadline is extended
+   by 9,097 s through `/content/cap_extra_seconds` (7 CU at 2.77 CU/h). Expected effect: C-ToG on CWQ, MetaQA 3-hop and KGQAGen now fit
+   after C-ToG WebQSP, so P1 is expected to have its pre-registered family of four. Stage order, items, prompts and tests are unchanged.
+
 ## Ledger / stop rules
-Second GPU never allocated. Overall compute cap 72 CU (raised from 54 to 66 and then to 72 on 2026-12-14 at the user's request; amendments 10 and 12), global balance floor 99.93; raised to 80 CU (floor 91.93) on 2026-12-15 at the user's request for amendment 17. Stage order (queue 15, amendments 11 and 14): exp8 (done) -> RAW-RAG-lite (done) -> joint (done) -> H11 blind overlay -> FactConsolidation v3 (reference prompt) -> H12 real overlay -> exp9 -> MetaQA -> DCM ablation -> Exp 6b (amendment 15) -> counterfactual -> exp3 (stages that do not fit before the cap deadline are skipped by the queue itself).
+Second GPU never allocated. Overall compute cap 72 CU (raised from 54 to 66 and then to 72 on 2026-12-14 at the user's request; amendments 10 and 12), global balance floor 99.93; raised to 80 CU (floor 91.93) on 2026-12-15 at the user's request for amendment 17, then to 87 CU (floor 84.93) the same morning (amendment 17b). Stage order (queue 15, amendments 11 and 14): exp8 (done) -> RAW-RAG-lite (done) -> joint (done) -> H11 blind overlay -> FactConsolidation v3 (reference prompt) -> H12 real overlay -> exp9 -> MetaQA -> DCM ablation -> Exp 6b (amendment 15) -> counterfactual -> exp3 (stages that do not fit before the cap deadline are skipped by the queue itself).
 Cut stages are reported as not run.
 
 **Final ledger (2026-12-15 ~01:05 UTC).** Queue 16 printed FINAL DONE at 00:58:50 VM time; the watcher stopped the VM (`colab usage`: 0 active assignments, rate 0.00/h). Compute: balance 171.13 -> 103.03 CU, i.e. **68.1 of the 72 CU cap** (floor 99.93 never reached). Every queued stage ran (exp8, RAW-RAG-lite, joint H8, H11, FactConsolidation C2, H12, exp9 H6, MetaQA Exp 6, H7, Exp 6b, H9, exp3); **not run:** exp2 re-run and blindhist (blindhist replaced by H11, amendment 11; exp2 never fit the cap). OpenAI: used only for the gpt-6-luna judge, the luna-authored sets and the joint-task conversations under the $4 cap; the key is injected by the proxy, so spend is not metered here (the dashboard has the exact figure).
