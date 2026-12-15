@@ -138,17 +138,85 @@ Holm over the four sets. Readings:
   This is ToG's design meeting this question type (amendment 17a (iv)), not a port fault. Counting only answers inside braces, as ToG's
   prompt asks, ToG scores 24.
 * KGQAGen (valid re-run in ToG's Wikidata mode, amendment 17c): not distinguishable (86 vs 81, 7 : 2; CI [0, +11]); both retrieve the answer for most questions (99 vs 89 %); scored with the lenient containment metric ToG reaches 94 (post hoc).
-* Cost: HDQA uses 2.5-4x fewer LLM calls on every set and fewer input tokens on WebQSP, CWQ and KGQAGen (more on MetaQA, where its 3-hop context is larger).
+* Cost: HDQA uses 2-4x fewer LLM calls on every set and fewer input tokens on WebQSP, CWQ and KGQAGen (more on MetaQA, where its 3-hop context is larger).
 * **KGQAGen, first run invalid (amendment 17c):** our port first used ToG's Freebase mode; KGQAGen relations are Wikidata labels with
   property ids ("occupation (P106)"), which ToG's relation parser cannot match, so no relation was selected on any item (18 %, all from
   the no-evidence fallback). That run is kept as `cmp_tog_kgqagen_INVALID_freebase_mode.json` and used for nothing; the table reports the
   re-run in ToG's own Wikidata mode (`ToGWiki`; smoke check 4 / 4 with evidence; 0 LLM errors). Reporting the invalid 18 % would have
   overstated HDQA's margin by 63 pp.
 
+### Post-hoc efficiency and answer-quality profile (exploratory; no new model calls; `bench/analyze_efficiency.py`)
+
+Computed on 2026-12-15 from the stored per-item outputs of the runs above (`results/v3/v3_efficiency_profile.json`). **Not
+pre-registered**; nothing here enters the P1-P3 Holm families or changes their verdicts. Every metric is shown for every set. HDQA's
+cost is counted conservatively: the decomposition call that Exp 9 did not meter for single-step plans is added at an upper bound
+(input = prompt characters / 3 + 20, output = the call's 192-token cap), and items that fall back to the complementary reader pay for
+both passes. Latency is not compared (ToG ran 8 items in parallel on a shared KV cache; HDQA's runs did not), so calls (sequential
+rounds) and output tokens (sequential decoding) stand in for it. Paired tests: exact sign test on per-item costs, exact McNemar on
+binary outcomes, paired bootstrap CIs (seed 16, 10k), Holm over the four ToG sets for each quality metric.
+
+**Cost vs ToG (same Qwen reader, same server; n = 100 per set)**
+
+| | WebQSP | CWQ | MetaQA 3-hop | KGQAGen |
+|---|---:|---:|---:|---:|
+| LLM calls / question, HDQA vs ToG (ToG ÷ HDQA) | **2.2** vs 6.9 (3.1x) | **2.8** vs 11.8 (4.2x) | **3.4** vs 6.9 (2.1x) | **2.0** vs 5.6 (2.8x) |
+| items where HDQA makes fewer calls : more | 82 : 2 | 94 : 3 | 90 : 9 | 92 : 1 |
+| worst case (max calls), HDQA vs ToG | **3** vs 23 | **5** vs 24 | **5** vs 19 | **3** vs 17 |
+| ToG items needing > 10 calls | 24 | 59 | 10 | 10 |
+| output (generated) tokens / question | **218** vs 813 (3.7x) | **142** vs 1,685 (11.9x) | **216** vs 1,073 (5.0x) | **80** vs 879 (11.0x) |
+| input tokens / question | **1.6k** vs 4.2k | **3.1k** vs 6.7k | 5.3k vs **3.5k** | **1.1k** vs 3.9k |
+| total tokens / question | **1.8k** vs 5.0k (2.8x) | **3.2k** vs 8.3k (2.6x) | 5.5k vs **4.6k** (0.84x) | **1.2k** vs 4.8k (4.1x) |
+| per-item sign test, total tokens (HDQA lower : higher) | 95 : 5 | 94 : 6 | 36 : 64 (HDQA higher, p = .007) | 100 : 0 |
+| **cost per correct answer**: calls, HDQA ÷ ToG [95 % CI] | **0.34** [0.28, 0.42] | **0.21** [0.16, 0.26] | **0.35** [0.28, 0.43] | **0.34** [0.30, 0.39] |
+| cost per correct answer: total tokens, HDQA ÷ ToG | **0.38** [0.32, 0.46] | **0.33** [0.25, 0.43] | 0.86 [0.69, 1.06] | **0.23** [0.20, 0.26] |
+| cost per correct answer: output tokens, HDQA ÷ ToG | **0.29** [0.24, 0.35] | **0.07** [0.06, 0.10] | **0.14** [0.12, 0.18] | **0.09** [0.07, 0.10] |
+| correct answers per 10k tokens, HDQA vs ToG | **4.2** vs 1.6 | **1.4** vs 0.5 | 1.3 vs 1.1 | **7.4** vs 1.7 |
+
+All call and output-token differences have per-item sign-test p < 1e-10. Readings: on every set HDQA makes 2-4x fewer calls,
+generates 4-12x fewer tokens, and has a bounded worst case (at most 5 calls; ToG up to 24); per correct answer it needs 3-5x fewer
+calls and 3.5-14x fewer generated tokens. Total tokens are 2.6-4.1x lower on WebQSP, CWQ and KGQAGen; on MetaQA 3-hop HDQA reads a
+larger 3-hop context and uses **more** total tokens per question (+20 %), and per correct answer the two are not distinguishable
+(0.86, CI includes 1).
+
+**Answer quality beyond the primary metric (KGQA-standard Hits@1 and entity-set F1, exact match after SQuAD normalisation)**
+
+| | WebQSP | CWQ | MetaQA 3-hop | KGQAGen |
+|---|---:|---:|---:|---:|
+| primary accuracy, HDQA vs ToG (P1, unchanged) | 75 vs 80 | 45 vs 39 | **71** vs 51 | 86 vs 81 |
+| Hits@1 (Holm p) | 71 vs 65 (.42) | 38 vs 31 (.42) | **49** vs 22 (< .0001) | **98** vs 89 (.035) |
+| entity F1 (Holm p, sign test) | **61.8** vs 47.2 (.017) | **38.7** vs 28.9 (.043) | **44.1** vs 13.1 (< .0001) | **93.4** vs 85.3 (.026) |
+| entity F1, lenient matching (either string contains the other) | 65.3 vs 59.3 (.54) | 39.4 vs 35.3 (.54) | **45.2** vs 25.2 (< .0001) | 94.5 vs 90.4 (.54) |
+| wrong answers given (answered and incorrect; Holm p) | 20 vs 20 (1.0) | **31** vs 61 (< .0001) | **26** vs 49 (.0002) | 14 vs 19 (.36) |
+| questions left unanswered | 5 vs 0 | 24 vs 0 | 3 vs 0 | 0 vs 0 |
+| grounded accuracy: correct and gold in own evidence (Holm p) | 68 vs 67 (1.0) | 40 vs 32 (.27) | **71** vs 30 (< .0001) | 86 vs 78 (.12) |
+| answers from memory: HDQA `SOURCE: parametric` vs ToG no-evidence ending | 16 vs 33 % | 31 vs 65 % | 3 vs 93 % | 0 vs 13 % |
+| selective: HDQA-strict coverage / precision vs ToG answers ending with evidence | 81 / 83 vs 67 / 88 | 49 / 74 vs 35 / 77 | 70 / 89 vs 7 / 86 | 98 / 88 vs 87 / 86 |
+
+Readings: under strict entity matching HDQA has the higher F1 on all four sets (Holm p < .05), but under lenient matching the edge
+survives only on MetaQA. Most of the strict-F1 gap on WebQSP, CWQ and KGQAGen therefore comes from answer format: ToG's no-evidence
+fallback returns free text, which mentions the gold but is not a usable entity list. It does not come from HDQA finding more correct
+entities. Report it as "HDQA returns well-formed entity answers", not as higher recall. HDQA gives wrong answers half as often on CWQ (31 vs 61)
+and MetaQA (26 vs 49). On CWQ this is because the cascade abstains on 24 % of questions instead of guessing; ToG always answers. The
+selective rows give the precision-coverage trade-off: HDQA's strict reader covers 11-63 pp more questions with grounded answers. Its
+precision is within 3-5 pp of ToG's evidence-terminated answers on WebQSP and CWQ (slightly lower) and equal or higher on MetaQA and
+KGQAGen.
+
+**vs RoG (no cost metered in the RoG runs; quality only).** MetaQA 3-hop: Hits@1 49 vs 5, entity F1 44.1 vs 1.8 (RoG lists 11.9
+answers per question, precision 2.2 %; the containment metric credits such lists); KGQAGen: Hits@1 98 vs 12, F1 93.4 vs 11.8;
+grounded accuracy 71 / 86 vs 0 / 0 (McNemar p < 1e-11 everywhere). With relation mapping RoG reaches F1 2.5 / 34.8.
+
+**vs SubgraphRAG (same reader, same budget).** HDQA is lower on every quality metric as well: Hits@1 71 vs 89 and 38 vs 51, F1 61.8 vs
+78.7 and 38.7 vs 49.6, grounded accuracy 68 vs 91 and 40 vs 53, wrong answers 20 vs 4 and 31 vs 24 (WebQSP, CWQ). Reader cost is equal
+by design. HDQA's only cost advantage over SubgraphRAG is qualitative: it needs no training data, while SubgraphRAG's retriever is
+trained per dataset. Its retriever compute was not metered here, so no efficiency number is claimed.
+
 ### Summary for R5-11
 
 Trained KG-RAG systems are more accurate than HDQA on the benchmarks they were trained on (amendment 16; P3 shows the gap is retrieval
 recall), and they do not transfer: on a movie KB and a Wikidata-derived set, RoG's learned relation plans retrieve nothing and HDQA is
 39-75 pp more accurate. Against the training-free same-backbone baseline (ToG), HDQA is not distinguishable on WebQSP, CWQ and KGQAGen
-and better on MetaQA 3-hop, with 2.5-4x fewer LLM calls and more answer-bearing evidence on every set. Not run: SubgraphRAG out of
+and better on MetaQA 3-hop, with 2-4x fewer LLM calls and more answer-bearing evidence on every set. Post hoc (not
+pre-registered): per correct answer HDQA needs 0.21-0.35x ToG's calls and 0.07-0.29x its generated tokens on every set, with a
+worst case of 5 calls against ToG's 24; it gives half as many wrong answers on CWQ and MetaQA; total tokens are lower except on MetaQA.
+Not run: SubgraphRAG out of
 distribution (no released retriever checkpoint).
