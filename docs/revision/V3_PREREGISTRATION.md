@@ -276,8 +276,38 @@ adversarial; LongMemEval-S 144), same reader prompt and Qwen self-judge.
    gold-in-evidence uses the same substring definition as HDQA's stored `gold_in_context` (not a word-boundary match as written), so
    the two sides are scored identically. The controlled follow-up was not run (needs compute and a new Colab sign-in).
 
+17. **Comprehensive comparator evaluation (written 2026-12-15 ~08:20 UTC, before any code for it ran; user approval the same morning:
+   GitHub read access, new Colab sign-in, compute cap raised from 72 to 80 CU).** Official code read from the public repositories at
+   pinned commits: ToG `IDEA-FinAI/ToG@7ccbb92`, RoG `RManLuo/reasoning-on-graphs@ccf8ec8`, SubgraphRAG `Graph-COM/SubgraphRAG@48eb05e`.
+   **Items (n = 100 each):** WebQSP and CWQ held-out items 200-299 (seed 13; disjoint from every tuning set); MetaQA 3-hop = the
+   Exp 6b items (seed 31); KGQAGen-10k = the first 100 Exp 4 items, `complete_random` regime (proof + 4,000 random distractor
+   triples), question-only predicted anchors. HDQA numbers are the stored ones for exactly these items (Exp 9, Exp 6b, Exp 4
+   predicted-anchor run); no HDQA arm is re-run. Scoring: `containment_answer` (WebQSP, CWQ, MetaQA), `em_set_strict` (KGQAGen), as in
+   the stored HDQA runs. Every comparator sees the same subgraph and the same anchors as HDQA.
+   * **C-ToG (training-free, same backbone):** ToG's algorithm (width 3, depth 3, LLM pruning of relations and entities, sufficiency
+     check, answer generation; ToG's own prompts and parsing, temperatures 0.4 exploration / 0 reasoning, max 256 output tokens) with
+     the Freebase SPARQL calls replaced by look-ups in the supplied subgraph, and our Qwen3.8-27B (Q4) as the LLM. Entities without a
+     name (Freebase `m.` / `g.` ids) are shown as `UnName_Entity`, as in ToG.
+   * **C-RoG (trained, out of distribution):** the released RoG checkpoint (`rmanluo/RoG`, LLaMA2-7B fine-tuned on WebQSP + CWQ
+     Freebase paths) with RoG's planning prompt, beam 3, exact relation-path matching from the anchors (RoG's `bfs_with_rule`), and
+     RoG's own reasoning prompt and model, on MetaQA 3-hop and KGQAGen (relations it was not trained on). In-distribution RoG is
+     already measured (amendment 16). Secondary, our adaptation, labelled as such: each generated relation mapped to the most similar
+     relation present in the subgraph (MiniLM cosine) before path matching.
+   * **C-SGR (controlled retrieval, in distribution):** SubgraphRAG's released triple scores for the test splits
+     (`scored_triples/*_unidir_test.pth`, its trained retriever) select triples for our Qwen reader with HDQA's strict and
+     complementary prompts (cascade derived as for HDQA), (a) at HDQA's token budget for that question and (b) top-100 triples (its
+     default). Same items as C-ToG for WebQSP / CWQ.
+   **Primary tests (exact two-sided McNemar on paired items; reading rule of amendment 16: Holm p < 0.05 -> better / worse, else
+   "comparable" if the 95 % paired CI lies within +-5 pp, else "not distinguishable at n = 100"):**
+   P1 HDQA-cascade vs C-ToG on each of the four sets (Holm over 4). P2 HDQA-cascade vs C-RoG (as released) on MetaQA 3-hop and
+   KGQAGen (Holm over 2). P3 HDQA retrieval vs SubgraphRAG retrieval, same reader, cascade, at HDQA's budget, WebQSP and CWQ (Holm over
+   2). Secondary: HDQA-strict vs each; LLM calls and tokens per question (ToG vs HDQA); C-RoG with relation mapping; C-SGR at top-100;
+   gold-in-evidence for every system. **Not run (stated now):** SubgraphRAG out of distribution (no released retriever checkpoint;
+   training one does not fit the cap). **Stage order and cut rule:** C-SGR -> C-ToG (WebQSP, CWQ, MetaQA, KGQAGen) -> C-RoG; the cap
+   guard (80 CU, floor 91.93) skips what does not fit, from the end; skipped parts are reported as not run.
+
 ## Ledger / stop rules
-Second GPU never allocated. Overall compute cap 72 CU (raised from 54 to 66 and then to 72 on 2026-12-14 at the user's request; amendments 10 and 12), global balance floor 99.93. Stage order (queue 15, amendments 11 and 14): exp8 (done) -> RAW-RAG-lite (done) -> joint (done) -> H11 blind overlay -> FactConsolidation v3 (reference prompt) -> H12 real overlay -> exp9 -> MetaQA -> DCM ablation -> Exp 6b (amendment 15) -> counterfactual -> exp3 (stages that do not fit before the cap deadline are skipped by the queue itself).
+Second GPU never allocated. Overall compute cap 72 CU (raised from 54 to 66 and then to 72 on 2026-12-14 at the user's request; amendments 10 and 12), global balance floor 99.93; raised to 80 CU (floor 91.93) on 2026-12-15 at the user's request for amendment 17. Stage order (queue 15, amendments 11 and 14): exp8 (done) -> RAW-RAG-lite (done) -> joint (done) -> H11 blind overlay -> FactConsolidation v3 (reference prompt) -> H12 real overlay -> exp9 -> MetaQA -> DCM ablation -> Exp 6b (amendment 15) -> counterfactual -> exp3 (stages that do not fit before the cap deadline are skipped by the queue itself).
 Cut stages are reported as not run.
 
 **Final ledger (2026-12-15 ~01:05 UTC).** Queue 16 printed FINAL DONE at 00:58:50 VM time; the watcher stopped the VM (`colab usage`: 0 active assignments, rate 0.00/h). Compute: balance 171.13 -> 103.03 CU, i.e. **68.1 of the 72 CU cap** (floor 99.93 never reached). Every queued stage ran (exp8, RAW-RAG-lite, joint H8, H11, FactConsolidation C2, H12, exp9 H6, MetaQA Exp 6, H7, Exp 6b, H9, exp3); **not run:** exp2 re-run and blindhist (blindhist replaced by H11, amendment 11; exp2 never fit the cap). OpenAI: used only for the gpt-6-luna judge, the luna-authored sets and the joint-task conversations under the $4 cap; the key is injected by the proxy, so spend is not metered here (the dashboard has the exact figure).
