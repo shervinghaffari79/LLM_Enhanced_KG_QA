@@ -98,11 +98,13 @@ Companion to `R1_RESPONSE_VALIDATION_AUDIT.md` §8. For each concession: what th
 
 ## 9. External comparators (R5-11)
 
-*Letter.* We did not re-implement RoG, SubgraphRAG, G-Retriever or COSMOS; their trained components and graph preprocessing differ from our setting, and no equivalent comparison on our backbone and splits was possible in the revision window. We added the matched controls that can be run exactly: chain-of-thought with relation-guided or dense retrieval, dense retrieval at a matched token budget, replication on three backbones, and a strict-first cascade. Published ToG, StructGPT and RoG numbers are listed only as context with their non-equivalence stated. We name the missing comparators as a limitation.
+*Letter.* "We added a comparison with two trained KG-RAG systems on identical questions. The SubgraphRAG authors released per-question predictions of RoG and SubgraphRAG on the RoG-preprocessed WebQSP and CWQ test splits, which are the splits we sample. Scored with our scorer on our 400 WebQSP and 400 CWQ questions (our parse reproduces their published numbers), both systems are more accurate than HDQA: WebQSP 88.8 (RoG), 90.8 and 89.0 (SubgraphRAG with gpt-4o-mini / Llama-3.1-8B) vs 77.8 for the HDQA cascade; CWQ 63.5, 59.2 and 57.0 vs 49.2 (paired exact McNemar, Holm p <= 0.002 in all six comparisons). Both comparators are trained on these datasets' training splits, whereas HDQA is training-free and uses an off-the-shelf reader; the gap comes from retrieval coverage (the answer is in HDQA's evidence for 78.8 / 64.0 % of questions vs 87-95 / 71-76 %) and from reader accuracy given the evidence. We therefore no longer position HDQA as competitive in accuracy with trained systems on in-distribution benchmarks. Its contributions are a training-free, model-agnostic pipeline with verifiable provenance: the strict reader is almost never correct without the answer in its evidence (4.7 % / 0.7 %, against 38.5 % / 33.9 % for RoG), and intervention tests confirm its answers depend on the retrieved triples (H9); and the empirical findings on retrieval, policies and memory reported in Section X." Do not describe the comparison as controlled (readers, backbones, training and evidence size differ).
 
-*Edits.* Limitations bullet; label the leaderboard table "not equivalent".
+*Edits.* Add the identical-question table (`EXTERNAL_COMPARATORS.md`, both datasets, three comparators, columns for reader, training and evidence size); remove or qualify any sentence that implies state-of-the-art or competitive accuracy on WebQSP / CWQ; keep the published-numbers leaderboard only as context.
 
-*Option that needs a decision and compute:* re-implement one comparator on the same subgraphs and backbone (not run; no estimate exists).
+*Evidence.* Audit §6.9 "External comparators", §8.2 R5 11; `results/v3/v3_external_comparators.json`; amendment 16.
+
+*Not done (needs compute and a new Colab sign-in):* the controlled retrieval comparison in amendment 16 (SubgraphRAG's released triple scores with our reader at HDQA's budget), and any out-of-distribution test of the trained comparators (MetaQA, KGQAGen).
 
 ## 10. Independent-judge coverage (R2-8)
 

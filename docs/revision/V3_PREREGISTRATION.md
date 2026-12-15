@@ -269,6 +269,12 @@ adversarial; LongMemEval-S 144), same reader prompt and Qwen self-judge.
    *Controlled follow-up, only if compute is approved:* SubgraphRAG's released triple scores (`scored_triples/*_test.pth`) as the
    retriever with our Qwen reader and strict/complementary/cascade policies at HDQA's token budget, vs HDQA retrieval, same items;
    primary = HDQA vs SubgraphRAG retrieval under the cascade, exact McNemar, Holm over the two datasets.
+   **Outcome (recorded ~07:40 UTC):** parse sanity check passed (RoG full split 86.9 / 62.8 vs published 85.7 / 62.6; SubgraphRAG +
+   Llama-3.1-8B 87.1 / 57.0, its published Hit). All six primary tests read **"worse"**: HDQA-cascade vs RoG −11.0 pp WebQSP
+   (26 : 70) and −14.2 pp CWQ (46 : 103); vs SubgraphRAG + gpt-4o-mini −13.0 / −10.0 pp; vs SubgraphRAG + Llama-3.1-8B −11.2 / −7.8 pp;
+   Holm p <= 0.002 for all. Evidence-supported accuracy is also lower (WebQSP 72.0 vs 83.8-87.8; CWQ 42.8 vs 53.5-55.2). Deviation:
+   gold-in-evidence uses the same substring definition as HDQA's stored `gold_in_context` (not a word-boundary match as written), so
+   the two sides are scored identically. The controlled follow-up was not run (needs compute and a new Colab sign-in).
 
 ## Ledger / stop rules
 Second GPU never allocated. Overall compute cap 72 CU (raised from 54 to 66 and then to 72 on 2026-12-14 at the user's request; amendments 10 and 12), global balance floor 99.93. Stage order (queue 15, amendments 11 and 14): exp8 (done) -> RAW-RAG-lite (done) -> joint (done) -> H11 blind overlay -> FactConsolidation v3 (reference prompt) -> H12 real overlay -> exp9 -> MetaQA -> DCM ablation -> Exp 6b (amendment 15) -> counterfactual -> exp3 (stages that do not fit before the cap deadline are skipped by the queue itself).

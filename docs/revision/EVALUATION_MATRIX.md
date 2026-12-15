@@ -1,6 +1,6 @@
 # Evaluation matrix: where the system wins, what was fixed, what is still running
 
-Written 2026-12-14 ~13:20 UTC; H8 added 14:35, H11 15:45, C2 16:55, H12 17:25, H6 19:05, MetaQA 20:45, H7 21:50, Exp 6b 23:10, H9 00:15, exp3 01:15 UTC. Numbers come from `results/v2/`, `results/v3/` and `R1_RESPONSE_VALIDATION_AUDIT.md` (sections cited). Fixes were pre-registered before their runs (`V3_PREREGISTRATION.md` H11, H12, amendment 11). Earlier results stay reported; a fix is shown next to the result that motivated it ("diagnosed → fixed → re-tested"). That is the reading reviewers asked for, and it carries less round-2 risk than leaving a known result out.
+Written 2026-12-14 ~13:20 UTC; H8 added 14:35, H11 15:45, C2 16:55, H12 17:25, H6 19:05, MetaQA 20:45, H7 21:50, Exp 6b 23:10, H9 00:15, exp3 01:15, external comparators 07:40 UTC. Numbers come from `results/v2/`, `results/v3/` and `R1_RESPONSE_VALIDATION_AUDIT.md` (sections cited). Fixes were pre-registered before their runs (`V3_PREREGISTRATION.md` H11, H12, amendment 11). Earlier results stay reported; a fix is shown next to the result that motivated it ("diagnosed → fixed → re-tested"). That is the reading reviewers asked for, and it carries less round-2 risk than leaving a known result out.
 
 ## 1. Where the system wins (recorded)
 
@@ -40,14 +40,14 @@ Written 2026-12-14 ~13:20 UTC; H8 added 14:35, H11 15:45, C2 16:55, H12 17:25, H
 | R2-9 / R4 Maj 3 component claims | eight-way DCM ablation (H7) | done: supersession keeps its claim; cylinders, layers, link restriction are engineering choices |
 | R2-6 / R5-10 provenance and self-report | counterfactual grounding (H9) | done: W17 (strict answers vanish when their supporting triples are removed; abstains instead of using memory); H9c not robust |
 | R2-2 entity-linking noise | exp3 at n = 100 | done: question-only linker within noise of the benchmark topic entities (WebQSP −4 / −5 pp n.s., CWQ +1 / +1); random anchor loss up to −8 pp, none Holm-significant |
-| R5-11 external KG-RAG comparators | not run | limitation |
+| R5-11 external KG-RAG comparators | RoG and SubgraphRAG as released, scored on our 800 questions (amendment 16) | done, **loss**: HDQA-cascade 8-14 pp below (all Holm p <= 0.002); gap = retrieval coverage + reader; comparators trained in-distribution. Conceded with numbers; controlled retrieval comparison not run |
 
 ## 3. Established benchmarks × system (status)
 
 | Benchmark | HDQA result | DCM result | Pending |
 |---|---|---|---|
-| WebQSP (n = 200 + held-out 200) | W3 (held-out confirmed), W5, W6 | – | – |
-| CWQ (n = 200 + held-out 200) | W3 (held-out confirmed), W6, W7 | – | – |
+| WebQSP (n = 200 + held-out 200) | W3 (held-out confirmed), W5, W6; vs RoG / SubgraphRAG: 77.8 vs 88.8-90.8 (loss) | – | – |
+| CWQ (n = 200 + held-out 200) | W3 (held-out confirmed), W6, W7; vs RoG / SubgraphRAG: 49.2 vs 57.0-63.5 (loss) | – | – |
 | KGQAGen-10k (n = 200) | W1, W2 | – | – |
 | MetaQA 2-/3-hop | KG vs IO 96 vs 17 (2-hop), 75 vs 24 (3-hop); W16 (Exp 6b, no oracle, equal budget: 3-hop 62 vs dense 42, 2-hop 98 vs 91) | – | – |
 | LoCoMo (307 + 100 adversarial) | – | W10, W15 (overlay 37.8 vs reranked flat 37.1) | – |
