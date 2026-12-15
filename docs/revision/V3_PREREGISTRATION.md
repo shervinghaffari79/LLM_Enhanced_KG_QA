@@ -347,18 +347,22 @@ adversarial; LongMemEval-S 144), same reader prompt and Qwen self-judge.
    2026-12-15 ~12:35 UTC (verbatim "yes, re-run ToG on KGQAGen").** Procedure fixed before it runs: a 4-item smoke test on items after the
    test items (`--offset 150`) must show retrieved evidence on at least 2 of 4 items, otherwise the run is aborted and reported; then the
    same 100 KGQAGen items, `em_set_strict`, 8 workers, same server settings as queue 17. The result replaces p = 1 in P1's Holm family of four.
+   **Outcome of the re-run (13:28-14:00 UTC, 2.2 CU; total 81.8 of 87 CU; `cmp_tog_kgqagen.json`).** Smoke 4 / 4 with evidence; 100 items,
+   0 LLM errors, ToG stopped with an answer at depth 1-2 on 87 items. ToG 81 vs HDQA-cascade 86 (7 : 2, CI [0, +11]), Holm p = .54:
+   **not distinguishable at n = 100**; gold in evidence 89 vs 99 %; 5.6 vs 2.0 LLM calls per question. P1 final (Holm over 4): WebQSP .57,
+   CWQ .57, KGQAGen .54 not distinguishable; MetaQA 3-hop .0013 better.
    Other sets are unaffected: WebQSP, CWQ (Freebase) and MetaQA (plain relation names) contain no parenthesised relations, and their runs
    parsed relations normally (checked: a depth-1 stop without usable candidates on 4, 3 and 8 of 100 items respectively).
    **Outcome of amendment 17 (recorded 2026-12-15 ~12:30 UTC; `v3_comparators_summary.json`).** P3 (HDQA vs SubgraphRAG retrieval, same
    reader, HDQA budget): **worse** on WebQSP (75 vs 94, 0:19, Holm p < .0001) and CWQ (45 vs 59, 2:16, Holm p = .001). P2 (vs RoG as
    released): **better** on MetaQA 3-hop (71 vs 32, 45:6, Holm p < 1e-7) and KGQAGen (86 vs 11, 75:0, Holm p < 1e-21). P1 (vs ToG, Holm
    over 4 with KGQAGen as p = 1): WebQSP 75 vs 80 and CWQ 45 vs 39 **not distinguishable at n = 100**; MetaQA 3-hop 71 vs 51 **better**
-   (25:5, Holm p = .0013); KGQAGen **not validly run** (17c). Secondary: HDQA 2.2-3.4 LLM calls per question vs ToG 6.9-11.8; gold in
+   (25:5, Holm p = .0013); KGQAGen not validly run in queue 17, re-run below (17c): **not distinguishable** (86 vs 81). Secondary: HDQA 2.2-3.4 LLM calls per question vs ToG 6.9-11.8; gold in
    evidence higher than ToG on every set and lower than SubgraphRAG on both; RoG with relation mapping 32 / 33 %; SubgraphRAG top-100
    95 / 54 (cascade).
 
 ## Ledger / stop rules
-Second GPU never allocated. Overall compute cap 72 CU (raised from 54 to 66 and then to 72 on 2026-12-14 at the user's request; amendments 10 and 12), global balance floor 99.93; raised to 80 CU (floor 91.93) on 2026-12-15 at the user's request for amendment 17, then to 87 CU (floor 84.93) the same morning (amendment 17b). Queue 17 used 11.52 CU (balance 103.03 -> 91.51); total 79.6 CU of 87. Stage order (queue 15, amendments 11 and 14): exp8 (done) -> RAW-RAG-lite (done) -> joint (done) -> H11 blind overlay -> FactConsolidation v3 (reference prompt) -> H12 real overlay -> exp9 -> MetaQA -> DCM ablation -> Exp 6b (amendment 15) -> counterfactual -> exp3 (stages that do not fit before the cap deadline are skipped by the queue itself).
+Second GPU never allocated. Overall compute cap 72 CU (raised from 54 to 66 and then to 72 on 2026-12-14 at the user's request; amendments 10 and 12), global balance floor 99.93; raised to 80 CU (floor 91.93) on 2026-12-15 at the user's request for amendment 17, then to 87 CU (floor 84.93) the same morning (amendment 17b). Queue 17 used 11.52 CU (balance 103.03 -> 91.51) and the ToG KGQAGen re-run 2.22 CU (-> 89.29); total 81.8 CU of 87. Stage order (queue 15, amendments 11 and 14): exp8 (done) -> RAW-RAG-lite (done) -> joint (done) -> H11 blind overlay -> FactConsolidation v3 (reference prompt) -> H12 real overlay -> exp9 -> MetaQA -> DCM ablation -> Exp 6b (amendment 15) -> counterfactual -> exp3 (stages that do not fit before the cap deadline are skipped by the queue itself).
 Cut stages are reported as not run.
 
 **Final ledger (2026-12-15 ~01:05 UTC).** Queue 16 printed FINAL DONE at 00:58:50 VM time; the watcher stopped the VM (`colab usage`: 0 active assignments, rate 0.00/h). Compute: balance 171.13 -> 103.03 CU, i.e. **68.1 of the 72 CU cap** (floor 99.93 never reached). Every queued stage ran (exp8, RAW-RAG-lite, joint H8, H11, FactConsolidation C2, H12, exp9 H6, MetaQA Exp 6, H7, Exp 6b, H9, exp3); **not run:** exp2 re-run and blindhist (blindhist replaced by H11, amendment 11; exp2 never fit the cap). OpenAI: used only for the gpt-6-luna judge, the luna-authored sets and the joint-task conversations under the $4 cap; the key is injected by the proxy, so spend is not metered here (the dashboard has the exact figure).

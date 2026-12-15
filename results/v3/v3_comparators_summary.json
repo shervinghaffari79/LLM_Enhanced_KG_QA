@@ -44,7 +44,7 @@
      "stop_d3": 2
     },
     "tog_llm_errors": 0,
-    "p_holm": 0.9165166392922401,
+    "p_holm": 0.5725574493408203,
     "verdict": "not distinguishable at n = 100"
    },
    {
@@ -91,7 +91,7 @@
      "stop_d3": 4
     },
     "tog_llm_errors": 0,
-    "p_holm": 0.8588361740112305,
+    "p_holm": 0.5725574493408203,
     "verdict": "not distinguishable at n = 100"
    },
    {
@@ -141,6 +141,52 @@
     "tog_llm_errors": 0,
     "p_holm": 0.0012996569275856018,
     "verdict": "HDQA better"
+   },
+   {
+    "set": "kgqagen",
+    "n": 100,
+    "n_unmatched": 0,
+    "hdqa_cascade": 86.0,
+    "hdqa_strict": 86.0,
+    "tog": 81.0,
+    "tog_braces_only": 81.0,
+    "a_only": 7,
+    "b_only": 2,
+    "p": 0.1796875,
+    "ci_cascade_minus_tog": [
+     0.0,
+     11.0
+    ],
+    "strict_vs_tog": {
+     "a_only": 7,
+     "b_only": 2,
+     "p": 0.1796875,
+     "ci": [
+      0.0,
+      11.0
+     ]
+    },
+    "gold_in_evidence": {
+     "hdqa": 99.0,
+     "tog": 89.0
+    },
+    "cost": {
+     "tog_calls": 5.58,
+     "tog_in_tok": 3906,
+     "hdqa_calls": 2.02,
+     "hdqa_in_tok": 1079
+    },
+    "tog_stop_modes": {
+     "stop_d1": 67,
+     "half_stop_no_candidates_d1": 4,
+     "half_stop_no_candidates_d2": 3,
+     "stop_d2": 20,
+     "half_stop_no_candidates_d3": 5,
+     "depth_exhausted_cot": 1
+    },
+    "tog_llm_errors": 0,
+    "p_holm": 0.5390625,
+    "verdict": "not distinguishable at n = 100"
    }
   ],
   "P2_cascade_vs_RoG_released": [
@@ -362,7 +408,5 @@
    }
   ]
  },
- "not_run": [
-  "C-ToG kgqagen (run invalid: Freebase-mode parser on Wikidata labels; amendment 17c)"
- ]
+ "not_run": []
 }

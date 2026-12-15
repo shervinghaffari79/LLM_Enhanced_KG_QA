@@ -76,7 +76,7 @@ Same 100 items per set as the stored HDQA runs; every system sees the same subgr
 ones (no HDQA arm re-run). Paired exact McNemar; reading rule of amendment 16 (Holm p < .05 -> better / worse; else "comparable" if the
 95 % paired CI lies within +-5 pp; else "not distinguishable at n = 100"). Analysis: `python3 -I bench/analyze_comparators.py`
 (`results/v3/v3_comparators_summary.json`); raw runs `results/v3/cmp_{sgr,rog,tog}_*.json`. Backbone for HDQA, C-SGR and C-ToG: Qwen3.8-27B
-(Q4, llama.cpp, greedy reader). Compute: 11.5 CU (79.6 of 87 CU in total).
+(Q4, llama.cpp, greedy reader). Compute: 11.5 CU for queue 17 plus 2.2 CU for the ToG KGQAGen re-run (81.8 of 87 CU in total).
 
 ### P3 — retrieval only: HDQA retrieval vs SubgraphRAG's trained retriever, same Qwen reader and prompts, HDQA's token budget (Holm over 2)
 
@@ -116,19 +116,19 @@ entirely from parametric knowledge (no evidence retrieved).
 | | WebQSP | CWQ | MetaQA 3-hop | KGQAGen |
 |---|---:|---:|---:|---:|
 | HDQA cascade | 75 | **45** | **71** | 86 |
-| ToG | **80** | 39 | 51 | invalid run (see below) |
-| discordant (HDQA only : ToG only) | 12 : 17 | 14 : 8 | 25 : 5 | |
-| Holm p / 95 % CI (HDQA - ToG) | .92 / [-15, +5] | .86 / [-3, +15] | **.0013** / [+10, +30] | |
-| verdict | not distinguishable | not distinguishable | **HDQA better** | not run (valid) |
-| HDQA strict vs ToG | 67 vs 80 (11 : 24, p = .04) | 36 vs 39 (10 : 13, p = .68) | 62 vs 51 (21 : 10, p = .07) | |
-| ToG counting only answers in braces | 74 | 35 | 24 | |
-| gold in evidence: HDQA / ToG | 79 / 71 | 64 / 40 | 95 / 35 | |
-| LLM calls per question: HDQA / ToG | **2.2** / 6.9 | **2.8** / 11.8 | **3.4** / 6.9 | |
-| input tokens per question: HDQA / ToG | **1.4k** / 4.2k | **3.0k** / 6.7k | 5.3k / **3.5k** | |
-| ToG answered by its no-evidence chain-of-thought fallback (depth exhausted) | 29 % | 59 % | 3 % | |
-| ToG stopped at depth 2 with no candidates | 0 % | 2 % | 72 % | |
+| ToG | **80** | 39 | 51 | 81 (Wikidata mode, re-run) |
+| discordant (HDQA only : ToG only) | 12 : 17 | 14 : 8 | 25 : 5 | 7 : 2 |
+| Holm p / 95 % CI (HDQA - ToG) | .57 / [-15, +5] | .57 / [-3, +15] | **.0013** / [+10, +30] | .54 / [0, +11] |
+| verdict | not distinguishable | not distinguishable | **HDQA better** | not distinguishable |
+| HDQA strict vs ToG | 67 vs 80 (11 : 24, p = .04) | 36 vs 39 (10 : 13, p = .68) | 62 vs 51 (21 : 10, p = .07) | 86 vs 81 (7 : 2, p = .18) |
+| ToG counting only answers in braces | 74 | 35 | 24 | 81 |
+| gold in evidence: HDQA / ToG | 79 / 71 | 64 / 40 | 95 / 35 | 99 / 89 |
+| LLM calls per question: HDQA / ToG | **2.2** / 6.9 | **2.8** / 11.8 | **3.4** / 6.9 | **2.0** / 5.6 |
+| input tokens per question: HDQA / ToG | **1.4k** / 4.2k | **3.0k** / 6.7k | 5.3k / **3.5k** | **1.1k** / 3.9k |
+| ToG answered by its no-evidence chain-of-thought fallback (depth exhausted) | 29 % | 59 % | 3 % | 1 % |
+| ToG stopped at depth 2 with no candidates | 0 % | 2 % | 72 % | 3 % |
 
-Holm p values include KGQAGen as p = 1 (conservative). Readings:
+Holm over the four sets. Readings:
 * WebQSP: ToG is ahead in accuracy but not distinguishably; its advantage comes from parametric answers (29 % of questions are
   answered by ToG's chain-of-thought fallback after the search runs out of depth, and the strict reader, which by design does not answer
   without evidence, is where the gap is significant before correction). HDQA's evidence contains the answer more often (79 vs 71).
@@ -137,16 +137,18 @@ Holm p values include KGQAGen as p = 1 (conservative). Readings:
   traversed, which is the step MetaQA's 3-hop questions need ("films that share a director with X": film -> director -> other films).
   This is ToG's design meeting this question type (amendment 17a (iv)), not a port fault. Counting only answers inside braces, as ToG's
   prompt asks, ToG scores 24.
-* Cost: HDQA uses 3-4x fewer LLM calls on every set and fewer input tokens on WebQSP and CWQ (more on MetaQA, where its 3-hop context is larger).
-* **KGQAGen, invalid run (amendment 17c):** our port used ToG's Freebase mode; KGQAGen relations are Wikidata labels with property ids
-  ("occupation (P106)"), which ToG's relation parser cannot match, so no relation was selected on any of the 100 items (all answers from
-  the no-evidence fallback; 18 %). ToG's own Wikidata mode is now ported (`ToGWiki`); the run is kept as
-  `cmp_tog_kgqagen_INVALID_freebase_mode.json` and used for nothing.
+* KGQAGen (valid re-run in ToG's Wikidata mode, amendment 17c): not distinguishable (86 vs 81, 7 : 2; CI [0, +11]); both retrieve the answer for most questions (99 vs 89 %); scored with the lenient containment metric ToG reaches 94 (post hoc).
+* Cost: HDQA uses 2.5-4x fewer LLM calls on every set and fewer input tokens on WebQSP, CWQ and KGQAGen (more on MetaQA, where its 3-hop context is larger).
+* **KGQAGen, first run invalid (amendment 17c):** our port first used ToG's Freebase mode; KGQAGen relations are Wikidata labels with
+  property ids ("occupation (P106)"), which ToG's relation parser cannot match, so no relation was selected on any item (18 %, all from
+  the no-evidence fallback). That run is kept as `cmp_tog_kgqagen_INVALID_freebase_mode.json` and used for nothing; the table reports the
+  re-run in ToG's own Wikidata mode (`ToGWiki`; smoke check 4 / 4 with evidence; 0 LLM errors). Reporting the invalid 18 % would have
+  overstated HDQA's margin by 63 pp.
 
 ### Summary for R5-11
 
 Trained KG-RAG systems are more accurate than HDQA on the benchmarks they were trained on (amendment 16; P3 shows the gap is retrieval
 recall), and they do not transfer: on a movie KB and a Wikidata-derived set, RoG's learned relation plans retrieve nothing and HDQA is
-39-75 pp more accurate. Against the training-free same-backbone baseline (ToG), HDQA is not distinguishable on WebQSP and CWQ, better on
-MetaQA 3-hop, with 3-4x fewer LLM calls and more answer-bearing evidence on every set. Not run: SubgraphRAG out of distribution (no
-released retriever checkpoint); a valid ToG KGQAGen run (pending, amendment 17c).
+39-75 pp more accurate. Against the training-free same-backbone baseline (ToG), HDQA is not distinguishable on WebQSP, CWQ and KGQAGen
+and better on MetaQA 3-hop, with 2.5-4x fewer LLM calls and more answer-bearing evidence on every set. Not run: SubgraphRAG out of
+distribution (no released retriever checkpoint).
