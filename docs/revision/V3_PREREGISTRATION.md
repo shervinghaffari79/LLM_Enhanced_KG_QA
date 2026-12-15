@@ -246,6 +246,30 @@ adversarial; LongMemEval-S 144), same reader prompt and Qwen self-judge.
    (26 : 6, exact p = 0.0005). Secondary: 2-hop 98.0 vs 91.0 (7 : 0, p = 0.016); strict vs no decomposition 2 : 2 (3-hop), 0 : 0 (2-hop);
    depth predicted correctly for 94 % (3-hop) / 99 % (2-hop). Exploratory: cascade 71.0, complementary 28.0 (77 % format non-compliance).
 
+16. **External comparators on identical questions (R5-11; written 2026-12-15 ~01:45 UTC, after downloading the released files and
+   before computing any accuracy or paired statistic from them).** The SubgraphRAG authors' Hugging Face release (`siqim311/SubgraphRAG`)
+   contains per-question predictions on the full RoG-preprocessed WebQSP (1,628) and CWQ (3,531) test splits, the same splits and
+   question ids our harness samples (`bench/data.py`): **RoG** (fine-tuned LLaMA2-7B planner + reader, `predictions_3_False`) and
+   **SubgraphRAG** (trained triple retriever, top-100 triples, readers Llama-3.1-8B-Instruct and gpt-4o-mini, `scored_100`).
+   *Items:* our 400 WebQSP and 400 CWQ questions (Exp 1 items 0-199 and Exp 9 held-out items 200-399, seed 13). *HDQA arms:* the
+   stored Qwen3.8-27B (Q4) outputs: cascade strict -> complementary (the policy we recommend), complementary, strict.
+   *Scoring:* the same `metric_defs.containment_answer` on a parsed answer list for every system (RoG: one answer per line;
+   SubgraphRAG: its `ans:` lines, the format its prompt requests; HDQA: the `ANSWER:` field); secondary: gold anywhere in the raw
+   output (the comparators' own "Hit" convention). Sanity check: our parse must reproduce the comparators' published full-split
+   numbers within ~2 pp, otherwise the parse is fixed before any paired number is read.
+   *Primary family (Holm over 6):* HDQA-cascade vs each of {RoG, SubgraphRAG + gpt-4o-mini, SubgraphRAG + Llama-3.1-8B} on each
+   dataset (n = 400), exact two-sided McNemar. *Reading fixed now:* Holm p < 0.05 -> "better" / "worse"; otherwise, if the 95 %
+   paired-difference CI lies inside +-5 pp -> "comparable", else "not distinguishable at n = 400". The comparison crosses readers,
+   backbones and training regimes (RoG and SubgraphRAG are trained on these datasets' training splits; HDQA is training-free) and
+   context sizes (SubgraphRAG gives the reader 100 triples); it is reported as "published systems as released, scored on the same
+   questions with the same scorer", not as a controlled comparison.
+   *Secondary (pre-specified):* evidence-supported accuracy = correct AND a gold string (SQuAD-normalised, word boundary) occurs in the
+   evidence text the reader was given (RoG: its reasoning paths; SubgraphRAG: its retrieved triples in `user_query`; HDQA: the
+   pruned context, `gold_in_context`); evidence size in characters. 
+   *Controlled follow-up, only if compute is approved:* SubgraphRAG's released triple scores (`scored_triples/*_test.pth`) as the
+   retriever with our Qwen reader and strict/complementary/cascade policies at HDQA's token budget, vs HDQA retrieval, same items;
+   primary = HDQA vs SubgraphRAG retrieval under the cascade, exact McNemar, Holm over the two datasets.
+
 ## Ledger / stop rules
 Second GPU never allocated. Overall compute cap 72 CU (raised from 54 to 66 and then to 72 on 2026-12-14 at the user's request; amendments 10 and 12), global balance floor 99.93. Stage order (queue 15, amendments 11 and 14): exp8 (done) -> RAW-RAG-lite (done) -> joint (done) -> H11 blind overlay -> FactConsolidation v3 (reference prompt) -> H12 real overlay -> exp9 -> MetaQA -> DCM ablation -> Exp 6b (amendment 15) -> counterfactual -> exp3 (stages that do not fit before the cap deadline are skipped by the queue itself).
 Cut stages are reported as not run.
