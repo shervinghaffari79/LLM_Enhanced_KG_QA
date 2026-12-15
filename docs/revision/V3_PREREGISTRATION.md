@@ -343,7 +343,10 @@ adversarial; LongMemEval-S 144), same reader prompt and Qwen self-judge.
    labels without QIDs, ToG's wiki entity-scoring, sufficiency and answer prompts, and its all-zero-score fallback; the search loop, width,
    depth, temperatures and parsing are unchanged. P1's Holm family stays the pre-registered four; until a valid KGQAGen run exists it enters
    as p = 1 (conservative). A re-run of C-ToG KGQAGen with `ToGWiki` (same 100 items, about 25-35 min, about 1.5 CU, within the 87 CU cap)
-   needs a new Colab sign-in and is done only with the user's approval; if it is not run, P1 on KGQAGen is reported as not run.
+   needs a new Colab sign-in and is done only with the user's approval; if it is not run, P1 on KGQAGen is reported as not run. **Approved
+   2026-12-15 ~12:35 UTC (verbatim "yes, re-run ToG on KGQAGen").** Procedure fixed before it runs: a 4-item smoke test on items after the
+   test items (`--offset 150`) must show retrieved evidence on at least 2 of 4 items, otherwise the run is aborted and reported; then the
+   same 100 KGQAGen items, `em_set_strict`, 8 workers, same server settings as queue 17. The result replaces p = 1 in P1's Holm family of four.
    Other sets are unaffected: WebQSP, CWQ (Freebase) and MetaQA (plain relation names) contain no parenthesised relations, and their runs
    parsed relations normally (checked: a depth-1 stop without usable candidates on 4, 3 and 8 of 100 items respectively).
    **Outcome of amendment 17 (recorded 2026-12-15 ~12:30 UTC; `v3_comparators_summary.json`).** P3 (HDQA vs SubgraphRAG retrieval, same
