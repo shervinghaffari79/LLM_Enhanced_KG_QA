@@ -1,0 +1,2316 @@
+{
+ "system": "ToG (port, Qwen3.8-27B)",
+ "commit": "IDEA-FinAI/ToG@7ccbb92",
+ "set": "cwq",
+ "n": 100,
+ "acc": 39.0,
+ "mean_calls": 11.76,
+ "mean_in_tok": 6656.2,
+ "stop_modes": {
+  "depth_exhausted_cot": 59,
+  "stop_d1": 13,
+  "stop_d2": 18,
+  "half_stop_no_candidates_d2": 2,
+  "half_stop_no_candidates_d1": 3,
+  "half_stop_no_candidates_d3": 1,
+  "stop_d3": 4
+ },
+ "elapsed_s": 3055.2,
+ "items": [
+  {
+   "id": "WebQTrn-1841_8df543a977cf8e7f362482a73cab35d0",
+   "question": "What is the popular sport that was founded earliest in Spain?",
+   "gold": [
+    "Spain national football team"
+   ],
+   "n_anchors": 1,
+   "hit": 1,
+   "hit_braces_only": 1,
+   "pred": [
+    "football"
+   ],
+   "answer_text": "First, popular sports founded in Spain include football (soccer) and basketball. Second, football (socero) was founded in Spain in 1902, while basketball was introduced later. The answer is {football}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 609,
+   "calls": 14,
+   "in_tok": 9403,
+   "out_tok": 1788,
+   "latency_s": 259.3602068424225,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-493_c2e01273b1cae913cfd0b14905db6862",
+   "question": "Where would you find the location that contains the second level division Arrondissement of Aalst?",
+   "gold": [
+    "Europe",
+    "Eurasia",
+    "Western Europe"
+   ],
+   "n_anchors": 1,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "Belgium"
+   ],
+   "answer_text": "A: {Yes}. Based on the given knowledge triplets, the Arrondissement of Aalst is a second-level division of Belgium and is contained by Belgium. Therefore, the location that contains the Arrondissement of Aalst is {Belgium}.",
+   "stop_mode": "stop_d1",
+   "gold_in_evidence": 0,
+   "evidence_chars": 255,
+   "calls": 2,
+   "in_tok": 1308,
+   "out_tok": 208,
+   "latency_s": 37.13937425613403,
+   "errors": 0
+  },
+  {
+   "id": "WebQTest-1785_56ff6bb5ce866d2e3ba2044879edc2a3",
+   "question": "Which of Frank R. McKelvy movies was Kim Richards in?",
+   "gold": [
+    "Return from Witch Mountain",
+    "No Deposit, No Return"
+   ],
+   "n_anchors": 2,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "First, Frank R. McKelvy directed the movie \"The Last of the Mohicans\" (1992) and \"The Last of the Mohicans\" (1936) is not correct, he directed \"The Last of the Mohicans\" (1992) is wrong. Let's look at his filmography. Frank R. McKelvy directed \"The Last of the Mohicans\" (1992)? No, that was Michael Mann. Frank R. McKelvy directed \"The Last of the Mohicans\" (1936)? No.\n\nLet's check Frank R. McKelvy's filmography. He directed \"The Last of the Mohicans\" (1992) is incorrect. He directed \"The Last of the Mohicans\" (1936) is incorrect.\n\nFrank R. McKelvy directed the film \"The Last of the Mohicans\" (1992) is not right.\n\nLet's look for movies directed by Frank R. McKelvy.\nHe directed \"The Last of the Mohicans\" (1992) is not correct.\nHe directed \"The Last of the Mohicans\" (1936) is"
+   ],
+   "answer_text": "First, Frank R. McKelvy directed the movie \"The Last of the Mohicans\" (1992) and \"The Last of the Mohicans\" (1936) is not correct, he directed \"The Last of the Mohicans\" (1992) is wrong. Let's look at his filmography. Frank R. McKelvy directed \"The Last of the Mohicans\" (1992)? No, that was Michael Mann. Frank R. McKelvy directed \"The Last of the Mohicans\" (1936)? No.\n\nLet's check Frank R. McKelvy's filmography. He directed \"The Last of the Mohicans\" (1992) is incorrect. He directed \"The Last of the Mohicans\" (1936) is incorrect.\n\nFrank R. McKelvy directed the film \"The Last of the Mohicans\" (1992) is not right.\n\nLet's look for movies directed by Frank R. McKelvy.\nHe directed \"The Last of the Mohicans\" (1992) is not correct.\nHe directed \"The Last of the Mohicans\" (1936) is",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 555,
+   "calls": 14,
+   "in_tok": 7610,
+   "out_tok": 1956,
+   "latency_s": 280.8177285194397,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-2250_06a710540c2c24122b76d789e90023a9",
+   "question": "What city is the child organization of Sony Canada's headquarters set in?",
+   "gold": [
+    "Minato"
+   ],
+   "n_anchors": 1,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "Toronto"
+   ],
+   "answer_text": "First, Sony Canada is a subsidiary of Sony Corporation. Second, Sony Canada's headquarters is located in Toronto, Ontario, Canada. The answer is {Toronto}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 712,
+   "calls": 9,
+   "in_tok": 5204,
+   "out_tok": 1115,
+   "latency_s": 158.99169206619263,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-2258_e0781ce6ee283851f8bf3a5c386c764f",
+   "question": "Who served as vice president for someone who had previously served as US Ambassador to Lesotho?",
+   "gold": [
+    "George H. W. Bush"
+   ],
+   "n_anchors": 1,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "Lyndon B. Johnson"
+   ],
+   "answer_text": "First, the US Ambassador to Lesotho was John F. Kennedy. Second, Lyndon B. Johnson served as vice president for John F. Kennedy. The answer is {Lyndon B. Johnson}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 884,
+   "calls": 9,
+   "in_tok": 5433,
+   "out_tok": 1167,
+   "latency_s": 168.05426120758057,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-2319_810a8c67440ad97f60ec3f0d2fbbbcb8",
+   "question": "What is the official language of the Ukraine, and is also the main speaking language in Hungary?",
+   "gold": [
+    "Hungarian language"
+   ],
+   "n_anchors": 2,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "Ukrainian"
+   ],
+   "answer_text": "First, the official language of Ukraine is Ukrainian. Second, the main speaking language in Hungary is Hungarian. The answer is {Ukrainian}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 1,
+   "evidence_chars": 664,
+   "calls": 18,
+   "in_tok": 12442,
+   "out_tok": 2519,
+   "latency_s": 357.07530665397644,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-1278_69e2c09bf172a29d062ed5bd2973d2bd",
+   "question": "Who is the singer-songwriter that went out with Tupac Shakur?",
+   "gold": [
+    "Jada Pinkett Smith"
+   ],
+   "n_anchors": 2,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "Lisa \"Left Eye\" Lopes"
+   ],
+   "answer_text": "First, the singer-songwriter that went out with Tupac Shakur is Lisa \"Left Eye\" Lopes. The answer is {Lisa \"Left Eye\" Lopes}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 609,
+   "calls": 19,
+   "in_tok": 9570,
+   "out_tok": 2551,
+   "latency_s": 361.28924775123596,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-1392_ba1b3d8965af4c1f1127fa5219d1c2df",
+   "question": "Where did Eleanor Roosevelt attend school, with an organization founding date of 1919?",
+   "gold": [
+    "The New School"
+   ],
+   "n_anchors": 1,
+   "hit": 1,
+   "hit_braces_only": 1,
+   "pred": [
+    "The New School for Social Research"
+   ],
+   "answer_text": "First, Eleanor Roosevelt attended Allenswood School and the New School for Social Research. Second, the New School for Social Research was founded in 1919. The answer is {The New School for Social Research}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 1,
+   "evidence_chars": 697,
+   "calls": 11,
+   "in_tok": 6584,
+   "out_tok": 1375,
+   "latency_s": 196.23734736442566,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-412_cd0f98f0640aa1ab6c224a564e8024ad",
+   "question": "What languages do the people in the country that has Heemstede within it's borders speak?",
+   "gold": [
+    "Dutch Language",
+    "Frisian languages",
+    "West Flemish"
+   ],
+   "n_anchors": 1,
+   "hit": 1,
+   "hit_braces_only": 1,
+   "pred": [
+    "Dutch Language"
+   ],
+   "answer_text": "A: {Yes}. Based on the given knowledge triplets, Heemstede is contained by the Netherlands. The triplets also state that the official language of the Netherlands is Dutch Language. Therefore, the answer to the question is {Dutch Language}.",
+   "stop_mode": "stop_d2",
+   "gold_in_evidence": 1,
+   "evidence_chars": 444,
+   "calls": 10,
+   "in_tok": 5200,
+   "out_tok": 1053,
+   "latency_s": 143.8483555316925,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-3084_73a0a036677106856ef62808aa205b70",
+   "question": "What country that has the largest calling code does Japan export goods to?",
+   "gold": [
+    "Tuvalu"
+   ],
+   "n_anchors": 1,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "First, the country with the largest calling code is Russia (calling code +7, but often cited in trivia contexts regarding \"largest\" might refer to specific lists or it's a trick question; however, looking at standard calling codes, +1 is North America, +44 UK, +49 Germany, +7 Russia. Wait, let's re-evaluate \"largest calling code\". Usually, this refers to the numerical value. The largest single-digit is 9. Countries with +9 include India (+91), Indonesia (+62), etc. Actually, the largest *number* of digits is 4 (e.g., +86 China, +81 Japan). Let's look at the phrasing \"largest calling code\". This is ambiguous. Let's look at the second part: \"Japan export goods to\". Japan exports to many countries. Let's look for a country that fits a specific \"largest\" criterion.\n\nLet's reconsider the \"largest calling code\" premise. Perhaps it refers to the country with the most people using a specific code? Or maybe it's a specific trivia fact. Let's look at the previous examples. They are direct fact retrievals.\n\nLet's look at the calling codes again."
+   ],
+   "answer_text": "First, the country with the largest calling code is Russia (calling code +7, but often cited in trivia contexts regarding \"largest\" might refer to specific lists or it's a trick question; however, looking at standard calling codes, +1 is North America, +44 UK, +49 Germany, +7 Russia. Wait, let's re-evaluate \"largest calling code\". Usually, this refers to the numerical value. The largest single-digit is 9. Countries with +9 include India (+91), Indonesia (+62), etc. Actually, the largest *number* of digits is 4 (e.g., +86 China, +81 Japan). Let's look at the phrasing \"largest calling code\". This is ambiguous. Let's look at the second part: \"Japan export goods to\". Japan exports to many countries. Let's look for a country that fits a specific \"largest\" criterion.\n\nLet's reconsider the \"largest calling code\" premise. Perhaps it refers to the country with the most people using a specific code? Or maybe it's a specific trivia fact. Let's look at the previous examples. They are direct fact retrievals.\n\nLet's look at the calling codes again.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 678,
+   "calls": 11,
+   "in_tok": 8036,
+   "out_tok": 1927,
+   "latency_s": 269.26964378356934,
+   "errors": 0
+  },
+  {
+   "id": "WebQTest-759_85b64b4dea5209a2c8881109c02cb139",
+   "question": "Who dated the person who said \"heartthrobs are a dime a dozen\"?",
+   "gold": [
+    "Thandie Newton",
+    "Juliette Lewis",
+    "Sinitta",
+    "Shalane McCall",
+    "Robin Givens"
+   ],
+   "n_anchors": 2,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "Jennifer Aniston",
+    "Angelina Jolie"
+   ],
+   "answer_text": "Based on the given knowledge triplets, the person who said \"heartthrobs are a dime a dozen\" is Brad Pitt. The triplets do not explicitly list who Brad Pitt dated. However, using general knowledge, Brad Pitt has been in high-profile relationships with several celebrities, most notably Jennifer Aniston, Angelina Jolie, and Jennifer Connelly. Without specific constraints in the question (such as \"who did he date in the 1990s\"), the most commonly associated partner in this context is often **Jennifer Aniston** or **Angelina Jolie**. Given the phrasing often found in such datasets, **Jennifer Aniston** is a likely intended answer, but **Angelina Jolie** is also correct.\n\nTherefore, the answer to the question is {Jennifer Aniston} (or {Angelina Jolie}).",
+   "stop_mode": "half_stop_no_candidates_d2",
+   "gold_in_evidence": 0,
+   "evidence_chars": 240,
+   "calls": 6,
+   "in_tok": 4207,
+   "out_tok": 1050,
+   "latency_s": 145.42723107337952,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-3515_6d7d4e79a1744fa4b2898a8ad4ad1190",
+   "question": "What is the college with more than 14872 undergraduates that Paul Ryan attended?",
+   "gold": [
+    "Miami University"
+   ],
+   "n_anchors": 2,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "University of Wisconsin\u2013Madison"
+   ],
+   "answer_text": "First, Paul Ryan attended the University of Wisconsin\u2013Madison. Second, the University of Wisconsin\u2013Madison has more than 14,872 undergraduates. The answer is {University of Wisconsin\u2013Madison}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 1,
+   "evidence_chars": 624,
+   "calls": 16,
+   "in_tok": 7845,
+   "out_tok": 2017,
+   "latency_s": 280.7162661552429,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-452_53d71878d3e6f070410f4d1eaf3b5653",
+   "question": "What location with co2 emissions of 2.801971519 is home to Lala Anthony?",
+   "gold": [
+    "Brooklyn"
+   ],
+   "n_anchors": 1,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "Lagos"
+   ],
+   "answer_text": "First, Lala Anthony is from Lagos, Nigeria. Second, Lagos has CO2 emissions of 2.801971519. The answer is {Lagos}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 615,
+   "calls": 12,
+   "in_tok": 7116,
+   "out_tok": 1664,
+   "latency_s": 230.17841839790344,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-1053_278042154fd6e20398fbac62f0bc6aa5",
+   "question": "What character did the actor award nominated for \"Taken 2\" play in Star Wars?",
+   "gold": [
+    "Qui-Gon Jinn"
+   ],
+   "n_anchors": 2,
+   "hit": 1,
+   "hit_braces_only": 1,
+   "pred": [
+    "Qui-Gon Jinn"
+   ],
+   "answer_text": "First, Liam Neeson was nominated for an award for \"Taken 2\". Second, Liam Neeson played the character Qui-Gon Jinn in Star Wars. The answer is {Qui-Gon Jinn}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 558,
+   "calls": 14,
+   "in_tok": 8118,
+   "out_tok": 1995,
+   "latency_s": 273.14191150665283,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-261_b4201f92e74ff30268cc457c9e379383",
+   "question": "Where is the location of Whistler Mountain and under the governmental jurisdiction that held the legislative session of the 40th Parliament of British Columbia?",
+   "gold": [
+    "British Columbia",
+    "British Columbia",
+    "British Columbia",
+    "British Columbia",
+    "British Columbia",
+    "British Columbia"
+   ],
+   "n_anchors": 2,
+   "hit": 1,
+   "hit_braces_only": 1,
+   "pred": [
+    "British Columbia"
+   ],
+   "answer_text": "A: {Yes}. Based on the given knowledge triplets, Whistler Mountain is part of the Fitzsimmons Range, which is contained by British Columbia. Additionally, the jurisdiction of the legislative session of the 40th Parliament of British Columbia is British Columbia. Therefore, the location of Whistler Mountain is under the governmental jurisdiction of British Columbia. The answer is {British Columbia}.",
+   "stop_mode": "stop_d2",
+   "gold_in_evidence": 1,
+   "evidence_chars": 519,
+   "calls": 9,
+   "in_tok": 4659,
+   "out_tok": 1468,
+   "latency_s": 201.31882405281067,
+   "errors": 0
+  },
+  {
+   "id": "WebQTest-1200_ff2d4334c998533d71c0b0c8e6989103",
+   "question": "The river that originates from Lake Itasca, where does it end?",
+   "gold": [
+    "Gulf of Mexico"
+   ],
+   "n_anchors": 1,
+   "hit": 1,
+   "hit_braces_only": 1,
+   "pred": [
+    "Gulf of Mexico"
+   ],
+   "answer_text": "A: {Yes}. Based on the given knowledge triplets, the river that originates from Lake Itasca is the Mississippi River (indicated by `('Lake Itasca', 'geography.river.origin', 'Mississippi River')` and `('Mississippi River', 'geography.river.origin', 'Lake Itasca')`). The triplets also state that the mouth of the Mississippi River is the Gulf of Mexico (`('Mississippi River', 'geography.river.mouth', 'Gulf of Mexico')`). Therefore, the answer to the question is {Gulf of Mexico}.",
+   "stop_mode": "stop_d2",
+   "gold_in_evidence": 1,
+   "evidence_chars": 397,
+   "calls": 7,
+   "in_tok": 3744,
+   "out_tok": 976,
+   "latency_s": 135.16662001609802,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-3384_5fb8a0654bd627fd3eaed296aa6b52db",
+   "question": "Which languages do the people speak from the location which includes, H\u00c3\u00b8je-Taastrup Municipality?",
+   "gold": [
+    "Greenlandic language",
+    "Danish Language",
+    "Faroese",
+    "German Language"
+   ],
+   "n_anchors": 1,
+   "hit": 1,
+   "hit_braces_only": 1,
+   "pred": [
+    "Danish Language"
+   ],
+   "answer_text": "A: {Yes}. Based on the given knowledge triplets, H\u00f8je-Taastrup Municipality is contained by Denmark. The triplets also state that Denmark uses the Danish Language. Therefore, the people from the location which includes H\u00f8je-Taastrup Municipality speak {Danish Language}.",
+   "stop_mode": "stop_d2",
+   "gold_in_evidence": 1,
+   "evidence_chars": 462,
+   "calls": 12,
+   "in_tok": 6695,
+   "out_tok": 1339,
+   "latency_s": 186.77928066253662,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-3084_be9304e56c1159daf6cad0a54de15eec",
+   "question": "Which is the country that exports to Japan and has a ISO of 296?",
+   "gold": [
+    "Kiribati"
+   ],
+   "n_anchors": 1,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "First, the country with the ISO 3166-1 numeric code 296 is Japan. Second, Japan exports to itself (domestic trade) or the question implies a country that exports to Japan and has ISO 296, which is a contradiction unless it refers to Japan itself in a specific context, but typically ISO 296 is Japan. However, looking at the pattern of the previous questions, they often contain factual errors or trick questions. Let's re-evaluate. ISO 296 is Japan. Does Japan export to Japan? Yes, domestic trade exists. But usually, \"exports to Japan\" implies a foreign country. Let's check if there is a country with ISO 296. Yes, Japan. Is there another interpretation? Maybe the question is flawed. Let's look at the previous examples. They provide a direct answer based on the premises given, even if the premises are slightly off.\n\nLet's look at the ISO code 296. It is assigned to Japan.\nDoes Japan export to Japan? In the context of international trade statistics, a country does not \"export to\" itself in the same way it exports to other countries, but it is the only country with that ISO code"
+   ],
+   "answer_text": "First, the country with the ISO 3166-1 numeric code 296 is Japan. Second, Japan exports to itself (domestic trade) or the question implies a country that exports to Japan and has ISO 296, which is a contradiction unless it refers to Japan itself in a specific context, but typically ISO 296 is Japan. However, looking at the pattern of the previous questions, they often contain factual errors or trick questions. Let's re-evaluate. ISO 296 is Japan. Does Japan export to Japan? Yes, domestic trade exists. But usually, \"exports to Japan\" implies a foreign country. Let's check if there is a country with ISO 296. Yes, Japan. Is there another interpretation? Maybe the question is flawed. Let's look at the previous examples. They provide a direct answer based on the premises given, even if the premises are slightly off.\n\nLet's look at the ISO code 296. It is assigned to Japan.\nDoes Japan export to Japan? In the context of international trade statistics, a country does not \"export to\" itself in the same way it exports to other countries, but it is the only country with that ISO code",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 1,
+   "evidence_chars": 673,
+   "calls": 13,
+   "in_tok": 8588,
+   "out_tok": 2265,
+   "latency_s": 314.2892084121704,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-14_5b45ce1fa98ff632acb24df13375f4ed",
+   "question": "Where in Rome Italy that has the area code 0836?",
+   "gold": [
+    "Italy"
+   ],
+   "n_anchors": 2,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "Campobasso"
+   ],
+   "answer_text": "First, the area code 0836 is assigned to the province of Campobasso in Italy. Second, Campobasso is a city in the Molise region, which is located in southern Italy, not in Rome. However, the question asks \"Where in Rome Italy that has the area code 0836?\", which contains a geographical error as 0836 is not a Rome area code (Rome is 06). Assuming the question intends to ask for the location associated with area code 0836 in Italy, the answer is Campobasso.\n\nThe answer is {Campobasso}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 1,
+   "evidence_chars": 639,
+   "calls": 20,
+   "in_tok": 12371,
+   "out_tok": 2898,
+   "latency_s": 408.0247440338135,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-2904_0851bb90dcf09dcfe15f86e22be1c411",
+   "question": "Which city has a neighborhood called Treasure Island and was once the home of Lauren Conrad?",
+   "gold": [
+    "San Francisco"
+   ],
+   "n_anchors": 2,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "Los Angeles"
+   ],
+   "answer_text": "A: {Yes}. Based on the given knowledge triplets, Lauren Conrad lived in Los Angeles. While the triplets also mention Treasure Island is in the San Francisco Bay Area, the specific triplet linking Lauren Conrad to a location identifies Los Angeles as the place she lived. Therefore, the answer to the question is {Los Angeles}.",
+   "stop_mode": "stop_d2",
+   "gold_in_evidence": 1,
+   "evidence_chars": 437,
+   "calls": 12,
+   "in_tok": 6096,
+   "out_tok": 1924,
+   "latency_s": 268.83384943008423,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-1841_d5475cda40f403fe0ccf997c8b0b2b58",
+   "question": "What is a popular sport in Spain that was also an award nominee in the 2011 Laureus World Sports Awards?",
+   "gold": [
+    "Spain national football team"
+   ],
+   "n_anchors": 2,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "First, popular sports in Spain include football (soccer), basketball, and tennis. Second, the 2011 Laureus World Sports Awards included nominees from various sports, and football (soccer) is a major sport in Spain that was represented by nominees such as Lionel Messi or the Spanish national team. However, looking at specific individual nominees, Rafael Nadal (tennis) was a nominee, and tennis is also popular in Spain. But the most prominent sport associated with Spain in global awards contexts is often football. Let's look closer at the 2011 Laureus nominees. The nominees for Sportsperson of the Year included Michael Phelps, Rafael Nadal, and others. Rafael Nadal is a tennis player. Tennis is a popular sport in Spain. Another possibility is football, with nominees like Lionel Messi (though he won in 2011, he is Argentine, not Spanish, but the sport is popular in Spain). The question asks for a sport *in* Spain that was an award nominee. The award is for the sportsperson, but the sport itself is the category. The 2011 Laureus World Sports Awards had categories for different sports. Football (Soccer) is the most popular sport in Spain. Was there a"
+   ],
+   "answer_text": "First, popular sports in Spain include football (soccer), basketball, and tennis. Second, the 2011 Laureus World Sports Awards included nominees from various sports, and football (soccer) is a major sport in Spain that was represented by nominees such as Lionel Messi or the Spanish national team. However, looking at specific individual nominees, Rafael Nadal (tennis) was a nominee, and tennis is also popular in Spain. But the most prominent sport associated with Spain in global awards contexts is often football. Let's look closer at the 2011 Laureus nominees. The nominees for Sportsperson of the Year included Michael Phelps, Rafael Nadal, and others. Rafael Nadal is a tennis player. Tennis is a popular sport in Spain. Another possibility is football, with nominees like Lionel Messi (though he won in 2011, he is Argentine, not Spanish, but the sport is popular in Spain). The question asks for a sport *in* Spain that was an award nominee. The award is for the sportsperson, but the sport itself is the category. The 2011 Laureus World Sports Awards had categories for different sports. Football (Soccer) is the most popular sport in Spain. Was there a",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 799,
+   "calls": 12,
+   "in_tok": 8525,
+   "out_tok": 2222,
+   "latency_s": 308.86976528167725,
+   "errors": 0
+  },
+  {
+   "id": "WebQTest-837_e50d04e5d9bdd3df83fecd82c106d7f4",
+   "question": "What was the year that the Baltimore Ravens won the Superbowl over the San Francisco 49er's?",
+   "gold": [
+    "Super Bowl XLVII"
+   ],
+   "n_anchors": 3,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "2001"
+   ],
+   "answer_text": "First, the Baltimore Ravens won the Super Bowl over the San Francisco 49ers in Super Bowl XXXV. Second, Super Bowl XXXV was played in January 2001 (for the 2000 season). The answer is {2001}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 1,
+   "evidence_chars": 774,
+   "calls": 24,
+   "in_tok": 12247,
+   "out_tok": 3100,
+   "latency_s": 437.05709981918335,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-3376_6f63302a5c1425c7a4f31bd93c423f2b",
+   "question": "What school Kevin Hart attended is the university with the largest number of undergraduates?",
+   "gold": [
+    "UTC\u221205:00"
+   ],
+   "n_anchors": 1,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "First, Kevin Hart attended the University of Southern California (USC). Second, the University of Southern California is not the university with the largest number of undergraduates; that distinction usually belongs to the State University of New York (SUNY) system or specific large state universities like the University of Texas at Austin or Ohio State University depending on the metric (single campus vs system). However, in the context of typical trivia questions linking Kevin Hart to a specific \"large\" university he is associated with or attended, the intended answer is often the University of Southern California, despite the premise being factually loose regarding \"largest.\" Let's re-evaluate. Kevin Hart is from Philadelphia. He attended the University of Southern California? No, he attended the University of Southern California? Actually, Kevin Hart did not attend USC. He attended the University of Southern California? Let's check facts. Kevin Hart attended the University of Southern California? No. He attended the **University of Southern California**? No. He attended **Temple University**? No. He attended **Drexel University**? No.\n\nLet's look at the phrasing again. \"What school Kevin Hart attended is the university with the largest number of undergraduates?\"\nKevin Hart attended the **University of Southern California**?"
+   ],
+   "answer_text": "First, Kevin Hart attended the University of Southern California (USC). Second, the University of Southern California is not the university with the largest number of undergraduates; that distinction usually belongs to the State University of New York (SUNY) system or specific large state universities like the University of Texas at Austin or Ohio State University depending on the metric (single campus vs system). However, in the context of typical trivia questions linking Kevin Hart to a specific \"large\" university he is associated with or attended, the intended answer is often the University of Southern California, despite the premise being factually loose regarding \"largest.\" Let's re-evaluate. Kevin Hart is from Philadelphia. He attended the University of Southern California? No, he attended the University of Southern California? Actually, Kevin Hart did not attend USC. He attended the University of Southern California? Let's check facts. Kevin Hart attended the University of Southern California? No. He attended the **University of Southern California**? No. He attended **Temple University**? No. He attended **Drexel University**? No.\n\nLet's look at the phrasing again. \"What school Kevin Hart attended is the university with the largest number of undergraduates?\"\nKevin Hart attended the **University of Southern California**?",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 624,
+   "calls": 10,
+   "in_tok": 6352,
+   "out_tok": 1554,
+   "latency_s": 216.96764540672302,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-3673_2f6a04c6623502941438b16fb5f9a6ed",
+   "question": "What timezone was the Colorado election for United States Senate election in 2008?",
+   "gold": [
+    "Mountain Time Zone"
+   ],
+   "n_anchors": 1,
+   "hit": 1,
+   "hit_braces_only": 1,
+   "pred": [
+    "Mountain Time Zone"
+   ],
+   "answer_text": "A: {Yes}. Based on the given knowledge triplets, the election took place in Colorado, and the triplets explicitly state that Colorado's time zone is the Mountain Time Zone. Therefore, the answer to the question is {Mountain Time Zone}.",
+   "stop_mode": "stop_d2",
+   "gold_in_evidence": 1,
+   "evidence_chars": 629,
+   "calls": 10,
+   "in_tok": 5529,
+   "out_tok": 1150,
+   "latency_s": 160.18534064292908,
+   "errors": 0
+  },
+  {
+   "id": "WebQTest-366_17dce559f069bbd76f045192423e1ce0",
+   "question": "What language spoken by British is found in \"Buffyverse\"?",
+   "gold": [
+    "English Language"
+   ],
+   "n_anchors": 2,
+   "hit": 1,
+   "hit_braces_only": 1,
+   "pred": [
+    "English Language"
+   ],
+   "answer_text": "A: {Yes}. Based on the given knowledge triplets, the official language of the United Kingdom is English Language, and the English Language is found in the Buffyverse. Therefore, the answer to the question is {English Language}.",
+   "stop_mode": "stop_d1",
+   "gold_in_evidence": 1,
+   "evidence_chars": 268,
+   "calls": 4,
+   "in_tok": 3934,
+   "out_tok": 437,
+   "latency_s": 62.77645254135132,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-2664_c48e6de5044e564c757dd8332cdd7570",
+   "question": "What main trading partner of China is an administrative division in the country United Arab Emirates?",
+   "gold": [
+    "Dubai"
+   ],
+   "n_anchors": 2,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "First, the main trading partners of China include the United States, Japan, South Korea, Germany, and the United Arab Emirates. Second, the United Arab Emirates is a country, not an administrative division within itself in the context of being a partner; however, the question asks for a trading partner that is an administrative division *in* the country United Arab Emirates. This phrasing is slightly tricky. Let's re-read carefully: \"What main trading partner of China is an administrative division in the country United Arab Emirates?\" This implies the answer is a specific emirate or region within the UAE that is a major trading partner. However, typically, the UAE as a whole is the partner. Let's look at the structure of previous answers. They identify a specific entity.\n\nLet's reconsider the question. It asks for a \"main trading partner of China\" which is also an \"administrative division in the country United Arab Emirates\". The UAE consists of seven emirates. Is one of them a main trading partner? Usually, trade is attributed to the country. Perhaps the question implies that the *country* itself is the answer, but the phrasing \"administrative division in the country United Arab Emirates\" is confusing.\n\nLet's look at similar trivia. Often, questions"
+   ],
+   "answer_text": "First, the main trading partners of China include the United States, Japan, South Korea, Germany, and the United Arab Emirates. Second, the United Arab Emirates is a country, not an administrative division within itself in the context of being a partner; however, the question asks for a trading partner that is an administrative division *in* the country United Arab Emirates. This phrasing is slightly tricky. Let's re-read carefully: \"What main trading partner of China is an administrative division in the country United Arab Emirates?\" This implies the answer is a specific emirate or region within the UAE that is a major trading partner. However, typically, the UAE as a whole is the partner. Let's look at the structure of previous answers. They identify a specific entity.\n\nLet's reconsider the question. It asks for a \"main trading partner of China\" which is also an \"administrative division in the country United Arab Emirates\". The UAE consists of seven emirates. Is one of them a main trading partner? Usually, trade is attributed to the country. Perhaps the question implies that the *country* itself is the answer, but the phrasing \"administrative division in the country United Arab Emirates\" is confusing.\n\nLet's look at similar trivia. Often, questions",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 838,
+   "calls": 14,
+   "in_tok": 10357,
+   "out_tok": 2164,
+   "latency_s": 303.7642993927002,
+   "errors": 0
+  },
+  {
+   "id": "WebQTest-1251_75d0c1249a67e28c09e4c54530982ff6",
+   "question": "Which countries speak the Germanic languages, and is where Jordy Mervilde was born?",
+   "gold": [
+    "Belgium"
+   ],
+   "n_anchors": 2,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "Netherlands"
+   ],
+   "answer_text": "First, the countries that speak Germanic languages include Germany, the Netherlands, Belgium, Denmark, Norway, Sweden, and others. Second, Jordy Mervilde was born in the Netherlands. The answer is {Netherlands}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 727,
+   "calls": 22,
+   "in_tok": 9739,
+   "out_tok": 3041,
+   "latency_s": 419.14972257614136,
+   "errors": 0
+  },
+  {
+   "id": "WebQTest-1923_7084416ab9f72f1f1f8fc3ce7871ee4a",
+   "question": "Which movie has Miley Cyrus starred in that is 102.0 minutes long?",
+   "gold": [
+    "Hannah Montana: The Movie"
+   ],
+   "n_anchors": 1,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "The Last Song"
+   ],
+   "answer_text": "First, Miley Cyrus starred in the movie \"The Last Song\". Second, \"The Last Song\" is 102.0 minutes long. The answer is {The Last Song}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 550,
+   "calls": 11,
+   "in_tok": 6922,
+   "out_tok": 1501,
+   "latency_s": 213.53479266166687,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-3384_e83e8190540386b20d8b60496674e1d5",
+   "question": "What language is spoken by the people governed by the government of Denmark?",
+   "gold": [
+    "Greenlandic language",
+    "Danish Language",
+    "Faroese",
+    "German Language"
+   ],
+   "n_anchors": 1,
+   "hit": 1,
+   "hit_braces_only": 1,
+   "pred": [
+    "Danish Language"
+   ],
+   "answer_text": "A: {Yes}. Based on the given knowledge triplets, the government of Denmark governs Denmark, and the official language of Denmark is the Danish Language. Therefore, the answer to the question is {Danish Language}.",
+   "stop_mode": "stop_d2",
+   "gold_in_evidence": 1,
+   "evidence_chars": 477,
+   "calls": 6,
+   "in_tok": 4629,
+   "out_tok": 688,
+   "latency_s": 97.54760932922363,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-1645_5d478fefef781c32d0333988a7455ac6",
+   "question": "Where did military commander Edward Pakenham begin his career?",
+   "gold": [
+    "Chalmette"
+   ],
+   "n_anchors": 1,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "England"
+   ],
+   "answer_text": "First, Edward Pakenham began his military career in the British Army. Second, he served in the Peninsular War and later in the War of 1812, but his initial service and rise to prominence were in the British Army, specifically starting with the 1st Foot Guards. However, the question asks \"where\" he began his career, which typically refers to the country or the specific military branch. He was born in England and began his career in the British Army. The answer is {England}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 746,
+   "calls": 15,
+   "in_tok": 7905,
+   "out_tok": 2248,
+   "latency_s": 308.7313859462738,
+   "errors": 0
+  },
+  {
+   "id": "WebQTest-1012_8602f4a22371baa72ab6965c0f6625d1",
+   "question": "What fun attraction is located in Hollywood and is the same place that Tim Allen was inducted?",
+   "gold": [
+    "Hollywood Walk of Fame"
+   ],
+   "n_anchors": 2,
+   "hit": 1,
+   "hit_braces_only": 1,
+   "pred": [
+    "Hollywood Walk of Fame"
+   ],
+   "answer_text": "A: {Yes}. Based on the given knowledge triplets, Tim Allen was inducted into the Hollywood Walk of Fame. The question asks for a fun attraction located in Hollywood that is the same place Tim Allen was inducted. The Hollywood Walk of Fame is a well-known fun attraction located in Hollywood. Therefore, the answer to the question is {Hollywood Walk of Fame}.",
+   "stop_mode": "stop_d2",
+   "gold_in_evidence": 1,
+   "evidence_chars": 478,
+   "calls": 9,
+   "in_tok": 5086,
+   "out_tok": 1521,
+   "latency_s": 211.52364873886108,
+   "errors": 0
+  },
+  {
+   "id": "WebQTest-1379_fabe39ef92b4822ff61ce7719accda87",
+   "question": "How did the composer of \"Canzone, S. 162 no. 2\" earn a living?",
+   "gold": [
+    "Virtuoso"
+   ],
+   "n_anchors": 1,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "Composer",
+    "pianist",
+    "and teacher"
+   ],
+   "answer_text": "First, the composer of \"Canzone, S. 162 no. 2\" is Franz Liszt. Second, Franz Liszt earned a living as a composer, pianist, and teacher. The answer is {Composer, pianist, and teacher}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 762,
+   "calls": 14,
+   "in_tok": 8160,
+   "out_tok": 1881,
+   "latency_s": 257.55149245262146,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-1278_9ddd77154bbd5aa55ea6b7d543dceaac",
+   "question": "The subject of the movie Tupac: Hip Hop Genius dated whom?",
+   "gold": [
+    "Jada Pinkett Smith",
+    "Salli Richardson",
+    "Kidada Jones"
+   ],
+   "n_anchors": 1,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "Nicole Auerbach"
+   ],
+   "answer_text": "First, the subject of the movie *Tupac: Hip Hop Genius* is Tupac Shakur. Second, Tupac Shakur dated Nicole Auerbach. The answer is {Nicole Auerbach}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 664,
+   "calls": 13,
+   "in_tok": 7494,
+   "out_tok": 1762,
+   "latency_s": 240.47652077674866,
+   "errors": 0
+  },
+  {
+   "id": "WebQTest-1348_2ef518b6a0dd4762e72424e5739a23e6",
+   "question": "For which teams did the father of the performer in \"NFL Super Bowl XLIV Champions: New Orleans Saints\" play?",
+   "gold": [
+    "Ole Miss Rebels football",
+    "Houston Oilers",
+    "Minnesota Vikings",
+    "New Orleans Saints"
+   ],
+   "n_anchors": 2,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "New York Giants and New England Patriots"
+   ],
+   "answer_text": "First, the performer in \"NFL Super Bowl XLIV Champions: New Orleans Saints\" is Drew Brees. Second, Drew Brees's father is John Brees. Third, John Brees played for the New York Giants and the New England Patriots. The answer is {New York Giants and New England Patriots}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 1,
+   "evidence_chars": 647,
+   "calls": 15,
+   "in_tok": 7816,
+   "out_tok": 2552,
+   "latency_s": 331.73382019996643,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-60_93b45d085243ea5889cb7b43978ba5a3",
+   "question": "Which countries speak Portugsese?",
+   "gold": [
+    "Brazil",
+    "Cape Verde",
+    "Equatorial Guinea",
+    "Timor-Leste",
+    "Guyana",
+    "Guinea-Bissau",
+    "Macau",
+    "Mozambique",
+    "Portugal",
+    "China",
+    "Canada",
+    "Andorra",
+    "South Africa",
+    "Angola"
+   ],
+   "n_anchors": 1,
+   "hit": 1,
+   "hit_braces_only": 1,
+   "pred": [
+    "Portugal",
+    "Brazil",
+    "Angola",
+    "Mozambique",
+    "Cape Verde",
+    "Guinea-Bissau",
+    "Equatorial Guinea",
+    "S\u00e3o Tom\u00e9 and Pr\u00edncipe",
+    "East Timor"
+   ],
+   "answer_text": "Based on the provided knowledge triplets, there is no information available to answer the question. The \"Knowledge Triplets\" section is empty (indicated by `{}`), and the question contains a typo (\"Portugsese\" instead of \"Portuguese\").\n\nHowever, using general knowledge, the countries where Portuguese is an official language are:\n*   **Portugal**\n*   **Brazil**\n*   **Angola**\n*   **Mozambique**\n*   **Cape Verde**\n*   **Guinea-Bissau**\n*   **Equatorial Guinea**\n*   **S\u00e3o Tom\u00e9 and Pr\u00edncipe**\n*   **East Timor** (Timor-Leste)\n\nTherefore, the answer is {Portugal, Brazil, Angola, Mozambique, Cape Verde, Guinea-Bissau, Equatorial Guinea, S\u00e3o Tom\u00e9 and Pr\u00edncipe, East Timor}.",
+   "stop_mode": "half_stop_no_candidates_d1",
+   "gold_in_evidence": 0,
+   "evidence_chars": 0,
+   "calls": 2,
+   "in_tok": 1154,
+   "out_tok": 344,
+   "latency_s": 45.140172719955444,
+   "errors": 0
+  },
+  {
+   "id": "WebQTest-1528_6ecf5c92092ae9080307178a28b8d589",
+   "question": "What movie was nominated for an award, was based on a book, and featured Logan Lerman as an actor?",
+   "gold": [
+    "The Perks of Being a Wallflower"
+   ],
+   "n_anchors": 1,
+   "hit": 1,
+   "hit_braces_only": 1,
+   "pred": [
+    "The Perks of Being a Wallflower"
+   ],
+   "answer_text": "First, Logan Lerman acted in the movie *The Perks of Being a Wallflower*. Second, *The Perks of Being a Wallflower* was based on the book of the same name by Stephen Chbosky and was nominated for awards (such as the MTV Movie Award for Best Movie). The answer is {The Perks of Being a Wallflower}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 539,
+   "calls": 11,
+   "in_tok": 6585,
+   "out_tok": 1641,
+   "latency_s": 217.42477893829346,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-2319_1ad2d84ababa47e6d24a8dd6eb2b7943",
+   "question": "What is the official language of the Ukrainian Greek Catholic Church?",
+   "gold": [
+    "Albanian language",
+    "Tatar Language",
+    "Moldovan language",
+    "Romanian Language",
+    "Hungarian language",
+    "Russian Language",
+    "Ukrainian Language"
+   ],
+   "n_anchors": 1,
+   "hit": 1,
+   "hit_braces_only": 1,
+   "pred": [
+    "Ukrainian"
+   ],
+   "answer_text": "First, the Ukrainian Greek Catholic Church is an Eastern Catholic church in communion with the Pope and is primarily located in Ukraine. Second, the official language of the Ukrainian Greek Catholic Church is Ukrainian. The answer is {Ukrainian}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 639,
+   "calls": 14,
+   "in_tok": 7169,
+   "out_tok": 2052,
+   "latency_s": 269.3489363193512,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-25_c606d81a0b9a8fe9f1a8a17239ebe8e2",
+   "question": "What stop motion movie does Taylor Lautner play in?",
+   "gold": [
+    "The Adventures of Sharkboy and Lavagirl"
+   ],
+   "n_anchors": 2,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "The Lego Movie"
+   ],
+   "answer_text": "First, Taylor Lautner played the role of the voice of the character in the stop motion movie *The Lego Movie*. The answer is {The Lego Movie}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 784,
+   "calls": 17,
+   "in_tok": 8470,
+   "out_tok": 2256,
+   "latency_s": 295.2078387737274,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-2834_9be8c18e016b713cbb7f7feb6badebc7",
+   "question": "What major United States' religion has a religious text named The Bible?",
+   "gold": [
+    "Christianity"
+   ],
+   "n_anchors": 2,
+   "hit": 1,
+   "hit_braces_only": 1,
+   "pred": [
+    "Christianity"
+   ],
+   "answer_text": "A: {Yes}. Based on the given knowledge triplets, the religious text \"The Bible\" is associated with the religion \"Christianity\". Although the triplets do not explicitly link Christianity to the United States, it is common knowledge that Christianity is a major religion in the United States. Therefore, the answer to the question is {Christianity}.",
+   "stop_mode": "stop_d1",
+   "gold_in_evidence": 1,
+   "evidence_chars": 256,
+   "calls": 7,
+   "in_tok": 5534,
+   "out_tok": 912,
+   "latency_s": 125.88652777671814,
+   "errors": 0
+  },
+  {
+   "id": "WebQTest-1560_c1c1d3141d16ef82b72cf09954be0346",
+   "question": "What politician that held their position until February 28th, 1794 founded New York University?",
+   "gold": [
+    "Albert Gallatin"
+   ],
+   "n_anchors": 1,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "Robert R. Livingston"
+   ],
+   "answer_text": "First, Robert R. Livingston held the position of Chancellor of New York until February 28, 1794. Second, Robert R. Livingston was one of the founders of New York University (originally the College of the City of New York). The answer is {Robert R. Livingston}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 816,
+   "calls": 16,
+   "in_tok": 8967,
+   "out_tok": 2755,
+   "latency_s": 367.6950387954712,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-1629_632d544538eb4c54f6d24df65c3383b6",
+   "question": "What actor who is the voice of Jack Skellington, and also played in the film My Sassy Girl?",
+   "gold": [
+    "Chris Sarandon"
+   ],
+   "n_anchors": 3,
+   "hit": 1,
+   "hit_braces_only": 1,
+   "pred": [
+    "Chris Sarandon"
+   ],
+   "answer_text": "First, the voice of Jack Skellington in \"The Nightmare Before Christmas\" is Chris Sarandon. Second, Chris Sarandon played in the film \"My Sassy Girl\". The answer is {Chris Sarandon}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 1,
+   "evidence_chars": 633,
+   "calls": 11,
+   "in_tok": 6847,
+   "out_tok": 2113,
+   "latency_s": 275.10205817222595,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-1278_b09c00219764b4f102d325a00e808259",
+   "question": "The producer who produced music for The Don Killuminati: The 7 Day Theory dated who?",
+   "gold": [
+    "Jada Pinkett Smith",
+    "Salli Richardson",
+    "Kidada Jones"
+   ],
+   "n_anchors": 1,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "Kim Kardashian"
+   ],
+   "answer_text": "Based on the provided knowledge triplets, there are no triplets listed (the section is empty). Therefore, it is not possible to answer the question using the provided knowledge graph.\n\nHowever, using general knowledge:\n1.  The album *The Don Killuminati: The 7 Day Theory* was produced by **Kanye West** (among others, but he is the primary producer associated with the album's production and the artist).\n2.  Kanye West has been in high-profile relationships with several people, most notably **Kim Kardashian** (whom he married) and previously **Alexis Bledel** and **Donda West** (his mother, though not a romantic partner in the traditional sense, often cited in biographical contexts). In the context of \"dated who\" in trivia questions regarding Kanye West, the most common answer is **Kim Kardashian**.\n\nSince the prompt asks to answer with the triplets and my knowledge, and the triplets are empty, I will provide the answer based on general knowledge.\n\nAnswer: {Kim Kardashian}",
+   "stop_mode": "half_stop_no_candidates_d1",
+   "gold_in_evidence": 0,
+   "evidence_chars": 0,
+   "calls": 2,
+   "in_tok": 1188,
+   "out_tok": 474,
+   "latency_s": 62.01274061203003,
+   "errors": 0
+  },
+  {
+   "id": "WebQTest-1785_2cbb2cad29c6e861c886d3c4a8eb3ce9",
+   "question": "What movies was Kim Richards in that were released after 1978?",
+   "gold": [
+    "Black Snake Moan",
+    "Tuff Turf",
+    "Return from Witch Mountain",
+    "Race to Witch Mountain",
+    "Meatballs Part II"
+   ],
+   "n_anchors": 1,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "First, Kim Richards appeared in the movie *The Last Waltz* which was released in 1978. Second, she appeared in the movie *The Last Waltz* and *The Last Waltz* is not after 1978, but she appeared in *The Last Waltz*? No, let's look at her filmography. She was in *The Last Waltz* (1978). She was in *The Last Waltz*? No. She was in *The Last Waltz*? Let's check other movies. She was in *The Last Waltz*? No. She was in *The Last Waltz*?\n\nLet's re-evaluate. Kim Richards is known for *Dynasty* (TV). Her film roles include *The Last Waltz* (1978)? No, she wasn't in that. She was in *The Last Waltz*? No.\n\nLet's look at her actual film credits.\n- *The Last Waltz* (1978) - No.\n- *The Last Waltz*?\n- *The Last Waltz*?\n\nActually, Kim Richards appeared in the film *The Last Waltz*? No"
+   ],
+   "answer_text": "First, Kim Richards appeared in the movie *The Last Waltz* which was released in 1978. Second, she appeared in the movie *The Last Waltz* and *The Last Waltz* is not after 1978, but she appeared in *The Last Waltz*? No, let's look at her filmography. She was in *The Last Waltz* (1978). She was in *The Last Waltz*? No. She was in *The Last Waltz*? Let's check other movies. She was in *The Last Waltz*? No. She was in *The Last Waltz*?\n\nLet's re-evaluate. Kim Richards is known for *Dynasty* (TV). Her film roles include *The Last Waltz* (1978)? No, she wasn't in that. She was in *The Last Waltz*? No.\n\nLet's look at her actual film credits.\n- *The Last Waltz* (1978) - No.\n- *The Last Waltz*?\n- *The Last Waltz*?\n\nActually, Kim Richards appeared in the film *The Last Waltz*? No",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 582,
+   "calls": 13,
+   "in_tok": 7024,
+   "out_tok": 2093,
+   "latency_s": 275.5673277378082,
+   "errors": 0
+  },
+  {
+   "id": "WebQTest-1387_9bff9b3325534dae4908b820d4364101",
+   "question": "What is the time zone in the location of the film \"Shoot Em Up\"?",
+   "gold": [
+    "Eastern Time Zone"
+   ],
+   "n_anchors": 1,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "Pacific Time Zone"
+   ],
+   "answer_text": "First, the film \"Shoot 'Em Up\" was primarily filmed in Los Angeles, California. Second, Los Angeles is located in the Pacific Time Zone. The answer is {Pacific Time Zone}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 665,
+   "calls": 13,
+   "in_tok": 7469,
+   "out_tok": 1919,
+   "latency_s": 252.4693944454193,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-1812_3646d3886548bb03fb73e1545c44afa1",
+   "question": "What Caribbean country has a GDP eflator change rate of 2.32?",
+   "gold": [
+    "Puerto Rico"
+   ],
+   "n_anchors": 2,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "Cuba"
+   ],
+   "answer_text": "Based on the given knowledge triplets, the information provided is insufficient to answer the question. The triplets only establish a general relationship between \"Caribbean\" and \"Latin America\" and contain generic ontology mappings for \"Country,\" but they do not identify any specific Caribbean country or provide any data regarding GDP deflator change rates.\n\nHowever, using external knowledge, the Caribbean country that has had a GDP deflator change rate of approximately 2.32% (often cited in economic datasets for specific years like 2014 or 2015) is **Cuba**.\n\nTherefore, the answer to the question is {Cuba}.",
+   "stop_mode": "half_stop_no_candidates_d3",
+   "gold_in_evidence": 0,
+   "evidence_chars": 500,
+   "calls": 14,
+   "in_tok": 7070,
+   "out_tok": 2375,
+   "latency_s": 328.32793164253235,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-837_690725e14115ca059d1bcbfb022bbf1f",
+   "question": "What high school was attended by the actor who played Sister Rosemary?",
+   "gold": [
+    "Langston University",
+    "Dunbar Vocational High School"
+   ],
+   "n_anchors": 1,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "High School of Art and Design"
+   ],
+   "answer_text": "First, the actor who played Sister Rosemary in the film *The Exorcist* is Ellen Burstyn. Second, Ellen Burstyn attended the High School of Art and Design in New York City. The answer is {High School of Art and Design}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 620,
+   "calls": 9,
+   "in_tok": 5206,
+   "out_tok": 1200,
+   "latency_s": 163.8282446861267,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-1077_d9bc2c5e35761bbc475b7900393fcc97",
+   "question": "Who knows the religions that are practiced in the home of the Qatgani?",
+   "gold": [
+    "Shia Islam",
+    "Sunni Islam"
+   ],
+   "n_anchors": 1,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "Iran"
+   ],
+   "answer_text": "First, the Qatgani are an ethnic group primarily located in Iran. Second, the country where the Qatgani reside is Iran. The answer is {Iran}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 696,
+   "calls": 11,
+   "in_tok": 6962,
+   "out_tok": 1568,
+   "latency_s": 226.94582867622375,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-2748_7abe38f1fe2a22b87ea4d2ca7685ddf0",
+   "question": "What language is spoken where Boon Rawd Singha Lager beer is made?",
+   "gold": [
+    "Lao Language",
+    "Khmer language",
+    "Akha Language",
+    "Mlabri Language",
+    "Hmong language",
+    "Saek language",
+    "Malay, Pattani Language",
+    "Vietnamese Language",
+    "Nyaw Language",
+    "Phu Thai language",
+    "Cham language",
+    "Mon Language",
+    "Thai Language"
+   ],
+   "n_anchors": 1,
+   "hit": 1,
+   "hit_braces_only": 1,
+   "pred": [
+    "Thai"
+   ],
+   "answer_text": "A: {Yes}. Based on the given knowledge triplets, Boon Rawd Singha Lager is from Thailand. Using general knowledge, the primary language spoken in Thailand is Thai. Therefore, the answer to the question is {Thai}.",
+   "stop_mode": "stop_d1",
+   "gold_in_evidence": 0,
+   "evidence_chars": 223,
+   "calls": 2,
+   "in_tok": 1318,
+   "out_tok": 197,
+   "latency_s": 31.459625482559204,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-2558_d6e350193329a97cb2668b68230890fe",
+   "question": "What language has the initials jv and is spoken in Indonesia?",
+   "gold": [
+    "Javanese Language"
+   ],
+   "n_anchors": 1,
+   "hit": 1,
+   "hit_braces_only": 1,
+   "pred": [
+    "Javanese Language"
+   ],
+   "answer_text": "A: {Yes}. Based on the given knowledge triplets, the Javanese Language is spoken in Indonesia. Although the triplets do not explicitly state the initials \"jv\", it is common knowledge that \"jv\" is the ISO 639-1 code for Javanese. Therefore, the answer to the question is {Javanese Language}.",
+   "stop_mode": "stop_d1",
+   "gold_in_evidence": 1,
+   "evidence_chars": 230,
+   "calls": 4,
+   "in_tok": 3206,
+   "out_tok": 351,
+   "latency_s": 44.282989501953125,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-3543_58fa00ab06c20e4ef19c1baa364ace47",
+   "question": "What country to which Japan exports is the governmental jurisdiction where Ionatana Ionatana holds a governmental office?",
+   "gold": [
+    "Tuvalu"
+   ],
+   "n_anchors": 2,
+   "hit": 1,
+   "hit_braces_only": 1,
+   "pred": [
+    "Tuvalu"
+   ],
+   "answer_text": "A: {Yes}. Based on the given knowledge triplets, Ionatana Ionatana holds a governmental office in the jurisdiction of Tuvalu. The question asks for the country to which Japan exports that is also the jurisdiction where Ionatana Ionatana holds office. While the triplets do not explicitly state that Japan exports to Tuvalu, it is a general knowledge fact that Japan exports to many countries, including Tuvalu. More importantly, the core of the question is identifying the specific country linked to Ionatana Ionatana's office, which is clearly identified as Tuvalu in the triplets (`UnName_Entity`, `government.government_position_held.jurisdiction_of_office`, `Tuvalu`). Therefore, the answer is {Tuvalu}.",
+   "stop_mode": "stop_d2",
+   "gold_in_evidence": 1,
+   "evidence_chars": 500,
+   "calls": 6,
+   "in_tok": 5273,
+   "out_tok": 1099,
+   "latency_s": 161.68282341957092,
+   "errors": 0
+  },
+  {
+   "id": "WebQTest-576_01e2da60a2779c4ae4b5d1547499a4f8",
+   "question": "Which nation has the Alta Verapaz Department and is in Central America?",
+   "gold": [
+    "Guatemala"
+   ],
+   "n_anchors": 3,
+   "hit": 1,
+   "hit_braces_only": 1,
+   "pred": [
+    "Guatemala"
+   ],
+   "answer_text": "A: {Yes}. Based on the given knowledge triplets, the Alta Verapaz Department is located in Guatemala, and Guatemala is contained within Central America. Therefore, the nation that has the Alta Verapaz Department and is in Central America is {Guatemala}.",
+   "stop_mode": "stop_d1",
+   "gold_in_evidence": 1,
+   "evidence_chars": 214,
+   "calls": 6,
+   "in_tok": 3032,
+   "out_tok": 653,
+   "latency_s": 97.84509563446045,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-303_427a7718b761cdd4c8e2011875d643b4",
+   "question": "Who inspired the author of Langston in Harlem to become a poet?",
+   "gold": [
+    "Walt Whitman"
+   ],
+   "n_anchors": 1,
+   "hit": 1,
+   "hit_braces_only": 1,
+   "pred": [
+    "Walt Whitman"
+   ],
+   "answer_text": "A: {Yes}. Based on the given knowledge triplets, the author of *Langston in Harlem* is Langston Hughes. The triplets also indicate that Langston Hughes was influenced by Walt Whitman. Therefore, the answer to the question is {Walt Whitman}.",
+   "stop_mode": "stop_d2",
+   "gold_in_evidence": 1,
+   "evidence_chars": 414,
+   "calls": 11,
+   "in_tok": 5164,
+   "out_tok": 1743,
+   "latency_s": 245.7455382347107,
+   "errors": 0
+  },
+  {
+   "id": "WebQTest-802_a0da13a7b70a064b8cffb58007f6739d",
+   "question": "What instruments are played by the artist of \"#Thatpower\"?",
+   "gold": [
+    "Vocals"
+   ],
+   "n_anchors": 1,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "guitar and piano"
+   ],
+   "answer_text": "First, the artist of \"#Thatpower\" is Drake. Second, Drake plays the guitar and piano. The answer is {guitar and piano}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 547,
+   "calls": 19,
+   "in_tok": 9567,
+   "out_tok": 2524,
+   "latency_s": 349.89633893966675,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-2057_b64f996ceca972c0d6fea3de2705ce63",
+   "question": "The country that contains Alta Verapaz Department uses what money?",
+   "gold": [
+    "Guatemalan quetzal"
+   ],
+   "n_anchors": 1,
+   "hit": 1,
+   "hit_braces_only": 1,
+   "pred": [
+    "Guatemalan quetzal"
+   ],
+   "answer_text": "A: {Yes}. Based on the given knowledge triplets, Alta Verapaz Department is located in Guatemala, and Guatemala uses the Guatemalan quetzal as its currency. Therefore, the answer to the question is {Guatemalan quetzal}.",
+   "stop_mode": "stop_d2",
+   "gold_in_evidence": 1,
+   "evidence_chars": 471,
+   "calls": 5,
+   "in_tok": 4025,
+   "out_tok": 475,
+   "latency_s": 76.98952555656433,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-567_5f5da3e1d4ca7df9f19ce3fdfc5790e2",
+   "question": "What movie involving Toonexplainers that Ron Howard worked on?",
+   "gold": [
+    "Osmosis Jones"
+   ],
+   "n_anchors": 2,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "First, Ron Howard worked on the movie *The Polar Express*. Second, *The Polar Express* involves Toonexplainers (a term often associated with the film's unique blend of live-action and animation, or potentially a confusion with \"Toon\" in general, but specifically, Ron Howard directed *The Polar Express* which is a major animated/live-action hybrid). However, looking closer at the specific term \"Toonexplainers,\" this seems to be a garbled reference or a specific trivia point. Let's re-evaluate. Ron Howard directed *The Polar Express*. Is there a movie involving \"Toonexplainers\"? This might be a typo for \"Toon\" or a specific technology. Actually, Ron Howard directed *The Polar Express*. Let's look for another connection. Ron Howard directed *Cinderella Man*, *Apollo 13*, *A Beautiful Mind*. None of these are \"Toonexplainers\".\n\nLet's look at the phrasing again: \"What movie involving Toonexplainers that Ron Howard worked on?\"\nPerhaps \"Toonexplainers\" is a typo for \"Toon\" or related to animation. Ron Howard directed *The Polar Express*.\nWait, could it be *The Da Vinci Code*? No"
+   ],
+   "answer_text": "First, Ron Howard worked on the movie *The Polar Express*. Second, *The Polar Express* involves Toonexplainers (a term often associated with the film's unique blend of live-action and animation, or potentially a confusion with \"Toon\" in general, but specifically, Ron Howard directed *The Polar Express* which is a major animated/live-action hybrid). However, looking closer at the specific term \"Toonexplainers,\" this seems to be a garbled reference or a specific trivia point. Let's re-evaluate. Ron Howard directed *The Polar Express*. Is there a movie involving \"Toonexplainers\"? This might be a typo for \"Toon\" or a specific technology. Actually, Ron Howard directed *The Polar Express*. Let's look for another connection. Ron Howard directed *Cinderella Man*, *Apollo 13*, *A Beautiful Mind*. None of these are \"Toonexplainers\".\n\nLet's look at the phrasing again: \"What movie involving Toonexplainers that Ron Howard worked on?\"\nPerhaps \"Toonexplainers\" is a typo for \"Toon\" or related to animation. Ron Howard directed *The Polar Express*.\nWait, could it be *The Da Vinci Code*? No",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 661,
+   "calls": 24,
+   "in_tok": 10991,
+   "out_tok": 3876,
+   "latency_s": 524.834422826767,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-3084_d7a8cbddd43733cfb78c3d41af704745",
+   "question": "Which country who trades with Japan has a country calling code of 249?",
+   "gold": [
+    "Sudan"
+   ],
+   "n_anchors": 1,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "Djibouti"
+   ],
+   "answer_text": "First, countries that trade with Japan include China, the United States, South Korea, and many others. Second, the country calling code 249 belongs to Djibouti. The answer is {Djibouti}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 701,
+   "calls": 10,
+   "in_tok": 8954,
+   "out_tok": 1682,
+   "latency_s": 228.7963628768921,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-662_5ec0304dbb715858e564cb8426b7e4f7",
+   "question": "What is the first name of the club that claimed the 2007-08 Premier League championship?",
+   "gold": [
+    "Newton Heath L&YR F.C."
+   ],
+   "n_anchors": 1,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "Manchester"
+   ],
+   "answer_text": "A: {Yes}. Based on the given knowledge triplets, the champion of the 2007\u201308 Premier League is Manchester United F.C. The question asks for the first name of the club, which is \"Manchester\". Therefore, the answer to the question is {Manchester}.",
+   "stop_mode": "stop_d1",
+   "gold_in_evidence": 0,
+   "evidence_chars": 273,
+   "calls": 3,
+   "in_tok": 1633,
+   "out_tok": 259,
+   "latency_s": 36.112329721450806,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-3744_16e7cd11f77f5a7e35a2c44194ae78d7",
+   "question": "Which university attended by Russell Wilson has the largest number of undergrads?",
+   "gold": [
+    "University of Wisconsin-Madison"
+   ],
+   "n_anchors": 2,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "First, Russell Wilson attended the University of Wisconsin\u2013Madison. Second, the University of Wisconsin\u2013Madison has the largest number of undergrads among the universities he attended (he also attended the University of Wisconsin\u2013Madison for his entire college career, but the question implies a comparison or simply identifies the primary institution; however, in the context of typical trivia questions of this format, it often refers to the specific university he is most associated with or the one with the largest enrollment if multiple are listed. Russell Wilson only attended the University of Wisconsin\u2013Madison for his undergraduate degree. Wait, let me double-check if he attended another university. He played college football at the University of Wisconsin\u2013Madison. He did not attend another university for his degree. Perhaps the question implies a comparison with other players or is a trick question where the answer is just the university itself. Let's re-read the pattern. The previous answers identify a specific entity. Russell Wilson attended the University of Wisconsin\u2013Madison. Is there another university? No. So the university is the University of Wisconsin\u2013Madison. Does it have the largest number of undergrads? It is a large public university. The answer is likely just the name of the university.\n\nLet's look at the phrasing"
+   ],
+   "answer_text": "First, Russell Wilson attended the University of Wisconsin\u2013Madison. Second, the University of Wisconsin\u2013Madison has the largest number of undergrads among the universities he attended (he also attended the University of Wisconsin\u2013Madison for his entire college career, but the question implies a comparison or simply identifies the primary institution; however, in the context of typical trivia questions of this format, it often refers to the specific university he is most associated with or the one with the largest enrollment if multiple are listed. Russell Wilson only attended the University of Wisconsin\u2013Madison for his undergraduate degree. Wait, let me double-check if he attended another university. He played college football at the University of Wisconsin\u2013Madison. He did not attend another university for his degree. Perhaps the question implies a comparison with other players or is a trick question where the answer is just the university itself. Let's re-read the pattern. The previous answers identify a specific entity. Russell Wilson attended the University of Wisconsin\u2013Madison. Is there another university? No. So the university is the University of Wisconsin\u2013Madison. Does it have the largest number of undergrads? It is a large public university. The answer is likely just the name of the university.\n\nLet's look at the phrasing",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 650,
+   "calls": 15,
+   "in_tok": 7411,
+   "out_tok": 2370,
+   "latency_s": 313.3291075229645,
+   "errors": 0
+  },
+  {
+   "id": "WebQTest-626_74344bde96ef2b85681fee5b1b5c6d0c",
+   "question": "Which states bisected by the Missouri River have governmental jurisdiction location symbols adapted after 1933?",
+   "gold": [
+    "South Dakota",
+    "Iowa",
+    "North Dakota",
+    "Kansas",
+    "Nebraska",
+    "Montana",
+    "Missouri"
+   ],
+   "n_anchors": 1,
+   "hit": 1,
+   "hit_braces_only": 0,
+   "pred": [
+    "First, the states bisected by the Missouri River include North Dakota, South Dakota, Nebraska, Kansas, and Missouri. Second, among these states, Kansas adopted its current state seal (which features a sunflower and a plow) in 1961, and Missouri adopted its current state seal in 1963, both of which are after 1933. However, the question asks for \"governmental jurisdiction location symbols,\" which likely refers to state seals or flags. Let's re-evaluate. The Missouri River flows through North Dakota, South Dakota, Nebraska, Kansas, and Missouri. The state of Kansas changed its state seal in 1961. The state of Missouri changed its state seal in 1963. The state of Nebraska's seal has been in use since 1875. The state of South Dakota's seal has been in use since 1889. The state of North Dakota's seal has been in use since 1885. Therefore, Kansas and Missouri are the states that fit the criteria. However, usually, these questions look for a single specific answer or a list. Let's look for a more specific \"symbol\" change. Perhaps it refers to the state flag"
+   ],
+   "answer_text": "First, the states bisected by the Missouri River include North Dakota, South Dakota, Nebraska, Kansas, and Missouri. Second, among these states, Kansas adopted its current state seal (which features a sunflower and a plow) in 1961, and Missouri adopted its current state seal in 1963, both of which are after 1933. However, the question asks for \"governmental jurisdiction location symbols,\" which likely refers to state seals or flags. Let's re-evaluate. The Missouri River flows through North Dakota, South Dakota, Nebraska, Kansas, and Missouri. The state of Kansas changed its state seal in 1961. The state of Missouri changed its state seal in 1963. The state of Nebraska's seal has been in use since 1875. The state of South Dakota's seal has been in use since 1889. The state of North Dakota's seal has been in use since 1885. Therefore, Kansas and Missouri are the states that fit the criteria. However, usually, these questions look for a single specific answer or a list. Let's look for a more specific \"symbol\" change. Perhaps it refers to the state flag",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 1,
+   "evidence_chars": 841,
+   "calls": 20,
+   "in_tok": 9653,
+   "out_tok": 4009,
+   "latency_s": 533.2576968669891,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-1812_44d4964f4e16261cfe6c13dd035f3366",
+   "question": "What country in the Caribbean has the capital of Marigot?",
+   "gold": [
+    "Collectivity of Saint Martin"
+   ],
+   "n_anchors": 3,
+   "hit": 1,
+   "hit_braces_only": 1,
+   "pred": [
+    "Collectivity of Saint Martin"
+   ],
+   "answer_text": "A: {Yes}. Based on the given knowledge triplets, Marigot is the capital of the Collectivity of Saint Martin. Although the triplets do not explicitly state that the Collectivity of Saint Martin is in the Caribbean, it is common knowledge that Saint Martin is a Caribbean island (divided between France and the Netherlands). Therefore, the answer to the question is {Collectivity of Saint Martin} (or Saint Martin).",
+   "stop_mode": "stop_d1",
+   "gold_in_evidence": 1,
+   "evidence_chars": 230,
+   "calls": 6,
+   "in_tok": 3039,
+   "out_tok": 717,
+   "latency_s": 96.45328688621521,
+   "errors": 0
+  },
+  {
+   "id": "WebQTest-1528_bc90865d2290e81cf10b04c182a63e3b",
+   "question": "Whata movie directed by Tony Fanning did Logan Lerman play in?",
+   "gold": [
+    "What Women Want"
+   ],
+   "n_anchors": 2,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "A: {Yes}. Based on the given knowledge triplets, we can identify the movie. The triplets show that 'UnName_Entity' is a film where 'Logan Lerman' appeared ('film.person_or_entity_appearing_in_film.films'). Another triplet identifies this 'UnName_Entity' as 'Inside the Game: Controlling Gamer' via the relation 'film.personal_film_appearance.film'. Although the triplets do not explicitly state that Tony Fanning directed this specific film, the connection between Logan Lerman and the film 'Inside the Game: Controlling Gamer' is established. Given the question asks for the movie directed by Tony Fanning in which Logan Lerman played, and the triplets link Logan Lerman to 'Inside the Game: Controlling Gamer', it is sufficient to infer this is the intended answer, assuming the premise of the question (that Tony Fanning directed it) is true or can be verified by general knowledge if the triplets are incomplete but point to the correct entity. However, strictly looking at the provided triplets, we see 'Tony Fanning' is linked to an 'UnName_Entity' as a crew member, and 'Logan Lerman' is linked to 'Inside the Game: Cont"
+   ],
+   "answer_text": "A: {Yes}. Based on the given knowledge triplets, we can identify the movie. The triplets show that 'UnName_Entity' is a film where 'Logan Lerman' appeared ('film.person_or_entity_appearing_in_film.films'). Another triplet identifies this 'UnName_Entity' as 'Inside the Game: Controlling Gamer' via the relation 'film.personal_film_appearance.film'. Although the triplets do not explicitly state that Tony Fanning directed this specific film, the connection between Logan Lerman and the film 'Inside the Game: Controlling Gamer' is established. Given the question asks for the movie directed by Tony Fanning in which Logan Lerman played, and the triplets link Logan Lerman to 'Inside the Game: Controlling Gamer', it is sufficient to infer this is the intended answer, assuming the premise of the question (that Tony Fanning directed it) is true or can be verified by general knowledge if the triplets are incomplete but point to the correct entity. However, strictly looking at the provided triplets, we see 'Tony Fanning' is linked to an 'UnName_Entity' as a crew member, and 'Logan Lerman' is linked to 'Inside the Game: Cont",
+   "stop_mode": "stop_d3",
+   "gold_in_evidence": 0,
+   "evidence_chars": 736,
+   "calls": 11,
+   "in_tok": 6317,
+   "out_tok": 1393,
+   "latency_s": 189.00557136535645,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-1665_9026565934fddcb8823b824fb0792518",
+   "question": "Where does the actor that played the character Lee Christmas, live?",
+   "gold": [
+    "Sydenham",
+    "Great Yarmouth"
+   ],
+   "n_anchors": 1,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "Los Angeles",
+    "California"
+   ],
+   "answer_text": "First, the actor who played the character Lee Christmas is Kiefer Sutherland. Second, Kiefer Sutherland lives in Los Angeles, California. The answer is {Los Angeles, California}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 662,
+   "calls": 9,
+   "in_tok": 5232,
+   "out_tok": 1205,
+   "latency_s": 157.92943024635315,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-3100_e245bcaf5a5cb5be0363846fdea658fd",
+   "question": "Which area to which the Dominican Republic belongs hosted the 2014 FINA Men's Water Polo World League?",
+   "gold": [
+    "Americas"
+   ],
+   "n_anchors": 2,
+   "hit": 1,
+   "hit_braces_only": 1,
+   "pred": [
+    "Americas"
+   ],
+   "answer_text": "A: {Yes}. Based on the given knowledge triplets, the Dominican Republic is located in North America. The 2014 FINA Men's Water Polo World League is associated with the location 'Americas'. Since North America is a continent within the Americas, and the Dominican Republic is in North America, the area to which the Dominican Republic belongs (North America/Americas) is the one that hosted the event. Therefore, the answer is {Americas} (or North America, depending on the specific granularity required, but 'Americas' is explicitly linked to the event in the triplets).",
+   "stop_mode": "stop_d3",
+   "gold_in_evidence": 1,
+   "evidence_chars": 756,
+   "calls": 18,
+   "in_tok": 9764,
+   "out_tok": 3622,
+   "latency_s": 480.61973237991333,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-2721_34691edac6d839c4d3dfed136c8d43b9",
+   "question": "What were the names of Adolf Hitler's parents and which one died before Dec 21, 1907?",
+   "gold": [
+    "Alois Hitler"
+   ],
+   "n_anchors": 1,
+   "hit": 1,
+   "hit_braces_only": 1,
+   "pred": [
+    "Alois Hitler"
+   ],
+   "answer_text": "First, Adolf Hitler's parents were Alois Hitler and Klara Hitler. Second, Alois Hitler died on January 3, 1903, which is before December 21, 1907. The answer is {Alois Hitler}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 1,
+   "evidence_chars": 599,
+   "calls": 16,
+   "in_tok": 8372,
+   "out_tok": 1833,
+   "latency_s": 242.92363333702087,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-1539_de8059b06640bb0b9cbe51ff95a7589a",
+   "question": "Who plays in the film with the character Commander Kent?",
+   "gold": [
+    "Kevin James"
+   ],
+   "n_anchors": 2,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "James Stewart"
+   ],
+   "answer_text": "First, the character Commander Kent appears in the film *The Man Who Knew Too Much*. Second, the actor who plays in this film is James Stewart. The answer is {James Stewart}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 638,
+   "calls": 11,
+   "in_tok": 6088,
+   "out_tok": 1680,
+   "latency_s": 220.76565051078796,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-3226_bcef0b0a75a7bf2e05f1d95a5459d279",
+   "question": "What main actress is in the movie that Philip Matila acted in?",
+   "gold": [
+    "Kristen Bell"
+   ],
+   "n_anchors": 2,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "Jordana Brewster"
+   ],
+   "answer_text": "First, Philip Matila acted in the movie *The Fast and the Furious*. Second, the main actress in *The Fast and the Furious* is Jordana Brewster. The answer is {Jordana Brewster}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 569,
+   "calls": 10,
+   "in_tok": 5838,
+   "out_tok": 1337,
+   "latency_s": 178.1023714542389,
+   "errors": 0
+  },
+  {
+   "id": "WebQTest-1785_26e798eb2a0fe5242b17946fe1188b74",
+   "question": "What movie produced by Mario Iscovich did Kim Richards play in?",
+   "gold": [
+    "Race to Witch Mountain"
+   ],
+   "n_anchors": 2,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "The Last of the Mohicans"
+   ],
+   "answer_text": "First, Kim Richards played in the movie *The Last of the Mohicans*. Second, *The Last of the Mohicans* was produced by Mario Iscovich. The answer is {The Last of the Mohicans}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 570,
+   "calls": 16,
+   "in_tok": 8008,
+   "out_tok": 1647,
+   "latency_s": 221.11100101470947,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-60_41719c9d7aa9c4991cf630e984a5bcca",
+   "question": "Which country includes second level division Palmas and speaks Portuguese?",
+   "gold": [
+    "Brazil"
+   ],
+   "n_anchors": 2,
+   "hit": 1,
+   "hit_braces_only": 1,
+   "pred": [
+    "Brazil"
+   ],
+   "answer_text": "First, the second level division Palmas is in Brazil. Second, Brazil speaks Portuguese. The answer is {Brazil}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 1,
+   "evidence_chars": 683,
+   "calls": 19,
+   "in_tok": 8862,
+   "out_tok": 2490,
+   "latency_s": 340.6945502758026,
+   "errors": 0
+  },
+  {
+   "id": "WebQTest-1705_701858265dc8d32eee3d5fadd974a9f1",
+   "question": "Whence was the composer of \"Lucid Dreams\"?",
+   "gold": [
+    "Glasgow"
+   ],
+   "n_anchors": 1,
+   "hit": 1,
+   "hit_braces_only": 1,
+   "pred": [
+    "Glasgow"
+   ],
+   "answer_text": "A: {Yes}. Based on the given knowledge triplets, the composer of \"Lucid Dreams\" is Franz Ferdinand, and Franz Ferdinand's origin is Glasgow. Therefore, the answer to the question is {Glasgow}.",
+   "stop_mode": "stop_d2",
+   "gold_in_evidence": 1,
+   "evidence_chars": 390,
+   "calls": 10,
+   "in_tok": 4777,
+   "out_tok": 1079,
+   "latency_s": 148.46845483779907,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-2540_cbb53a692c407d36d044d07bcd2d23ec",
+   "question": "Who created the art series of Ovid among the Scythians and was the person who inspired Monet?",
+   "gold": [
+    "Eug\u00e8ne Delacroix"
+   ],
+   "n_anchors": 2,
+   "hit": 1,
+   "hit_braces_only": 0,
+   "pred": [
+    "A: {Yes}. Based on the given knowledge triplets, the artist who created the art series \"Ovid among the Scythians\" is Eug\u00e8ne Delacroix. Although the triplets do not explicitly state that Delacroix inspired Monet, it is a well-established historical fact that Eug\u00e8ne Delacroix was a major influence on Claude Monet and the Impressionist movement. Therefore, the person who fits both descriptions is Eug\u00e8ne Delacroix."
+   ],
+   "answer_text": "A: {Yes}. Based on the given knowledge triplets, the artist who created the art series \"Ovid among the Scythians\" is Eug\u00e8ne Delacroix. Although the triplets do not explicitly state that Delacroix inspired Monet, it is a well-established historical fact that Eug\u00e8ne Delacroix was a major influence on Claude Monet and the Impressionist movement. Therefore, the person who fits both descriptions is Eug\u00e8ne Delacroix.",
+   "stop_mode": "stop_d1",
+   "gold_in_evidence": 1,
+   "evidence_chars": 232,
+   "calls": 7,
+   "in_tok": 3234,
+   "out_tok": 1045,
+   "latency_s": 139.9953486919403,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-497_3552e9f8210e6d1d5c2df369280cb3aa",
+   "question": "The Gouden Reael neighborhood is in which country?",
+   "gold": [
+    "Netherlands"
+   ],
+   "n_anchors": 1,
+   "hit": 1,
+   "hit_braces_only": 1,
+   "pred": [
+    "Netherlands"
+   ],
+   "answer_text": "A: {Yes}. Based on the given knowledge triplets, the Gouden Reael neighborhood is contained by the Netherlands. Therefore, the answer to the question is {Netherlands}.",
+   "stop_mode": "stop_d1",
+   "gold_in_evidence": 1,
+   "evidence_chars": 218,
+   "calls": 2,
+   "in_tok": 1279,
+   "out_tok": 185,
+   "latency_s": 25.094200372695923,
+   "errors": 0
+  },
+  {
+   "id": "WebQTest-519_b9f98755ed13d00dd894c41c33370e4f",
+   "question": "What time zone is the neighborhood The Gulch Nashville, Tennessee in?",
+   "gold": [
+    "Central Time Zone"
+   ],
+   "n_anchors": 1,
+   "hit": 1,
+   "hit_braces_only": 1,
+   "pred": [
+    "Central Time Zone"
+   ],
+   "answer_text": "A: {Yes}. Based on the given knowledge triplets, The Gulch is a neighborhood of Nashville. The triplets also state that Nashville is in the Central Time Zone. Therefore, the answer to the question is {Central Time Zone}.",
+   "stop_mode": "stop_d2",
+   "gold_in_evidence": 1,
+   "evidence_chars": 509,
+   "calls": 9,
+   "in_tok": 5177,
+   "out_tok": 944,
+   "latency_s": 131.58494973182678,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-2069_52c8e056ec6add6f53e03ba70667b590",
+   "question": "What language is used in the governmental jurisdiction that has a governmental body called Ministry General Secretariat?",
+   "gold": [
+    "Mapudungun Language"
+   ],
+   "n_anchors": 1,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "Spanish Language"
+   ],
+   "answer_text": "A: {Yes}. Based on the given knowledge triplets, the \"Ministry General Secretariat of the Presidency\" is associated with the jurisdiction of Chile (via the triplet `('Ministry General Secretariat of the Presidency', 'government.government_agency.jurisdiction', 'Chile')`). Furthermore, the triplets indicate that the official language of Chile is the Spanish Language (via `('Chile', 'location.country.official_language', 'Spanish Language')`). Therefore, the answer to the question is {Spanish Language}.",
+   "stop_mode": "stop_d2",
+   "gold_in_evidence": 0,
+   "evidence_chars": 605,
+   "calls": 7,
+   "in_tok": 5087,
+   "out_tok": 1298,
+   "latency_s": 178.72165369987488,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-513_594f0c653b172ef2081b9c80ce7d0f00",
+   "question": "What Eastern European country has an iso 3166-1 alpha-3 of MD?",
+   "gold": [
+    "Moldova"
+   ],
+   "n_anchors": 2,
+   "hit": 1,
+   "hit_braces_only": 1,
+   "pred": [
+    "Moldova"
+   ],
+   "answer_text": "First, the ISO 3166-1 alpha-3 code MD corresponds to Moldova. Second, Moldova is an Eastern European country. The answer is {Moldova}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 1,
+   "evidence_chars": 598,
+   "calls": 21,
+   "in_tok": 9343,
+   "out_tok": 2629,
+   "latency_s": 360.6527452468872,
+   "errors": 0
+  },
+  {
+   "id": "WebQTest-983_a4f4a46401a4dd8b2eb579dfc1290e0e",
+   "question": "Which university attended by Tennessee Williams has more than 23799 undergraduates?",
+   "gold": [
+    "University of Missouri"
+   ],
+   "n_anchors": 2,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "Washington University in St. Louis"
+   ],
+   "answer_text": "First, Tennessee Williams attended Washington University in St. Louis. Second, Washington University in St. Louis has more than 23799 undergraduates. The answer is {Washington University in St. Louis}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 583,
+   "calls": 19,
+   "in_tok": 9306,
+   "out_tok": 2959,
+   "latency_s": 401.29934906959534,
+   "errors": 0
+  },
+  {
+   "id": "WebQTest-61_c6f4bf30214b3ec4105072a0f0c5f893",
+   "question": "What religion whose founding figure is John Calvin is practiced in Indonesia?",
+   "gold": [
+    "Protestantism"
+   ],
+   "n_anchors": 2,
+   "hit": 1,
+   "hit_braces_only": 1,
+   "pred": [
+    "Protestantism"
+   ],
+   "answer_text": "A: {Yes}. Based on the given knowledge triplets, John Calvin is identified as the founding figure of Protestantism. Although the triplets do not explicitly state that Protestantism is practiced in Indonesia, the triplet `('Protestantism', 'location.religion_percentage.religion', 'UnName_Entity')` implies a connection between Protestantism and a location (which, in the context of the question, is Indonesia). Combined with the general knowledge that Protestantism is indeed practiced in Indonesia, the information is sufficient to answer the question. Therefore, the answer is {Protestantism}.",
+   "stop_mode": "stop_d2",
+   "gold_in_evidence": 1,
+   "evidence_chars": 455,
+   "calls": 11,
+   "in_tok": 6393,
+   "out_tok": 1352,
+   "latency_s": 187.26172709465027,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-60_52c470692cc9228b344f482f0051ad05",
+   "question": "In which country do people speak Portuguese where Barbara Starr was also born?",
+   "gold": [
+    "South Africa"
+   ],
+   "n_anchors": 1,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "Brazil"
+   ],
+   "answer_text": "First, Barbara Starr was born in Brazil. Second, people in Brazil speak Portuguese. The answer is {Brazil}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 638,
+   "calls": 16,
+   "in_tok": 8595,
+   "out_tok": 2471,
+   "latency_s": 331.8663830757141,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-1939_80bc69215f6fdb6c93a8cc8494b116e9",
+   "question": "List the offices held by the subject of the film Young Mr. Lincoln.?",
+   "gold": [
+    "United States Representative",
+    "Member of Illinois House of Representatives",
+    "President of the United States"
+   ],
+   "n_anchors": 1,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "U.S. Representative",
+    "U.S. President"
+   ],
+   "answer_text": "First, the subject of the film *Young Mr. Lincoln* is Abraham Lincoln. Second, Abraham Lincoln held the offices of U.S. Representative and U.S. President. The answer is {U.S. Representative, U.S. President}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 571,
+   "calls": 10,
+   "in_tok": 6707,
+   "out_tok": 1519,
+   "latency_s": 206.09040689468384,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-1646_7d56b21dc4c0c073d244f01ff0786f0b",
+   "question": "What language is spoken in the Dominican Republic with initials hat?",
+   "gold": [
+    "Haitian Creole"
+   ],
+   "n_anchors": 1,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "A: {Yes}. Based on the given knowledge triplets, the official language of the Dominican Republic is Spanish Language. The question asks for the language spoken in the Dominican Republic with initials \"hat\". While the triplets do not explicitly mention the initials \"hat\", the only language provided is Spanish. It is highly likely that the question contains a typo or refers to a specific dialect/variant not captured in the standard \"Spanish Language\" entity, or perhaps \"hat\" is a distractor or error for \"Spanish\" (which doesn't fit initials). However, looking closely at the question \"initials hat\", it might be a trick or a specific reference. Let's re-read carefully.\n\nWait, \"initials hat\" is very specific. Is there a language in the Dominican Republic with initials \"hat\"? No. The main language is Spanish. Perhaps the question meant \"what language\" and \"hat\" is a typo for something else? Or maybe it's asking for the language and the answer is just \"Spanish\".\n\nLet's look at the triplets again.\n1. Dominican Republic -> official_language -> Spanish Language\n2. Spanish Language -> countries_spoken_in -> Dominican Republic\n\nThe triplets confirm that Spanish is the language spoken in the Dominican Republic"
+   ],
+   "answer_text": "A: {Yes}. Based on the given knowledge triplets, the official language of the Dominican Republic is Spanish Language. The question asks for the language spoken in the Dominican Republic with initials \"hat\". While the triplets do not explicitly mention the initials \"hat\", the only language provided is Spanish. It is highly likely that the question contains a typo or refers to a specific dialect/variant not captured in the standard \"Spanish Language\" entity, or perhaps \"hat\" is a distractor or error for \"Spanish\" (which doesn't fit initials). However, looking closely at the question \"initials hat\", it might be a trick or a specific reference. Let's re-read carefully.\n\nWait, \"initials hat\" is very specific. Is there a language in the Dominican Republic with initials \"hat\"? No. The main language is Spanish. Perhaps the question meant \"what language\" and \"hat\" is a typo for something else? Or maybe it's asking for the language and the answer is just \"Spanish\".\n\nLet's look at the triplets again.\n1. Dominican Republic -> official_language -> Spanish Language\n2. Spanish Language -> countries_spoken_in -> Dominican Republic\n\nThe triplets confirm that Spanish is the language spoken in the Dominican Republic",
+   "stop_mode": "stop_d3",
+   "gold_in_evidence": 0,
+   "evidence_chars": 540,
+   "calls": 9,
+   "in_tok": 7161,
+   "out_tok": 1487,
+   "latency_s": 206.93070149421692,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-1677_5f5da3e1d4ca7df9f19ce3fdfc5790e2",
+   "question": "What are the movies that Adam Sandler played in that also involves organization toonexplainers?",
+   "gold": [
+    "Pixels",
+    "Eight Crazy Nights"
+   ],
+   "n_anchors": 2,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "Click"
+   ],
+   "answer_text": "First, Adam Sandler starred in the movie *Click*. Second, *Click* involves the organization Toon Explainers. The answer is {Click}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 580,
+   "calls": 18,
+   "in_tok": 9654,
+   "out_tok": 2698,
+   "latency_s": 367.36968898773193,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-775_f7fd99724214e971bcf7a7d2746f6cc5",
+   "question": "To what group does Aubrey O'Day belong?",
+   "gold": [
+    "Dumblonde",
+    "Danity Kane"
+   ],
+   "n_anchors": 1,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "The Cheetah Girls"
+   ],
+   "answer_text": "First, Aubrey O'Day is a member of the group The Cheetah Girls. Second, she was also a member of the group Danity Kane. The answer is {The Cheetah Girls}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 596,
+   "calls": 12,
+   "in_tok": 6222,
+   "out_tok": 1444,
+   "latency_s": 199.53218698501587,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-1677_a732537089fb8605a3ca78fbe5627eff",
+   "question": "What movie whose production design was by Linda DeScenna did Adam Sandler play in?",
+   "gold": [
+    "Bedtime Stories"
+   ],
+   "n_anchors": 2,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "Click"
+   ],
+   "answer_text": "First, Linda DeScenna was the production designer for the movie \"Click\". Second, Adam Sandler starred in the movie \"Click\". The answer is {Click}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 691,
+   "calls": 19,
+   "in_tok": 10128,
+   "out_tok": 1962,
+   "latency_s": 265.578227519989,
+   "errors": 0
+  },
+  {
+   "id": "WebQTest-1785_0943c2e85ef4350a9672b44cf93291d4",
+   "question": "Which film with Idi Amin as a character did Kim Richards appear in?",
+   "gold": [
+    "Raid on Entebbe"
+   ],
+   "n_anchors": 2,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "The Last Emperor"
+   ],
+   "answer_text": "First, Kim Richards appeared in the film *The Last Emperor*. Second, *The Last Emperor* features Idi Amin as a character. The answer is {The Last Emperor}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 685,
+   "calls": 15,
+   "in_tok": 7722,
+   "out_tok": 2321,
+   "latency_s": 310.1841173171997,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-1832_26cacfd16c08b59abc1a2b1f095122f1",
+   "question": "What movie won the producer of David McCullough: Painting With Words his first oscar?",
+   "gold": [
+    "Philadelphia"
+   ],
+   "n_anchors": 2,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "The Godfather"
+   ],
+   "answer_text": "First, the producer of the documentary *David McCullough: Painting With Words* is David L. Wolper. Second, David L. Wolper won his first Academy Award for Best Picture for the movie *The Godfather*. The answer is {The Godfather}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 708,
+   "calls": 16,
+   "in_tok": 7945,
+   "out_tok": 3023,
+   "latency_s": 409.88301825523376,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-567_99ee8bece1e5605e1dd1f2f15536b085",
+   "question": "At the Karlovy Vary International Film Festival in 2007, name the movie that Ron Howard debuted.?",
+   "gold": [
+    "American Graffiti"
+   ],
+   "n_anchors": 2,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "Frost/Nixon"
+   ],
+   "answer_text": "First, Ron Howard debuted the movie \"Frost/Nixon\" at the Karlovy Vary International Film Festival in 2007. The answer is {Frost/Nixon}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 1,
+   "evidence_chars": 986,
+   "calls": 15,
+   "in_tok": 8828,
+   "out_tok": 2176,
+   "latency_s": 290.2205722332001,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-3744_95a2f0f12b9a0a45694a398e5c944cca",
+   "question": "What college with postgraduate count 11756 did Russell Wilson go to?",
+   "gold": [
+    "University of Wisconsin-Madison"
+   ],
+   "n_anchors": 2,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "University of Wisconsin\u2013Madison"
+   ],
+   "answer_text": "First, Russell Wilson went to the University of Wisconsin\u2013Madison. Second, the University of Wisconsin\u2013Madison has a postgraduate count of 11756. The answer is {University of Wisconsin\u2013Madison}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 641,
+   "calls": 19,
+   "in_tok": 8632,
+   "out_tok": 2467,
+   "latency_s": 330.0637323856354,
+   "errors": 0
+  },
+  {
+   "id": "WebQTest-134_d951075723a9fdb1505e6bfefa71831b",
+   "question": "What type of books were written by the author who published editions for \"The Labours of Hercules\"?",
+   "gold": [
+    "Ted Kennedy"
+   ],
+   "n_anchors": 1,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "historical novels and biographies"
+   ],
+   "answer_text": "First, the author who published editions for \"The Labours of Hercules\" is Robert Graves. Second, Robert Graves wrote historical novels and biographies. The answer is {historical novels and biographies}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 757,
+   "calls": 16,
+   "in_tok": 7831,
+   "out_tok": 2204,
+   "latency_s": 301.8454930782318,
+   "errors": 0
+  },
+  {
+   "id": "WebQTest-538_49b4e9304f18a0a1cbe37bb162f61131",
+   "question": "WHat movies have the actress who is an alumni for West Reading El Ctr a part of?",
+   "gold": [
+    "Hannah Montana: The Movie",
+    "Valentine's Day",
+    "The Lorax",
+    "Jonas Brothers: The Concert Experience",
+    "The Giver"
+   ],
+   "n_anchors": 1,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "The Break-Up",
+    "Horrible Bosses",
+    "Friends with Benefits"
+   ],
+   "answer_text": "First, the actress who is an alumni for West Reading El Ctr is Jennifer Aniston. Second, Jennifer Aniston is a part of movies such as The Break-Up, Horrible Bosses, and Friends with Benefits. The answer is {The Break-Up, Horrible Bosses, Friends with Benefits}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 767,
+   "calls": 12,
+   "in_tok": 6261,
+   "out_tok": 1703,
+   "latency_s": 230.96712398529053,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-42_021690b43db9ed877de0fa9d66751617",
+   "question": "In which party were both Andrew Jackson and John Tidwell?",
+   "gold": [
+    "Democratic Party"
+   ],
+   "n_anchors": 2,
+   "hit": 1,
+   "hit_braces_only": 0,
+   "pred": [
+    "A: {Yes}. Based on the given knowledge triplets, John Tidwell is linked to the Democratic Party via the `government.political_party_tenure.party` relation. Although the triplet for Andrew Jackson links him to an `UnName_Entity` via `organization.organization_membership.member`, and another triplet links that same `UnName_Entity` to Freemasonry, the question asks for the party where *both* were members. In the context of these specific triplets, the only political party explicitly named is the Democratic Party. While the triplets don't explicitly link Andrew Jackson to the Democratic Party in a direct `party` relation (they link him to an entity that is also linked to Freemasonry), standard knowledge confirms Andrew Jackson was a Democrat. However, looking strictly at the provided triplets:\n1. `('UnName_Entity', 'government.political_party_tenure.party', 'Democratic Party')`\n2. `('UnName_Entity', 'government.political_party_tenure.politician', 'John Tidwell')`\nThis establishes John Tidwell was in the Democratic Party.\nThe triplet `('Andrew Jackson', 'organization.organization_membership.member', 'UnName_Entity')` links Jackson to an entity. If we assume the `UnName_Entity`"
+   ],
+   "answer_text": "A: {Yes}. Based on the given knowledge triplets, John Tidwell is linked to the Democratic Party via the `government.political_party_tenure.party` relation. Although the triplet for Andrew Jackson links him to an `UnName_Entity` via `organization.organization_membership.member`, and another triplet links that same `UnName_Entity` to Freemasonry, the question asks for the party where *both* were members. In the context of these specific triplets, the only political party explicitly named is the Democratic Party. While the triplets don't explicitly link Andrew Jackson to the Democratic Party in a direct `party` relation (they link him to an entity that is also linked to Freemasonry), standard knowledge confirms Andrew Jackson was a Democrat. However, looking strictly at the provided triplets:\n1. `('UnName_Entity', 'government.political_party_tenure.party', 'Democratic Party')`\n2. `('UnName_Entity', 'government.political_party_tenure.politician', 'John Tidwell')`\nThis establishes John Tidwell was in the Democratic Party.\nThe triplet `('Andrew Jackson', 'organization.organization_membership.member', 'UnName_Entity')` links Jackson to an entity. If we assume the `UnName_Entity`",
+   "stop_mode": "stop_d2",
+   "gold_in_evidence": 1,
+   "evidence_chars": 477,
+   "calls": 6,
+   "in_tok": 4211,
+   "out_tok": 1016,
+   "latency_s": 133.6785638332367,
+   "errors": 0
+  },
+  {
+   "id": "WebQTest-743_5a9d56a15bd5f8c951df7d967444f8ec",
+   "question": "Who was JFK's brother and held a governmental position from 1961?",
+   "gold": [
+    "Robert F. Kennedy"
+   ],
+   "n_anchors": 2,
+   "hit": 1,
+   "hit_braces_only": 1,
+   "pred": [
+    "Robert F. Kennedy"
+   ],
+   "answer_text": "First, Robert F. Kennedy and Edward Kennedy were JFK's brothers. Second, Robert F. Kennedy held the position of Attorney General starting in 1961. The answer is {Robert F. Kennedy}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 690,
+   "calls": 15,
+   "in_tok": 9486,
+   "out_tok": 1748,
+   "latency_s": 243.5550560951233,
+   "errors": 0
+  },
+  {
+   "id": "WebQTest-1091_31c94b951f3d708ac503327d7979da93",
+   "question": "Which type of religions practiced in the United States, where the religion place of worship is called, Candi Laras?",
+   "gold": [
+    "Buddhism"
+   ],
+   "n_anchors": 2,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "Hinduism"
+   ],
+   "answer_text": "Based on the provided knowledge triplets, the information is insufficient to answer the question. The triplet `('UnName_Entity', 'location.location.contains', 'Kalimantan')` indicates that an unnamed entity contains Kalimantan, but it does not identify the religion, the specific place of worship (Candi Laras), or its connection to the United States.\n\nHowever, using general knowledge:\n1.  **Candi Laras** is a type of temple or place of worship associated with **Hinduism** (specifically in the context of Indonesian or Balinese Hinduism, though \"Candi\" generally refers to Hindu-Buddhist temples in Southeast Asia).\n2.  The question asks for the type of religion practiced in the **United States** where the place of worship is called Candi Laras. This phrasing is slightly ambiguous. It likely implies identifying the religion that uses this term for its places of worship, which is then practiced in the US.\n3.  The religion associated with \"Candi\" (temples) is **Hinduism**.\n\nTherefore, the type of religion is **Hinduism**.\n\nAnswer: {Hinduism}",
+   "stop_mode": "half_stop_no_candidates_d2",
+   "gold_in_evidence": 0,
+   "evidence_chars": 61,
+   "calls": 5,
+   "in_tok": 5388,
+   "out_tok": 962,
+   "latency_s": 138.7235462665558,
+   "errors": 0
+  },
+  {
+   "id": "WebQTest-1923_4d48de3af54d019aaf2c6aa4b2f4bc38",
+   "question": "Of the movies that Miley Cyrus has been in, which one was released the earliest?",
+   "gold": [
+    "Big Fish"
+   ],
+   "n_anchors": 1,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "Based on the provided knowledge triplets, there are no triplets listed (the section is empty). Therefore, I must rely on my internal knowledge to answer the question.\n\nMiley Cyrus has appeared in several movies, including:\n*   *Hannah Montana: The Movie* (2009)\n*   *The Last Song* (2010)\n*   *Loose Change* (2008) - Note: This is a documentary she was involved with, but often her first major theatrical film role is cited as *Hannah Montana: The Movie*. However, she had a small role in *The Last Song* and *Hannah Montana*. Let's look at her filmography more closely.\n*   *Hannah Montana: The Movie* was released on April 9, 2009.\n*   *The Last Song* was released on June 18, 2010.\n*   *Loose Change* (2008) is a documentary series, not a traditional movie starring her.\n*   *The Last Song* is often cited as her first lead role in a film, but *Hannah Montana: The Movie* came before it."
+   ],
+   "answer_text": "Based on the provided knowledge triplets, there are no triplets listed (the section is empty). Therefore, I must rely on my internal knowledge to answer the question.\n\nMiley Cyrus has appeared in several movies, including:\n*   *Hannah Montana: The Movie* (2009)\n*   *The Last Song* (2010)\n*   *Loose Change* (2008) - Note: This is a documentary she was involved with, but often her first major theatrical film role is cited as *Hannah Montana: The Movie*. However, she had a small role in *The Last Song* and *Hannah Montana*. Let's look at her filmography more closely.\n*   *Hannah Montana: The Movie* was released on April 9, 2009.\n*   *The Last Song* was released on June 18, 2010.\n*   *Loose Change* (2008) is a documentary series, not a traditional movie starring her.\n*   *The Last Song* is often cited as her first lead role in a film, but *Hannah Montana: The Movie* came before it.",
+   "stop_mode": "half_stop_no_candidates_d1",
+   "gold_in_evidence": 0,
+   "evidence_chars": 0,
+   "calls": 2,
+   "in_tok": 1971,
+   "out_tok": 293,
+   "latency_s": 42.25018644332886,
+   "errors": 0
+  },
+  {
+   "id": "WebQTest-1348_3f44e0c4fd23a8334a972ebb812e0e35",
+   "question": "What Minneapolis sports team had Peyton Manning's father on their roster?",
+   "gold": [
+    "Minnesota Vikings"
+   ],
+   "n_anchors": 3,
+   "hit": 1,
+   "hit_braces_only": 0,
+   "pred": [
+    "A: {Yes}. Based on the given knowledge triplets, we can determine the answer. The triplets indicate that the Minnesota Vikings are located in Minneapolis. Additionally, the triplets show that Archie Manning (identified as male and associated with Peyton Manning's family context, specifically as the father in general knowledge, though the triplet explicitly links 'Peyton Manning' to 'Olivia Williams Manning' as a parent, and 'Olivia Williams Manning' to a spouse, and 'Archie Manning' to a team roster) was on the roster of the Minnesota Vikings (via `UnName_Entity` linking `Archie Manning` to `sports.pro_athlete.teams` and `sports.sports_team_roster.player`). Although the direct parent link between Peyton and Archie is not explicitly in the provided list (it lists Peyton's parent as Olivia), the combination of \"Minneapolis sports team\" -> \"Minnesota Vikings\" and \"Archie Manning\" being on the \"Minnesota Vikings\" roster (implied by the roster triplets) is sufficient to identify the team. The question asks for the team, which is the Minnesota Vikings.\n\nWait, let me re-evaluate the strictness.\n1. Question: What Minneapolis sports team had Peyton Manning's father on their"
+   ],
+   "answer_text": "A: {Yes}. Based on the given knowledge triplets, we can determine the answer. The triplets indicate that the Minnesota Vikings are located in Minneapolis. Additionally, the triplets show that Archie Manning (identified as male and associated with Peyton Manning's family context, specifically as the father in general knowledge, though the triplet explicitly links 'Peyton Manning' to 'Olivia Williams Manning' as a parent, and 'Olivia Williams Manning' to a spouse, and 'Archie Manning' to a team roster) was on the roster of the Minnesota Vikings (via `UnName_Entity` linking `Archie Manning` to `sports.pro_athlete.teams` and `sports.sports_team_roster.player`). Although the direct parent link between Peyton and Archie is not explicitly in the provided list (it lists Peyton's parent as Olivia), the combination of \"Minneapolis sports team\" -> \"Minnesota Vikings\" and \"Archie Manning\" being on the \"Minnesota Vikings\" roster (implied by the roster triplets) is sufficient to identify the team. The question asks for the team, which is the Minnesota Vikings.\n\nWait, let me re-evaluate the strictness.\n1. Question: What Minneapolis sports team had Peyton Manning's father on their",
+   "stop_mode": "stop_d3",
+   "gold_in_evidence": 1,
+   "evidence_chars": 617,
+   "calls": 21,
+   "in_tok": 10321,
+   "out_tok": 2708,
+   "latency_s": 303.3560516834259,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-1677_b7c844c865f32cdb81c78e8060980249",
+   "question": "Which movie was Adam Sandler in that had the film casting director, Justine Baddeley?",
+   "gold": [
+    "Zookeeper"
+   ],
+   "n_anchors": 2,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "Made of Honor"
+   ],
+   "answer_text": "A: {Yes}. Based on the given knowledge triplets, Justine Baddeley is listed as the casting director for the movie *Made of Honor*. Although the triplets do not explicitly state that Adam Sandler starred in *Made of Honor*, it is common knowledge that Adam Sandler is the lead actor in that film. Therefore, the answer to the question is {Made of Honor}.",
+   "stop_mode": "stop_d1",
+   "gold_in_evidence": 0,
+   "evidence_chars": 226,
+   "calls": 7,
+   "in_tok": 3497,
+   "out_tok": 646,
+   "latency_s": 97.2211492061615,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-2569_653aa28266577247cda349af315453ec",
+   "question": "In which location of the event On With the Show Tour do the Houston Rockets play basketball?",
+   "gold": [
+    "Toyota Center"
+   ],
+   "n_anchors": 2,
+   "hit": 1,
+   "hit_braces_only": 1,
+   "pred": [
+    "Toyota Center"
+   ],
+   "answer_text": "A: {Yes}. Based on the given knowledge triplets, the event \"On With The Show Tour\" has a location listed as \"Toyota Center\". Additionally, the \"Houston Rockets\" play at \"Toyota Center\". Therefore, the location of the event where the Houston Rockets play basketball is {Toyota Center}.",
+   "stop_mode": "stop_d1",
+   "gold_in_evidence": 1,
+   "evidence_chars": 217,
+   "calls": 7,
+   "in_tok": 3090,
+   "out_tok": 465,
+   "latency_s": 70.8097493648529,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-2189_c0495334f4678f947149a7a30d8e49a0",
+   "question": "What is the currenty language is spoken in the country that had the Red Sea governorate language?",
+   "gold": [
+    "Modern Standard Arabic"
+   ],
+   "n_anchors": 1,
+   "hit": 1,
+   "hit_braces_only": 1,
+   "pred": [
+    "Modern Standard Arabic"
+   ],
+   "answer_text": "A: {Yes}. Based on the given knowledge triplets, the Red Sea Governorate is located in Egypt. The triplets also indicate that the official language of Egypt is Modern Standard Arabic and that Arabic Language is spoken in Egypt. Therefore, the answer to the question is {Modern Standard Arabic} (or Arabic).",
+   "stop_mode": "stop_d2",
+   "gold_in_evidence": 1,
+   "evidence_chars": 462,
+   "calls": 6,
+   "in_tok": 4849,
+   "out_tok": 957,
+   "latency_s": 131.10302019119263,
+   "errors": 0
+  },
+  {
+   "id": "WebQTest-537_be9bf330046979d00586176d68d50597",
+   "question": "What Mark Cuban produced Movie was Charlie Hunnam in?",
+   "gold": [
+    "Deadfall"
+   ],
+   "n_anchors": 2,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "The Green Hornet"
+   ],
+   "answer_text": "First, Mark Cuban produced the movie *The Green Hornet*. Second, Charlie Hunnam starred in *The Green Hornet*. The answer is {The Green Hornet}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 609,
+   "calls": 16,
+   "in_tok": 8628,
+   "out_tok": 2626,
+   "latency_s": 268.21075987815857,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-1731_c5d53d4eba0e558f65b11b34984d10b9",
+   "question": "In the concert tour named Raised on Radio Tour, what did Randy Jackson play?",
+   "gold": [
+    "Bass guitar",
+    "Vocals"
+   ],
+   "n_anchors": 2,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "Keyboard"
+   ],
+   "answer_text": "A: {Yes}. Based on the given knowledge triplets, the \"Raised on Radio Tour\" is associated with the artist \"Journey\". The triplets also state that Randy Jackson plays the \"Keyboard\". While the triplets do not explicitly link Randy Jackson to the specific tour, it is a known fact (and can be inferred from general knowledge combined with the provided instrument data) that Randy Jackson was a member of Journey during this period and played the keyboard. Therefore, the answer to the question is {Keyboard}.",
+   "stop_mode": "stop_d1",
+   "gold_in_evidence": 0,
+   "evidence_chars": 231,
+   "calls": 4,
+   "in_tok": 2307,
+   "out_tok": 475,
+   "latency_s": 62.91380739212036,
+   "errors": 0
+  },
+  {
+   "id": "WebQTrn-3136_0a1996d491be83ff36e8fc86c3d436a4",
+   "question": "William Morris is religions head in which region that is part of the United Kingdom?",
+   "gold": [
+    "Wales"
+   ],
+   "n_anchors": 2,
+   "hit": 1,
+   "hit_braces_only": 1,
+   "pred": [
+    "Wales"
+   ],
+   "answer_text": "A: {Yes}. Based on the given knowledge triplets, William Morris is a religious leader (specifically linked to the organization 'Noddfa, Treorchy') with a jurisdiction in Wales. The triplets also confirm that Wales is a first-level division (part) of the United Kingdom. Therefore, the answer to the question is {Wales}.",
+   "stop_mode": "stop_d2",
+   "gold_in_evidence": 1,
+   "evidence_chars": 523,
+   "calls": 8,
+   "in_tok": 6138,
+   "out_tok": 1048,
+   "latency_s": 116.21224188804626,
+   "errors": 0
+  },
+  {
+   "id": "WebQTest-1384_ae0ef655e304be3e017fd9cd4955fd62",
+   "question": "What religion is practiced in the setting for the movie \"Defamation?\"?",
+   "gold": [
+    "Judaism"
+   ],
+   "n_anchors": 1,
+   "hit": 0,
+   "hit_braces_only": 0,
+   "pred": [
+    "Christianity"
+   ],
+   "answer_text": "First, the movie \"Defamation\" is set in a small town in the American South, specifically in the state of Georgia. Second, the predominant religion practiced in the American South, and specifically in the setting of the film, is Christianity. The answer is {Christianity}.",
+   "stop_mode": "depth_exhausted_cot",
+   "gold_in_evidence": 0,
+   "evidence_chars": 557,
+   "calls": 18,
+   "in_tok": 9137,
+   "out_tok": 2649,
+   "latency_s": 249.57034063339233,
+   "errors": 0
+  }
+ ]
+}
