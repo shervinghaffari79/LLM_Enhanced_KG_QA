@@ -1,0 +1,8 @@
+set,detector,precision,recall,false_forgetting
+blind benchmark,Regex router (shipped),55.8,24.2,4.11
+blind benchmark,Fine-tuned pair classifier,42.5,89.2,25.89
+independent (luna) set,Regex router (shipped),0.0,0.0,1.5
+independent (luna) set,"LLM extractor, closed schema",96.7,72.5,0.5
+independent (luna) set,"LLM extractor, open schema",47.1,80.0,18.0
+independent (luna) set,Zero-shot NLI,32.8,97.5,40.0
+independent (luna) set,Fine-tuned pair classifier,100.0,87.5,0.0

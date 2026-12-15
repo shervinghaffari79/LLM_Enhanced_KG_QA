@@ -1,0 +1,9 @@
+policy,condition,n,acc,abstain,unparsed,persist_original,follow_induced
+strict,full,130,49.2,36.2,6.2,,
+strict,del_irr,130,50.8,33.8,5.4,,
+strict,del_supp,130,4.6,60.0,6.2,,
+strict,swap,130,2.3,40.0,5.4,0.0,36.9
+complementary,full,130,56.9,10.8,29.2,,
+complementary,del_irr,130,57.7,7.7,30.8,,
+complementary,del_supp,130,22.3,16.2,34.6,,
+complementary,swap,130,10.8,11.5,29.2,5.4,27.7

@@ -1,0 +1,5 @@
+set,calls_hdqa,calls_tog,calls_max_hdqa,calls_max_tog,calls_p90_tog,out_tok_hdqa,out_tok_tog,tot_tok_hdqa,tot_tok_tog
+webqsp,2.2,6.9,3,23,14,218.4,813.0,1795.1,5019.3
+cwq,2.8,11.8,5,24,19,141.7,1685.0,3201.2,8341.2
+metaqa3,3.4,6.9,5,19,11,215.6,1073.0,5485.7,4582.1
+kgqagen,2.0,5.6,3,17,11,79.8,879.1,1159.1,4785.5

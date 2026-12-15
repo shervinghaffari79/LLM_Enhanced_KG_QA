@@ -1,0 +1,9 @@
+size,task,arm,n,subem
+6k,sh,Flat memory,100,96.0
+6k,sh,DCM (LLM slots),100,99.0
+6k,mh,Flat memory,100,5.0
+6k,mh,DCM (LLM slots),100,35.0
+32k,sh,Flat memory,100,87.0
+32k,sh,DCM (LLM slots),100,95.0
+32k,mh,Flat memory,100,6.0
+32k,mh,DCM (LLM slots),100,18.0

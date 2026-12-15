@@ -1,0 +1,9 @@
+set,arm,n,acc,gold_in_context,ci_lo,ci_hi
+metaqa2,Dense RAG (budget = HDQA),100,91.0,95.0,83.8,95.2
+metaqa2,"No decomposition (hops=pred, budget = HDQA)",100,98.0,100.0,93.0,99.4
+metaqa2,HDQA-strict (hops=pred),100,98.0,100.0,93.0,99.4
+metaqa2,HDQA-cascade (hops=pred),100,98.0,100.0,93.0,99.4
+metaqa3,Dense RAG (budget = HDQA),100,42.0,80.0,32.8,51.8
+metaqa3,"No decomposition (hops=pred, budget = HDQA)",100,62.0,95.0,52.2,70.9
+metaqa3,HDQA-strict (hops=pred),100,62.0,95.0,52.2,70.9
+metaqa3,HDQA-cascade (hops=pred),100,71.0,95.0,61.5,79.0

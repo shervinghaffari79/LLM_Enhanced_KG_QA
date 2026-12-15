@@ -1,0 +1,14 @@
+regime,arm,n,acc,ci_lo,ci_hi,noncompliance
+complete_hard,strict,200,87.5,82.2,91.4,0.5
+complete_hard,dense,200,84.0,78.3,88.4,1.0
+complete_hard,comp,200,81.0,75.0,85.8,8.5
+complete_random,strict,200,87.0,81.6,91.0,0.0
+complete_random,dense,200,84.0,78.3,88.4,1.0
+complete_random,comp,200,83.0,77.2,87.6,8.0
+proof75_random,strict,200,76.5,70.2,81.8,2.5
+proof75_random,dense,200,78.0,71.8,83.2,1.0
+proof75_random,comp,200,70.0,63.3,75.9,17.0
+proof50_random,strict,200,62.5,55.6,68.9,5.5
+proof50_random,dense,200,65.5,58.7,71.7,1.5
+proof50_random,comp,200,60.5,53.6,67.0,27.5
+all,IO,200,28.0,22.2,34.6,1.5

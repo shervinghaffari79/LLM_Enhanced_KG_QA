@@ -1,0 +1,5 @@
+k,arm,update_sh,update_mh,history,retention
+3,Flat memory + rerank,83.8,12.5,100,65.0
+3,DCM overlay + rerank,95.0,25.0,92.5,90.0
+12,Flat memory + rerank,91.2,55.0,97.5,100
+12,DCM overlay + rerank,97.5,60.0,85.0,97.5

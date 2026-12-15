@@ -1,0 +1,5 @@
+benchmark,arm,n,self0_indep0,self0_indep1,self1_indep0,self1_indep1,kappa
+LoCoMo,DCM,307,197,5,5,100,0.928
+LoCoMo,Flat,307,195,6,6,100,0.914
+LongMemEval-S,DCM,144,66,2,5,71,0.903
+LongMemEval-S,Flat,144,61,1,2,80,0.958

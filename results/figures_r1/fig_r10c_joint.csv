@@ -1,0 +1,7 @@
+system,history_recovery,stale_violation_conv_pct,rec_relevance,avg_tokens_in
+HDQA only,0,10.8,3.7,1606.8
+HDQA + flat memory,88.3,1.7,97.0,2349.7
+HDQA + DCM without supersession,88.3,0.8,97.8,2340.5
+HDQA + full DCM,98.3,0.8,98.5,2494.3
+HDQA + full transcript (reference),100,0,99.3,2448.0
+HDQA(PPAP) + full DCM,98.3,0.8,99.0,2504.1

@@ -1,0 +1,9 @@
+benchmark,arm,judged_acc
+LoCoMo (n=307),Flat memory,34.5
+LoCoMo (n=307),DCM (stored read path),34.2
+LoCoMo (n=307),Flat + rerank (RAW-RAG-lite),37.1
+LoCoMo (n=307),DCM overlay + rerank,37.8
+LongMemEval-S (n=144),Flat memory,56.9
+LongMemEval-S (n=144),DCM (stored read path),52.8
+LongMemEval-S (n=144),Flat + rerank (RAW-RAG-lite),63.2
+LongMemEval-S (n=144),DCM overlay + rerank,61.8

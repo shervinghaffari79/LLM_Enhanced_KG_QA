@@ -1,0 +1,5 @@
+set,policy,n,correct,in_context_missed,pruned_out,not_retrieved
+webqsp,strict,200,72.0,6.5,2.5,19.0
+webqsp,complementary,200,82.0,3.5,2.5,12.0
+cwq,strict,200,34.0,28.5,2.5,35.0
+cwq,complementary,200,48.5,20.0,2.0,29.5

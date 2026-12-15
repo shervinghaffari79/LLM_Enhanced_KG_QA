@@ -1,0 +1,9 @@
+set,arm,n,acc
+webqsp,CoT + Dense RAG,200,59.5
+webqsp,CoT + Relation-Guided,200,67.0
+webqsp,No decomposition,200,70.0
+webqsp,HDQA-strict,200,72.0
+cwq,CoT + Dense RAG,200,28.5
+cwq,CoT + Relation-Guided,200,27.5
+cwq,No decomposition,200,30.5
+cwq,HDQA-strict,200,34.0

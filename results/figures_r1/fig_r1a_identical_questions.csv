@@ -1,0 +1,13 @@
+set,system,acc,gold_in_evidence,n
+webqsp,HDQA-cascade,77.8,78.8,400
+webqsp,HDQA-complementary,79.8,,400
+webqsp,HDQA-strict,70.8,78.8,400
+webqsp,RoG,88.8,87.0,400
+webqsp,SubgraphRAG + gpt-4o-mini,90.8,94.5,400
+webqsp,SubgraphRAG + Llama-3.1-8B,89.0,94.5,400
+cwq,HDQA-cascade,49.2,64.0,400
+cwq,HDQA-complementary,47.8,,400
+cwq,HDQA-strict,34.8,64.0,400
+cwq,RoG,63.5,71.2,400
+cwq,SubgraphRAG + gpt-4o-mini,59.2,75.5,400
+cwq,SubgraphRAG + Llama-3.1-8B,57.0,75.5,400

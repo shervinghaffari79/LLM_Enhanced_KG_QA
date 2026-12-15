@@ -1,0 +1,79 @@
+quantity,value_from_result_file,documented_value,documented_in,status
+A16 WebQSP HDQA cascade,77.8,77.8,[P] §9,ok
+A16 CWQ RoG,63.5,63.5,[P] §9,ok
+P1 webqsp HDQA,75.0,75,[X] P1,ok
+P1 webqsp ToG,80.0,80,[X] P1,ok
+P1 cwq HDQA,45.0,45,[X] P1,ok
+P1 cwq ToG,39.0,39,[X] P1,ok
+P1 metaqa3 HDQA,71.0,71,[X] P1,ok
+P1 metaqa3 ToG,51.0,51,[X] P1,ok
+P1 kgqagen HDQA,86.0,86,[X] P1,ok
+P1 kgqagen ToG,81.0,81,[X] P1,ok
+P2 metaqa RoG,32.0,32,[X] P2,ok
+P2 kgqagen RoG,11.0,11,[X] P2,ok
+P3 webqsp SGR,94.0,94,[X] P3,ok
+P3 cwq SGR gic,74.0,74,[X] P3,ok
+W20 CWQ calls ratio,0.205,0.205,[X] W20,ok
+W20 CWQ wrong HDQA,31.0,31,[X] W20,ok
+W20 CWQ wrong ToG,61.0,61,[X] W20,ok
+Qwen webqsp cascade,80.0,80.0,[A] §8.1 R2-5,ok
+Qwen cwq cascade,51.0,51.0,[A] §8.1 R2-5,ok
+luna CWQ comp,76.0,76.0,[A] §6.1,ok
+Exp9 WebQSP cascade,75.5,75.5,[A] §8.3,ok
+stage webqsp strict correct,72.0,72.0,[A] §8.1 R2-3,ok
+stage webqsp strict not_retrieved,19.0,19.0,[A] §8.1 R2-3,ok
+stage webqsp strict pruned_out,2.5,2.5,[A] §8.1 R2-3,ok
+stage webqsp strict in_context_missed,6.5,6.5,[A] §8.1 R2-3,ok
+stage cwq strict correct,34.0,34.0,[A] §8.1 R2-3,ok
+stage cwq strict not_retrieved,35.0,35.0,[A] §8.1 R2-3,ok
+stage cwq strict pruned_out,2.5,2.5,[A] §8.1 R2-3,ok
+stage cwq strict in_context_missed,28.5,28.5,[A] §8.1 R2-3,ok
+H9 strict del_supp,4.6,4.6,[A] §8.3 item 10,ok
+H9 strict del_irr,50.8,50.8,[A] §8.3 item 10,ok
+H9 strict abstain,60.0,60.0,[A] §8.3 item 10,ok
+H9 comp abstain,16.2,16.2,[A] §8.3 item 10,ok
+"Exp4 ('complete_random', 'strict')",87.0,87.0,[P] §6,ok
+"Exp4 ('complete_random', 'dense')",84.0,84.0,[P] §6,ok
+"Exp4 ('complete_hard', 'strict')",87.5,87.5,[P] §6,ok
+"Exp4 ('proof75_random', 'strict')",76.5,76.5,[P] §6,ok
+"Exp4 ('proof75_random', 'dense')",78.0,78.0,[P] §6,ok
+"Exp4 ('proof50_random', 'strict')",62.5,62.5,[P] §6,ok
+"Exp4 ('proof50_random', 'dense')",65.5,65.5,[P] §6,ok
+C.19 webqsp hops 4,0.893,0.893,manuscript Table C.19,ok
+C.19 cwq rel 20 (n=150),0.693,0.693,manuscript Table C.19,ok
+Exp2 webqsp h4 retrieved,91.7,91.7,[A] §8.1 R2-3,ok
+Exp2 webqsp context,76.7,76.7,[A] §8.1 R2-3,ok
+Exp6b 3-hop strict,62.0,62.0,[A] §8.3 item 11,ok
+Exp6b 3-hop dense,42.0,42.0,[A] §8.3 item 11,ok
+CoT+RG webqsp,67.0,67.0,[A] §8.2 R5-4,ok
+CoT+RG cwq,27.5,27.5,[A] §8.2 R5-4,ok
+blind regex P,55.8,55.8,[P] §1,ok
+blind learned FF,25.89,25.89,[P] §1,ok
+C2 32k SH DCM,95.0,95.0,[P] §1,ok
+C2 32k SH flat,87.0,87.0,[P] §1,ok
+C2 6k MH,35.0,35.0,[P] §1,ok
+H11 k3 history,92.5,92.5,[P] §4,ok
+H11 k12 history,85.0,85.0,[P] §4,ok
+"real ('LoCoMo', 'Flat memory')",34.5,34.5,[A] §6.9 H10/H12 table,ok
+"real ('LoCoMo', 'DCM (stored read path)')",34.2,34.2,[A] §6.9 H10/H12 table,ok
+"real ('LoCoMo', 'Flat + rerank (RAW-RAG-lite)')",37.1,37.1,[A] §6.9 H10/H12 table,ok
+"real ('LoCoMo', 'DCM overlay + rerank')",37.8,37.8,[A] §6.9 H10/H12 table,ok
+"real ('LongMemEval-S', 'Flat memory')",56.9,56.9,[A] §6.9 H10/H12 table,ok
+"real ('LongMemEval-S', 'DCM (stored read path)')",52.8,52.8,[A] §6.9 H10/H12 table,ok
+"real ('LongMemEval-S', 'Flat + rerank (RAW-RAG-lite)')",63.2,63.2,[A] §6.9 H10/H12 table,ok
+"real ('LongMemEval-S', 'DCM overlay + rerank')",61.8,61.8,[A] §6.9 H10/H12 table,ok
+judge locomo dcm kappa,0.928,0.928,[A] §8.1 R2-8,ok
+H8 full DCM history,98.3,98.3,[A] §8.3 item 6,ok
+H8 flat history,88.3,88.3,[A] §8.3 item 6,ok
+Exp3 webqsp pred strict,69.0,69,[P] §6a,ok
+Exp3 cwq gold strict,37.0,37,[P] §6a,ok
+calls mean webqsp HDQA,2.19,2.2,[X] W20,ok
+calls mean webqsp ToG,6.86,6.9,[X] W20,ok
+calls mean cwq HDQA,2.78,2.8,[X] W20,ok
+calls mean cwq ToG,11.76,11.8,[X] W20,ok
+calls mean kgqagen HDQA,2.02,2.0,[X] W20,ok
+calls mean kgqagen ToG,5.58,5.6,[X] W20,ok
+kappa locomo dcm from verdicts,0.928,0.928,dcm_independent_judge_v2.json,ok
+kappa locomo flat from verdicts,0.914,0.914,dcm_independent_judge_v2.json,ok
+kappa longmemeval dcm from verdicts,0.903,0.903,dcm_independent_judge_v2.json,ok
+kappa longmemeval flat from verdicts,0.958,0.958,dcm_independent_judge_v2.json,ok

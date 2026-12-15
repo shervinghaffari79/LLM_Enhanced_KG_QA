@@ -1,0 +1,13 @@
+set,metric,ratio,ci_lo,ci_hi
+webqsp,calls,0.341,0.28,0.415
+webqsp,total_tok,0.381,0.316,0.462
+webqsp,out_tok,0.287,0.237,0.348
+cwq,calls,0.205,0.158,0.264
+cwq,total_tok,0.333,0.254,0.432
+cwq,out_tok,0.073,0.055,0.095
+metaqa3,calls,0.35,0.281,0.429
+metaqa3,total_tok,0.86,0.687,1.061
+metaqa3,out_tok,0.144,0.116,0.175
+kgqagen,calls,0.341,0.296,0.391
+kgqagen,total_tok,0.228,0.198,0.262
+kgqagen,out_tok,0.086,0.074,0.099

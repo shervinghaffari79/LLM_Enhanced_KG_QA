@@ -1,0 +1,5 @@
+set,n,hdqa,tog,a_only,b_only,ci_lo,ci_hi,p_holm,verdict,gie_hdqa,gie_tog
+webqsp,100,75.0,80.0,12,17,-15.0,5.0,0.5725574493408203,not distinguishable at n = 100,79.0,71.0
+cwq,100,45.0,39.0,14,8,-3.0,15.0,0.5725574493408203,not distinguishable at n = 100,64.0,40.0
+metaqa3,100,71.0,51.0,25,5,10.0,30.0,0.0012996569275856018,HDQA better,95.0,35.0
+kgqagen,100,86.0,81.0,7,2,0.0,11.0,0.5390625,not distinguishable at n = 100,99.0,89.0

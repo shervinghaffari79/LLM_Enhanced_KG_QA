@@ -1,0 +1,9 @@
+config,k3,k12,active_entries,active_tokens
+Flat memory,69.6,87.9,720,7062
+Dedup only (no guard),69.2,87.1,578,5514
+Dedup only (+numeric guard),69.2,90.0,706,6922
+Supersession only (learned),78.8,87.9,373,3554
+Single cylinder,78.8,85.8,375,3563
+"Dual cylinder, no layers",80.0,86.7,377,3566
+Unrestricted semantic links,78.3,87.1,377,3566
+Full DCM (learned supersession + guard),78.8,85.0,375,3563

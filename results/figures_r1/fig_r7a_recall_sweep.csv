@@ -1,0 +1,33 @@
+set,bound,value,recall,n,source,avg_triples
+webqsp,relations_per_node,8,0.75,1000,results/sweep_retrieval_webqsp.json,
+webqsp,relations_per_node,12,0.791,1000,results/sweep_retrieval_webqsp.json,
+webqsp,relations_per_node,16,0.82,1000,results/sweep_retrieval_webqsp.json,
+webqsp,relations_per_node,20,0.833,1000,results/sweep_retrieval_webqsp.json,
+webqsp,relations_per_node_n150,8,0.7,150,results/modal_sweep_webqsp.json (manuscript Table C.19),
+webqsp,relations_per_node_n150,12,0.753,150,results/modal_sweep_webqsp.json (manuscript Table C.19),
+webqsp,relations_per_node_n150,16,0.78,150,results/modal_sweep_webqsp.json (manuscript Table C.19),
+webqsp,relations_per_node_n150,20,0.78,150,results/modal_sweep_webqsp.json (manuscript Table C.19),
+webqsp,hops,1,0.507,150,results/modal_sweep_webqsp.json (manuscript Table C.19),11.8
+webqsp,hops,2,0.753,150,results/modal_sweep_webqsp.json (manuscript Table C.19),76.4
+webqsp,hops,3,0.833,150,results/modal_sweep_webqsp.json (manuscript Table C.19),210.6
+webqsp,hops,4,0.893,150,results/modal_sweep_webqsp.json (manuscript Table C.19),466.7
+webqsp,triple_cap,500,0.791,1000,results/sweep_retrieval_webqsp.json,
+webqsp,triple_cap,800,0.791,1000,results/sweep_retrieval_webqsp.json,
+webqsp,triple_cap,1200,0.791,1000,results/sweep_retrieval_webqsp.json,
+webqsp,triple_cap,2000,0.791,1000,results/sweep_retrieval_webqsp.json,
+cwq,relations_per_node,8,0.544,1000,results/sweep_retrieval_cwq.json,
+cwq,relations_per_node,12,0.599,1000,results/sweep_retrieval_cwq.json,
+cwq,relations_per_node,16,0.629,1000,results/sweep_retrieval_cwq.json,
+cwq,relations_per_node,20,0.653,1000,results/sweep_retrieval_cwq.json,
+cwq,relations_per_node_n150,8,0.58,150,results/modal_sweep_cwq.json (manuscript Table C.19),
+cwq,relations_per_node_n150,12,0.62,150,results/modal_sweep_cwq.json (manuscript Table C.19),
+cwq,relations_per_node_n150,16,0.66,150,results/modal_sweep_cwq.json (manuscript Table C.19),
+cwq,relations_per_node_n150,20,0.693,150,results/modal_sweep_cwq.json (manuscript Table C.19),
+cwq,hops,1,0.333,150,results/modal_sweep_cwq.json (manuscript Table C.19),17.0
+cwq,hops,2,0.62,150,results/modal_sweep_cwq.json (manuscript Table C.19),103.6
+cwq,hops,3,0.693,150,results/modal_sweep_cwq.json (manuscript Table C.19),278.2
+cwq,hops,4,0.727,150,results/modal_sweep_cwq.json (manuscript Table C.19),467.3
+cwq,triple_cap,500,0.599,1000,results/sweep_retrieval_cwq.json,
+cwq,triple_cap,800,0.599,1000,results/sweep_retrieval_cwq.json,
+cwq,triple_cap,1200,0.599,1000,results/sweep_retrieval_cwq.json,
+cwq,triple_cap,2000,0.599,1000,results/sweep_retrieval_cwq.json,
