@@ -17,7 +17,7 @@ from bench import cache
 # saturated TPM limit four retries are routinely exhausted, so this is raised —
 # a call that gives up is not merely slow, it silently becomes a false
 # abstention (see _respond).
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"), timeout=120.0,
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY") or "EMPTY", timeout=120.0,
                 max_retries=int(os.getenv("LLM_MAX_RETRIES", "8")))
 MODEL = os.getenv("LLM_MODEL", "gpt-5.4-nano")
 

@@ -1,0 +1,638 @@
+{
+ "n_dev": 200,
+ "budgets": [
+  600,
+  1000
+ ],
+ "baseline_ce_topk": {
+  "dev_gold_in_context": 84.17,
+  "per_stratum": {
+   "metaqa3": 93.8,
+   "cwq": 58.8,
+   "metaqa2": 100.0
+  }
+ },
+ "grid": [
+  {
+   "params": {
+    "alpha": 1.0,
+    "beta": 0.0,
+    "gamma": 0.0,
+    "delta": 0.0,
+    "lam": 0.0,
+    "max_same": 3
+   },
+   "dev_gold_in_context": 83.33,
+   "per_stratum": {
+    "metaqa3": 93.8,
+    "cwq": 58.8,
+    "metaqa2": 97.5
+   },
+   "avg_tokens": 644.8
+  },
+  {
+   "params": {
+    "alpha": 1.0,
+    "beta": 0.0,
+    "gamma": 0.0,
+    "delta": 0.0,
+    "lam": 0.5,
+    "max_same": 3
+   },
+   "dev_gold_in_context": 83.89,
+   "per_stratum": {
+    "metaqa3": 95.0,
+    "cwq": 59.2,
+    "metaqa2": 97.5
+   },
+   "avg_tokens": 633.2
+  },
+  {
+   "params": {
+    "alpha": 1.0,
+    "beta": 0.0,
+    "gamma": 0.5,
+    "delta": 0.0,
+    "lam": 0.0,
+    "max_same": 3
+   },
+   "dev_gold_in_context": 83.75,
+   "per_stratum": {
+    "metaqa3": 95.0,
+    "cwq": 58.8,
+    "metaqa2": 97.5
+   },
+   "avg_tokens": 644.8
+  },
+  {
+   "params": {
+    "alpha": 1.0,
+    "beta": 0.0,
+    "gamma": 0.5,
+    "delta": 0.0,
+    "lam": 0.5,
+    "max_same": 3
+   },
+   "dev_gold_in_context": 83.89,
+   "per_stratum": {
+    "metaqa3": 95.0,
+    "cwq": 59.2,
+    "metaqa2": 97.5
+   },
+   "avg_tokens": 633.2
+  },
+  {
+   "params": {
+    "alpha": 1.0,
+    "beta": 0.0,
+    "gamma": 0.0,
+    "delta": 0.5,
+    "lam": 0.0,
+    "max_same": 3
+   },
+   "dev_gold_in_context": 81.94,
+   "per_stratum": {
+    "metaqa3": 87.5,
+    "cwq": 59.6,
+    "metaqa2": 98.8
+   },
+   "avg_tokens": 652.2
+  },
+  {
+   "params": {
+    "alpha": 1.0,
+    "beta": 0.0,
+    "gamma": 0.0,
+    "delta": 0.5,
+    "lam": 0.5,
+    "max_same": 3
+   },
+   "dev_gold_in_context": 83.06,
+   "per_stratum": {
+    "metaqa3": 88.8,
+    "cwq": 60.4,
+    "metaqa2": 100.0
+   },
+   "avg_tokens": 649.6
+  },
+  {
+   "params": {
+    "alpha": 1.0,
+    "beta": 0.0,
+    "gamma": 0.5,
+    "delta": 0.5,
+    "lam": 0.0,
+    "max_same": 3
+   },
+   "dev_gold_in_context": 82.36,
+   "per_stratum": {
+    "metaqa3": 88.8,
+    "cwq": 59.6,
+    "metaqa2": 98.8
+   },
+   "avg_tokens": 652.2
+  },
+  {
+   "params": {
+    "alpha": 1.0,
+    "beta": 0.0,
+    "gamma": 0.5,
+    "delta": 0.5,
+    "lam": 0.5,
+    "max_same": 3
+   },
+   "dev_gold_in_context": 83.06,
+   "per_stratum": {
+    "metaqa3": 88.8,
+    "cwq": 60.4,
+    "metaqa2": 100.0
+   },
+   "avg_tokens": 649.6
+  },
+  {
+   "params": {
+    "alpha": 1.0,
+    "beta": 0.0,
+    "gamma": 0.0,
+    "delta": 1.0,
+    "lam": 0.0,
+    "max_same": 3
+   },
+   "dev_gold_in_context": 81.81,
+   "per_stratum": {
+    "metaqa3": 86.2,
+    "cwq": 60.4,
+    "metaqa2": 98.8
+   },
+   "avg_tokens": 652.1
+  },
+  {
+   "params": {
+    "alpha": 1.0,
+    "beta": 0.0,
+    "gamma": 0.0,
+    "delta": 1.0,
+    "lam": 0.5,
+    "max_same": 3
+   },
+   "dev_gold_in_context": 82.36,
+   "per_stratum": {
+    "metaqa3": 87.5,
+    "cwq": 60.8,
+    "metaqa2": 98.8
+   },
+   "avg_tokens": 651.7
+  },
+  {
+   "params": {
+    "alpha": 1.0,
+    "beta": 0.0,
+    "gamma": 0.5,
+    "delta": 1.0,
+    "lam": 0.0,
+    "max_same": 3
+   },
+   "dev_gold_in_context": 81.81,
+   "per_stratum": {
+    "metaqa3": 86.2,
+    "cwq": 60.4,
+    "metaqa2": 98.8
+   },
+   "avg_tokens": 652.1
+  },
+  {
+   "params": {
+    "alpha": 1.0,
+    "beta": 0.0,
+    "gamma": 0.5,
+    "delta": 1.0,
+    "lam": 0.5,
+    "max_same": 3
+   },
+   "dev_gold_in_context": 82.36,
+   "per_stratum": {
+    "metaqa3": 87.5,
+    "cwq": 60.8,
+    "metaqa2": 98.8
+   },
+   "avg_tokens": 651.7
+  },
+  {
+   "params": {
+    "alpha": 1.0,
+    "beta": 0.5,
+    "gamma": 0.0,
+    "delta": 0.0,
+    "lam": 0.0,
+    "max_same": 3
+   },
+   "dev_gold_in_context": 81.94,
+   "per_stratum": {
+    "metaqa3": 86.2,
+    "cwq": 60.8,
+    "metaqa2": 98.8
+   },
+   "avg_tokens": 651.7
+  },
+  {
+   "params": {
+    "alpha": 1.0,
+    "beta": 0.5,
+    "gamma": 0.0,
+    "delta": 0.0,
+    "lam": 0.5,
+    "max_same": 3
+   },
+   "dev_gold_in_context": 81.94,
+   "per_stratum": {
+    "metaqa3": 86.2,
+    "cwq": 60.8,
+    "metaqa2": 98.8
+   },
+   "avg_tokens": 651.1
+  },
+  {
+   "params": {
+    "alpha": 1.0,
+    "beta": 0.5,
+    "gamma": 0.5,
+    "delta": 0.0,
+    "lam": 0.0,
+    "max_same": 3
+   },
+   "dev_gold_in_context": 81.94,
+   "per_stratum": {
+    "metaqa3": 86.2,
+    "cwq": 60.8,
+    "metaqa2": 98.8
+   },
+   "avg_tokens": 651.7
+  },
+  {
+   "params": {
+    "alpha": 1.0,
+    "beta": 0.5,
+    "gamma": 0.5,
+    "delta": 0.0,
+    "lam": 0.5,
+    "max_same": 3
+   },
+   "dev_gold_in_context": 81.94,
+   "per_stratum": {
+    "metaqa3": 86.2,
+    "cwq": 60.8,
+    "metaqa2": 98.8
+   },
+   "avg_tokens": 651.1
+  },
+  {
+   "params": {
+    "alpha": 1.0,
+    "beta": 0.5,
+    "gamma": 0.0,
+    "delta": 0.5,
+    "lam": 0.0,
+    "max_same": 3
+   },
+   "dev_gold_in_context": 81.94,
+   "per_stratum": {
+    "metaqa3": 86.2,
+    "cwq": 60.8,
+    "metaqa2": 98.8
+   },
+   "avg_tokens": 651.7
+  },
+  {
+   "params": {
+    "alpha": 1.0,
+    "beta": 0.5,
+    "gamma": 0.0,
+    "delta": 0.5,
+    "lam": 0.5,
+    "max_same": 3
+   },
+   "dev_gold_in_context": 82.08,
+   "per_stratum": {
+    "metaqa3": 86.2,
+    "cwq": 61.3,
+    "metaqa2": 98.8
+   },
+   "avg_tokens": 651.8
+  },
+  {
+   "params": {
+    "alpha": 1.0,
+    "beta": 0.5,
+    "gamma": 0.5,
+    "delta": 0.5,
+    "lam": 0.0,
+    "max_same": 3
+   },
+   "dev_gold_in_context": 81.94,
+   "per_stratum": {
+    "metaqa3": 86.2,
+    "cwq": 60.8,
+    "metaqa2": 98.8
+   },
+   "avg_tokens": 651.7
+  },
+  {
+   "params": {
+    "alpha": 1.0,
+    "beta": 0.5,
+    "gamma": 0.5,
+    "delta": 0.5,
+    "lam": 0.5,
+    "max_same": 3
+   },
+   "dev_gold_in_context": 82.08,
+   "per_stratum": {
+    "metaqa3": 86.2,
+    "cwq": 61.3,
+    "metaqa2": 98.8
+   },
+   "avg_tokens": 651.8
+  },
+  {
+   "params": {
+    "alpha": 1.0,
+    "beta": 0.5,
+    "gamma": 0.0,
+    "delta": 1.0,
+    "lam": 0.0,
+    "max_same": 3
+   },
+   "dev_gold_in_context": 81.94,
+   "per_stratum": {
+    "metaqa3": 86.2,
+    "cwq": 60.8,
+    "metaqa2": 98.8
+   },
+   "avg_tokens": 651.7
+  },
+  {
+   "params": {
+    "alpha": 1.0,
+    "beta": 0.5,
+    "gamma": 0.0,
+    "delta": 1.0,
+    "lam": 0.5,
+    "max_same": 3
+   },
+   "dev_gold_in_context": 81.94,
+   "per_stratum": {
+    "metaqa3": 86.2,
+    "cwq": 60.8,
+    "metaqa2": 98.8
+   },
+   "avg_tokens": 651.8
+  },
+  {
+   "params": {
+    "alpha": 1.0,
+    "beta": 0.5,
+    "gamma": 0.5,
+    "delta": 1.0,
+    "lam": 0.0,
+    "max_same": 3
+   },
+   "dev_gold_in_context": 81.94,
+   "per_stratum": {
+    "metaqa3": 86.2,
+    "cwq": 60.8,
+    "metaqa2": 98.8
+   },
+   "avg_tokens": 651.7
+  },
+  {
+   "params": {
+    "alpha": 1.0,
+    "beta": 0.5,
+    "gamma": 0.5,
+    "delta": 1.0,
+    "lam": 0.5,
+    "max_same": 3
+   },
+   "dev_gold_in_context": 81.94,
+   "per_stratum": {
+    "metaqa3": 86.2,
+    "cwq": 60.8,
+    "metaqa2": 98.8
+   },
+   "avg_tokens": 651.8
+  },
+  {
+   "params": {
+    "alpha": 1.0,
+    "beta": 1.0,
+    "gamma": 0.0,
+    "delta": 0.0,
+    "lam": 0.0,
+    "max_same": 3
+   },
+   "dev_gold_in_context": 80.14,
+   "per_stratum": {
+    "metaqa3": 81.2,
+    "cwq": 60.4,
+    "metaqa2": 98.8
+   },
+   "avg_tokens": 651.5
+  },
+  {
+   "params": {
+    "alpha": 1.0,
+    "beta": 1.0,
+    "gamma": 0.0,
+    "delta": 0.0,
+    "lam": 0.5,
+    "max_same": 3
+   },
+   "dev_gold_in_context": 80.14,
+   "per_stratum": {
+    "metaqa3": 81.2,
+    "cwq": 60.4,
+    "metaqa2": 98.8
+   },
+   "avg_tokens": 651.8
+  },
+  {
+   "params": {
+    "alpha": 1.0,
+    "beta": 1.0,
+    "gamma": 0.5,
+    "delta": 0.0,
+    "lam": 0.0,
+    "max_same": 3
+   },
+   "dev_gold_in_context": 80.28,
+   "per_stratum": {
+    "metaqa3": 81.2,
+    "cwq": 60.8,
+    "metaqa2": 98.8
+   },
+   "avg_tokens": 651.5
+  },
+  {
+   "params": {
+    "alpha": 1.0,
+    "beta": 1.0,
+    "gamma": 0.5,
+    "delta": 0.0,
+    "lam": 0.5,
+    "max_same": 3
+   },
+   "dev_gold_in_context": 80.28,
+   "per_stratum": {
+    "metaqa3": 81.2,
+    "cwq": 60.8,
+    "metaqa2": 98.8
+   },
+   "avg_tokens": 651.7
+  },
+  {
+   "params": {
+    "alpha": 1.0,
+    "beta": 1.0,
+    "gamma": 0.0,
+    "delta": 0.5,
+    "lam": 0.0,
+    "max_same": 3
+   },
+   "dev_gold_in_context": 80.97,
+   "per_stratum": {
+    "metaqa3": 83.8,
+    "cwq": 60.4,
+    "metaqa2": 98.8
+   },
+   "avg_tokens": 651.5
+  },
+  {
+   "params": {
+    "alpha": 1.0,
+    "beta": 1.0,
+    "gamma": 0.0,
+    "delta": 0.5,
+    "lam": 0.5,
+    "max_same": 3
+   },
+   "dev_gold_in_context": 81.53,
+   "per_stratum": {
+    "metaqa3": 85.0,
+    "cwq": 60.8,
+    "metaqa2": 98.8
+   },
+   "avg_tokens": 651.8
+  },
+  {
+   "params": {
+    "alpha": 1.0,
+    "beta": 1.0,
+    "gamma": 0.5,
+    "delta": 0.5,
+    "lam": 0.0,
+    "max_same": 3
+   },
+   "dev_gold_in_context": 80.97,
+   "per_stratum": {
+    "metaqa3": 83.8,
+    "cwq": 60.4,
+    "metaqa2": 98.8
+   },
+   "avg_tokens": 651.5
+  },
+  {
+   "params": {
+    "alpha": 1.0,
+    "beta": 1.0,
+    "gamma": 0.5,
+    "delta": 0.5,
+    "lam": 0.5,
+    "max_same": 3
+   },
+   "dev_gold_in_context": 81.53,
+   "per_stratum": {
+    "metaqa3": 85.0,
+    "cwq": 60.8,
+    "metaqa2": 98.8
+   },
+   "avg_tokens": 651.8
+  },
+  {
+   "params": {
+    "alpha": 1.0,
+    "beta": 1.0,
+    "gamma": 0.0,
+    "delta": 1.0,
+    "lam": 0.0,
+    "max_same": 3
+   },
+   "dev_gold_in_context": 81.53,
+   "per_stratum": {
+    "metaqa3": 85.0,
+    "cwq": 60.8,
+    "metaqa2": 98.8
+   },
+   "avg_tokens": 651.6
+  },
+  {
+   "params": {
+    "alpha": 1.0,
+    "beta": 1.0,
+    "gamma": 0.0,
+    "delta": 1.0,
+    "lam": 0.5,
+    "max_same": 3
+   },
+   "dev_gold_in_context": 81.53,
+   "per_stratum": {
+    "metaqa3": 85.0,
+    "cwq": 60.8,
+    "metaqa2": 98.8
+   },
+   "avg_tokens": 651.7
+  },
+  {
+   "params": {
+    "alpha": 1.0,
+    "beta": 1.0,
+    "gamma": 0.5,
+    "delta": 1.0,
+    "lam": 0.0,
+    "max_same": 3
+   },
+   "dev_gold_in_context": 81.53,
+   "per_stratum": {
+    "metaqa3": 85.0,
+    "cwq": 60.8,
+    "metaqa2": 98.8
+   },
+   "avg_tokens": 651.5
+  },
+  {
+   "params": {
+    "alpha": 1.0,
+    "beta": 1.0,
+    "gamma": 0.5,
+    "delta": 1.0,
+    "lam": 0.5,
+    "max_same": 3
+   },
+   "dev_gold_in_context": 81.53,
+   "per_stratum": {
+    "metaqa3": 85.0,
+    "cwq": 60.8,
+    "metaqa2": 98.8
+   },
+   "avg_tokens": 651.7
+  }
+ ],
+ "chosen": {
+  "alpha": 1.0,
+  "beta": 0.0,
+  "gamma": 0.0,
+  "delta": 0.0,
+  "lam": 0.5,
+  "max_same": 3
+ },
+ "chosen_index": 1
+}

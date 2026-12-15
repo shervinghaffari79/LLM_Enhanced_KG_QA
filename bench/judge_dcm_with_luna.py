@@ -75,8 +75,11 @@ def judge_one(client: OpenAI, item: dict) -> int:
             )
         txt = (resp.choices[0].message.content or "").strip().upper()
         return 1 if ("CORRECT" in txt and "INCORRECT" not in txt) else 0
-    except Exception:
-        return 0
+    except Exception as e:
+        # AUDIT FIX: a failed API call used to be returned as 0 (= INCORRECT), silently
+        # biasing J_indep, agreement and kappa. Return None and exclude from statistics.
+        print(f"[Judge] API failure, item excluded: {type(e).__name__}: {str(e)[:120]}", flush=True)
+        return None
 
 
 def score_file(client: OpenAI, path: Path, group_key: str, skip_adversarial: bool = False) -> dict:
@@ -89,8 +92,13 @@ def score_file(client: OpenAI, path: Path, group_key: str, skip_adversarial: boo
     with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ex:
         verdicts = list(ex.map(lambda r: judge_one(client, r), to_judge))
 
+    n_failed = sum(1 for v in verdicts if v is None)
     for r, v in zip(to_judge, verdicts):
         r["judge_indep_luna"] = v
+    # Only items with a successful independent verdict enter the statistics.
+    to_judge = [r for r in to_judge if r["judge_indep_luna"] is not None]
+    if n_failed:
+        print(f"[Judge] WARNING: {n_failed} judge calls failed and were excluded from stats.", flush=True)
 
     # Save enriched JSON back
     path.write_text(json.dumps(blob, indent=2))

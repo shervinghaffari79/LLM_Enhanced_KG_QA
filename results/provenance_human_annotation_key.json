@@ -1,0 +1,618 @@
+[
+ {
+  "item_no": 1,
+  "id": "WebQTest-142",
+  "dataset": "webqsp",
+  "declared_source": "mixed",
+  "auditor_entailment": "PARTIAL"
+ },
+ {
+  "item_no": 2,
+  "id": "WebQTest-1875",
+  "dataset": "webqsp",
+  "declared_source": "graph",
+  "auditor_entailment": "FULL"
+ },
+ {
+  "item_no": 3,
+  "id": "WebQTrn-2152_0d87898882b34c3adae306c48242ca32",
+  "dataset": "cwq",
+  "declared_source": "graph",
+  "auditor_entailment": "FULL"
+ },
+ {
+  "item_no": 4,
+  "id": "6073",
+  "dataset": "kgqagen_pool",
+  "declared_source": "mixed",
+  "auditor_entailment": "FULL"
+ },
+ {
+  "item_no": 5,
+  "id": "WebQTrn-1770_fee80219bb52a93bbd48e877ed0adc5d",
+  "dataset": "cwq",
+  "declared_source": "graph",
+  "auditor_entailment": "FULL"
+ },
+ {
+  "item_no": 6,
+  "id": "WebQTest-1853",
+  "dataset": "webqsp",
+  "declared_source": "parametric",
+  "auditor_entailment": "PARTIAL"
+ },
+ {
+  "item_no": 7,
+  "id": "WebQTrn-1557_dc607a18329cae32c88f64f597c0ac04",
+  "dataset": "cwq",
+  "declared_source": "mixed",
+  "auditor_entailment": "PARTIAL"
+ },
+ {
+  "item_no": 8,
+  "id": "WebQTest-1686_5b0246d0bc7172511480c78134ab2e39",
+  "dataset": "cwq",
+  "declared_source": "parametric",
+  "auditor_entailment": "PARTIAL"
+ },
+ {
+  "item_no": 9,
+  "id": "5404",
+  "dataset": "kgqagen_pool",
+  "declared_source": "graph",
+  "auditor_entailment": "FULL"
+ },
+ {
+  "item_no": 10,
+  "id": "WebQTest-95",
+  "dataset": "webqsp",
+  "declared_source": "parametric",
+  "auditor_entailment": "NONE"
+ },
+ {
+  "item_no": 11,
+  "id": "WebQTest-166",
+  "dataset": "webqsp",
+  "declared_source": "graph",
+  "auditor_entailment": "FULL"
+ },
+ {
+  "item_no": 12,
+  "id": "WebQTrn-2039_9a7450b35d7a9ae892c106403e0e4e3b",
+  "dataset": "cwq",
+  "declared_source": "parametric",
+  "auditor_entailment": "PARTIAL"
+ },
+ {
+  "item_no": 13,
+  "id": "7536",
+  "dataset": "kgqagen_pool",
+  "declared_source": "mixed",
+  "auditor_entailment": "PARTIAL"
+ },
+ {
+  "item_no": 14,
+  "id": "WebQTest-59",
+  "dataset": "webqsp",
+  "declared_source": "parametric",
+  "auditor_entailment": "NONE"
+ },
+ {
+  "item_no": 15,
+  "id": "840",
+  "dataset": "kgqagen_pool",
+  "declared_source": "graph",
+  "auditor_entailment": "FULL"
+ },
+ {
+  "item_no": 16,
+  "id": "WebQTest-1489",
+  "dataset": "webqsp",
+  "declared_source": "mixed",
+  "auditor_entailment": "PARTIAL"
+ },
+ {
+  "item_no": 17,
+  "id": "6922",
+  "dataset": "kgqagen_pool",
+  "declared_source": "graph",
+  "auditor_entailment": "FULL"
+ },
+ {
+  "item_no": 18,
+  "id": "WebQTest-1029",
+  "dataset": "webqsp",
+  "declared_source": "parametric",
+  "auditor_entailment": "PARTIAL"
+ },
+ {
+  "item_no": 19,
+  "id": "3316",
+  "dataset": "kgqagen_pool",
+  "declared_source": "graph",
+  "auditor_entailment": "FULL"
+ },
+ {
+  "item_no": 20,
+  "id": "WebQTest-832_bb7b757a2fe5dfa7023b6b4fe34ead4c",
+  "dataset": "cwq",
+  "declared_source": "graph",
+  "auditor_entailment": "PARTIAL"
+ },
+ {
+  "item_no": 21,
+  "id": "WebQTrn-1841_d5475cda40f403fe0ccf997c8b0b2b58",
+  "dataset": "cwq",
+  "declared_source": "mixed",
+  "auditor_entailment": "PARTIAL"
+ },
+ {
+  "item_no": 22,
+  "id": "WebQTest-542_9131e49190aad60dc4fbd564e78cf5d5",
+  "dataset": "cwq",
+  "declared_source": "graph",
+  "auditor_entailment": "PARTIAL"
+ },
+ {
+  "item_no": 23,
+  "id": "WebQTest-693",
+  "dataset": "webqsp",
+  "declared_source": "graph",
+  "auditor_entailment": "PARTIAL"
+ },
+ {
+  "item_no": 24,
+  "id": "WebQTrn-2558_d6e350193329a97cb2668b68230890fe",
+  "dataset": "cwq",
+  "declared_source": "parametric",
+  "auditor_entailment": "PARTIAL"
+ },
+ {
+  "item_no": 25,
+  "id": "WebQTrn-2664_d7db4cdab1589b7c97a81236310a67f7",
+  "dataset": "cwq",
+  "declared_source": "mixed",
+  "auditor_entailment": "PARTIAL"
+ },
+ {
+  "item_no": 26,
+  "id": "WebQTrn-2100_faefa67fba5946fa87b438a6df0b8e63",
+  "dataset": "cwq",
+  "declared_source": "parametric",
+  "auditor_entailment": "NONE"
+ },
+ {
+  "item_no": 27,
+  "id": "10121",
+  "dataset": "kgqagen_pool",
+  "declared_source": "parametric",
+  "auditor_entailment": "NONE"
+ },
+ {
+  "item_no": 28,
+  "id": "1057",
+  "dataset": "kgqagen_pool",
+  "declared_source": "graph",
+  "auditor_entailment": "FULL"
+ },
+ {
+  "item_no": 29,
+  "id": "WebQTrn-849_5cb49417d744150fabe3bf8a60f0625e",
+  "dataset": "cwq",
+  "declared_source": "mixed",
+  "auditor_entailment": "PARTIAL"
+ },
+ {
+  "item_no": 30,
+  "id": "WebQTest-1396",
+  "dataset": "webqsp",
+  "declared_source": "graph",
+  "auditor_entailment": "PARTIAL"
+ },
+ {
+  "item_no": 31,
+  "id": "WebQTest-1810",
+  "dataset": "webqsp",
+  "declared_source": "mixed",
+  "auditor_entailment": "FULL"
+ },
+ {
+  "item_no": 32,
+  "id": "10704",
+  "dataset": "kgqagen_pool",
+  "declared_source": "parametric",
+  "auditor_entailment": "NONE"
+ },
+ {
+  "item_no": 33,
+  "id": "WebQTrn-2319_b7f6acfe233381862423ebceaa25f541",
+  "dataset": "cwq",
+  "declared_source": "graph",
+  "auditor_entailment": "PARTIAL"
+ },
+ {
+  "item_no": 34,
+  "id": "WebQTest-701",
+  "dataset": "webqsp",
+  "declared_source": "parametric",
+  "auditor_entailment": "PARTIAL"
+ },
+ {
+  "item_no": 35,
+  "id": "WebQTrn-1665_46147d9704c8a625bd7e4a53596764af",
+  "dataset": "cwq",
+  "declared_source": "mixed",
+  "auditor_entailment": "PARTIAL"
+ },
+ {
+  "item_no": 36,
+  "id": "1433",
+  "dataset": "kgqagen_pool",
+  "declared_source": "mixed",
+  "auditor_entailment": "PARTIAL"
+ },
+ {
+  "item_no": 37,
+  "id": "695",
+  "dataset": "kgqagen_pool",
+  "declared_source": "mixed",
+  "auditor_entailment": "PARTIAL"
+ },
+ {
+  "item_no": 38,
+  "id": "WebQTrn-25_1a8f9df19261bd5438edc650229293e4",
+  "dataset": "cwq",
+  "declared_source": "parametric",
+  "auditor_entailment": "NONE"
+ },
+ {
+  "item_no": 39,
+  "id": "WebQTest-1937",
+  "dataset": "webqsp",
+  "declared_source": "mixed",
+  "auditor_entailment": "PARTIAL"
+ },
+ {
+  "item_no": 40,
+  "id": "10778",
+  "dataset": "kgqagen_pool",
+  "declared_source": "mixed",
+  "auditor_entailment": "FULL"
+ },
+ {
+  "item_no": 41,
+  "id": "WebQTrn-2818_afea22a6b6053661163da4f6fdfdbc5e",
+  "dataset": "cwq",
+  "declared_source": "parametric",
+  "auditor_entailment": "NONE"
+ },
+ {
+  "item_no": 42,
+  "id": "WebQTrn-1665_9026565934fddcb8823b824fb0792518",
+  "dataset": "cwq",
+  "declared_source": "parametric",
+  "auditor_entailment": "PARTIAL"
+ },
+ {
+  "item_no": 43,
+  "id": "7643",
+  "dataset": "kgqagen_pool",
+  "declared_source": "graph",
+  "auditor_entailment": "FULL"
+ },
+ {
+  "item_no": 44,
+  "id": "5013",
+  "dataset": "kgqagen_pool",
+  "declared_source": "mixed",
+  "auditor_entailment": "PARTIAL"
+ },
+ {
+  "item_no": 45,
+  "id": "3300",
+  "dataset": "kgqagen_pool",
+  "declared_source": "mixed",
+  "auditor_entailment": "PARTIAL"
+ },
+ {
+  "item_no": 46,
+  "id": "WebQTrn-484_14401f79da415edb1294256b2504a591",
+  "dataset": "cwq",
+  "declared_source": "parametric",
+  "auditor_entailment": "FULL"
+ },
+ {
+  "item_no": 47,
+  "id": "WebQTrn-1597_add926a35447f633156c3f6f5d6929f0",
+  "dataset": "cwq",
+  "declared_source": "mixed",
+  "auditor_entailment": "PARTIAL"
+ },
+ {
+  "item_no": 48,
+  "id": "9422",
+  "dataset": "kgqagen_pool",
+  "declared_source": "mixed",
+  "auditor_entailment": "FULL"
+ },
+ {
+  "item_no": 49,
+  "id": "5413",
+  "dataset": "kgqagen_pool",
+  "declared_source": "graph",
+  "auditor_entailment": "PARTIAL"
+ },
+ {
+  "item_no": 50,
+  "id": "9896",
+  "dataset": "kgqagen_pool",
+  "declared_source": "graph",
+  "auditor_entailment": "FULL"
+ },
+ {
+  "item_no": 51,
+  "id": "WebQTrn-567_74a31031e32cb03098f5620a01c504cb",
+  "dataset": "cwq",
+  "declared_source": "graph",
+  "auditor_entailment": "NONE"
+ },
+ {
+  "item_no": 52,
+  "id": "9396",
+  "dataset": "kgqagen_pool",
+  "declared_source": "mixed",
+  "auditor_entailment": "PARTIAL"
+ },
+ {
+  "item_no": 53,
+  "id": "WebQTest-1250",
+  "dataset": "webqsp",
+  "declared_source": "mixed",
+  "auditor_entailment": "NONE"
+ },
+ {
+  "item_no": 54,
+  "id": "WebQTest-1427",
+  "dataset": "webqsp",
+  "declared_source": "parametric",
+  "auditor_entailment": "PARTIAL"
+ },
+ {
+  "item_no": 55,
+  "id": "6130",
+  "dataset": "kgqagen_pool",
+  "declared_source": "graph",
+  "auditor_entailment": "FULL"
+ },
+ {
+  "item_no": 56,
+  "id": "5035",
+  "dataset": "kgqagen_pool",
+  "declared_source": "graph",
+  "auditor_entailment": "FULL"
+ },
+ {
+  "item_no": 57,
+  "id": "WebQTrn-3049_c2209731c36910d996455a986525aba1",
+  "dataset": "cwq",
+  "declared_source": "graph",
+  "auditor_entailment": "FULL"
+ },
+ {
+  "item_no": 58,
+  "id": "WebQTest-1963",
+  "dataset": "webqsp",
+  "declared_source": "graph",
+  "auditor_entailment": "FULL"
+ },
+ {
+  "item_no": 59,
+  "id": "WebQTest-1946",
+  "dataset": "webqsp",
+  "declared_source": "parametric",
+  "auditor_entailment": "NONE"
+ },
+ {
+  "item_no": 60,
+  "id": "WebQTest-1823",
+  "dataset": "webqsp",
+  "declared_source": "graph",
+  "auditor_entailment": "FULL"
+ },
+ {
+  "item_no": 61,
+  "id": "WebQTest-775",
+  "dataset": "webqsp",
+  "declared_source": "mixed",
+  "auditor_entailment": "PARTIAL"
+ },
+ {
+  "item_no": 62,
+  "id": "WebQTrn-1645_5d478fefef781c32d0333988a7455ac6",
+  "dataset": "cwq",
+  "declared_source": "graph",
+  "auditor_entailment": "FULL"
+ },
+ {
+  "item_no": 63,
+  "id": "WebQTrn-1646_7d56b21dc4c0c073d244f01ff0786f0b",
+  "dataset": "cwq",
+  "declared_source": "graph",
+  "auditor_entailment": "FULL"
+ },
+ {
+  "item_no": 64,
+  "id": "6910",
+  "dataset": "kgqagen_pool",
+  "declared_source": "graph",
+  "auditor_entailment": "FULL"
+ },
+ {
+  "item_no": 65,
+  "id": "WebQTest-2029",
+  "dataset": "webqsp",
+  "declared_source": "mixed",
+  "auditor_entailment": "PARTIAL"
+ },
+ {
+  "item_no": 66,
+  "id": "WebQTest-526",
+  "dataset": "webqsp",
+  "declared_source": "parametric",
+  "auditor_entailment": "PARTIAL"
+ },
+ {
+  "item_no": 67,
+  "id": "9762",
+  "dataset": "kgqagen_pool",
+  "declared_source": "parametric",
+  "auditor_entailment": "PARTIAL"
+ },
+ {
+  "item_no": 68,
+  "id": "WebQTest-1785_0943c2e85ef4350a9672b44cf93291d4",
+  "dataset": "cwq",
+  "declared_source": "mixed",
+  "auditor_entailment": "FULL"
+ },
+ {
+  "item_no": 69,
+  "id": "1148",
+  "dataset": "kgqagen_pool",
+  "declared_source": "graph",
+  "auditor_entailment": "FULL"
+ },
+ {
+  "item_no": 70,
+  "id": "WebQTrn-1841_6f818301283181e8199f67b080fce068",
+  "dataset": "cwq",
+  "declared_source": "graph",
+  "auditor_entailment": "FULL"
+ },
+ {
+  "item_no": 71,
+  "id": "WebQTest-196",
+  "dataset": "webqsp",
+  "declared_source": "graph",
+  "auditor_entailment": "FULL"
+ },
+ {
+  "item_no": 72,
+  "id": "WebQTest-983_48a9917724d61ef8fc6e8c82aa5b1a48",
+  "dataset": "cwq",
+  "declared_source": "mixed",
+  "auditor_entailment": "PARTIAL"
+ },
+ {
+  "item_no": 73,
+  "id": "WebQTrn-484_644473daf4329ae665ef8a7c257fa848",
+  "dataset": "cwq",
+  "declared_source": "mixed",
+  "auditor_entailment": "FULL"
+ },
+ {
+  "item_no": 74,
+  "id": "WebQTest-1719",
+  "dataset": "webqsp",
+  "declared_source": "graph",
+  "auditor_entailment": "FULL"
+ },
+ {
+  "item_no": 75,
+  "id": "WebQTest-600",
+  "dataset": "webqsp",
+  "declared_source": "graph",
+  "auditor_entailment": "NONE"
+ },
+ {
+  "item_no": 76,
+  "id": "WebQTest-1506",
+  "dataset": "webqsp",
+  "declared_source": "mixed",
+  "auditor_entailment": "PARTIAL"
+ },
+ {
+  "item_no": 77,
+  "id": "6473",
+  "dataset": "kgqagen_pool",
+  "declared_source": "graph",
+  "auditor_entailment": "PARTIAL"
+ },
+ {
+  "item_no": 78,
+  "id": "WebQTest-1361",
+  "dataset": "webqsp",
+  "declared_source": "graph",
+  "auditor_entailment": "FULL"
+ },
+ {
+  "item_no": 79,
+  "id": "7795",
+  "dataset": "kgqagen_pool",
+  "declared_source": "graph",
+  "auditor_entailment": "FULL"
+ },
+ {
+  "item_no": 80,
+  "id": "WebQTrn-21_607732d3793a0f96969ee27a0729b7ff",
+  "dataset": "cwq",
+  "declared_source": "parametric",
+  "auditor_entailment": "PARTIAL"
+ },
+ {
+  "item_no": 81,
+  "id": "WebQTest-1137",
+  "dataset": "webqsp",
+  "declared_source": "parametric",
+  "auditor_entailment": "PARTIAL"
+ },
+ {
+  "item_no": 82,
+  "id": "6828",
+  "dataset": "kgqagen_pool",
+  "declared_source": "graph",
+  "auditor_entailment": "FULL"
+ },
+ {
+  "item_no": 83,
+  "id": "WebQTest-588",
+  "dataset": "webqsp",
+  "declared_source": "graph",
+  "auditor_entailment": "FULL"
+ },
+ {
+  "item_no": 84,
+  "id": "WebQTest-1507",
+  "dataset": "webqsp",
+  "declared_source": "graph",
+  "auditor_entailment": "FULL"
+ },
+ {
+  "item_no": 85,
+  "id": "3070",
+  "dataset": "kgqagen_pool",
+  "declared_source": "mixed",
+  "auditor_entailment": "PARTIAL"
+ },
+ {
+  "item_no": 86,
+  "id": "WebQTrn-25_252d137604962f7d6895cfa071871cbf",
+  "dataset": "cwq",
+  "declared_source": "mixed",
+  "auditor_entailment": "PARTIAL"
+ },
+ {
+  "item_no": 87,
+  "id": "WebQTest-525",
+  "dataset": "webqsp",
+  "declared_source": "parametric",
+  "auditor_entailment": "PARTIAL"
+ },
+ {
+  "item_no": 88,
+  "id": "WebQTrn-3034_72c6ea4886c67c9b4d000010703a5301",
+  "dataset": "cwq",
+  "declared_source": "parametric",
+  "auditor_entailment": "PARTIAL"
+ }
+]

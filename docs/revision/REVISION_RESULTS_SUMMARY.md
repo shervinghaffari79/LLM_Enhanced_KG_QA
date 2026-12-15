@@ -71,13 +71,20 @@ Decomposes the 185 WebQSP and 267 CWQ questions answered correctly by `IO (no-KG
 ---
 
 ### New Table 3 — Stratified Claim-Level Provenance & Entailment Audit (R2 Maj #6, R5 Maj #8)
-Audited by independent cross-family `gpt-6-luna` over 88 stratified `HDQA-complementary` predictions (30 WebQSP, 30 CWQ, 28 KGQAGen-ret):
+Audited by `gpt-6-luna` (a different model but the same vendor as the gpt-5.4-nano generator, so *not* cross-family) over 88 stratified `HDQA-complementary` predictions (30 WebQSP, 30 CWQ, 28 KGQAGen-ret):
 
 | Self-Declared Source | $n$ | Full Entailment | Partial Entailment | No Entailment | Label Valid / Non-Overclaiming |
 |---|---:|---:|---:|---:|---:|
 | `graph` | 37 | **75.7%** (WebQSP 75.0%, CWQ 60.0%, KGQAGen 86.7%) | 18.9% | 5.4% | 75.7% full entailment |
 | `mixed` | 28 | 21.4% | **75.0%** | 3.6% | **92.9%** valid |
-| `parametric` | 23 | 4.3% | 60.9% | 34.8% | **95.7%** avoided false graph claim |
+| `parametric` | 23 | 4.3% | 60.9% | 34.8% | **34.8%** (8/23 have no graph entailment) |
+
+> **Correction (R1 audit finding F3, checked against `results/provenance_audit_90.json`).** An earlier version of this table printed
+> "95.7 % avoided false graph claim" for `parametric`; that number is 1 − %FULL (22/23 answers were not *fully* entailed), not label
+> validity. The auditor's own `source_label_valid` for `parametric` is 34.8 % (8/23): 14/23 parametric-labelled answers were
+> *partially* supported by the retrieved graph, so the "parametric" label under-reports graph use in 61 % of cases. The audit has
+> n = 88 (not 90), the auditor (gpt-6-luna) shares a vendor with the generator, and no human check exists yet, so provenance
+> claims must be worded as "LLM-audited, not human-validated".
 
 ---
 

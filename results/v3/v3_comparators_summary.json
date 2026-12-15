@@ -1,0 +1,412 @@
+{
+ "primary": {
+  "P1_cascade_vs_ToG": [
+   {
+    "set": "webqsp",
+    "n": 100,
+    "n_unmatched": 0,
+    "hdqa_cascade": 75.0,
+    "hdqa_strict": 67.0,
+    "tog": 80.0,
+    "tog_braces_only": 74.0,
+    "a_only": 12,
+    "b_only": 17,
+    "p": 0.45825831964612007,
+    "ci_cascade_minus_tog": [
+     -15.0,
+     5.0
+    ],
+    "strict_vs_tog": {
+     "a_only": 11,
+     "b_only": 24,
+     "p": 0.04095959151163697,
+     "ci": [
+      -24.0,
+      -2.0
+     ]
+    },
+    "gold_in_evidence": {
+     "hdqa": 79.0,
+     "tog": 71.0
+    },
+    "cost": {
+     "tog_calls": 6.86,
+     "tog_in_tok": 4206,
+     "hdqa_calls": 2.19,
+     "hdqa_in_tok": 1398
+    },
+    "tog_stop_modes": {
+     "stop_d2": 20,
+     "half_stop_zero_scores_d1": 1,
+     "depth_exhausted_cot": 29,
+     "stop_d1": 45,
+     "half_stop_no_candidates_d1": 3,
+     "stop_d3": 2
+    },
+    "tog_llm_errors": 0,
+    "p_holm": 0.5725574493408203,
+    "verdict": "not distinguishable at n = 100"
+   },
+   {
+    "set": "cwq",
+    "n": 100,
+    "n_unmatched": 0,
+    "hdqa_cascade": 45.0,
+    "hdqa_strict": 36.0,
+    "tog": 39.0,
+    "tog_braces_only": 35.0,
+    "a_only": 14,
+    "b_only": 8,
+    "p": 0.28627872467041016,
+    "ci_cascade_minus_tog": [
+     -3.0,
+     15.0
+    ],
+    "strict_vs_tog": {
+     "a_only": 10,
+     "b_only": 13,
+     "p": 0.6776394844055176,
+     "ci": [
+      -12.0,
+      6.0
+     ]
+    },
+    "gold_in_evidence": {
+     "hdqa": 64.0,
+     "tog": 40.0
+    },
+    "cost": {
+     "tog_calls": 11.76,
+     "tog_in_tok": 6656,
+     "hdqa_calls": 2.78,
+     "hdqa_in_tok": 3030
+    },
+    "tog_stop_modes": {
+     "depth_exhausted_cot": 59,
+     "stop_d1": 13,
+     "stop_d2": 18,
+     "half_stop_no_candidates_d2": 2,
+     "half_stop_no_candidates_d1": 3,
+     "half_stop_no_candidates_d3": 1,
+     "stop_d3": 4
+    },
+    "tog_llm_errors": 0,
+    "p_holm": 0.5725574493408203,
+    "verdict": "not distinguishable at n = 100"
+   },
+   {
+    "set": "metaqa3",
+    "n": 100,
+    "n_unmatched": 0,
+    "hdqa_cascade": 71.0,
+    "hdqa_strict": 62.0,
+    "tog": 51.0,
+    "tog_braces_only": 24.0,
+    "a_only": 25,
+    "b_only": 5,
+    "p": 0.00032491423189640045,
+    "ci_cascade_minus_tog": [
+     10.0,
+     30.0
+    ],
+    "strict_vs_tog": {
+     "a_only": 21,
+     "b_only": 10,
+     "p": 0.07075554598122835,
+     "ci": [
+      0.0,
+      22.0
+     ]
+    },
+    "gold_in_evidence": {
+     "hdqa": 95.0,
+     "tog": 35.0
+    },
+    "cost": {
+     "tog_calls": 6.88,
+     "tog_in_tok": 3509,
+     "hdqa_calls": 3.35,
+     "hdqa_in_tok": 5270
+    },
+    "tog_stop_modes": {
+     "half_stop_no_candidates_d2": 72,
+     "half_stop_zero_scores_d3": 1,
+     "half_stop_no_candidates_d1": 8,
+     "half_stop_no_candidates_d3": 6,
+     "half_stop_zero_scores_d2": 3,
+     "stop_d3": 4,
+     "depth_exhausted_cot": 3,
+     "stop_d1": 3
+    },
+    "tog_llm_errors": 0,
+    "p_holm": 0.0012996569275856018,
+    "verdict": "HDQA better"
+   },
+   {
+    "set": "kgqagen",
+    "n": 100,
+    "n_unmatched": 0,
+    "hdqa_cascade": 86.0,
+    "hdqa_strict": 86.0,
+    "tog": 81.0,
+    "tog_braces_only": 81.0,
+    "a_only": 7,
+    "b_only": 2,
+    "p": 0.1796875,
+    "ci_cascade_minus_tog": [
+     0.0,
+     11.0
+    ],
+    "strict_vs_tog": {
+     "a_only": 7,
+     "b_only": 2,
+     "p": 0.1796875,
+     "ci": [
+      0.0,
+      11.0
+     ]
+    },
+    "gold_in_evidence": {
+     "hdqa": 99.0,
+     "tog": 89.0
+    },
+    "cost": {
+     "tog_calls": 5.58,
+     "tog_in_tok": 3906,
+     "hdqa_calls": 2.02,
+     "hdqa_in_tok": 1079
+    },
+    "tog_stop_modes": {
+     "stop_d1": 67,
+     "half_stop_no_candidates_d1": 4,
+     "half_stop_no_candidates_d2": 3,
+     "stop_d2": 20,
+     "half_stop_no_candidates_d3": 5,
+     "depth_exhausted_cot": 1
+    },
+    "tog_llm_errors": 0,
+    "p_holm": 0.5390625,
+    "verdict": "not distinguishable at n = 100"
+   }
+  ],
+  "P2_cascade_vs_RoG_released": [
+   {
+    "set": "metaqa3",
+    "n": 100,
+    "hdqa_cascade": 71.0,
+    "hdqa_strict": 62.0,
+    "rog_released": 32.0,
+    "a_only": 45,
+    "b_only": 6,
+    "p": 1.8323628836469652e-08,
+    "ci_cascade_minus_rog": [
+     27.0,
+     50.0
+    ],
+    "strict_vs_rog": {
+     "a_only": 37,
+     "b_only": 7,
+     "p": 5.299581744111492e-06,
+     "ci": [
+      18.0,
+      41.0
+     ]
+    },
+    "rog_items_with_paths": 0.0,
+    "gold_in_evidence": {
+     "hdqa": 95.0,
+     "rog": 0.0
+    },
+    "p_holm": 1.8323628836469652e-08,
+    "verdict": "HDQA better"
+   },
+   {
+    "set": "kgqagen",
+    "n": 100,
+    "hdqa_cascade": 86.0,
+    "hdqa_strict": 86.0,
+    "rog_released": 11.0,
+    "a_only": 75,
+    "b_only": 0,
+    "p": 5.293955920339377e-23,
+    "ci_cascade_minus_rog": [
+     66.0,
+     83.0
+    ],
+    "strict_vs_rog": {
+     "a_only": 75,
+     "b_only": 0,
+     "p": 5.293955920339377e-23,
+     "ci": [
+      66.0,
+      83.0
+     ]
+    },
+    "rog_items_with_paths": 0.0,
+    "gold_in_evidence": {
+     "hdqa": 99.0,
+     "rog": 0.0
+    },
+    "p_holm": 1.0587911840678754e-22,
+    "verdict": "HDQA better"
+   }
+  ],
+  "P3_retrieval_vs_SGR_at_HDQA_budget": [
+   {
+    "set": "webqsp",
+    "n": 100,
+    "n_missing_scores": 0,
+    "hdqa_cascade": 75.0,
+    "sgr_budget_cascade": 94.0,
+    "a_only": 0,
+    "b_only": 19,
+    "p": 3.814697265625e-06,
+    "ci_hdqa_minus_sgr": [
+     -27.0,
+     -11.0
+    ],
+    "strict": {
+     "hdqa": 67.0,
+     "sgr_budget": 86.0,
+     "a_only": 4,
+     "b_only": 23,
+     "p": 0.000310748815536499,
+     "ci": [
+      -28.0,
+      -10.0
+     ]
+    },
+    "gold_in_context": {
+     "hdqa": 79.0,
+     "sgr_budget": 97.0,
+     "sgr_top100": 98.0
+    },
+    "context_tokens": {
+     "sgr_budget": 605,
+     "sgr_top100": 1187
+    },
+    "p_holm": 7.62939453125e-06,
+    "verdict": "HDQA worse"
+   },
+   {
+    "set": "cwq",
+    "n": 100,
+    "n_missing_scores": 0,
+    "hdqa_cascade": 45.0,
+    "sgr_budget_cascade": 59.0,
+    "a_only": 2,
+    "b_only": 16,
+    "p": 0.001312255859375,
+    "ci_hdqa_minus_sgr": [
+     -22.0,
+     -6.0
+    ],
+    "strict": {
+     "hdqa": 36.0,
+     "sgr_budget": 47.0,
+     "a_only": 5,
+     "b_only": 16,
+     "p": 0.02660369873046875,
+     "ci": [
+      -20.0,
+      -3.0
+     ]
+    },
+    "gold_in_context": {
+     "hdqa": 64.0,
+     "sgr_budget": 74.0,
+     "sgr_top100": 74.0
+    },
+    "context_tokens": {
+     "sgr_budget": 944,
+     "sgr_top100": 1115
+    },
+    "p_holm": 0.001312255859375,
+    "verdict": "HDQA worse"
+   }
+  ]
+ },
+ "secondary": {
+  "RoG_relation_mapping": [
+   {
+    "set": "metaqa3",
+    "rog_relmap": 32.0,
+    "items_with_paths": 62.0,
+    "cascade_vs_relmap": {
+     "a_only": 46,
+     "b_only": 7,
+     "p": 4.003196174551249e-08,
+     "ci": [
+      27.0,
+      51.0
+     ]
+    },
+    "gold_in_evidence_relmap": 19.0
+   },
+   {
+    "set": "kgqagen",
+    "rog_relmap": 33.0,
+    "items_with_paths": 29.0,
+    "cascade_vs_relmap": {
+     "a_only": 53,
+     "b_only": 0,
+     "p": 2.220446049250313e-16,
+     "ci": [
+      43.0,
+      63.0
+     ]
+    },
+    "gold_in_evidence_relmap": 27.0
+   }
+  ],
+  "SGR_top100": [
+   {
+    "set": "webqsp",
+    "sgr_top100_cascade": 95.0,
+    "sgr_top100_strict": 88.0,
+    "cascade_vs_top100": {
+     "a_only": 0,
+     "b_only": 20,
+     "p": 1.9073486328125e-06,
+     "ci": [
+      -28.0,
+      -12.0
+     ]
+    },
+    "strict_vs_top100": {
+     "a_only": 3,
+     "b_only": 24,
+     "p": 4.9233436584472656e-05,
+     "ci": [
+      -30.0,
+      -12.0
+     ]
+    }
+   },
+   {
+    "set": "cwq",
+    "sgr_top100_cascade": 54.0,
+    "sgr_top100_strict": 46.0,
+    "cascade_vs_top100": {
+     "a_only": 4,
+     "b_only": 13,
+     "p": 0.049041748046875,
+     "ci": [
+      -17.0,
+      -1.0
+     ]
+    },
+    "strict_vs_top100": {
+     "a_only": 5,
+     "b_only": 15,
+     "p": 0.04138946533203125,
+     "ci": [
+      -18.0,
+      -2.0
+     ]
+    }
+   }
+  ]
+ },
+ "not_run": []
+}

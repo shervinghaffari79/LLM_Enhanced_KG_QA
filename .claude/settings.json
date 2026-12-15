@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(colab:*)",
+      "Bash(/tmp/claude-0/s/137078306542/scratchpad/colabenv/bin/colab:*)",
+      "Bash(curl:*)",
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(sleep:*)",
+      "Edit(bench/**)",
+      "Edit(docs/**)",
+      "Write(bench/**)",
+      "Write(docs/**)",
+      "Write(results/**)"
+    ]
+  }
+}

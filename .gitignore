@@ -74,3 +74,5 @@ Overleaf/thesis-source/
 *.swp
 tmp/
 .sixth/
+results/v2/locomo10.json
+results/v3/*.partial.json

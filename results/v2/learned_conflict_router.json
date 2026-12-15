@@ -1,0 +1,362 @@
+{
+ "n_train_pairs": 720,
+ "n_train_positives": 48,
+ "threshold": 0.5,
+ "arms": {
+  "NLI zero-shot (deberta-v3-base, P(contradiction))": {
+   "tp": 39,
+   "fp": 80,
+   "fn": 1,
+   "tn": 120,
+   "precision": 32.8,
+   "precision_ci95": [
+    25.0,
+    41.6
+   ],
+   "recall": 97.5,
+   "recall_ci95": [
+    87.1,
+    99.6
+   ],
+   "false_forgetting_pct": 40.0,
+   "false_forgetting_ci95": [
+    33.5,
+    46.9
+   ],
+   "by_negative_kind": {
+    "hard_negative": {
+     "n": 120,
+     "wrongly_superseded": 67,
+     "fp_rate_ci95": [
+      46.9,
+      64.4
+     ]
+    },
+    "coexisting": {
+     "n": 40,
+     "wrongly_superseded": 13,
+     "fp_rate_ci95": [
+      20.1,
+      48.0
+     ]
+    },
+    "initial": {
+     "n": 40,
+     "wrongly_superseded": 0,
+     "fp_rate_ci95": [
+      -0.0,
+      8.8
+     ]
+    }
+   }
+  },
+  "NLI fine-tuned (deberta-v3-base, slot-disjoint train)": {
+   "seeds": [
+    {
+     "tp": 32,
+     "fp": 0,
+     "fn": 8,
+     "tn": 200,
+     "precision": 100.0,
+     "precision_ci95": [
+      89.3,
+      100.0
+     ],
+     "recall": 80.0,
+     "recall_ci95": [
+      65.2,
+      89.5
+     ],
+     "false_forgetting_pct": 0.0,
+     "false_forgetting_ci95": [
+      0.0,
+      1.9
+     ],
+     "by_negative_kind": {
+      "hard_negative": {
+       "n": 120,
+       "wrongly_superseded": 0,
+       "fp_rate_ci95": [
+        -0.0,
+        3.1
+       ]
+      },
+      "coexisting": {
+       "n": 40,
+       "wrongly_superseded": 0,
+       "fp_rate_ci95": [
+        -0.0,
+        8.8
+       ]
+      },
+      "initial": {
+       "n": 40,
+       "wrongly_superseded": 0,
+       "fp_rate_ci95": [
+        -0.0,
+        8.8
+       ]
+      }
+     },
+     "seed": 0,
+     "train_sec": 532
+    },
+    {
+     "tp": 36,
+     "fp": 0,
+     "fn": 4,
+     "tn": 200,
+     "precision": 100.0,
+     "precision_ci95": [
+      90.4,
+      100.0
+     ],
+     "recall": 90.0,
+     "recall_ci95": [
+      76.9,
+      96.0
+     ],
+     "false_forgetting_pct": 0.0,
+     "false_forgetting_ci95": [
+      0.0,
+      1.9
+     ],
+     "by_negative_kind": {
+      "hard_negative": {
+       "n": 120,
+       "wrongly_superseded": 0,
+       "fp_rate_ci95": [
+        -0.0,
+        3.1
+       ]
+      },
+      "coexisting": {
+       "n": 40,
+       "wrongly_superseded": 0,
+       "fp_rate_ci95": [
+        -0.0,
+        8.8
+       ]
+      },
+      "initial": {
+       "n": 40,
+       "wrongly_superseded": 0,
+       "fp_rate_ci95": [
+        -0.0,
+        8.8
+       ]
+      }
+     },
+     "seed": 1,
+     "train_sec": 509
+    },
+    {
+     "tp": 37,
+     "fp": 0,
+     "fn": 3,
+     "tn": 200,
+     "precision": 100.0,
+     "precision_ci95": [
+      90.6,
+      100.0
+     ],
+     "recall": 92.5,
+     "recall_ci95": [
+      80.1,
+      97.4
+     ],
+     "false_forgetting_pct": 0.0,
+     "false_forgetting_ci95": [
+      0.0,
+      1.9
+     ],
+     "by_negative_kind": {
+      "hard_negative": {
+       "n": 120,
+       "wrongly_superseded": 0,
+       "fp_rate_ci95": [
+        -0.0,
+        3.1
+       ]
+      },
+      "coexisting": {
+       "n": 40,
+       "wrongly_superseded": 0,
+       "fp_rate_ci95": [
+        -0.0,
+        8.8
+       ]
+      },
+      "initial": {
+       "n": 40,
+       "wrongly_superseded": 0,
+       "fp_rate_ci95": [
+        -0.0,
+        8.8
+       ]
+      }
+     },
+     "seed": 2,
+     "train_sec": 547
+    }
+   ],
+   "mean_precision": 100.0,
+   "mean_recall": 87.5,
+   "mean_false_forgetting_pct": 0.0
+  },
+  "BERT fine-tuned (bert-base-uncased, slot-disjoint train)": {
+   "seeds": [
+    {
+     "tp": 31,
+     "fp": 0,
+     "fn": 9,
+     "tn": 200,
+     "precision": 100.0,
+     "precision_ci95": [
+      89.0,
+      100.0
+     ],
+     "recall": 77.5,
+     "recall_ci95": [
+      62.5,
+      87.7
+     ],
+     "false_forgetting_pct": 0.0,
+     "false_forgetting_ci95": [
+      0.0,
+      1.9
+     ],
+     "by_negative_kind": {
+      "hard_negative": {
+       "n": 120,
+       "wrongly_superseded": 0,
+       "fp_rate_ci95": [
+        -0.0,
+        3.1
+       ]
+      },
+      "coexisting": {
+       "n": 40,
+       "wrongly_superseded": 0,
+       "fp_rate_ci95": [
+        -0.0,
+        8.8
+       ]
+      },
+      "initial": {
+       "n": 40,
+       "wrongly_superseded": 0,
+       "fp_rate_ci95": [
+        -0.0,
+        8.8
+       ]
+      }
+     },
+     "seed": 0,
+     "train_sec": 601
+    },
+    {
+     "tp": 35,
+     "fp": 1,
+     "fn": 5,
+     "tn": 199,
+     "precision": 97.2,
+     "precision_ci95": [
+      85.8,
+      99.5
+     ],
+     "recall": 87.5,
+     "recall_ci95": [
+      73.9,
+      94.5
+     ],
+     "false_forgetting_pct": 0.5,
+     "false_forgetting_ci95": [
+      0.1,
+      2.8
+     ],
+     "by_negative_kind": {
+      "hard_negative": {
+       "n": 120,
+       "wrongly_superseded": 1,
+       "fp_rate_ci95": [
+        0.1,
+        4.6
+       ]
+      },
+      "coexisting": {
+       "n": 40,
+       "wrongly_superseded": 0,
+       "fp_rate_ci95": [
+        -0.0,
+        8.8
+       ]
+      },
+      "initial": {
+       "n": 40,
+       "wrongly_superseded": 0,
+       "fp_rate_ci95": [
+        -0.0,
+        8.8
+       ]
+      }
+     },
+     "seed": 1,
+     "train_sec": 295
+    },
+    {
+     "tp": 34,
+     "fp": 1,
+     "fn": 6,
+     "tn": 199,
+     "precision": 97.1,
+     "precision_ci95": [
+      85.5,
+      99.5
+     ],
+     "recall": 85.0,
+     "recall_ci95": [
+      70.9,
+      92.9
+     ],
+     "false_forgetting_pct": 0.5,
+     "false_forgetting_ci95": [
+      0.1,
+      2.8
+     ],
+     "by_negative_kind": {
+      "hard_negative": {
+       "n": 120,
+       "wrongly_superseded": 1,
+       "fp_rate_ci95": [
+        0.1,
+        4.6
+       ]
+      },
+      "coexisting": {
+       "n": 40,
+       "wrongly_superseded": 0,
+       "fp_rate_ci95": [
+        -0.0,
+        8.8
+       ]
+      },
+      "initial": {
+       "n": 40,
+       "wrongly_superseded": 0,
+       "fp_rate_ci95": [
+        -0.0,
+        8.8
+       ]
+      }
+     },
+     "seed": 2,
+     "train_sec": 331
+    }
+   ],
+   "mean_precision": 98.1,
+   "mean_recall": 83.3,
+   "mean_false_forgetting_pct": 0.33
+  }
+ }
+}

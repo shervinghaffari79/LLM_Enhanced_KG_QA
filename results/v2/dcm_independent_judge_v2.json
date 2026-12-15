@@ -1,0 +1,2828 @@
+{
+ "locomo": {
+  "n": 307,
+  "n_failed_pairs": 0,
+  "judge": "gpt-6-luna",
+  "elapsed_s": 69.0,
+  "indep": {
+   "dcm_acc": 34.2,
+   "flat_acc": 34.5,
+   "a_only": 5,
+   "b_only": 6,
+   "p": 1.0,
+   "mde_pp_80": 3.0,
+   "cluster_bootstrap_diff_pp": {
+    "mean": -0.33,
+    "ci95": [
+     -1.32,
+     0.78
+    ],
+    "n_conv": 10
+   }
+  },
+  "self": {
+   "dcm_acc": 34.2,
+   "flat_acc": 34.5,
+   "a_only": 4,
+   "b_only": 5,
+   "p": 1.0
+  },
+  "agreement_with_self_judge": {
+   "dcm_pct": 96.7,
+   "dcm_kappa": 0.928,
+   "flat_pct": 96.1,
+   "flat_kappa": 0.914
+  },
+  "by_group": {
+   "multi_hop": {
+    "n": 55,
+    "dcm": 16.4,
+    "flat": 16.4
+   },
+   "open_domain": {
+    "n": 25,
+    "dcm": 16.0,
+    "flat": 24.0
+   },
+   "single_hop": {
+    "n": 164,
+    "dcm": 46.3,
+    "flat": 46.3
+   },
+   "temporal": {
+    "n": 63,
+    "dcm": 25.4,
+    "flat": 23.8
+   }
+  },
+  "verdicts": [
+   {
+    "i": "conv-47",
+    "q": "What did John organize with his friends on May 8, 2022?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-41",
+    "q": "What did John do that put a strain on his wallet?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-47",
+    "q": "What did James prepare for the first time in the cooking class?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-41",
+    "q": "How has John's fitness improved since starting boot camps with his family?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-50",
+    "q": "What did Calvin manage to save during the flood incident?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-50",
+    "q": "How did Calvin meet Frank Ocean?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-42",
+    "q": "Which dairy-free dessert flavors does Nate enjoy?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-48",
+    "q": "What does Jolene enjoy doing with her partner after a long day?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-41",
+    "q": "How does John describe the support he received during his journey to becoming as",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-48",
+    "q": "What new activity did Deborah and her neighbor organize for the community on 16 ",
+    "dcm": 0,
+    "flat": 1
+   },
+   {
+    "i": "conv-41",
+    "q": "Why did Maria sit with the little girl at the shelter event in February 2023?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-48",
+    "q": "What new outlook did Jolene gain after her mini retreat on 9 February, 2023?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-42",
+    "q": "What flavor of ice cream did Nate make for his friend on 25 February, 2022?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-47",
+    "q": "What programming languages has James worked with?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-41",
+    "q": "How is Maria's new puppy adjusting to its new home?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-47",
+    "q": "What project did John work on with a game developer by 7 November, 2022?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-50",
+    "q": "What design is featured on Calvin's guitar?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-49",
+    "q": "What frustrating issue did Sam face at the supermarket?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-43",
+    "q": "What motivates John's team to get better, according to John?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-42",
+    "q": "What did Joanna plan to do with the recipe Nate promised to share?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-41",
+    "q": "How does John describe the camping trip with Max?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-42",
+    "q": "What is displayed on Joanna's cork board for motivation and creativity?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-49",
+    "q": "What was Evan limiting himself to on his new diet?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-48",
+    "q": "What was Jolene doing with her partner in Rio de Janeiro?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-26",
+    "q": "Did Melanie make the black and white bowl in the photo?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-30",
+    "q": "What offer does Gina make to Jon regarding social media?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-50",
+    "q": "Which song from the childhood of Calvin brings back memories of a road trip with",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-49",
+    "q": "Who helped Evan get the painting published in the exhibition?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-50",
+    "q": "How does Calvin plan to jumpstart his inspiration?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-30",
+    "q": "What did Jon say about Gina's progress with her store?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-50",
+    "q": "What is Calvin's biggest current goal?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-43",
+    "q": "What does John write on the whiteboard to help him stay motivated?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-30",
+    "q": "Where is Gina's fashion internship?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-48",
+    "q": "How did Jolene and her partner initially meet?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-48",
+    "q": "What course did Jolene sign up for on 6 September 2023?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-41",
+    "q": "What was the focus of John's recent research and writing on his blog?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-30",
+    "q": "What did Jon say about creating a special experience for customers?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-30",
+    "q": "What advice does Gina give to Jon about running a successful business?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-43",
+    "q": "What was Tim's huge writing issue last week,as mentioned on November 6, 2023?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-47",
+    "q": "What were some difficulties James faced during the development of his game?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-42",
+    "q": "What game has Nate been playing nonstop with a futuristic setting and gameplay o",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-44",
+    "q": "What is Andrew planning to do with Scout, Toby, and Buddy?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-48",
+    "q": "Which yoga pose is Jolene a fan of for rest and calmness?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-44",
+    "q": "How often does Audrey take her pups to the park for practice?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-47",
+    "q": "What was the main goal of the money raised from the charity tournament organized",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-42",
+    "q": "How many video game tournaments has Nate won by July 10, 2022?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-47",
+    "q": "What did James lose progress on due to a power outage?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-43",
+    "q": "What kind of painting does John have in his room as a reminder?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-49",
+    "q": "What activity helped Evan with stress and flexibility?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-44",
+    "q": "How do Audrey's dogs react to snow?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-47",
+    "q": "Whose phone number did James receive during the beach outing?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-26",
+    "q": "How do Melanie and Caroline describe their journey through life together?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-42",
+    "q": "Who did Nate plan to invite to his gaming party in June 2022?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-42",
+    "q": "What is Joanna's third screenplay about?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-41",
+    "q": "What emotions did John feel during the small party with the veterans?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-43",
+    "q": "Which language is Tim learning?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-30",
+    "q": "How does Gina stay confident in her business?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-43",
+    "q": "What city did Tim suggest to John for the team trip next month?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-50",
+    "q": "How does Dave feel about the reactions of people when they see the finished rest",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-44",
+    "q": "What is essential to keep the dogs looking good according to Audrey?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-43",
+    "q": "Where are John and his teammates planning to explore on a team trip?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-49",
+    "q": "What type of car did Evan get after his old Prius broke down?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-30",
+    "q": "What made Gina choose the furniture and decor for her store?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-43",
+    "q": "What genre is the novel that Tim is writing?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-26",
+    "q": "What was discussed in the LGBTQ+ counseling workshop?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-42",
+    "q": "How did Joanna describe the classic movie he watched?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-48",
+    "q": "What was the video game console that Jolene's parents got her at age 10?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-49",
+    "q": "How did Evan feel when he painted the piece with the bird flying over it?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-44",
+    "q": "What type of jewelry does Audrey make?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-48",
+    "q": "Where did Deborah get married?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-48",
+    "q": "What milestone did Jolene achieve recently on 4 February, 2023?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-42",
+    "q": "What project is Joanna working on in her notebook on November 9, 2022?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-44",
+    "q": "What is Audrey's favorite recipe that she shares with Andrew on 3 July, 2023?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-26",
+    "q": "What did the posters at the poetry reading say?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-41",
+    "q": "What did John do to help his community last year in his hometown?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-48",
+    "q": "What was one of Jolene's favorite games to play with her mom on the nintendo wii",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-47",
+    "q": "What instrument did James used to play when he was younger?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-43",
+    "q": "In which area has John's team seen the most growth during training?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-42",
+    "q": "What is Joanna's project called in the writers group?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-42",
+    "q": "What is Nate's favorite genre of movies?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-43",
+    "q": "How did John overcome his ankle injury from last season?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-48",
+    "q": "What has Jolene been focusing on lately besides studying?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-47",
+    "q": "What is Max good at doing according to James?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-41",
+    "q": "What event did John participate in to show support for veterans' rights?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-26",
+    "q": "What was Melanie's favorite book from her childhood?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-49",
+    "q": "What does the bonsai tree symbolize for Evan?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-48",
+    "q": "What is Jolene's favorite book which she mentioned on 4 February, 2023?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-48",
+    "q": "How long has Jolene been doing yoga?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-41",
+    "q": "What did John host for the veterans in May 2023 as part of the project?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-48",
+    "q": "How does Jolene describe their home room?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-42",
+    "q": "What superhero is Joanna a fan of?",
+    "dcm": 1,
+    "flat": 0
+   },
+   {
+    "i": "conv-42",
+    "q": "Where does Joanna get her ideas for the characters from?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-26",
+    "q": "What was Melanie's reaction to her children enjoying the Grand Canyon?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-43",
+    "q": "How did John describe the views during their road trip out on the European coast",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-50",
+    "q": "When did Calvin first get interested in cars?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-48",
+    "q": "What projects is Jolene planning for next year?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-49",
+    "q": "What did Evan suggest Sam should keep doing to find his own version of love?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-42",
+    "q": "How did Nate celebrate winning the international tournament?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-44",
+    "q": "What did Audrey do to give her dogs extra comfort as the weather cooled down?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-30",
+    "q": "What did Gina find for her clothing store on 1 February, 2023?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-43",
+    "q": "How did John feel about the atmosphere during the big game against the rival tea",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-26",
+    "q": "What kind of place does Caroline want to create for people?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-26",
+    "q": "What pets does Melanie have?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-41",
+    "q": "What kind of activities did Maria do at the picnic with her church friends?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-44",
+    "q": "What outdoor activities does Andrew plan on trying after the rock climbing class",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-48",
+    "q": "How does Jolene plan to involve local engineers in her idea of teaching STEM to ",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-47",
+    "q": "What does John feel about starting the journey as a programming mentor for game ",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-47",
+    "q": "What project is James working on in his game design course?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-43",
+    "q": "Which movie's theme is Tim's favorite to play on the piano?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-42",
+    "q": "What did Nate do for Joanna on 25 May, 2022?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-44",
+    "q": "What challenge is Andrew facing in their search for a pet?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-47",
+    "q": "What sparked James' passion for gaming when he was a kid?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-49",
+    "q": "What is the motto of Evan's family?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-49",
+    "q": "Where did Evan take his family for a road trip on 24 May, 2023?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-48",
+    "q": "What did Deborah buy to enhance her yoga practice besides the props?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-50",
+    "q": "What kind of impact does Dave's blog on car mods have on people?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-48",
+    "q": "Have Deborah and Jolene been to Rio de Janeiro?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-26",
+    "q": "What do Melanie's family give her?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-41",
+    "q": "What yoga activity has Maria been trying to improve her strength and endurance?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-41",
+    "q": "What did John and the veterans do during the small party?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-42",
+    "q": "What does Nate want to do when he goes over to Joanna's place?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-30",
+    "q": "Why did Gina combine her clothing business with dance?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-47",
+    "q": "Where did James and Samantha decide to live together on 31 October, 2022?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-42",
+    "q": "What did Joanna make for one of the ladies at her writing club?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-30",
+    "q": "What is Jon offering to the dancers at his dance studio?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-26",
+    "q": "What does Caroline's drawing symbolize for her?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-43",
+    "q": "What was John's way of dealing with doubts and stress when he was younger?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-48",
+    "q": "What did Deb share a photo of, which brought a smile to Jolene's face?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-50",
+    "q": "What workshop did Dave get picked for on 11 August, 2023?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-43",
+    "q": "What kind of game did John have a career-high in assists in?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-48",
+    "q": "How did Jolene come to have her pet, Susie?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-41",
+    "q": "What kind of activities did John and his mates from the online group do as part ",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-42",
+    "q": "How does Nate describe the stuffed animal he got for Joanna?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-48",
+    "q": "What type of classes did Jolene and her partner check out during their trip to R",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-26",
+    "q": "What motivated Caroline to pursue counseling?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-41",
+    "q": "What new activity did Maria start recently, as mentioned on 3 June, 2023?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-41",
+    "q": "What community service did Maria mention that she was involved in on 31 July, 20",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-47",
+    "q": "What is John organizing with his siblings?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-26",
+    "q": "How did Melanie feel while watching the meteor shower?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-26",
+    "q": "Whose birthday did Melanie celebrate recently?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-49",
+    "q": "What movie did Sam watch that motivated him to keep up with his routine?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-49",
+    "q": "What news did Evan share with Sam on 9th December 2023?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-43",
+    "q": "Why does John like Aragorn from Lord of the Rings?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-42",
+    "q": "What encouragement does Nate give to Joanna after her setback?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-43",
+    "q": "Which movie does Tim mention they enjoy watching during Thanksgiving?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-48",
+    "q": "What is the favorite game Jolene plays with her partner?",
+    "dcm": 1,
+    "flat": 0
+   },
+   {
+    "i": "conv-49",
+    "q": "What type of landscapes does Evan love painting the most?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-41",
+    "q": "Who inspired Maria to start volunteering?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-42",
+    "q": "What ingredient did Nate use to make the ice cream lactose-free?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-48",
+    "q": "Where did Deborah get her cats?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-50",
+    "q": "Which city is featured in the photograph Dave showed Calvin?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-30",
+    "q": "What does Jon plan to do at the grand opening of his dance studio?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-47",
+    "q": "What has John been teaching his siblings?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-42",
+    "q": "How did Nate feel about sharing his love for dairy-free desserts with Joanna?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-47",
+    "q": "What online game did John start playing recently for improving strategy?",
+    "dcm": 0,
+    "flat": 1
+   },
+   {
+    "i": "conv-50",
+    "q": "What did Dave open in May 2023?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-44",
+    "q": "Where does Andrew want to live to give their dog a large, open space to run arou",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-49",
+    "q": "According to Sam, what is more important than perfection?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-48",
+    "q": "What outdoor activity did Jolene suggest doing together with Deborah?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-50",
+    "q": "What kind of music has Calvin been creating lately?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-42",
+    "q": "Why did Nate choose the hair color he did?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-41",
+    "q": "Where did John explore on a road trip last year?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-50",
+    "q": "What did Calvin recently get that is a \"masterpiece on wheels\"?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-41",
+    "q": "What does John think about trying new classes at the yoga studio?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-44",
+    "q": "When did Audrey's positive reinforcement training course for dogs take place?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-50",
+    "q": "When did a mishap occur with Calvin's musical gear and favorite mic?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-41",
+    "q": "When did Maria get in a car accident?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-26",
+    "q": "When did Caroline go to the LGBTQ conference?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-47",
+    "q": "When did James' mother and her friend visit him?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-48",
+    "q": "When did Deborah meet Anna?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-50",
+    "q": "When was Calvin's album released?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-49",
+    "q": "When did Sam and his friend decide to try kayaking?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-47",
+    "q": "How long did John practice chess for before winning the chess tournament?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-43",
+    "q": "What year did Tim go to the Smoky Mountains?",
+    "dcm": 1,
+    "flat": 0
+   },
+   {
+    "i": "conv-30",
+    "q": "When did Gina get accepted for the design internship?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-50",
+    "q": "When did Calvin have a car incident?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-42",
+    "q": "What physical transformation did Nate undergo in April 2022?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-48",
+    "q": "When did Jolene do yoga at Talkeetna?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-44",
+    "q": "How many months passed between Andrew adopting Buddy and Scout",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-41",
+    "q": "When did Maria adopt Shadow?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-42",
+    "q": "When did Nate take his turtles to the beach?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-47",
+    "q": "When did James ask Samantha to be his girlfriend?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-42",
+    "q": "When did Joanna plan to go over to Nate's and share recipes?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-48",
+    "q": "When did Deborah go to an art show with Anna?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-30",
+    "q": "When did Jon and Gina decide to collaborate to create dance content?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-43",
+    "q": "When did John and his wife go on a European vacation?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-50",
+    "q": "Where was Dave in the last two weeks of August 2023?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-49",
+    "q": "When will Evan and his partner have their honeymoon in Canada?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-30",
+    "q": "When did Jon start to go to the gym?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-49",
+    "q": "Which new activity does Sam take up in October 2023?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-30",
+    "q": "When Gina has lost her job at Door Dash?",
+    "dcm": 1,
+    "flat": 0
+   },
+   {
+    "i": "conv-44",
+    "q": "Did Andrew have a pet dog during March 2023?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-42",
+    "q": "When did Joanna share her book with her writers group?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-42",
+    "q": "When did Joanna make a desert with almond milk?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-49",
+    "q": "How long did Evan and his partner date before getting married?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-43",
+    "q": "Which city was John in before traveling to Chicago?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-47",
+    "q": "When did James and his family visit Mark and Josh?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-42",
+    "q": "When did Joanna's laptop crash?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-30",
+    "q": "When did Jon host a dance competition?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-26",
+    "q": "When did Caroline pass the adoption interview?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-48",
+    "q": "When did Jolene have a mini-retreat to reflect on her career?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-41",
+    "q": "When did Maria take up community work with her church friends?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-47",
+    "q": "How was John feeling on April 10, 2022?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-42",
+    "q": "Where did Joanna travel to in July 2022?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-47",
+    "q": "When did James meet Samantha?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-48",
+    "q": "When did Jolene buy her pet Seraphim?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-50",
+    "q": "When did Calvin meet with the creative team for his new album?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-49",
+    "q": "When did Evan lose his job?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-42",
+    "q": "How long has Nate had his first two turtles?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-41",
+    "q": "When did Maria donate her car?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-42",
+    "q": "When did Nate win a lot of money in a video game tournament?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-47",
+    "q": "When did John start his job in IT?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-50",
+    "q": "When did Calvin's place get flooded in Tokyo?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-50",
+    "q": "When did Calvin plan on travelling to Tokyo the second time?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-50",
+    "q": "How long did Dave's work on the Ford Mustang take?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-48",
+    "q": "When did Jolene gift her partner a new console?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-43",
+    "q": "Has Tim been to North Carolina and/or Tennesee states in the US?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-47",
+    "q": "When did James visit Italy?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-50",
+    "q": "When did Dave take a trip to mountainous regions?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-50",
+    "q": "Which city was Calvin at on October 3, 2023?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-49",
+    "q": "When did Evan's son fall off his bike?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-50",
+    "q": "When did Calvin buy his second Ferrari?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-41",
+    "q": "When did John join the online support group?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-41",
+    "q": "When did John have his first firefighter call-out?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-41",
+    "q": "When did John go to a convention with colleagues?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-42",
+    "q": "When did Nate win his fourth video game tournament?",
+    "dcm": 0,
+    "flat": 1
+   },
+   {
+    "i": "conv-50",
+    "q": "When did Calvin record a podcast with his friends?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-42",
+    "q": "What video games does Nate play?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-42",
+    "q": "What recipes has Joanna made?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-42",
+    "q": "What activities does Nate do with his turtles?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-49",
+    "q": "What recurring adventure does Evan have with strangers?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-44",
+    "q": "What is something that Audrey often dresses up her dogs with?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-47",
+    "q": "What kind of tricks do James's pets know?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-26",
+    "q": "What has Melanie painted?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-48",
+    "q": "Where did Jolene and her partner find a cool diving spot?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-44",
+    "q": "What is something that Andrew really misses while working in the city?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-42",
+    "q": "What is something Nate gave to Joanna that brings her a lot of joy?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-43",
+    "q": "What books has Tim read?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-41",
+    "q": "What people has Maria met and helped while volunteering?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-42",
+    "q": "What animal do both Nate and Joanna like?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-49",
+    "q": "What kind of foods or recipes has Sam recommended to Evan?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-49",
+    "q": "How does Evan spend his time with his bride after the wedding?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-49",
+    "q": "What is Sam's persistent problem with his phone?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-50",
+    "q": "What style of guitars does Calvin own?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-50",
+    "q": "What was Dave doing in San Francisco?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-44",
+    "q": "What is the biggest stressor in Andrew's life besides not being able to hike fre",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-26",
+    "q": "Who supports Caroline when she has a negative experience?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-50",
+    "q": "How many times has Calvin had to deal with insurance paperwork?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-47",
+    "q": "Who or which organizations have been the beneficiaries of John's charity tournam",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-43",
+    "q": "Which US cities does John mention visiting to Tim?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-42",
+    "q": "What do both Joanna and Nate appreciate the beauty of?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-41",
+    "q": "Where has Maria made friends?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-49",
+    "q": "What kind of healthy meals did Sam start eating after getting a health scare?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-49",
+    "q": "What kind of hobbies does Evan pursue?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-47",
+    "q": "How many pets does James have?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-42",
+    "q": "What mediums does Nate use to play games?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-50",
+    "q": "Which types of cars does Dave like the most?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-47",
+    "q": "What kind of beer does McGee's bar serve?",
+    "dcm": 1,
+    "flat": 0
+   },
+   {
+    "i": "conv-49",
+    "q": "What kind of writing does Sam do to relax and cope with his health issues?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-50",
+    "q": "Which events in Dave's life inspired him to take up auto engineering?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-26",
+    "q": "What instruments does Melanie play?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-49",
+    "q": "What health issue did Sam face that motivated him to change his lifestyle?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-42",
+    "q": "How many screenplays has Joanna written?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-26",
+    "q": "What do Melanie's kids like?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-44",
+    "q": "What activity do Audrey's dogs like to do in the dog park?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-50",
+    "q": "When Dave was a child, what did he and his father do in the garage?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-26",
+    "q": "What are Melanie's pets' names?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-43",
+    "q": "Which cities has John been to?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-26",
+    "q": "What items has Melanie bought?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-43",
+    "q": "what are John's goals with regards to his basketball career?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-43",
+    "q": "What books has John read?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-43",
+    "q": "What instruments does Tim play?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-49",
+    "q": "What is Evan's favorite food?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-48",
+    "q": "What kind of professional activities does Jolene participate in to gain more exp",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-49",
+    "q": "What is a stress reliever for Sam?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-44",
+    "q": "Did Audrey and Andrew grow up with a pet dog?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-41",
+    "q": "What items des John mention having as a child?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-47",
+    "q": "What kind of programming-related events has John hosted?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-43",
+    "q": "What outdoor activities does John enjoy?",
+    "dcm": 0,
+    "flat": 1
+   },
+   {
+    "i": "conv-41",
+    "q": "What outdoor activities has John done with his colleagues?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-48",
+    "q": "What helped Deborah find peace when grieving deaths of her loved ones?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-50",
+    "q": "Which bands has Dave enjoyed listening to?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-49",
+    "q": "Which country was Evan visiting in May 2023?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-26",
+    "q": "Would Melanie be more interested in going to a national park or a theme park?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-49",
+    "q": "In light of the health and dietary changes discussed, what would be an appropria",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-49",
+    "q": "How do Evan and Sam use creative outlets to cope with life's challenges?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-49",
+    "q": "What challenges does Sam face in his quest for a healthier lifestyle, and how do",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-47",
+    "q": "Did John and James study together?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-26",
+    "q": "What personality traits might Melanie say Caroline has?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-43",
+    "q": "Who is Anthony?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-48",
+    "q": "In what country did Jolene's mother buy her the pendant?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "conv-48",
+    "q": "Does Deborah live close to the beach or the mountains?",
+    "dcm": 0,
+    "flat": 1
+   },
+   {
+    "i": "conv-47",
+    "q": "In which state is the shelter from which James adopted the puppy?",
+    "dcm": 0,
+    "flat": 1
+   },
+   {
+    "i": "conv-43",
+    "q": "Based on Tim's collections, what is a shop that he would enjoy visiting in New Y",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-44",
+    "q": "What is a career that Andrew could potentially pursue with his love for animals ",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-42",
+    "q": "How many hikes has Joanna been on?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-50",
+    "q": "Would Calvin enjoy performing at the Hollywood Bowl?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-44",
+    "q": "Which US state do Audrey and Andrew potentially live in?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-43",
+    "q": "Which US states might Tim be in during September 2023 based on his plans of visi",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-42",
+    "q": "What Console does Nate own?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-43",
+    "q": "What kind of yoga for building core strength might John benefit from?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-50",
+    "q": "Based on the conversation, did Calvin and Dave have a meeting in Boston between ",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-26",
+    "q": "Would Caroline be considered religious?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-42",
+    "q": "What nickname does Nate use for Joanna?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-50",
+    "q": "Does Calvin love music tours?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-49",
+    "q": "Which major holiday season conincides with Evan's wedding?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "conv-47",
+    "q": "Was James feeling lonely before meeting Samantha?",
+    "dcm": 0,
+    "flat": 0
+   }
+  ]
+ },
+ "longmemeval": {
+  "n": 144,
+  "n_failed_pairs": 0,
+  "judge": "gpt-6-luna",
+  "elapsed_s": 28.5,
+  "indep": {
+   "dcm_acc": 50.7,
+   "flat_acc": 56.2,
+   "a_only": 4,
+   "b_only": 12,
+   "p": 0.076812744140625,
+   "mde_pp_80": 7.9
+  },
+  "self": {
+   "dcm_acc": 52.8,
+   "flat_acc": 56.9,
+   "a_only": 4,
+   "b_only": 10,
+   "p": 0.1795654296875
+  },
+  "agreement_with_self_judge": {
+   "dcm_pct": 95.1,
+   "dcm_kappa": 0.903,
+   "flat_pct": 97.9,
+   "flat_kappa": 0.958
+  },
+  "by_group": {
+   "knowledge-update": {
+    "n": 20,
+    "dcm": 80.0,
+    "flat": 70.0
+   },
+   "multi-session": {
+    "n": 32,
+    "dcm": 37.5,
+    "flat": 40.6
+   },
+   "single-session-assistant": {
+    "n": 20,
+    "dcm": 90.0,
+    "flat": 95.0
+   },
+   "single-session-preference": {
+    "n": 20,
+    "dcm": 25.0,
+    "flat": 35.0
+   },
+   "single-session-user": {
+    "n": 20,
+    "dcm": 75.0,
+    "flat": 90.0
+   },
+   "temporal-reasoning": {
+    "n": 32,
+    "dcm": 21.9,
+    "flat": 31.2
+   }
+  },
+  "verdicts": [
+   {
+    "i": "2698e78f",
+    "q": "How often do I see my therapist, Dr. Smith?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "e493bb7c",
+    "q": "Where is the painting 'Ethereal Dreams' by Emma Taylor currently hanging?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "945e3d21",
+    "q": "How often do I attend yoga classes to help with my anxiety?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "06db6396",
+    "q": "How many projects have I completed since starting painting classes?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "6aeb4375",
+    "q": "How many Korean restaurants have I tried in my city?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "031748ae",
+    "q": "How many engineers do I lead when I just started my new role as Senior Software ",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "0ddfec37_abs",
+    "q": "How many autographed football have I added to my collection in the first three m",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "07741c44",
+    "q": "Where do I initially keep my old sneakers?",
+    "dcm": 1,
+    "flat": 0
+   },
+   {
+    "i": "0f05491a",
+    "q": "How many stars do I need to reach the gold level on my Starbucks Rewards app?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "42ec0761",
+    "q": "Do I have a spare screwdriver for opening up my laptop?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "7e974930",
+    "q": "How much did I earn at the Downtown Farmers Market on my most recent visit?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "4b24c848",
+    "q": "How many tops have I bought from H&M so far?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "618f13b2",
+    "q": "How many times have I worn my new black Converse Chuck Taylor All Star sneakers?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "830ce83f",
+    "q": "Where did Rachel move to after her recent relocation?",
+    "dcm": 1,
+    "flat": 0
+   },
+   {
+    "i": "2133c1b5_abs",
+    "q": "How long have I been living in my current apartment in Shinjuku?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "184da446",
+    "q": "How many pages of 'A Short History of Nearly Everything' have I read so far?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "3ba21379",
+    "q": "What type of vehicle model am I currently working on?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "5c40ec5b",
+    "q": "How many times have I met up with Alex from Germany?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "9bbe84a2",
+    "q": "What was my previous goal for my Apex Legends level before I updated my goal?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "2133c1b5",
+    "q": "How long have I been living in my current apartment in Harajuku?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "60159905",
+    "q": "How many dinner parties have I attended in the past month?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "ef9cf60a",
+    "q": "How much did I spend on gifts for my sister?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "a11281a2",
+    "q": "What was the approximate increase in Instagram followers I experienced in two we",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "a08a253f",
+    "q": "How many days a week do I attend fitness classes?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "0ea62687",
+    "q": "How much more miles per gallon was my car getting a few months ago compared to n",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "2b8f3739",
+    "q": "What is the total amount of money I earned from selling my products at the marke",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "5a7937c8",
+    "q": "How many days did I spend participating in faith-related activities in December?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "b5ef892d",
+    "q": "How many days did I spend on camping trips in the United States this year?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "6456829e_abs",
+    "q": "How many plants did I initially plant for tomatoes and chili peppers?",
+    "dcm": 0,
+    "flat": 1
+   },
+   {
+    "i": "88432d0a",
+    "q": "How many times did I bake something in the past two weeks?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "a4996e51",
+    "q": "How many hours do I work in a typical week during peak campaign seasons?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "c2ac3c61",
+    "q": "How many online courses have I completed in total?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "gpt4_2ba83207",
+    "q": "Which grocery store did I spend the most money at in the past month?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "gpt4_372c3eed_abs",
+    "q": "How many years in total did I spend in formal education from high school to the ",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "099778bb",
+    "q": "What percentage of leadership positions do women hold in the my company?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "6cb6f249",
+    "q": "How many days did I take social media breaks in total?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "edced276_abs",
+    "q": "How many days did I spend in total traveling in Hawaii and in Seattle?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "6d550036",
+    "q": "How many projects have I led or am currently leading?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "gpt4_7fce9456",
+    "q": "How many properties did I view before making an offer on the townhouse in the Br",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "d3ab962e",
+    "q": "What is the total distance of the hikes I did on two consecutive weekends?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "1a8a66a6",
+    "q": "How many magazine subscriptions do I currently have?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "gpt4_d84a3211",
+    "q": "How much total money have I spent on bike-related expenses since the start of th",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "61f8c8f8",
+    "q": "How much faster did I finish the 5K run compared to my previous year's time?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "edced276",
+    "q": "How many days did I spend in total traveling in Hawaii and in New York City?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "gpt4_d12ceb0e",
+    "q": "What is the average age of me, my parents, and my grandparents?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "92a0aa75",
+    "q": "How long have I been working in my current role?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "60bf93ed_abs",
+    "q": "How many days did it take for my iPad case to arrive after I bought it?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "e6041065",
+    "q": "What percentage of packed shoes did I wear on my last trip?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "aae3761f",
+    "q": "How many hours in total did I spend driving to my three road trip destinations c",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "a9f6b44c",
+    "q": "How many bikes did I service or plan to service in March?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "efc3f7c2",
+    "q": "How much earlier do I wake up on Fridays compared to other weekdays?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "6c49646a",
+    "q": "What is the total distance I covered in my four road trips?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "7a8d0b71",
+    "q": "I'm looking back at our previous chat about the DHL Wellness Retreats campaign. ",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "18dcd5a5",
+    "q": "I'm going back to our previous chat about the Lost Temple of the Djinn one-shot.",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "fca762bc",
+    "q": "I wanted to follow up on our previous conversation about language learning apps.",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "65240037",
+    "q": "I remember you told me to dilute tea tree oil with a carrier oil before applying",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "4baee567",
+    "q": "I was looking back at our previous chat and I wanted to confirm, how many times ",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "ac031881",
+    "q": "I'm trying to recall what the designation on my jumpsuit was that helped me find",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "1b9b7252",
+    "q": "I wanted to follow up on our previous conversation about mindfulness techniques.",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "8aef76bc",
+    "q": "I'm going back to our previous conversation about DIY home decor projects using ",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "e8a79c70",
+    "q": "I was going through our previous conversation about making a classic French omel",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "58470ed2",
+    "q": "I was going through our previous conversation about The Library of Babel, and I ",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "71a3fd6b",
+    "q": "I'm planning my trip to Speyer again and I wanted to confirm, what's the phone n",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "eaca4986",
+    "q": "I'm looking back at our previous conversation where you created two sad songs fo",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "cc539528",
+    "q": "I wanted to follow up on our previous conversation about front-end and back-end ",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "561fabcd",
+    "q": "I was thinking back to our previous conversation about the Radiation Amplified z",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "4388e9dd",
+    "q": "I was going through our previous chat and I was wondering, what was Andy wearing",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "41275add",
+    "q": "I wanted to follow up on our previous conversation about YouTube videos for work",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "fea54f57",
+    "q": "I was thinking about our previous conversation about the Fifth Album, and I was ",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "488d3006",
+    "q": "I'm planning to go back to the Natural Park of Moncayo mountain in Arag\u00f3n and I ",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "51b23612",
+    "q": "I was going through our previous conversation about political propaganda and hum",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "352ab8bd",
+    "q": "Can you remind me what was the average improvement in framerate when using the H",
+    "dcm": 0,
+    "flat": 1
+   },
+   {
+    "i": "afdc33df",
+    "q": "My kitchen's becoming a bit of a mess again. Any tips for keeping it clean?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "505af2f5",
+    "q": "I was thinking of trying a new coffee creamer recipe. Any recommendations?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "32260d93",
+    "q": "Can you recommend a show or movie for me to watch tonight?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "0a34ad58",
+    "q": "I\u2019m a bit anxious about getting around Tokyo. Do you have any helpful tips?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "fca70973",
+    "q": "I am planning another theme park weekend; do you have any suggestions?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "06f04340",
+    "q": "What should I serve for dinner this weekend with my homegrown ingredients?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "195a1a1b",
+    "q": "Can you suggest some activities that I can do in the evening?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "d6233ab6",
+    "q": "I've been feeling nostalgic lately. Do you think it would be a good idea to atte",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "1c0ddc50",
+    "q": "Can you suggest some activities I can do during my commute to work?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "06878be2",
+    "q": "Can you suggest some accessories that would complement my current photography se",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "09d032c9",
+    "q": "I've been having trouble with the battery life on my phone lately. Any tips?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "d24813b1",
+    "q": "I'm thinking of inviting my colleagues over for a small gathering. Any tips on w",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "57f827a0",
+    "q": "I was thinking about rearranging the furniture in my bedroom this weekend. Any t",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "38146c39",
+    "q": "I've been feeling like my chocolate chip cookies need something extra. Any advic",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "8a2466db",
+    "q": "Can you recommend some resources where I can learn more about video editing?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "b0479f84",
+    "q": "I've got some free time tonight, any documentary recommendations?",
+    "dcm": 0,
+    "flat": 1
+   },
+   {
+    "i": "75832dbd",
+    "q": "Can you recommend some recent publications or conferences that I might find inte",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "caf03d32",
+    "q": "I've been struggling with my slow cooker recipes. Any advice on getting better r",
+    "dcm": 0,
+    "flat": 1
+   },
+   {
+    "i": "1da05512",
+    "q": "I'm trying to decide whether to buy a NAS device now or wait. What do you think?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "b6025781",
+    "q": "I'm planning my meal prep next week, any suggestions for new recipes?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "29f2956b",
+    "q": "How much time do I dedicate to practicing guitar every day?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "6f9b354f",
+    "q": "What color did I repaint my bedroom walls?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "545bd2b5",
+    "q": "How much screen time have I been averaging on Instagram per day?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "f4f1d8a4",
+    "q": "Who gave me a new stand mixer as a birthday gift?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "95bcc1c8",
+    "q": "How many amateur comedians did I watch perform at the open mic night?",
+    "dcm": 0,
+    "flat": 1
+   },
+   {
+    "i": "577d4d32",
+    "q": "What time do I stop checking work emails and messages?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "25e5aa4f",
+    "q": "Where did I complete my Bachelor's degree in Computer Science?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "c8c3f81d",
+    "q": "What brand are my favorite running shoes?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "58ef2f1c",
+    "q": "When did I volunteer at the local animal shelter's fundraising dinner?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "0862e8bf_abs",
+    "q": "What is the name of my hamster?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "6ade9755",
+    "q": "Where do I take yoga classes?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "001be529",
+    "q": "How long did I wait for the decision on my asylum application?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "3b6f954b",
+    "q": "Where did I attend for my study abroad program?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "7527f7e2",
+    "q": "How much did I spend on a designer handbag?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "6b168ec8",
+    "q": "How many bikes do I own?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "3f1e9474",
+    "q": "Who did I have a conversation with about destiny?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "853b0a1d",
+    "q": "How old was I when my grandma gave me the silver necklace?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "51a45a95",
+    "q": "Where did I redeem a $5 coupon on coffee creamer?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "15745da0",
+    "q": "How long have I been collecting vintage cameras?",
+    "dcm": 0,
+    "flat": 1
+   },
+   {
+    "i": "19b5f2b3",
+    "q": "How long was I in Japan for?",
+    "dcm": 0,
+    "flat": 1
+   },
+   {
+    "i": "gpt4_a2d1d1f6",
+    "q": "How many days ago did I harvest my first batch of fresh herbs from the herb gard",
+    "dcm": 0,
+    "flat": 1
+   },
+   {
+    "i": "2a1811e2",
+    "q": "How many days had passed between the Hindu festival of Holi and the Sunday mass ",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "bbf86515",
+    "q": "How many days before the 'Rack Fest' did I participate in the 'Turbocharged Tues",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "gpt4_7ca326fa",
+    "q": "Who graduated first, second and third among Emma, Rachel and Alex?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "gpt4_5438fa52",
+    "q": "Which event happened first, my attendance at a cultural festival or the start of",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "gpt4_7f6b06db",
+    "q": "What is the order of the three trips I took in the past three months, from earli",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "gpt4_68e94288",
+    "q": "What was the social media activity I participated 5 days ago?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "gpt4_74aed68e",
+    "q": "How many days passed between the day I replaced my spark plugs and the day I par",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "6613b389",
+    "q": "How many months before my anniversary did Rachel get engaged?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "eac54add",
+    "q": "What was the significant buisiness milestone I mentioned four weeks ago?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "4dfccbf7",
+    "q": "How many days had passed since I started taking ukulele lessons when I decided t",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "gpt4_b4a80587",
+    "q": "Which event happened first, the road trip to the coast or the arrival of the new",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "5e1b23de",
+    "q": "How many months ago did I attend the photography workshop?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "gpt4_8c8961ae",
+    "q": "Which trip did I take first, the one to Europe with family or the solo trip to T",
+    "dcm": 0,
+    "flat": 1
+   },
+   {
+    "i": "993da5e2",
+    "q": "How long had I been using the new area rug when I rearranged my living room furn",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "gpt4_468eb063",
+    "q": "How many days ago did I meet Emma?",
+    "dcm": 0,
+    "flat": 1
+   },
+   {
+    "i": "71017277",
+    "q": "I received a piece of jewelry last Saturday from whom?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "gpt4_98f46fc6",
+    "q": "Which event did I participate in first, the charity gala or the charity bake sal",
+    "dcm": 1,
+    "flat": 0
+   },
+   {
+    "i": "gpt4_1d4ab0c9",
+    "q": "How many days passed between the day I started watering my herb garden and the d",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "b9cfe692",
+    "q": "How long did I take to finish 'The Seven Husbands of Evelyn Hugo' and 'The Night",
+    "dcm": 0,
+    "flat": 1
+   },
+   {
+    "i": "gpt4_9a159967",
+    "q": "Which airline did I fly with the most in March and April?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "gpt4_483dd43c",
+    "q": "Which show did I start watching first, 'The Crown' or 'Game of Thrones'?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "a3838d2b",
+    "q": "How many charity events did I participate in before the 'Run for the Cure' event",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "0bc8ad93",
+    "q": "I mentioned visiting a museum two months ago. Did I visit with a friend or not?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "gpt4_1a1dc16d",
+    "q": "Which event happened first, the meeting with Rachel or the pride parade?",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "gpt4_59149c78",
+    "q": "I mentioned that I participated in an art-related event two weeks ago. Where was",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "gpt4_1e4a8aeb",
+    "q": "How many days passed between the day I attended the gardening workshop and the d",
+    "dcm": 0,
+    "flat": 1
+   },
+   {
+    "i": "8c18457d",
+    "q": "How many days had passed between the day I bought a gift for my brother's gradua",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "c8090214",
+    "q": "How many days before I bought the iPhone 13 Pro did I attend the Holiday Market?",
+    "dcm": 1,
+    "flat": 1
+   },
+   {
+    "i": "gpt4_d31cdae3",
+    "q": "Which trip did the narrator take first, the solo trip to Europe or the family ro",
+    "dcm": 0,
+    "flat": 0
+   },
+   {
+    "i": "bcbe585f",
+    "q": "How many weeks ago did I attend a bird watching workshop at the local Audubon so",
+    "dcm": 1,
+    "flat": 0
+   },
+   {
+    "i": "gpt4_385a5000",
+    "q": "Which seeds were started first, the tomatoes or the marigolds?",
+    "dcm": 0,
+    "flat": 0
+   }
+  ]
+ }
+}

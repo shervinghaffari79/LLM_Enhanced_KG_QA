@@ -1,0 +1,7 @@
+{
+ "note": "Dev check of the FactConsolidation reader prompt (amendment 14): 64k split, questions not in the 6k/32k test sets, flat store, k = 20, Qwen reader. Script bench/v3/fc_dev_promptcheck.py.",
+ "sh_ours": {"n": 30, "subem": 6.7, "idk_pct": 93.3},
+ "sh_official": {"n": 30, "subem": 83.3, "idk_pct": 0.0},
+ "mh_ours": {"n": 15, "subem": 0.0, "idk_pct": 100.0},
+ "mh_official": {"n": 15, "subem": 20.0, "idk_pct": 6.7}
+}

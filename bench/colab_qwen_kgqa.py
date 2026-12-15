@@ -103,10 +103,10 @@ def _cosine_topk(q_emb: np.ndarray, cand_emb: np.ndarray, k: int) -> list[int]:
     return np.argsort(-sims)[:k].tolist()
 
 
-def _prune(triples: list[str], query: str, plan_size: int = 1) -> tuple[list[str], dict]:
+def _prune(triples: list[str], query: str, plan_size: int = 1, budget_override: int | None = None) -> tuple[list[str], dict]:
     if not triples:
         return [], {"full_tokens": 0, "pruned_tokens": 0, "budget": 0, "n_kept": 0}
-    budget = _adaptive_budget(plan_size)
+    budget = int(budget_override) if budget_override else _adaptive_budget(plan_size)
     full_tok = sum(_est_tokens(t) for t in triples)
     with _ce_lock:
         scores = _ce_encoder.predict([(query, t) for t in triples]).tolist()
@@ -201,7 +201,11 @@ def _predict_anchors_open(graph, question: str, encoder, top_k: int = 3) -> list
     # 2. Bi-encoder fallback over node labels (capped for speed)
     if not nodes:
         return []
-    sample_nodes = nodes[:1500]
+    # AUDIT FIX: previously `nodes[:1500]` silently restricted the linker to the
+    # first 1,500 nodes in insertion order, which biases toward the seed region
+    # of the supplied subgraph and understates linking failures. Use all nodes
+    # (bounded only to keep encoding cost sane on very large subgraphs).
+    sample_nodes = nodes[:20000]
     with _bi_lock:
         n_emb = np.asarray(encoder.encode([str(x) for x in sample_nodes], batch_size=256, show_progress_bar=False), dtype=np.float32)
         q_emb = np.asarray(encoder.encode([question], show_progress_bar=False)[0], dtype=np.float32)
@@ -218,6 +222,7 @@ def _retrieve_and_prune(
     hops: int = 2,
     max_rel: int = 12,
     max_triples: int = 800,
+    budget_tokens: int | None = None,
 ) -> tuple[list[str], dict]:
     all_e = all_edges(graph)
     all_s = linearize(graph, all_e)
@@ -256,7 +261,7 @@ def _retrieve_and_prune(
             top = _cosine_topk(q_emb, c_emb, N_CANDIDATES)
             cand = [cand[i] for i in top]
 
-    ctx, pstats = _prune(cand, question, plan_size=plan_size)
+    ctx, pstats = _prune(cand, question, plan_size=plan_size, budget_override=budget_tokens)
     return ctx, {
         "n_retrieved": n_ret,
         "n_candidates": len(cand),
@@ -283,8 +288,11 @@ def _answer_cfg(
         )
         pred = parse_answer(r["text"])
         hit = int(getattr(metric_defs, ds_metric)(pred, gold))
+        io_format_ok = bool(re.search(r"ANSWER:", r["text"] or "", flags=re.IGNORECASE))
         return {
             "hit": hit,
+            "format_ok": io_format_ok,
+            "hit_fmt": hit if io_format_ok else 0,
             "pred": pred,
             "answer_text": r["text"],
             "input_tokens": r["input_tokens"],
@@ -300,7 +308,11 @@ def _answer_cfg(
 
     if use_cot:
         sys_p = ANSWER_SYSTEM_COT_STRICT + "\nKeep step-by-step reasoning concise (2-4 short lines) before ANSWER and CITED."
-        max_tok = 256
+        # AUDIT FIX: 256 tokens truncated 25-37% of Qwen CoT outputs before the
+        # final ANSWER line (results/qwen_exp1_5_*.json), which both handicapped
+        # the comparator (lost answers) and inflated it (parse_answer falls back
+        # to the whole text, so containment can match gold inside the reasoning).
+        max_tok = 1024
     elif policy == "complementary":
         sys_p = ANSWER_SYSTEM_COMPLEMENTARY + "\n5. Be concise: output ONLY the final ANSWER, CITED, and SOURCE lines with no extra commentary."
         max_tok = 96
@@ -312,20 +324,47 @@ def _answer_cfg(
     user_p = f"KNOWLEDGE GRAPH TRIPLES:\n{kg}\n\nQUESTION:\n{question}"
     r = _llm_chat(sys_p, user_p, max_tokens=max_tok)
     out = r["text"]
+    format_retry = False
+    hit_first_pass = None
+    # OPT-IN (env KGQA_FORMAT_RETRY=1; off for every earlier stage so protocols stay comparable): on multi-hop MetaQA the
+    # reader often writes step-by-step reasoning and is cut off before "ANSWER:".  Retry once with a format-forcing
+    # instruction; both calls are charged to tokens / latency / llm_calls and the record carries format_retry=True.
+    if (policy in ("strict", "complementary") and not use_cot and os.environ.get("KGQA_FORMAT_RETRY") == "1" and context
+            and not re.search(r"ANSWER:", out or "", flags=re.IGNORECASE)):
+        # what the unrepaired first pass would have scored (containment fallback on the raw text), so the no-retry number is recoverable
+        hit_first_pass = int(getattr(metric_defs, ds_metric)(parse_answer(out), gold))
+        fmt_lines = "ANSWER: <all answers separated by ';'>\nCITED: <triple numbers>" + ("\nSOURCE: graph | parametric | mixed" if policy == "complementary" else "")
+        r2 = _llm_chat(
+            sys_p + "\n6. Never explain or list steps. Your reply must begin with 'ANSWER:' (all matching answers separated by ';').",
+            user_p + "\n\nReply now in exactly this format, with no explanation:\n" + fmt_lines,
+            max_tokens=max_tok + 32,
+        )
+        format_retry = True   # the retry call is always charged, whether or not it repaired the format
+        r = {**(r2 if re.search(r"ANSWER:", r2["text"] or "", flags=re.IGNORECASE) else r),
+             "input_tokens": r["input_tokens"] + r2["input_tokens"], "output_tokens": r["output_tokens"] + r2["output_tokens"],
+             "latency_s": round(r["latency_s"] + r2["latency_s"], 3), "error": r["error"] + r2["error"]}
+        out = r["text"]
     pred = parse_answer(out)
     cited = resolve_citations(out, context)
     n_inv = count_invalid_citations(out, context)
     src = parse_source(out)
     hit = int(getattr(metric_defs, ds_metric)(pred, gold))
+    # AUDIT FIX: parse_answer() falls back to the full text when there is no
+    # "ANSWER:" line, so verbose / truncated outputs can score a containment hit
+    # by merely mentioning the gold string. Track format compliance and a
+    # format-strict hit so every table can be reported under both conventions.
+    format_ok = bool(re.search(r"ANSWER:", out or "", flags=re.IGNORECASE))
 
     in_tok = r["input_tokens"] + (decomp_meta["input_tokens"] if decomp_meta else 0)
     out_tok = r["output_tokens"] + (decomp_meta["output_tokens"] if decomp_meta else 0)
-    calls = 1 + (1 if decomp_meta else 0)
+    calls = 1 + (1 if format_retry else 0) + (1 if decomp_meta else 0)
     lat = round(r["latency_s"] + (decomp_meta["latency_s"] if decomp_meta else 0.0), 3)
     errs = r["error"] + (decomp_meta["error"] if decomp_meta else 0)
 
     return {
         "hit": hit,
+        "format_ok": format_ok,
+        "hit_fmt": hit if format_ok else 0,
         "pred": pred,
         "answer_text": out,
         "input_tokens": in_tok,
@@ -337,7 +376,25 @@ def _answer_cfg(
         "groundedness": bench_metrics.answer_groundedness(pred, context),
         "source": src,
         "api_errors": errs,
+        "format_retry": format_retry,
+        "hit_first_pass": hit if hit_first_pass is None else hit_first_pass,
     }
+
+
+def _derive_cascade(strict: dict, comp: dict) -> dict:
+    """Strict-first cascade: keep the graph-grounded answer if strict answered; otherwise fall back to the
+    complementary answer and tag it. Derived from the two arms' stored records (greedy decoding => the
+    complementary call would be identical), but cost is accounted as if the fallback were lazy:
+    complementary generation is charged only when strict abstained."""
+    answered = bool(strict.get("pred"))
+    src = strict if answered else comp
+    out = dict(src)
+    out["cascade_source"] = "graph_strict" if answered else "fallback_complementary"
+    if not answered:
+        out["llm_calls"] = strict.get("llm_calls", 0) + max(comp.get("llm_calls", 1) - 1, 1)
+        out["input_tokens"] = strict.get("input_tokens", 0) + comp.get("input_tokens", 0)
+        out["latency_s"] = round(strict.get("latency_s", 0) + comp.get("latency_s", 0), 3)
+    return out
 
 
 def _summarize_records(records: list[dict], cfg_names: list[str]) -> dict:
@@ -368,6 +425,9 @@ def _summarize_records(records: list[dict], cfg_names: list[str]) -> dict:
             "n": n,
             "acc": round(100 * k / n, 1),
             "ci95": [round(100 * lo, 1), round(100 * hi, 1)],
+            # Format-strict accuracy: non-compliant outputs (no "ANSWER:" line) count as misses.
+            "acc_format_strict": round(100 * sum(r.get("hit_fmt", r["hit"]) for r in recs) / n, 1),
+            "format_noncompliance_pct": round(100 * sum(1 for r in recs if r.get("format_ok") is False) / n, 1),
             "coverage": cov,
             "selective_acc": sel,
             "faithfulness": round(100 * sum(faith) / len(faith), 1) if faith else None,
@@ -400,6 +460,7 @@ def run_exp1_and_5(outdir: Path, n: int = 200, workers: int = 12):
         "No decomposition",
         "HDQA-strict",
         "HDQA-complementary",
+        "HDQA-cascade (strict, then complementary if abstained)",
         "CoT + Dense RAG",
         "CoT + Relation-Guided",
     ]
@@ -447,6 +508,7 @@ def run_exp1_and_5(outdir: Path, n: int = 200, workers: int = 12):
                 "plan_size": len(sub_qs),
                 "gold_in_context": _gold_in_strs(gold, ctx_full),
             }
+            res["HDQA-cascade (strict, then complementary if abstained)"] = _derive_cascade(res["HDQA-strict"], res["HDQA-complementary"])
             res["CoT + Dense RAG"] = {
                 **_answer_cfg(q, gold, ctx_dense, policy="strict", use_cot=True),
                 "context_tokens": st_dense["context_tokens"],
@@ -622,14 +684,23 @@ def run_exp3_entity_linking(outdir: Path, exp1_data: dict, n: int = 150, workers
                 ctx, st = _retrieve_and_prune(g, anch, q, sub_qs, mode="relation_guided")
                 r_st = _answer_cfg(q, gold, ctx, policy="strict")
                 r_cp = _answer_cfg(q, gold, ctx, policy="complementary")
+                # AUDIT FIX: retrieval-stage instrumentation was missing here, so the
+                # summary reported avg_retrieved=0 and gold_recall_retrieved=None.
+                g_ret = _gold_in_strs(gold, st["retrieved_gold_list_sample"])
                 res[f"{label}_strict"] = {
                     **r_st,
                     "n_anchors": len(anch),
+                    "n_retrieved": st["n_retrieved"],
+                    "context_tokens": st["context_tokens"],
+                    "gold_in_retrieved": g_ret,
                     "gold_in_context": _gold_in_strs(gold, ctx),
                 }
                 res[f"{label}_comp"] = {
                     **r_cp,
                     "n_anchors": len(anch),
+                    "n_retrieved": st["n_retrieved"],
+                    "context_tokens": st["context_tokens"],
+                    "gold_in_retrieved": g_ret,
                     "gold_in_context": _gold_in_strs(gold, ctx),
                 }
             return {"id": row["id"], "question": q, "gold": gold, "open_anchor_recall": open_anchor_hit, "results": res}
@@ -659,8 +730,15 @@ def run_exp3_entity_linking(outdir: Path, exp1_data: dict, n: int = 150, workers
 # ---------------------------------------------------------------------------
 # Experiment 4: KGQAGen-Retrieval Stress Test (Incomplete Proof + Hard Distractors)
 # ---------------------------------------------------------------------------
-def run_exp4_kgqagen_stress(outdir: Path, n: int = 200, workers: int = 12):
-    print(f"\n=== EXP 4: KGQAGen-10k Stress Test (n={n}) ===")
+# AUDIT FIX (anchor leakage control). In the KGQAGen adaptation (bench/data.py),
+# `q_entity` = subjects of the GOLD PROOF triples, i.e. anchors are derived from the
+# answer evidence (including bridge entities) and only the relation-guided arms use
+# them; dense retrieval gets none. "oracle" reproduces the shipped setting;
+# "predicted" links anchors from the question text only (same open linker as Exp 3),
+# which is the fair end-to-end condition.
+def run_exp4_kgqagen_stress(outdir: Path, n: int = 200, workers: int = 12, anchor_mode: str = "oracle"):
+    assert anchor_mode in ("oracle", "predicted")
+    print(f"\n=== EXP 4: KGQAGen-10k Stress Test (n={n}, anchors={anchor_mode}) ===")
     t0 = time.time()
     # Load raw KGQAGen proofs
     raw_sp = data.load_split("kgqagen")
@@ -740,7 +818,7 @@ def run_exp4_kgqagen_stress(outdir: Path, n: int = 200, workers: int = 12):
         res["IO (no-KG)"] = _answer_cfg(q, gold, [], policy="io", ds_metric="em_set_strict")
         for rname, graph_triples in regimes:
             g = build_graph(graph_triples)
-            anc = link_entities(g, anchors)
+            anc = link_entities(g, anchors) if anchor_mode == "oracle" else _predict_anchors_open(g, q, _bi_encoder, top_k=3)
             ctx_dn, st_dn = _retrieve_and_prune(g, anc, q, [q], mode="dense")
             ctx_rg, st_rg = _retrieve_and_prune(g, anc, q, sub_qs, mode="relation_guided")
             res[f"{rname}__dense"] = {
@@ -772,15 +850,187 @@ def run_exp4_kgqagen_stress(outdir: Path, n: int = 200, workers: int = 12):
         for a in ("dense", "strict", "comp")
     ]
     summary = _summarize_records(records, cfg_names)
-    out = {"model": _vllm_model, "n": len(records), "elapsed_s": round(time.time() - t0, 1), "summary": summary, "per_question": records}
+    out = {"model": _vllm_model, "n": len(records), "anchor_mode": anchor_mode, "elapsed_s": round(time.time() - t0, 1), "summary": summary, "per_question": records}
     print("  [kgqagen] STRESS TEST SUMMARY (Strict Set EM):")
     for c in cfg_names:
         s = summary[c]
         print(f"    {c:30s} EM={s['acc']:5.1f}  cov={s['coverage']:5.1f}%  sel={s['selective_acc']:5.1f}%  ctx_rec={s.get('gold_recall_context')}")
 
-    out_path = outdir / "qwen_exp4_kgqagen_stress.json"
+    out_path = outdir / ("qwen_exp4_kgqagen_stress.json" if anchor_mode == "oracle" else f"qwen_exp4_kgqagen_stress_{anchor_mode}_anchors.json")
     out_path.write_text(json.dumps(out, indent=2))
     print(f"[Saved] {out_path}")
+    return out
+
+
+# ---------------------------------------------------------------------------
+# AUDIT ADDITION (Exp 6): MetaQA 2-hop / 3-hop (movie KB; controlled hop depth, non-Freebase, non-Wikidata)
+# ---------------------------------------------------------------------------
+def run_exp6_metaqa(outdir: Path, n: int = 100, workers: int = 12):
+    print(f"\n=== EXP 6: MetaQA 2-hop / 3-hop (n={n} each) ===")
+    cfgs = ["IO (no-KG)", "Dense RAG (matched budget)", "No decomposition", "HDQA-strict (hops=2)",
+            "HDQA-strict (hops=hop)", "HDQA-complementary (hops=hop)",
+            "HDQA-cascade (hops=hop)"]
+    all_out = {}
+    for hop in (2, 3):
+        t0 = time.time()
+        rows = data.sample_metaqa(hop, n, seed=13)
+        print(f"  [metaqa{hop}] {len(rows)} questions, median graph size "
+              f"{sorted(len(r['graph']) for r in rows)[len(rows)//2]} triples", flush=True)
+
+        def eval_one(row):
+            q, gold = row["question"], row["answer"]
+            g = build_graph(row["graph"])
+            anchors = link_entities(g, row.get("q_entity", []))
+            sub_qs, d_meta = _decompose_qwen(q)
+            ctx_dense, st_dense = _retrieve_and_prune(g, anchors, q, [q], mode="dense")
+            ctx_nd, st_nd = _retrieve_and_prune(g, anchors, q, [q], mode="relation_guided", hops=hop)
+            ctx_h2, st_h2 = _retrieve_and_prune(g, anchors, q, sub_qs, mode="relation_guided", hops=2)
+            ctx_hk, st_hk = _retrieve_and_prune(g, anchors, q, sub_qs, mode="relation_guided", hops=hop)
+            res = {"IO (no-KG)": _answer_cfg(q, gold, [], policy="io")}
+            for name, ctx, st, pol in (
+                ("Dense RAG (matched budget)", ctx_dense, st_dense, "strict"),
+                ("No decomposition", ctx_nd, st_nd, "strict"),
+                ("HDQA-strict (hops=2)", ctx_h2, st_h2, "strict"),
+                ("HDQA-strict (hops=hop)", ctx_hk, st_hk, "strict"),
+                ("HDQA-complementary (hops=hop)", ctx_hk, st_hk, "complementary"),
+            ):
+                res[name] = {**_answer_cfg(q, gold, ctx, policy=pol, decomp_meta=d_meta if "HDQA" in name else None),
+                             "context_tokens": st["context_tokens"], "n_retrieved": st["n_retrieved"],
+                             "gold_in_context": _gold_in_strs(gold, ctx), "plan_size": len(sub_qs)}
+            res["HDQA-cascade (hops=hop)"] = _derive_cascade(res["HDQA-strict (hops=hop)"], res["HDQA-complementary (hops=hop)"])
+            return {"id": row["id"], "question": q, "gold": gold, "sub_questions": sub_qs,
+                    "graph_size": len(row["graph"]), "results": res}
+
+        records = []
+        with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
+            for i, rec in enumerate(ex.map(eval_one, rows), 1):
+                records.append(rec)
+                if i % 25 == 0 or i == len(rows):
+                    print(f"  [exp6 metaqa{hop}] {i}/{len(rows)} ({time.time()-t0:.1f}s)", flush=True)
+        summary = _summarize_records(records, cfgs)
+        hk = [r["results"]["HDQA-strict (hops=hop)"]["hit"] for r in records]
+        paired = {f"strict_vs_{k}": bench_metrics.mcnemar(hk, [r["results"][k]["hit"] for r in records])
+                  for k in ("IO (no-KG)", "Dense RAG (matched budget)", "No decomposition", "HDQA-strict (hops=2)")}
+        all_out[f"metaqa{hop}"] = {"model": _vllm_model, "n": len(records), "summary": summary,
+                                   "paired_mcnemar": paired, "per_question": records}
+        for c in cfgs:
+            print(f"    {c:34s} acc={summary[c]['acc']:5.1f} ctx_recall={summary[c].get('gold_recall_context')}", flush=True)
+        (outdir / "qwen_exp6_metaqa.json").write_text(json.dumps(all_out, indent=2))
+    print(f"[Saved] {outdir/'qwen_exp6_metaqa.json'}")
+    return all_out
+
+
+# ---------------------------------------------------------------------------
+# AUDIT ADDITION (Exp 6b, amendment 15): non-oracle hop depth on a FRESH MetaQA sample.
+# Exp 6's winning arms used hops = the dataset's hop label (oracle). Fix: hops = 3 if the decomposer's plan has >= 3 sub-questions
+# else 2 (the system default). Dense and no-decomposition receive the SAME pruning budget as the HDQA arm (per question), so the
+# comparison is budget-matched. Sample: seed 31, excluding the Exp 6 (seed 13) and exp8-DEV (seed 29) items.
+# ---------------------------------------------------------------------------
+def run_exp6b_metaqa_predhops(outdir: Path, n: int = 100, workers: int = 12, seed: int = 31):
+    print(f"\n=== EXP 6b: MetaQA, predicted hop depth, budget-matched baselines (n={n} each, seed {seed}) ===")
+    cfgs = ["Dense RAG (budget = HDQA)", "No decomposition (hops=pred, budget = HDQA)", "HDQA-strict (hops=pred)",
+            "HDQA-complementary (hops=pred)", "HDQA-cascade (hops=pred)"]
+    all_out = {}
+    for hop in (2, 3):
+        t0 = time.time()
+        # ids are positions in each seed's shuffle, so exclude by question text (Exp 6 = seed 13, exp8 DEV = seed 29)
+        excl = {r["question"] for r in data.sample_metaqa(hop, 100, seed=13)} | {r["question"] for r in data.sample_metaqa(hop, 100, seed=29)}
+        rows = [r for r in data.sample_metaqa(hop, n + 80, seed=seed) if r["question"] not in excl][:n]
+        print(f"  [metaqa{hop}] {len(rows)} fresh questions ({len(excl)} excluded questions)", flush=True)
+
+        def eval_one(row):
+            q, gold = row["question"], row["answer"]
+            g = build_graph(row["graph"])
+            anchors = link_entities(g, row.get("q_entity", []))
+            sub_qs, d_meta = _decompose_qwen(q)
+            hp = 3 if len(sub_qs) >= 3 else 2
+            ctx_hk, st_hk = _retrieve_and_prune(g, anchors, q, sub_qs, mode="relation_guided", hops=hp)
+            b = _adaptive_budget(len(sub_qs))
+            ctx_dense, st_dense = _retrieve_and_prune(g, anchors, q, [q], mode="dense", budget_tokens=b)
+            ctx_nd, st_nd = _retrieve_and_prune(g, anchors, q, [q], mode="relation_guided", hops=hp, budget_tokens=b)
+            res = {}
+            for name, ctx, st, pol in (
+                ("Dense RAG (budget = HDQA)", ctx_dense, st_dense, "strict"),
+                ("No decomposition (hops=pred, budget = HDQA)", ctx_nd, st_nd, "strict"),
+                ("HDQA-strict (hops=pred)", ctx_hk, st_hk, "strict"),
+                ("HDQA-complementary (hops=pred)", ctx_hk, st_hk, "complementary"),
+            ):
+                res[name] = {**_answer_cfg(q, gold, ctx, policy=pol, decomp_meta=d_meta if "HDQA" in name else None),
+                             "context_tokens": st["context_tokens"], "n_retrieved": st["n_retrieved"],
+                             "gold_in_context": _gold_in_strs(gold, ctx), "plan_size": len(sub_qs), "hops_used": hp, "budget": b}
+            res["HDQA-cascade (hops=pred)"] = _derive_cascade(res["HDQA-strict (hops=pred)"], res["HDQA-complementary (hops=pred)"])
+            return {"id": row["id"], "question": q, "gold": gold, "sub_questions": sub_qs, "hops_pred": hp,
+                    "graph_size": len(row["graph"]), "results": res}
+
+        records = []
+        with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
+            for i, rec in enumerate(ex.map(eval_one, rows), 1):
+                records.append(rec)
+                if i % 25 == 0 or i == len(rows):
+                    print(f"  [exp6b metaqa{hop}] {i}/{len(rows)} ({time.time()-t0:.1f}s)", flush=True)
+        summary = _summarize_records(records, cfgs)
+        hk = [r["results"]["HDQA-strict (hops=pred)"]["hit"] for r in records]
+        paired = {f"strict_vs_{k}": bench_metrics.mcnemar(hk, [r["results"][k]["hit"] for r in records])
+                  for k in ("Dense RAG (budget = HDQA)", "No decomposition (hops=pred, budget = HDQA)")}
+        all_out[f"metaqa{hop}"] = {"model": _vllm_model, "n": len(records), "seed": seed, "summary": summary,
+                                   "hops_pred_correct_pct": round(100 * sum(r["hops_pred"] == hop for r in records) / max(len(records), 1), 1),
+                                   "paired_mcnemar": paired, "per_question": records}
+        for c in cfgs:
+            print(f"    {c:44s} acc={summary[c]['acc']:5.1f} ctx_recall={summary[c].get('gold_recall_context')}", flush=True)
+        (outdir / "qwen_exp6b_metaqa_predhops.json").write_text(json.dumps(all_out, indent=2))
+    print(f"[Saved] {outdir/'qwen_exp6b_metaqa_predhops.json'}")
+    return all_out
+
+
+# ---------------------------------------------------------------------------
+# AUDIT ADDITION (Exp 7): decomposition vs no-decomposition at a MATCHED context budget, on held-out CWQ items.
+# Finding behind it: in Exp 1 the pruning budget grows with plan size, so the decomposed arm saw ~50 % more context on CWQ
+# (1,672 vs 1,091 tokens) than "No decomposition" and "Dense RAG (matched budget)". Pre-registered primary test:
+# plan>=2 items, HDQA-strict(decomp) vs No-decomposition at the SAME budget as the decomposed arm. Items 200..200+n of the
+# seed-13 sample are NOT in Exp 1 (which used the first 200).
+# ---------------------------------------------------------------------------
+def run_exp7_decomp_matched(outdir: Path, n: int = 200, workers: int = 12):
+    print(f"\n=== EXP 7: matched-budget decomposition control (CWQ held-out n={n}) ===")
+    t0 = time.time()
+    rows = data.sample("cwq", 200 + n, seed=13)[200:]
+    FIX = (600, 1000)
+    arms = ["IO (no-KG)", "decomp @adaptive", "no-decomp @adaptive (matched)", "dense @adaptive (matched)"]
+    for b in FIX:
+        arms += [f"decomp @{b}", f"no-decomp @{b}", f"dense @{b}"]
+
+    def eval_one(row):
+        q, gold = row["question"], row["answer"]
+        g = build_graph(row["graph"])
+        anchors = link_entities(g, row.get("q_entity", []))
+        sub_qs, d_meta = _decompose_qwen(q)
+        B = _adaptive_budget(len(sub_qs))
+        res = {"IO (no-KG)": _answer_cfg(q, gold, [], policy="io")}
+
+        def arm(name, mode, subs, budget):
+            ctx, st = _retrieve_and_prune(g, anchors, q, subs, mode=mode, budget_tokens=budget)
+            res[name] = {**_answer_cfg(q, gold, ctx, policy="strict", decomp_meta=d_meta if (mode != "dense" and len(subs) > 1) else None),
+                         "context_tokens": st["context_tokens"], "n_retrieved": st["n_retrieved"], "gold_in_context": _gold_in_strs(gold, ctx)}
+        arm("decomp @adaptive", "relation_guided", sub_qs, B)
+        arm("no-decomp @adaptive (matched)", "relation_guided", [q], B)
+        arm("dense @adaptive (matched)", "dense", [q], B)
+        for b in FIX:
+            arm(f"decomp @{b}", "relation_guided", sub_qs, b)
+            arm(f"no-decomp @{b}", "relation_guided", [q], b)
+            arm(f"dense @{b}", "dense", [q], b)
+        return {"id": row["id"], "question": q, "gold": gold, "sub_questions": sub_qs, "budget_adaptive": B, "results": res}
+
+    records = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
+        for i, rec in enumerate(ex.map(eval_one, rows), 1):
+            records.append(rec)
+            if i % 25 == 0 or i == len(rows):
+                print(f"  [exp7] {i}/{len(rows)} ({time.time()-t0:.1f}s)", flush=True)
+    summary = _summarize_records(records, arms)
+    out = {"model": _vllm_model, "n": len(records), "dataset": "cwq (items 200..200+n of seed-13 sample)", "summary": summary, "per_question": records}
+    (outdir / "qwen_exp7_decomp_matched.json").write_text(json.dumps(out, indent=2))
+    for a in arms:
+        print(f"    {a:34s} acc={summary[a]['acc']:5.1f} ctx_recall={summary[a].get('gold_recall_context')} tok={summary[a]['avg_context_tokens']}", flush=True)
+    print(f"[Saved] {outdir/'qwen_exp7_decomp_matched.json'}")
     return out
 
 
@@ -795,6 +1045,9 @@ def main():
     ap.add_argument("--n-sub", type=int, default=100)
     ap.add_argument("--n-kgqagen", type=int, default=120)
     ap.add_argument("--only-exp4", action="store_true")
+    ap.add_argument("--only", default="", help="Comma list from exp1,exp2,exp3,exp4 (default: all). exp2/exp3 reuse sub-questions from an existing exp1 JSON in --outdir.")
+    ap.add_argument("--kgqagen-anchors", choices=["oracle", "predicted"], default="oracle",
+                    help="Exp 4 anchor source: gold-proof subjects (shipped) or question-text linker (leak-free control).")
     args = ap.parse_args()
 
     outdir = Path(args.outdir)
@@ -802,15 +1055,39 @@ def main():
     init_models(args.base_url, args.model, device=args.encoder_device)
 
     if args.only_exp4:
-        run_exp4_kgqagen_stress(outdir, n=args.n_kgqagen, workers=args.workers)
+        run_exp4_kgqagen_stress(outdir, n=args.n_kgqagen, workers=args.workers, anchor_mode=args.kgqagen_anchors)
         print("\n[EXP 4 COMPLETE]")
         return
 
-    exp1 = run_exp1_and_5(outdir, n=args.n_main, workers=args.workers)
-    run_exp2_bounds(outdir, exp1, n=args.n_sub, workers=args.workers)
-    run_exp3_entity_linking(outdir, exp1, n=args.n_sub, workers=args.workers)
-    run_exp4_kgqagen_stress(outdir, n=args.n_kgqagen, workers=args.workers)
-    print("\n[ALL KGQA EXPERIMENTS COMPLETE]")
+    want = {x.strip() for x in args.only.split(",") if x.strip()} or {"exp1", "exp2", "exp3", "exp4"}
+    if "exp7" in want:
+        run_exp7_decomp_matched(outdir, n=args.n_sub, workers=args.workers)
+        want.discard("exp7")
+        if not want:
+            print("\n[EXP 7 COMPLETE]")
+            return
+    if "exp6" in want:
+        run_exp6_metaqa(outdir, n=args.n_sub, workers=args.workers)
+        want.discard("exp6")
+    if "exp6b" in want:
+        run_exp6b_metaqa_predhops(outdir, n=args.n_sub, workers=args.workers)
+        want.discard("exp6b")
+        if not want:
+            print("\n[EXP 6 COMPLETE]")
+            return
+    exp1 = None
+    exp1_path = outdir / "qwen_exp1_5_cross_backbone_cot.json"
+    if "exp1" in want:
+        exp1 = run_exp1_and_5(outdir, n=args.n_main, workers=args.workers)
+    elif want & {"exp2", "exp3"}:
+        exp1 = json.loads(exp1_path.read_text())  # sub-questions are reused so arms stay paired
+    if "exp2" in want:
+        run_exp2_bounds(outdir, exp1, n=args.n_sub, workers=args.workers)
+    if "exp3" in want:
+        run_exp3_entity_linking(outdir, exp1, n=args.n_sub, workers=args.workers)
+    if "exp4" in want:
+        run_exp4_kgqagen_stress(outdir, n=args.n_kgqagen, workers=args.workers, anchor_mode=args.kgqagen_anchors)
+    print("\n[KGQA EXPERIMENTS COMPLETE]", sorted(want))
 
 
 if __name__ == "__main__":
