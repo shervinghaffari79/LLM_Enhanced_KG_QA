@@ -46,6 +46,7 @@ def hdqa(name: str) -> dict:
             st, cp = it["strict"], it["comp"]
             casc = st if st["pred"] else cp
             calls = st.get("llm_calls", 1) + (0 if st["pred"] else max(cp.get("llm_calls", 1) - 1, 1))
+            calls += 1 if int(it.get("plan", 1)) <= 1 else 0   # Exp 9 counts the decomposition call only for plans > 1; it always runs
             out[it["id"]] = {"strict": st["hit"], "cascade": casc["hit"], "gic": int(bool(it.get("gold_in_context"))),
                              "calls": calls, "in_tok": st.get("input_tokens", 0) + (0 if st["pred"] else cp.get("input_tokens", 0))}
     elif name == "metaqa3":
