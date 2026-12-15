@@ -246,7 +246,7 @@ adversarial; LongMemEval-S 144), same reader prompt and Qwen self-judge.
    (26 : 6, exact p = 0.0005). Secondary: 2-hop 98.0 vs 91.0 (7 : 0, p = 0.016); strict vs no decomposition 2 : 2 (3-hop), 0 : 0 (2-hop);
    depth predicted correctly for 94 % (3-hop) / 99 % (2-hop). Exploratory: cascade 71.0, complementary 28.0 (77 % format non-compliance).
 
-16. **External comparators on identical questions (R5-11; written 2026-12-15 ~01:45 UTC, after downloading the released files and
+16. **External comparators on identical questions (R5-11; written 2026-12-15 ~07:15 UTC, after downloading the released files and
    before computing any accuracy or paired statistic from them).** The SubgraphRAG authors' Hugging Face release (`siqim311/SubgraphRAG`)
    contains per-question predictions on the full RoG-preprocessed WebQSP (1,628) and CWQ (3,531) test splits, the same splits and
    question ids our harness samples (`bench/data.py`): **RoG** (fine-tuned LLaMA2-7B planner + reader, `predictions_3_False`) and
