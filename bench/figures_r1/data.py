@@ -485,11 +485,12 @@ def subgraph_strata() -> list[dict]:
     return write("fig_subgraph_strata", rows)
 
 
-_TABLE_A16 = {  # submitted manuscript, Table A.16: output cont., answer cont., any entity, strict EM
+_TABLE_A16 = {  # Table A.16 (A.23 in the revised numbering): output cont., answer cont., any entity, strict EM;
+    # the KGQAGen strict output-containment cells read 95.3 / 95.2 as submitted and are corrected to the stored 95.0
     ("webqsp", "strict"): (69.3, 69.3, 68.4, 47.4), ("webqsp", "complementary"): (86.2, 85.5, 80.0, 49.2), ("webqsp", "IO"): (74.2, 71.4, 50.2, 14.8),
     ("cwq", "strict"): (29.1, 29.1, 28.6, 20.8), ("cwq", "complementary"): (59.8, 58.9, 51.5, 35.5), ("cwq", "IO"): (47.4, 45.5, 32.6, 21.0),
-    ("kgqagen", "strict"): (95.3, 95.3, 94.8, 85.8), ("kgqagen", "complementary"): (97.4, 97.1, 96.0, 84.4), ("kgqagen", "IO"): (51.3, 49.7, 42.1, 35.3),
-    ("kgqagen_pool", "strict"): (95.2, 95.2, 94.8, 86.1), ("kgqagen_pool", "complementary"): (97.3, 97.3, 96.5, 84.9),
+    ("kgqagen", "strict"): (95.0, 95.3, 94.8, 85.8), ("kgqagen", "complementary"): (97.4, 97.1, 96.0, 84.4), ("kgqagen", "IO"): (51.3, 49.7, 42.1, 35.3),
+    ("kgqagen_pool", "strict"): (95.0, 95.2, 94.8, 86.1), ("kgqagen_pool", "complementary"): (97.3, 97.3, 96.5, 84.9),
     ("kgqagen_pool", "IO"): (51.3, 49.7, 42.1, 35.3)}
 _TABLE_B17 = {("kgqagen", "IO"): 51.6, ("kgqagen", "strict"): 86.5, ("kgqagen", "complementary"): 86.7,
               ("kgqagen_pool", "IO"): 51.6, ("kgqagen_pool", "strict"): 86.7, ("kgqagen_pool", "complementary"): 86.7}
@@ -524,11 +525,7 @@ def metric_conventions() -> list[dict]:
             row = {"set": ds, "system": lab, "output_containment": vals[0], "answer_containment": vals[1], "any_entity": vals[2],
                    "strict_em": vals[3], "n": len(recs)}
             for name, v, doc in zip(("output containment", "answer containment", "any entity", "strict EM"), vals, _TABLE_A16[(ds, lab)]):
-                if ds.startswith("kgqagen") and lab == "strict" and name == "output containment" and abs(v - doc) > 0.051:
-                    discrepancy(f"A.16 {ds} {lab} {name}", v, doc, "manuscript Table A.16",
-                                "stored as-run value; the table cell repeats answer containment (Section 8.4 quotes 95.0)")
-                else:
-                    check(f"A.16 {ds} {lab} {name}", v, doc, "manuscript Table A.16")
+                check(f"A.16 {ds} {lab} {name}", v, doc, "manuscript Table A.16 (corrected)")
             if ds.startswith("kgqagen"):
                 c = lasm[ds]["configs"][cfg]
                 row["lasm"] = round(100 * c["lasm"] / c["n"], 1)

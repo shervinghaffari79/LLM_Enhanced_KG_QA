@@ -85,59 +85,59 @@ kappa longmemeval flat from verdicts,0.958,0.958,dcm_independent_judge_v2.json,o
 "strata dense-strict ('cwq', 'small')",-3.3,-3.2,"manuscript Fig. D.18(a, b)",ok
 "strata dense-strict ('cwq', 'medium')",-5.9,-5.9,"manuscript Fig. D.18(a, b)",ok
 "strata dense-strict ('cwq', 'large')",-7.1,-7.1,"manuscript Fig. D.18(a, b)",ok
-A.16 webqsp strict output containment,69.3,69.3,manuscript Table A.16,ok
-A.16 webqsp strict answer containment,69.3,69.3,manuscript Table A.16,ok
-A.16 webqsp strict any entity,68.4,68.4,manuscript Table A.16,ok
-A.16 webqsp strict strict EM,47.4,47.4,manuscript Table A.16,ok
-A.16 webqsp complementary output containment,86.2,86.2,manuscript Table A.16,ok
-A.16 webqsp complementary answer containment,85.5,85.5,manuscript Table A.16,ok
-A.16 webqsp complementary any entity,80.0,80.0,manuscript Table A.16,ok
-A.16 webqsp complementary strict EM,49.2,49.2,manuscript Table A.16,ok
-A.16 webqsp IO output containment,74.2,74.2,manuscript Table A.16,ok
-A.16 webqsp IO answer containment,71.4,71.4,manuscript Table A.16,ok
-A.16 webqsp IO any entity,50.2,50.2,manuscript Table A.16,ok
-A.16 webqsp IO strict EM,14.8,14.8,manuscript Table A.16,ok
-A.16 cwq strict output containment,29.1,29.1,manuscript Table A.16,ok
-A.16 cwq strict answer containment,29.1,29.1,manuscript Table A.16,ok
-A.16 cwq strict any entity,28.6,28.6,manuscript Table A.16,ok
-A.16 cwq strict strict EM,20.8,20.8,manuscript Table A.16,ok
-A.16 cwq complementary output containment,59.8,59.8,manuscript Table A.16,ok
-A.16 cwq complementary answer containment,58.9,58.9,manuscript Table A.16,ok
-A.16 cwq complementary any entity,51.5,51.5,manuscript Table A.16,ok
-A.16 cwq complementary strict EM,35.5,35.5,manuscript Table A.16,ok
-A.16 cwq IO output containment,47.4,47.4,manuscript Table A.16,ok
-A.16 cwq IO answer containment,45.5,45.5,manuscript Table A.16,ok
-A.16 cwq IO any entity,32.6,32.6,manuscript Table A.16,ok
-A.16 cwq IO strict EM,21.0,21.0,manuscript Table A.16,ok
-A.16 kgqagen strict output containment,95.0,95.3,manuscript Table A.16,DIFFERS: stored as-run value; the table cell repeats answer containment (Section 8.4 quotes 95.0)
-A.16 kgqagen strict answer containment,95.3,95.3,manuscript Table A.16,ok
-A.16 kgqagen strict any entity,94.8,94.8,manuscript Table A.16,ok
-A.16 kgqagen strict strict EM,85.8,85.8,manuscript Table A.16,ok
+A.16 webqsp strict output containment,69.3,69.3,manuscript Table A.16 (corrected),ok
+A.16 webqsp strict answer containment,69.3,69.3,manuscript Table A.16 (corrected),ok
+A.16 webqsp strict any entity,68.4,68.4,manuscript Table A.16 (corrected),ok
+A.16 webqsp strict strict EM,47.4,47.4,manuscript Table A.16 (corrected),ok
+A.16 webqsp complementary output containment,86.2,86.2,manuscript Table A.16 (corrected),ok
+A.16 webqsp complementary answer containment,85.5,85.5,manuscript Table A.16 (corrected),ok
+A.16 webqsp complementary any entity,80.0,80.0,manuscript Table A.16 (corrected),ok
+A.16 webqsp complementary strict EM,49.2,49.2,manuscript Table A.16 (corrected),ok
+A.16 webqsp IO output containment,74.2,74.2,manuscript Table A.16 (corrected),ok
+A.16 webqsp IO answer containment,71.4,71.4,manuscript Table A.16 (corrected),ok
+A.16 webqsp IO any entity,50.2,50.2,manuscript Table A.16 (corrected),ok
+A.16 webqsp IO strict EM,14.8,14.8,manuscript Table A.16 (corrected),ok
+A.16 cwq strict output containment,29.1,29.1,manuscript Table A.16 (corrected),ok
+A.16 cwq strict answer containment,29.1,29.1,manuscript Table A.16 (corrected),ok
+A.16 cwq strict any entity,28.6,28.6,manuscript Table A.16 (corrected),ok
+A.16 cwq strict strict EM,20.8,20.8,manuscript Table A.16 (corrected),ok
+A.16 cwq complementary output containment,59.8,59.8,manuscript Table A.16 (corrected),ok
+A.16 cwq complementary answer containment,58.9,58.9,manuscript Table A.16 (corrected),ok
+A.16 cwq complementary any entity,51.5,51.5,manuscript Table A.16 (corrected),ok
+A.16 cwq complementary strict EM,35.5,35.5,manuscript Table A.16 (corrected),ok
+A.16 cwq IO output containment,47.4,47.4,manuscript Table A.16 (corrected),ok
+A.16 cwq IO answer containment,45.5,45.5,manuscript Table A.16 (corrected),ok
+A.16 cwq IO any entity,32.6,32.6,manuscript Table A.16 (corrected),ok
+A.16 cwq IO strict EM,21.0,21.0,manuscript Table A.16 (corrected),ok
+A.16 kgqagen strict output containment,95.0,95.0,manuscript Table A.16 (corrected),ok
+A.16 kgqagen strict answer containment,95.3,95.3,manuscript Table A.16 (corrected),ok
+A.16 kgqagen strict any entity,94.8,94.8,manuscript Table A.16 (corrected),ok
+A.16 kgqagen strict strict EM,85.8,85.8,manuscript Table A.16 (corrected),ok
 B.17 kgqagen strict LASM,86.5,86.5,manuscript Table B.17,ok
-A.16 kgqagen complementary output containment,97.4,97.4,manuscript Table A.16,ok
-A.16 kgqagen complementary answer containment,97.1,97.1,manuscript Table A.16,ok
-A.16 kgqagen complementary any entity,96.0,96.0,manuscript Table A.16,ok
-A.16 kgqagen complementary strict EM,84.4,84.4,manuscript Table A.16,ok
+A.16 kgqagen complementary output containment,97.4,97.4,manuscript Table A.16 (corrected),ok
+A.16 kgqagen complementary answer containment,97.1,97.1,manuscript Table A.16 (corrected),ok
+A.16 kgqagen complementary any entity,96.0,96.0,manuscript Table A.16 (corrected),ok
+A.16 kgqagen complementary strict EM,84.4,84.4,manuscript Table A.16 (corrected),ok
 B.17 kgqagen complementary LASM,86.7,86.7,manuscript Table B.17,ok
-A.16 kgqagen IO output containment,51.3,51.3,manuscript Table A.16,ok
-A.16 kgqagen IO answer containment,49.7,49.7,manuscript Table A.16,ok
-A.16 kgqagen IO any entity,42.1,42.1,manuscript Table A.16,ok
-A.16 kgqagen IO strict EM,35.3,35.3,manuscript Table A.16,ok
+A.16 kgqagen IO output containment,51.3,51.3,manuscript Table A.16 (corrected),ok
+A.16 kgqagen IO answer containment,49.7,49.7,manuscript Table A.16 (corrected),ok
+A.16 kgqagen IO any entity,42.1,42.1,manuscript Table A.16 (corrected),ok
+A.16 kgqagen IO strict EM,35.3,35.3,manuscript Table A.16 (corrected),ok
 B.17 kgqagen IO LASM,51.6,51.6,manuscript Table B.17,ok
-A.16 kgqagen_pool strict output containment,95.0,95.2,manuscript Table A.16,DIFFERS: stored as-run value; the table cell repeats answer containment (Section 8.4 quotes 95.0)
-A.16 kgqagen_pool strict answer containment,95.2,95.2,manuscript Table A.16,ok
-A.16 kgqagen_pool strict any entity,94.8,94.8,manuscript Table A.16,ok
-A.16 kgqagen_pool strict strict EM,86.1,86.1,manuscript Table A.16,ok
+A.16 kgqagen_pool strict output containment,95.0,95.0,manuscript Table A.16 (corrected),ok
+A.16 kgqagen_pool strict answer containment,95.2,95.2,manuscript Table A.16 (corrected),ok
+A.16 kgqagen_pool strict any entity,94.8,94.8,manuscript Table A.16 (corrected),ok
+A.16 kgqagen_pool strict strict EM,86.1,86.1,manuscript Table A.16 (corrected),ok
 B.17 kgqagen_pool strict LASM,86.7,86.7,manuscript Table B.17,ok
-A.16 kgqagen_pool complementary output containment,97.3,97.3,manuscript Table A.16,ok
-A.16 kgqagen_pool complementary answer containment,97.3,97.3,manuscript Table A.16,ok
-A.16 kgqagen_pool complementary any entity,96.5,96.5,manuscript Table A.16,ok
-A.16 kgqagen_pool complementary strict EM,84.9,84.9,manuscript Table A.16,ok
+A.16 kgqagen_pool complementary output containment,97.3,97.3,manuscript Table A.16 (corrected),ok
+A.16 kgqagen_pool complementary answer containment,97.3,97.3,manuscript Table A.16 (corrected),ok
+A.16 kgqagen_pool complementary any entity,96.5,96.5,manuscript Table A.16 (corrected),ok
+A.16 kgqagen_pool complementary strict EM,84.9,84.9,manuscript Table A.16 (corrected),ok
 B.17 kgqagen_pool complementary LASM,86.7,86.7,manuscript Table B.17,ok
-A.16 kgqagen_pool IO output containment,51.3,51.3,manuscript Table A.16,ok
-A.16 kgqagen_pool IO answer containment,49.7,49.7,manuscript Table A.16,ok
-A.16 kgqagen_pool IO any entity,42.1,42.1,manuscript Table A.16,ok
-A.16 kgqagen_pool IO strict EM,35.3,35.3,manuscript Table A.16,ok
+A.16 kgqagen_pool IO output containment,51.3,51.3,manuscript Table A.16 (corrected),ok
+A.16 kgqagen_pool IO answer containment,49.7,49.7,manuscript Table A.16 (corrected),ok
+A.16 kgqagen_pool IO any entity,42.1,42.1,manuscript Table A.16 (corrected),ok
+A.16 kgqagen_pool IO strict EM,35.3,35.3,manuscript Table A.16 (corrected),ok
 B.17 kgqagen_pool IO LASM,51.6,51.6,manuscript Table B.17,ok
 "QID suffix kept, KGQAGen-SP strict EM",18.2,18.2,manuscript Sec. 5.3 / 8.4,ok
 "QID suffix kept, KGQAGen-SP IO strict EM",35.3,35.3,manuscript Sec. 8.4,ok

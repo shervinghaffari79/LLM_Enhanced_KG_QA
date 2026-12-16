@@ -269,13 +269,14 @@ Qwen3.8-27B and the benchmark's own reader prompt confirms the direction
 (Fig.~\ref{fig:memory-write-path}C): single-hop accuracy at 32K is 95 against 87
 for flat memory (9 : 1, Holm $p = 0.043$), and multi-hop accuracy is 35 against 5
 at 6K and 18 against 6 at 32K. The o4-mini column of
-Table~\ref{tab:fact-consolidation} is a reference model run under a different
-setup, not a matched comparison. It is stronger at the small budget (100 and 80)
-and weaker at the large one (61 and 14), where the raw stream no longer fits its
-context.
+Table~\ref{tab:fact-consolidation} is the benchmark authors' own validation of the
+task, in which o4-mini reads the whole stream with no memory store
+\citep{hu2026evaluating}; it is a reference point, not a matched comparison. It is
+stronger at the small budget (100 and 80) and weaker at the large one (61 and 14),
+although the 32K stream still fits in its context.
 
 \begin{table}[!htbp]
-\caption{Fact-consolidation exact match (SubEM, gpt-5.4-nano reader), 100 questions per cell. FC-SH and FC-MH are single- and multi-hop consolidation; the store column gives the canonical store as a percentage of the raw store (455 raw entries at 6K, 2{,}310 at 32K). The o4-mini column is a reference model under a different setup.}
+\caption{Fact-consolidation exact match (SubEM, gpt-5.4-nano reader), 100 questions per cell. FC-SH and FC-MH are single- and multi-hop consolidation; the store column gives the canonical store as a percentage of the raw store (455 raw entries at 6K, 2{,}310 at 32K). The o4-mini column is reported by the benchmark authors for o4-mini reading the whole stream without a memory store \citep{hu2026evaluating} and is not a matched comparison.}
 \label{tab:fact-consolidation}
 \centering
 \footnotesize

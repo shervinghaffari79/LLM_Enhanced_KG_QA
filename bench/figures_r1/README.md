@@ -8,10 +8,10 @@ results.
 * `data.py` reads the result folders and checks every value.
   * Inputs: `results/`, `results/v2/` and `results/v3/`.
   * It compares each plotted or tabulated value with the number documented in the manuscript, a revision note or
-    `docs/revision/` (266 checks), and stops on any mismatch.
-  * Three documented numbers are known to differ from the stored data: the two KGQAGen output-containment cells in
-    Table A.16 and the superseded preference-split κ. They are logged as `DIFFERS` with the reason, and the stored value
-    is used.
+    `docs/revision/` (268 checks), and stops on any mismatch.
+  * One documented number is known to differ from the stored data: the superseded preference-split κ. It is logged as
+    `DIFFERS` with the reason, and the stored value is used. The two KGQAGen output-containment cells of Table A.16,
+    which read 95.3 and 95.2 as submitted, are corrected in the manuscript to the stored 95.0 (behind `\rvtswap`).
   * Outputs: the data to `results/figures_r1/*.csv` and the check log to `results/figures_r1/verification.csv`.
 * `plot.py` draws the 11 charts in the manuscript into `figures_revision/` as PNG (300 dpi), PDF and SVG.
   * All charts share one width (7.0 in), font scale, label style (sentence case, one minus sign) and canvas, so their
@@ -38,6 +38,11 @@ results.
     * Table 15: the store column becomes "% of raw".
 
     It refreshes the new tables, and keeps every submitted tabular in an `\ifrvtabs` branch.
+* `apply_section.py` and `apply_front.py` put a revised section (`docs/revision/sections/*.tex`) or the revised
+  abstract, highlights and keywords into the manuscript, keeping the submitted text behind `\ifrvtext`.
+* `fig1_edit.py` corrects the worked pipeline figure in place (panel title, entity-type legend, score column, inactive
+  minimum-keep note, vendor logos) and writes `figures/hdqa_pipeline_overview_r1.jpg`; the revised text uses it and the
+  submitted text keeps the original image.
 
 ```
 python3 -I bench/figures_r1/data.py

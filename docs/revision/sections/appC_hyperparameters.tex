@@ -1,0 +1,112 @@
+\section{Hyperparameter Provenance}\label{app:hyperparameters}
+
+Table~\ref{tab:hyperparameters} lists the fixed implementation values and how each
+was examined. None was tuned on the evaluation questions. The budget values were
+set once during implementation; the three retrieval bounds were measured after the
+fact, as described below.
+
+\begin{table}[h]
+\caption{Fixed implementation values and how each was examined. Model and encoder choices are given in Section~\ref{subsec:implementation}.}
+\label{tab:hyperparameters}
+\centering
+\footnotesize
+\begin{tabular}{@{}llp{0.52\textwidth}@{}}
+\toprule
+Parameter & Value & Treatment \\
+\midrule
+Token budget $B_0$ & 600 & Not tuned; equal-budget control at 600 and 1{,}000 tokens (Fig.~\ref{fig:decomposition-controls}A) \\
+Budget per plan node & 0.6 & Not tuned \\
+Candidate cap & 600 & Not tuned \\
+Maximum budget & 2{,}400 & Reached by questions with six or more sub-questions: 1.8\% (WebQSP), 0.6\% (CWQ), 8.8\% (KGQAGen) \\
+No-prune cap & 6{,}000 & Upper bound for the no-pruning arm only \\
+Minimum keep & 5 & Inactive by default \\
+Score margin & Infinite & Disabled by default \\
+Hop limit & 2 & Recall sweep ($n = 150$); end to end ($n = 60$) \\
+Relations per node & 12 & Recall sweep ($n = 1{,}000$); end to end ($n = 60$) \\
+Traversal triple cap & 800 & Recall sweep ($n = 1{,}000$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The hop limit, the per-node relation cap and the traversal triple cap of
+Section~\ref{subsec:retrieval} are fixed bounds inside the traversal rather than
+tuned constants. Because the traversal calls only the bi-encoder and never the
+generator, they can be checked cheaply: we measure gold-answer recall, the share
+of questions for which a gold answer string appears among the retrieved triples,
+while varying one bound and holding the other two at their defaults. The relation
+cap and the triple cap were swept on the 1{,}000 sampled questions of each
+Freebase dataset. The hop limit was swept on the first 150 of them, because deeper
+traversal is much slower. Four combinations of hop limit and relation cap were
+then run end to end on 60 questions per dataset with Qwen3.8-27B.
+Fig.~\ref{fig:retrieval-bounds} shows the results and Table~\ref{tab:retrieval-sweep}
+gives the values.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_retrieval_bounds.pdf}
+\caption{Retrieval bounds. (A, B) Share of questions whose answer appears among the retrieved triples as the per-node relation cap ($n = 1{,}000$ per dataset) and the hop limit ($n = 150$ per dataset) vary, with the other bound at its default; dotted lines mark the defaults (12 relations, 2 hops). The traversal triple cap has no effect between 500 and 2{,}000 triples. (C, D) Four settings end to end ($n = 60$ per dataset, Qwen3.8-27B): answer retrieved, answer kept in the pruned context, and accuracy under both policies; no accuracy difference is significant ($p \ge 0.125$).}
+\label{fig:retrieval-bounds}
+\end{figure}
+
+\begin{table}[!htbp]
+\caption{Retrieval-bound sweeps. (a) Gold-answer recall of the traversal, in \%, varying one bound with the others at their defaults (bold); the hop sweep also gives the mean number of retrieved triples. (b) End-to-end results for four settings of hop limit and relation cap (Qwen3.8-27B, $n = 60$ per dataset): answer among the retrieved triples, answer in the pruned context, mean retrieved triples, mean input tokens, and accuracy under the strict and complementary policies.}
+\label{tab:retrieval-sweep}
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\multicolumn{5}{@{}l}{\textit{(a) Gold-answer recall of the traversal (\%)}} \\
+Bound and value & $n$ & WebQSP & CWQ & \\
+\midrule
+Relations per node 8 & 1{,}000 & 75.0 & 54.4 & \\
+Relations per node \textbf{12} & 1{,}000 & \textbf{79.1} & \textbf{59.9} & \\
+Relations per node 16 & 1{,}000 & 82.0 & 62.9 & \\
+Relations per node 20 & 1{,}000 & 83.3 & 65.3 & \\
+Triple cap 500 to 2{,}000 (default \textbf{800}) & 1{,}000 & 79.1 & 59.9 & \\
+\addlinespace
+& & & & Mean triples \\
+Hops 1 & 150 & 50.7 & 33.3 & 11.8 / 17.0 \\
+Hops \textbf{2} & 150 & \textbf{75.3} & \textbf{62.0} & 76.4 / 103.6 \\
+Hops 3 & 150 & 83.3 & 69.3 & 210.6 / 278.2 \\
+Hops 4 & 150 & 89.3 & 72.7 & 466.7 / 467.3 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.8em}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+\multicolumn{8}{@{}l}{\textit{(b) End to end, $n = 60$ per dataset}} \\
+Dataset & (hops, relations) & Retrieved & In context & Triples & Tokens & Strict & Compl. \\
+\midrule
+WebQSP & \textbf{(2, 12)} & 76.7 & 76.7 & 75.5 & 1{,}105 & 75.0 & 90.0 \\
+& (2, 20) & 83.3 & 76.7 & 153.3 & 1{,}146 & 73.3 & 85.0 \\
+& (3, 12) & 88.3 & 76.7 & 216.6 & 1{,}121 & 70.0 & 83.3 \\
+& (4, 12) & 91.7 & 76.7 & 497.7 & 1{,}129 & 75.0 & 85.0 \\
+\addlinespace
+CWQ & \textbf{(2, 12)} & 68.3 & 66.7 & 152.7 & 1{,}524 & 41.7 & 56.7 \\
+& (2, 20) & 75.0 & 68.3 & 292.1 & 1{,}618 & 43.3 & 51.7 \\
+& (3, 12) & 70.0 & 65.0 & 388.4 & 1{,}581 & 36.7 & 51.7 \\
+& (4, 12) & 73.3 & 63.3 & 619.3 & 1{,}610 & 40.0 & 48.3 \\
+\bottomrule
+\end{tabular}
+\par\raggedright\footnotesize Bold: default values. In (a) the hop column gives WebQSP / CWQ mean triples; recall at the defaults differs between the two samples (79.1 and 59.9\% on 1{,}000 questions, 75.3 and 62.0\% on 150).
+\end{table}
+
+The three bounds behave differently. The traversal triple cap has no effect: recall
+is identical on both datasets from 500 to 2{,}000 triples, so the cap of 800 never
+discards a triple that would have contained the answer. Recall rises with the
+relation cap, from 79.1 to 83.3\% on WebQSP and from 59.9 to 65.3\% on CWQ between
+the default of 12 and a cap of 20, and it rises with the hop limit, by 14.0 and
+10.7 points between two and four hops on the 150-question sample, at the cost of
+about 6 and 4.5 times as many retrieved triples.
+
+Higher recall does not reach the reader. End to end, every setting places the
+answer in the pruned context for the same 76.7\% of WebQSP questions and for 63.3
+to 68.3\% of CWQ questions, and input tokens barely change, because the pruner
+truncates the larger candidate pools to the same budget. Accuracy does not improve
+with deeper or wider retrieval under either policy, and no difference from the
+default is significant ($p \ge 0.125$). With 60 questions per dataset, this test
+can detect only large effects, so it does not rule out a small gain. On this
+evidence the evidence budget, not the traversal bounds, is the binding constraint,
+and raising a bound without raising the budget is unlikely to help;
+Section~\ref{subsec:limitations} returns to this.
