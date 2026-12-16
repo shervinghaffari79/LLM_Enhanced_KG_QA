@@ -104,3 +104,15 @@ Figures hidden in the revised set, and the tables that hold their numbers:
 * Fig. 11 → Table 11 and the audit table.
 * Fig. 13 → Table 12.
 * Fig. E.20 → Table E.20.
+
+## Response letter
+
+`docs/revision/response_letter/response_letter.tex` (also in Overleaf) inputs
+`response_refs.tex`, which `letter_refs.py` writes from the `.aux` of the clean
+manuscript build so every section, table, figure and page pointer matches the
+revised PDF:
+
+    python3 -I bench/figures_r1/letter_refs.py <build>/Anonymized-Manuscript-2026-09-16.aux docs/revision/response_letter/response_refs.tex
+
+Re-run it after any manuscript change. `\draftnotestrue` marks the condensed
+reviewer comments and pending replies; set it to false before submission.
