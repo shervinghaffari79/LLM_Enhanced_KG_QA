@@ -1,16 +1,16 @@
 \begin{table}[!htbp]
-\caption{Provenance and reply format under the complementary policy. (a) 88 gpt-5.4-nano answers (30 WebQSP, 30 CWQ, 28 KGQAGen-ret.) sampled across declared sources; an independent model (gpt-6-luna) judged whether the replayed context entails the answer and whether the declared \texttt{SOURCE} label is correct. Percentages of $n$ in parentheses. (b) Share of complementary replies that state a \texttt{SOURCE} label and an \texttt{ANSWER:} field.}
+\caption{Provenance and reply format under the complementary policy. (a) 88 gpt-5.4-nano answers (30 WebQSP, 30 CWQ, 28 KGQAGen-ret.) sampled across declared sources; an independent model (gpt-6-luna) judged whether the replayed context entails the answer and whether the declared \texttt{SOURCE} label is correct; percentages of $n$. (b) Share of complementary replies that state a \texttt{SOURCE} label and an \texttt{ANSWER:} field.}
 \label{tab:provenance-audit}
 \centering
 \scriptsize
 \begin{tabular}{@{}llcccc@{}}
 \toprule
 \multicolumn{6}{@{}l}{\textit{(a) Audit of the declared source}} \\
-Declared source & $n$ & Fully entailed & Partly entailed & Not entailed & Label correct \\
+Declared source & $n$ & \makecell{Fully\\entailed (\%)} & \makecell{Partly\\entailed (\%)} & \makecell{Not\\entailed (\%)} & \makecell{Label\\correct (\%)} \\
 \midrule
-Graph & 37 & 28 (75.7) & 7 & 2 & 28 (75.7) \\
-Mixed & 28 & 6 (21.4) & 21 & 1 & 26 (92.9) \\
-Parametric & 23 & 1 (4.3) & 14 & 8 & 8 (34.8) \\
+Graph & 37 & 75.7 & 18.9 & 5.4 & 75.7 \\
+Mixed & 28 & 21.4 & 75.0 & 3.6 & 92.9 \\
+Parametric & 23 & 4.3 & 60.9 & 34.8 & 34.8 \\
 \midrule
 \multicolumn{6}{@{}l}{\textit{(b) Reply format}} \\
 Backbone & Dataset & $n$ & \multicolumn{2}{c}{\texttt{SOURCE} label given (\%)} & \texttt{ANSWER:} field given (\%) \\

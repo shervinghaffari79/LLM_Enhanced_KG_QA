@@ -1,0 +1,9 @@
+set,policy,n,backbone_correct,lost,gained,net,backbone_correct_pct,lost_pct,gained_pct,net_pp,lost_pct_of_known
+webqsp,strict,1000,714.0,185,164,-21,71.4,18.5,16.4,-2.1,25.9
+webqsp,complementary,1000,714.0,47,188,141,71.4,4.7,18.8,14.1,6.6
+cwq,strict,1000,455.0,267,103,-164,45.5,26.7,10.3,-16.4,58.7
+cwq,complementary,1000,455.0,89,223,134,45.5,8.9,22.3,13.4,19.6
+kgqagen,strict,1079,381.0,11,556,545,35.3,1.0,51.5,50.5,2.9
+kgqagen,complementary,1079,381.0,13,543,530,35.3,1.2,50.3,49.1,3.4
+kgqagen_pool,strict,1079,381.0,11,559,548,35.3,1.0,51.8,50.8,2.9
+kgqagen_pool,complementary,1079,381.0,10,545,535,35.3,0.9,50.5,49.6,2.6

@@ -1,16 +1,18 @@
 \begin{table}[!htbp]
-\caption{Where the questions the backbone answers without retrieval (known) are lost under the strict policy (gpt-5.4-nano, the sample of Table~\ref{tab:knowledge}). Lost abstentions are assigned to the first stage at which the gold answer is missing; lost questions answered with a wrong entity are counted separately. The last two columns count lost questions that are answered correctly without pruning or under the complementary policy.}
+\caption{Where the questions the backbone answers without retrieval (known) are lost under the strict policy (gpt-5.4-nano, the sample of Table~\ref{tab:knowledge}; $n = 1{,}000$ per dataset, of which 185 and 267 known answers are lost). Lost abstentions are assigned to the first stage at which the gold answer is missing; lost questions answered with a wrong entity are counted separately (wrong answer), so the five middle columns add up to 100\%. Known is the share of all questions. The last two columns give the share of lost questions answered correctly without pruning or under the complementary policy.}
 \label{tab:lost-stages}
 \centering
 \scriptsize
 \begin{tabular}{@{}lrrrrrrrrr@{}}
 \toprule
-& & & \multicolumn{4}{c}{Abstained; answer first missing} & & \multicolumn{2}{c}{Recovered} \\
-\cmidrule(lr){4-7}\cmidrule(lr){9-10}
-Dataset & Known & Lost & \makecell{Not in\\subgraph} & \makecell{Missed by\\traversal} & \makecell{Pruned\\out} & \makecell{In\\context} & \makecell{Answered\\wrongly} & \makecell{No\\pruning} & \makecell{Compl.\\policy} \\
+& & & \multicolumn{5}{c}{\% of lost questions} & \multicolumn{2}{c}{Recovered, \% of lost} \\
+\cmidrule(lr){4-8}\cmidrule(lr){9-10}
+& & & \multicolumn{4}{c}{Abstained; answer first missing} & & & \\
+\cmidrule(lr){4-7}
+Dataset & \makecell{Known\\(\%)} & \makecell{Lost (\%\\of known)} & \makecell{Not in\\subgraph} & \makecell{Missed by\\traversal} & \makecell{Pruned\\out} & \makecell{In\\context} & \makecell{Wrong\\answer} & \makecell{No\\pruning} & \makecell{Compl.\\policy} \\
 \midrule
-WebQSP & 714 & 185 & 5 & 46 & 14 & 57 & 63 & 47 & \textbf{139} \\
-CWQ & 455 & 267 & 57 & 49 & 9 & 119 & 33 & 27 & \textbf{179} \\
+WebQSP & 71.4 & 25.9 & 2.7 & 24.9 & 7.6 & 30.8 & 34.1 & 25.4 & \textbf{75.1} \\
+CWQ & 45.5 & 58.7 & 21.3 & 18.4 & 3.4 & 44.6 & 12.4 & 10.1 & \textbf{67.0} \\
 \bottomrule
 \end{tabular}
 \par\raggedright\footnotesize Bold: the remedy that recovers more lost questions.

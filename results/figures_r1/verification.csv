@@ -224,3 +224,47 @@ LongMemEval p,0.754,0.75,Fig. 15 caption,ok
 joint history DCM-only,12.0,12,Fig. 15 caption (12 : 0),ok
 joint history flat-only,0.0,0,Fig. 15 caption (12 : 0),ok
 joint history p,0.001,0.0005,Fig. 15 caption,ok
+Table 9 webqsp strict backbone-correct,714.0,714,manuscript Table 9,ok
+Table 9 webqsp strict lost,185.0,185,manuscript Table 9,ok
+Table 9 webqsp strict gained,164.0,164,manuscript Table 9,ok
+Table 9 webqsp strict net,-21.0,-21,manuscript Table 9,ok
+Table 9 webqsp complementary backbone-correct,714.0,714,manuscript Table 9,ok
+Table 9 webqsp complementary lost,47.0,47,manuscript Table 9,ok
+Table 9 webqsp complementary gained,188.0,188,manuscript Table 9,ok
+Table 9 webqsp complementary net,141.0,141,manuscript Table 9,ok
+Table 9 cwq strict backbone-correct,455.0,455,manuscript Table 9,ok
+Table 9 cwq strict lost,267.0,267,manuscript Table 9,ok
+Table 9 cwq strict gained,103.0,103,manuscript Table 9,ok
+Table 9 cwq strict net,-164.0,-164,manuscript Table 9,ok
+Table 9 cwq complementary backbone-correct,455.0,455,manuscript Table 9,ok
+Table 9 cwq complementary lost,89.0,89,manuscript Table 9,ok
+Table 9 cwq complementary gained,223.0,223,manuscript Table 9,ok
+Table 9 cwq complementary net,134.0,134,manuscript Table 9,ok
+Table 9 kgqagen strict backbone-correct,381.0,381,manuscript Table 9,ok
+Table 9 kgqagen strict lost,11.0,11,manuscript Table 9,ok
+Table 9 kgqagen strict gained,556.0,556,manuscript Table 9,ok
+Table 9 kgqagen strict net,545.0,545,manuscript Table 9,ok
+Table 9 kgqagen complementary backbone-correct,381.0,381,manuscript Table 9,ok
+Table 9 kgqagen complementary lost,13.0,13,manuscript Table 9,ok
+Table 9 kgqagen complementary gained,543.0,543,manuscript Table 9,ok
+Table 9 kgqagen complementary net,530.0,530,manuscript Table 9,ok
+Table 9 kgqagen_pool strict backbone-correct,381.0,381,manuscript Table 9,ok
+Table 9 kgqagen_pool strict lost,11.0,11,manuscript Table 9,ok
+Table 9 kgqagen_pool strict gained,559.0,559,manuscript Table 9,ok
+Table 9 kgqagen_pool strict net,548.0,548,manuscript Table 9,ok
+Table 9 kgqagen_pool complementary backbone-correct,381.0,381,manuscript Table 9,ok
+Table 9 kgqagen_pool complementary lost,10.0,10,manuscript Table 9,ok
+Table 9 kgqagen_pool complementary gained,545.0,545,manuscript Table 9,ok
+Table 9 kgqagen_pool complementary net,535.0,535,manuscript Table 9,ok
+Table 9 % webqsp strict backbone = no-retrieval accuracy,71.4,71.4,manuscript Table 6,ok
+Table 9 % webqsp strict net = accuracy change,-2.1,-2.1,manuscript Table 6,ok
+Table 9 % webqsp complementary backbone = no-retrieval accuracy,71.4,71.4,manuscript Table 6,ok
+Table 9 % webqsp complementary net = accuracy change,14.1,14.1,manuscript Table 6,ok
+Table 9 % cwq strict backbone = no-retrieval accuracy,45.5,45.5,manuscript Table 6,ok
+Table 9 % cwq strict net = accuracy change,-16.4,-16.4,manuscript Table 6,ok
+Table 9 % cwq complementary backbone = no-retrieval accuracy,45.5,45.5,manuscript Table 6,ok
+Table 9 % cwq complementary net = accuracy change,13.4,13.4,manuscript Table 6,ok
+Table 9 % kgqagen strict backbone = no-retrieval accuracy,35.3,35.3,manuscript Table 6,ok
+Table 9 % kgqagen strict net = accuracy change,50.5,50.5,manuscript Table 6,ok
+Table 9 % kgqagen_pool strict backbone = no-retrieval accuracy,35.3,35.3,manuscript Table 6,ok
+Table 9 % kgqagen_pool strict net = accuracy change,50.8,50.8,manuscript Table 6,ok

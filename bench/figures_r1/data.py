@@ -787,6 +787,40 @@ def memory_paired() -> dict:
     return out
 
 
+_TABLE_9 = {  # submitted manuscript, Table 9: backbone-correct, lost, gained, net (counts)
+    ("webqsp", "strict"): (714, 185, 164, -21), ("webqsp", "complementary"): (714, 47, 188, 141),
+    ("cwq", "strict"): (455, 267, 103, -164), ("cwq", "complementary"): (455, 89, 223, 134),
+    ("kgqagen", "strict"): (381, 11, 556, 545), ("kgqagen", "complementary"): (381, 13, 543, 530),
+    ("kgqagen_pool", "strict"): (381, 11, 559, 548), ("kgqagen_pool", "complementary"): (381, 10, 545, 535)}
+
+
+def knowledge_interaction_pct() -> list[dict]:
+    """Table 9 recomputed from the gpt-5.4-nano per-question runs, as counts and as percentages of the evaluated questions
+    (backbone-correct is then the no-retrieval accuracy, and net the accuracy change from retrieval in points)."""
+    rows = []
+    for (ds, pol), doc in _TABLE_9.items():
+        pq = nano_run(ds)["per_question"]
+        arm = {"strict": "HDQA (full)", "complementary": "HDQA + complementary prompt"}[pol]
+        io = [q["results"]["IO (no-KG)"]["hit"] for q in pq]
+        a = [q["results"][arm]["hit"] for q in pq]
+        n = len(pq)
+        known, lost = sum(io), sum(1 for x, y in zip(io, a) if x and not y)
+        gained = sum(1 for x, y in zip(io, a) if y and not x)
+        for k, v, d_ in zip(("backbone-correct", "lost", "gained", "net"), (known, lost, gained, gained - lost), doc):
+            check(f"Table 9 {ds} {pol} {k}", v, d_, "manuscript Table 9", 0.01)
+        rows.append({"set": ds, "policy": pol, "n": n, "backbone_correct": known, "lost": lost, "gained": gained, "net": gained - lost,
+                     "backbone_correct_pct": round(100 * known / n, 1), "lost_pct": round(100 * lost / n, 1),
+                     "gained_pct": round(100 * gained / n, 1), "net_pp": round(100 * (gained - lost) / n, 1),
+                     "lost_pct_of_known": round(100 * lost / known, 1)})
+    g = {(r["set"], r["policy"]): r for r in rows}
+    for (ds, pol), (io_acc, arm_acc) in {("webqsp", "strict"): (71.4, 69.3), ("webqsp", "complementary"): (71.4, 85.5),
+                                         ("cwq", "strict"): (45.5, 29.1), ("cwq", "complementary"): (45.5, 58.9),
+                                         ("kgqagen", "strict"): (35.3, 85.8), ("kgqagen_pool", "strict"): (35.3, 86.1)}.items():
+        check(f"Table 9 % {ds} {pol} backbone = no-retrieval accuracy", g[(ds, pol)]["backbone_correct_pct"], io_acc, "manuscript Table 6")
+        check(f"Table 9 % {ds} {pol} net = accuracy change", g[(ds, pol)]["net_pp"], round(arm_acc - io_acc, 1), "manuscript Table 6", 0.11)
+    return write("tab_knowledge_interaction_pct", rows)
+
+
 def load_all() -> dict:
     d = {"comparators": comparators(), "efficiency": efficiency(), "backbones": backbones(), "stages": stages(),
          "counterfactual": counterfactual(), "stress": stress(), "bounds": bounds(), "decomposition": decomposition(),
@@ -794,7 +828,7 @@ def load_all() -> dict:
          "calls": calls_per_question(), "judge_cm": judge_confusion(), "strata": subgraph_strata(),
          "metrics": metric_conventions(), "flows": suppression_flows(), "provenance": provenance_audit(), "kappa": kappa_by_category(),
          "forest": ablation_forest(), "stress_paired": stress_paired(), "lost_stages": nano_lost_stages(),
-         "memory_paired": memory_paired()}
+         "memory_paired": memory_paired(), "knowledge_pct": knowledge_interaction_pct()}
     with open(OUT / "verification.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["quantity", "value_from_result_file", "documented_value", "documented_in", "status"])

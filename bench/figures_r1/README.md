@@ -8,7 +8,7 @@ results.
 * `data.py` reads the result folders and checks every value.
   * Inputs: `results/`, `results/v2/` and `results/v3/`.
   * It compares each plotted or tabulated value with the number documented in the manuscript, a revision note or
-    `docs/revision/` (222 checks), and stops on any mismatch.
+    `docs/revision/` (266 checks), and stops on any mismatch.
   * Three documented numbers are known to differ from the stored data: the two KGQAGen output-containment cells in
     Table A.16 and the superseded preference-split κ. They are logged as `DIFFERS` with the reason, and the stored value
     is used.
@@ -22,7 +22,8 @@ results.
     per column").
   * Ties are all bold; nothing is bolded when every value is equal.
   * A one-line key under each table says what is compared.
-* `insert_figures.py`, `consolidate.py` and `bold_best.py` edit the manuscript, in that order. Each refuses to run twice.
+* `insert_figures.py`, `consolidate.py`, `bold_best.py` and `table_formats.py` edit the manuscript, in that order. Each
+  refuses to run twice.
   * `insert_figures.py` inserts the revision charts with captions and temporary
     `[REVISION NOTE — REMOVE BEFORE SUBMISSION]` boxes.
   * `consolidate.py` applies the chosen figure set. It hides the figures that tables replace and points their text
@@ -30,6 +31,13 @@ results.
     hard-coded table numbers in the notes into references.
   * `bold_best.py` refreshes the new tables and bolds the best values in Tables 9, 15, A.16 and B.17, the submitted
     results tables that had no bold. It uses `\rvbest`, so the bold appears only with `\rvtabstrue`.
+  * `table_formats.py` makes Tables 10 and 11 bold the best value per column instead of the HDQA-complementary row. It
+    turns raw counts into percentages:
+    * Table 9: percentages of the evaluated questions;
+    * Table 8: the answer-count column is dropped;
+    * Table 15: the store column becomes "% of raw".
+
+    It refreshes the new tables, and keeps every submitted tabular in an `\ifrvtabs` branch.
 
 ```
 python3 -I bench/figures_r1/data.py
@@ -38,12 +46,13 @@ python3 -I bench/figures_r1/tables.py
 python3 -I bench/figures_r1/insert_figures.py <manuscript.tex>   # submitted manuscript + annotation layer
 python3 -I bench/figures_r1/consolidate.py <manuscript.tex>
 python3 -I bench/figures_r1/bold_best.py <manuscript.tex>
+python3 -I bench/figures_r1/table_formats.py <manuscript.tex>
 ```
 
 ## Switches in the manuscript preamble
 
 * `\rvfigstrue`: the revised figure set. `\rvfigsfalse` restores the submitted figures and Table C.19.
-* `\rvtabstrue`: the new tables, and bold best values in Tables 9, 15, A.16 and B.17.
+* `\rvtabstrue`: the new tables; best values in bold in every results table; Tables 8, 9 and 15 in percentages.
 * `\rvannottrue`: highlights and notes. A note is shown only when the change it describes is switched on.
 
 With all three false, the PDF is pixel-identical to the submitted manuscript on every page except the date line. All eight combinations

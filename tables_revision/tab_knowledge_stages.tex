@@ -1,19 +1,21 @@
 \begin{table}[!htbp]
-\caption{What retrieval does to the questions the backbone answers correctly without retrieval (known) and to the rest (unknown), by the first pipeline stage at which the gold answer is missing (Qwen3.8-27B, $n = 200$ per dataset). \emph{Not retrieved}: no retrieved triple contains a gold answer string; \emph{pruned out}: a retrieved answer is not kept in the context; \emph{in context}: the answer string is in the context. Both policies share the retrieval and the pruned context.}
+\caption{What retrieval does to the questions the backbone answers correctly without retrieval (known) and to the rest (unknown), by the first pipeline stage at which the gold answer is missing (Qwen3.8-27B, $n = 200$ per dataset). Known is the share of all questions; preserved and the four lost columns are percentages of the known questions and add up to 100\%; gained and still wrong are percentages of the unknown questions. \emph{Not retrieved}: no retrieved triple contains a gold answer string; \emph{pruned out}: a retrieved answer is not kept in the context; \emph{in context}: the answer string is in the context. Both policies share the retrieval and the pruned context.}
 \label{tab:knowledge-stages}
 \centering
 \scriptsize
-\begin{tabular}{@{}llrrrrrrr@{}}
+\begin{tabular}{@{}llrrrrrrrr@{}}
 \toprule
-& & & \multicolumn{4}{c}{Known, lost; answer first missing} & \multicolumn{2}{c}{Unknown} \\
-\cmidrule(lr){4-7}\cmidrule(lr){8-9}
-Dataset & Policy & \makecell{Known,\\preserved} & \makecell{Not\\retrieved} & \makecell{Pruned\\out} & \makecell{In context,\\abstained} & \makecell{In context,\\wrong} & Gained & \makecell{Still\\wrong} \\
+& & & \multicolumn{5}{c}{\% of known questions} & \multicolumn{2}{c}{\% of unknown} \\
+\cmidrule(lr){4-8}\cmidrule(lr){9-10}
+& & & & \multicolumn{4}{c}{Lost; answer first missing} & & \\
+\cmidrule(lr){5-8}
+Dataset & Policy & \makecell{Known\\(\%)} & Preserved & \makecell{Not\\retrieved} & \makecell{Pruned\\out} & \makecell{In context,\\abstained} & \makecell{In context,\\wrong} & Gained & \makecell{Still\\wrong} \\
 \midrule
-WebQSP & Strict & 109 & 22 & 4 & 3 & \textbf{0} & 35 & 27 \\
- & Complementary & \textbf{123} & \textbf{10} & 4 & \textbf{0} & 1 & \textbf{41} & \textbf{21} \\
+WebQSP & Strict & 69.0 & 79.0 & 15.9 & 2.9 & 2.2 & \textbf{0.0} & 56.5 & 43.5 \\
+ & Complementary & 69.0 & \textbf{89.1} & \textbf{7.2} & 2.9 & \textbf{0.0} & 0.7 & \textbf{66.1} & \textbf{33.9} \\
 \midrule
-CWQ & Strict & 33 & 18 & 2 & 14 & \textbf{1} & 35 & 97 \\
- & Complementary & \textbf{53} & \textbf{8} & \textbf{1} & \textbf{2} & 4 & \textbf{44} & \textbf{88} \\
+CWQ & Strict & 34.0 & 48.5 & 26.5 & 2.9 & 20.6 & \textbf{1.5} & 26.5 & 73.5 \\
+ & Complementary & 34.0 & \textbf{77.9} & \textbf{11.8} & \textbf{1.5} & \textbf{2.9} & 5.9 & \textbf{33.3} & \textbf{66.7} \\
 \bottomrule
 \end{tabular}
 \par\raggedright\footnotesize Bold: the better policy within each dataset (more preserved or gained, fewer lost or still wrong).

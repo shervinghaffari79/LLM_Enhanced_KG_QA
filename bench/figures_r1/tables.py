@@ -49,9 +49,10 @@ def bf(text: str, on: bool) -> str:
     return f"\\textbf{{{text}}}" if on else text
 
 
-def table(label: str, caption: str, spec: str, body: list[str], note: str = "") -> str:
+def table(label: str, caption: str, spec: str, body: list[str], note: str = "", colsep: float | None = None) -> str:
     tail = f"\\par\\raggedright\\footnotesize {note}\n" if note else ""
-    return ("\\begin{table}[!htbp]\n" f"\\caption{{{caption}}}\n" f"\\label{{{label}}}\n" "\\centering\n\\scriptsize\n"
+    sep = f"\\setlength{{\\tabcolsep}}{{{colsep}pt}}\n" if colsep else ""   # local to the float
+    return ("\\begin{table}[!htbp]\n" f"\\caption{{{caption}}}\n" f"\\label{{{label}}}\n" "\\centering\n\\scriptsize\n" + sep +
             f"\\begin{{tabular}}{{{spec}}}\n\\toprule\n" + "\n".join(body) + "\n\\bottomrule\n\\end{tabular}\n" + tail + "\\end{table}\n")
 
 
@@ -85,19 +86,30 @@ def t_stress(d) -> str:
 
 # ----------------------------------------------------------------------------------- lost known answers, gpt-5.4-nano (Table 9 sample)
 def t_lost(d) -> str:
-    body = ["& & & \\multicolumn{4}{c}{Abstained; answer first missing} & & \\multicolumn{2}{c}{Recovered} \\\\",
-            "\\cmidrule(lr){4-7}\\cmidrule(lr){9-10}",
-            "Dataset & Known & Lost & \\makecell{Not in\\\\subgraph} & \\makecell{Missed by\\\\traversal} & \\makecell{Pruned\\\\out} & "
-            "\\makecell{In\\\\context} & \\makecell{Answered\\\\wrongly} & \\makecell{No\\\\pruning} & \\makecell{Compl.\\\\policy} \\\\", "\\midrule"]
+    def pc(x, base):
+        return 100 * x / base
+    body = ["& & & \\multicolumn{5}{c}{\\% of lost questions} & \\multicolumn{2}{c}{Recovered, \\% of lost} \\\\",
+            "\\cmidrule(lr){4-8}\\cmidrule(lr){9-10}",
+            "& & & \\multicolumn{4}{c}{Abstained; answer first missing} & & & \\\\", "\\cmidrule(lr){4-7}",
+            "Dataset & \\makecell{Known\\\\(\\%)} & \\makecell{Lost (\\%\\\\of known)} & \\makecell{Not in\\\\subgraph} & "
+            "\\makecell{Missed by\\\\traversal} & \\makecell{Pruned\\\\out} & \\makecell{In\\\\context} & "
+            "\\makecell{Wrong\\\\answer} & \\makecell{No\\\\pruning} & \\makecell{Compl.\\\\policy} \\\\", "\\midrule"]
+    n_all = {r["set"]: r["n"] for r in d["knowledge_pct"]}
     for r in d["lost_stages"]:
-        b = best([r["recovered_without_pruning"], r["recovered_by_complementary"]])
-        body.append(f"{SETN[r['set']]} & {r['known']} & {r['lost']} & {r['not_in_subgraph']} & {r['missed_by_traversal']} & "
-                    f"{r['dropped_by_pruning']} & {r['in_context_abstained']} & {r['answered_wrongly']} & "
-                    f"{bf(str(r['recovered_without_pruning']), 0 in b)} & {bf(str(r['recovered_by_complementary']), 1 in b)} \\\\")
+        L = r["lost"]
+        rec = [pc(r["recovered_without_pruning"], L), pc(r["recovered_by_complementary"], L)]
+        b = best(rec)
+        stages = " & ".join(f1(pc(r[k], L)) for k in ("not_in_subgraph", "missed_by_traversal", "dropped_by_pruning",
+                                                       "in_context_abstained", "answered_wrongly"))
+        body.append(f"{SETN[r['set']]} & {f1(pc(r['known'], n_all[r['set']]))} & {f1(pc(L, r['known']))} & {stages} & "
+                    f"{bf(f1(rec[0]), 0 in b)} & {bf(f1(rec[1]), 1 in b)} \\\\")
+    lost = {r["set"]: r["lost"] for r in d["lost_stages"]}
     cap = ("Where the questions the backbone answers without retrieval (known) are lost under the strict policy (gpt-5.4-nano, "
-           "the sample of Table~\\ref{tab:knowledge}). Lost abstentions are assigned to the first stage at which the gold answer is "
-           "missing; lost questions answered with a wrong entity are counted separately. The last two columns count lost "
-           "questions that are answered correctly without pruning or under the complementary policy.")
+           "the sample of Table~\\ref{tab:knowledge}; "
+           f"$n = 1{{,}}000$ per dataset, of which {lost['webqsp']} and {lost['cwq']} known answers are lost). Lost abstentions "
+           "are assigned to the first stage at which the gold answer is missing; lost questions answered with a wrong entity are "
+           "counted separately (wrong answer), so the five middle columns add up to 100\\%. Known is the share of all questions. The last two columns give the share of lost questions "
+           "answered correctly without pruning or under the complementary policy.")
     return table("tab:lost-stages", cap, "@{}lrrrrrrrrr@{}", body, "Bold: the remedy that recovers more lost questions.")
 
 
@@ -113,37 +125,49 @@ def t_flows(d) -> str:
             a[r["stage"]] += n
         elif r["verdict"] in a:
             a[r["verdict"]] += n
-    body = ["& & & \\multicolumn{4}{c}{Known, lost; answer first missing} & \\multicolumn{2}{c}{Unknown} \\\\",
-            "\\cmidrule(lr){4-7}\\cmidrule(lr){8-9}",
-            "Dataset & Policy & \\makecell{Known,\\\\preserved} & \\makecell{Not\\\\retrieved} & \\makecell{Pruned\\\\out} & "
-            "\\makecell{In context,\\\\abstained} & \\makecell{In context,\\\\wrong} & Gained & \\makecell{Still\\\\wrong} \\\\", "\\midrule"]
+    known_cols = ("preserved", "not_retrieved", "pruned_out", "in_context_abstained", "in_context_wrong")
+    pct = {}
+    for k, a in agg.items():
+        kn, un = sum(a[c] for c in known_cols), a["gained"] + a["still_wrong"]
+        pct[k] = {**{c: 100 * a[c] / kn for c in known_cols}, "gained": 100 * a["gained"] / un,
+                  "still_wrong": 100 * a["still_wrong"] / un, "known": 100 * kn / (kn + un)}
+    body = ["& & & \\multicolumn{5}{c}{\\% of known questions} & \\multicolumn{2}{c}{\\% of unknown} \\\\",
+            "\\cmidrule(lr){4-8}\\cmidrule(lr){9-10}",
+            "& & & & \\multicolumn{4}{c}{Lost; answer first missing} & & \\\\", "\\cmidrule(lr){5-8}",
+            "Dataset & Policy & \\makecell{Known\\\\(\\%)} & Preserved & \\makecell{Not\\\\retrieved} & "
+            "\\makecell{Pruned\\\\out} & \\makecell{In context,\\\\abstained} & \\makecell{In context,\\\\wrong} & "
+            "Gained & \\makecell{Still\\\\wrong} \\\\", "\\midrule"]
     cols = [("preserved", True), ("not_retrieved", False), ("pruned_out", False), ("in_context_abstained", False),
             ("in_context_wrong", False), ("gained", True), ("still_wrong", False)]
     for ds in ("webqsp", "cwq"):
         pols = ("strict", "complementary")
-        win = {k: best([agg[(ds, p_)][k] for p_ in pols], hi) for k, hi in cols}
+        win = {k: best([pct[(ds, p_)][k] for p_ in pols], hi) for k, hi in cols}
         for i, pol in enumerate(pols):
-            a = agg[(ds, pol)]
-            cells = " & ".join(bf(str(a[k]), i in win[k]) for k, _ in cols)
-            body.append(f"{SETN[ds] if i == 0 else ''} & {pol.capitalize()} & {cells} \\\\")
+            v = pct[(ds, pol)]
+            cells = " & ".join(bf(f1(v[k]), i in win[k]) for k, _ in cols)
+            body.append(f"{SETN[ds] if i == 0 else ''} & {pol.capitalize()} & {f1(v['known'])} & {cells} \\\\")
         if ds == "webqsp":
             body.append("\\midrule")
     cap = ("What retrieval does to the questions the backbone answers correctly without retrieval (known) and to the rest "
-           "(unknown), by the first pipeline stage at which the gold answer is missing (Qwen3.8-27B, $n = 200$ per dataset). \\emph{Not retrieved}: no retrieved triple contains a gold answer "
+           "(unknown), by the first pipeline stage at which the gold answer is missing (Qwen3.8-27B, $n = 200$ per dataset). "
+           "Known is the share of all questions; preserved and the four lost columns are percentages of the known questions and add up to 100\\%; gained and still "
+           "wrong are percentages of the unknown questions. \\emph{Not retrieved}: no retrieved triple contains a gold answer "
            "string; \\emph{pruned out}: a retrieved answer is not kept in the context; \\emph{in context}: the answer string is in "
            "the context. Both policies share the retrieval and the pruned context.")
-    return table("tab:knowledge-stages", cap, "@{}llrrrrrrr@{}", body,
+    return table("tab:knowledge-stages", cap, "@{}llrrrrrrrr@{}", body,
                  "Bold: the better policy within each dataset (more preserved or gained, fewer lost or still wrong).")
 
 
 # ----------------------------------------------------------------------------------- provenance audit and reply format
 def t_provenance(d) -> str:
     body = ["\\multicolumn{6}{@{}l}{\\textit{(a) Audit of the declared source}} \\\\",
-            "Declared source & $n$ & Fully entailed & Partly entailed & Not entailed & Label correct \\\\", "\\midrule"]
+            "Declared source & $n$ & \\makecell{Fully\\\\entailed (\\%)} & \\makecell{Partly\\\\entailed (\\%)} & "
+            "\\makecell{Not\\\\entailed (\\%)} & \\makecell{Label\\\\correct (\\%)} \\\\",
+            "\\midrule"]
     for r in d["provenance"]["audit"]:
         n = int(r["n"])
-        body.append(f"{r['declared_source'].capitalize()} & {n} & {r['full']} ({100 * int(r['full']) / n:.1f}) & {r['partial']} & "
-                    f"{r['none']} & {r['label_valid']} ({100 * int(r['label_valid']) / n:.1f}) \\\\")
+        body.append(f"{r['declared_source'].capitalize()} & {n} & " + " & ".join(f1(100 * int(r[k]) / n) for k in
+                    ("full", "partial", "none", "label_valid")) + " \\\\")
     body += ["\\midrule", "\\multicolumn{6}{@{}l}{\\textit{(b) Reply format}} \\\\",
              "Backbone & Dataset & $n$ & \\multicolumn{2}{c}{\\texttt{SOURCE} label given (\\%)} & \\texttt{ANSWER:} field given (\\%) \\\\",
              "\\midrule"]
@@ -162,7 +186,7 @@ def t_provenance(d) -> str:
         body.append(f"{r['backbone']} & {SETN[r['set']]} & {n} & \\multicolumn{{2}}{{c}}{{{bf(f1(r['source_label_given']), on_s)}}} & {ans} \\\\")
     cap = ("Provenance and reply format under the complementary policy. (a) 88 gpt-5.4-nano answers (30 WebQSP, 30 CWQ, 28 "
            "KGQAGen-ret.) sampled across declared sources; an independent model (gpt-6-luna) judged whether the replayed context "
-           "entails the answer and whether the declared \\texttt{SOURCE} label is correct. Percentages of $n$ in parentheses. "
+           "entails the answer and whether the declared \\texttt{SOURCE} label is correct; percentages of $n$. "
            "(b) Share of complementary replies that state a \\texttt{SOURCE} label and an \\texttt{ANSWER:} field.")
     return table("tab:provenance-audit", cap, "@{}llcccc@{}", body, "Bold in (b): highest share within each dataset.")
 
@@ -256,6 +280,28 @@ def t_strata(d) -> str:
     return table("tab:strata-levels", cap, "@{}llrccccc@{}", body, "Bold: best accuracy in each row.")
 
 
+# ----------------------------------------------------------------------------------- Table 9 in percent (tabular only)
+def tabular_knowledge_pct(d) -> str:
+    """The tabular of Table 9 with every count as a percentage of the evaluated questions; consolidation swaps it in
+    under \\rvtabstrue. Backbone-correct is then the no-retrieval accuracy and net the accuracy change in points."""
+    names = {"webqsp": "WebQSP", "cwq": "CWQ", "kgqagen": "KGQAGen-SP", "kgqagen_pool": "KGQAGen-retrieval"}
+    rows = d["knowledge_pct"]
+    out = ["\\begin{tabular}{@{}llrrrr@{}}", "\\toprule",
+           "Dataset & Policy & Backbone-correct (\\%) & \\rvhl{t-knowledge}{Lost} (\\%) & Gained (\\%) & Net (points) \\\\",
+           "\\midrule"]
+    for ds in ("webqsp", "cwq", "kgqagen", "kgqagen_pool"):
+        grp = [r for r in rows if r["set"] == ds]
+        win = {k: best([r[k] for r in grp], hi) for k, hi in (("lost_pct", False), ("gained_pct", True), ("net_pp", True))}
+        for i, r in enumerate(grp):
+            net = f"${float(r['net_pp']):+.1f}$"
+            net = f"{{\\boldmath{net}}}" if i in win["net_pp"] else net
+            out.append(f"{names[ds]} & {r['policy'].capitalize()} & {f1(r['backbone_correct_pct'])} & "
+                       f"{bf(f1(r['lost_pct']), i in win['lost_pct'])} & {bf(f1(r['gained_pct']), i in win['gained_pct'])} & "
+                       f"{bf(net, i in win['net_pp'])} \\\\")
+    out += ["\\bottomrule", "\\end{tabular}"]
+    return "\n".join(out) + "\n"
+
+
 TABLES = [("tab_kgqagen_stress", t_stress), ("tab_lost_stages", t_lost), ("tab_knowledge_stages", t_flows),
           ("tab_provenance_audit", t_provenance), ("tab_memory_real", t_memory_real), ("tab_joint_task", t_joint),
           ("tab_strata_levels", t_strata)]
@@ -266,6 +312,7 @@ def main():
     OUT.mkdir(exist_ok=True)
     for name, fn in TABLES:
         (OUT / f"{name}.tex").write_text(fn(d))
+    (OUT / "tabular_knowledge_pct.tex").write_text(tabular_knowledge_pct(d))
     print(f"{len(TABLES)} tables written to {OUT.relative_to(REPO)}")
 
 
