@@ -40,7 +40,8 @@ def main(path: str, revised_path: str) -> None:
         text = text[:k] + PREAMBLE + text[k:]
     i = text.index("\\label{" + label + "}")
     s = text.rfind("\\section{", 0, i)
-    e = text.index("\n\\section{", i) + 1
+    ends = [k for k in (text.find("\n\\section{", i), text.find("\n% revised section:", i)) if k != -1]
+    e = min(ends) + 1   # stop before the next section, or before the wrapper of an already revised one
     original = text[s:e]
     done = re.findall(r"\\rvbox\{[A-Z]+\}\{([^}]+)\}", original)
     body = revised.split("\n", 1)

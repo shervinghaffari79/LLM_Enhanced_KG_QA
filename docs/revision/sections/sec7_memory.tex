@@ -1,0 +1,409 @@
+\section{Persistent Conversational Memory}\label{sec:memory}
+
+The retrieval pipeline evaluated above answers each question from a graph
+supplied with that question. A deployed assistant must also carry information
+across sessions. This section evaluates the memory component, a dual-cylinder
+memory (DCM), on established long-term-memory benchmarks, on real conversations,
+and together with HDQA in a joint task. DCM shares its implementation with the
+retrieval pipeline: it uses the same all-MiniLM-L6-v2 bi-encoder for embedding,
+the same cross-encoder for reranking, and the same backbones. It is reported
+separately from Section~\ref{sec:results} because it is a distinct subsystem
+measured on distinct data, and because its evaluation carries methodological
+caveats stated in Section~\ref{subsec:memory-limitations}.
+
+\subsection{Memory Architecture and Benchmarks}\label{subsec:memory-setup}
+
+The store is organized as two parallel cylinders, one holding what the user
+prefers and one holding what the user rejects. Keeping dispreference in its own
+structure rather than as a negated entry in a single store is deliberate, because
+a statement that something is no longer wanted has to be retrievable as evidence
+in its own right, and not only as the absence of a preference.
+
+Every statement is routed when it is written. Its polarity is determined from
+negation and rejection cues: a negative statement goes to the dispreference
+cylinder, and every other statement, including neutral biographical and episodic
+facts, goes to the preference cylinder. Eight patterns detect single-valued
+attributes (residence, employer, role, diet, phone, car, pet and language), which
+make a statement eligible for updating. The layer is assigned from cue words:
+statements about general goals and dispositions go to the abstract layer,
+statements about habits and patterns, and those carrying an attribute, go to the
+intermediate layer, and all other statements, mostly specific events and
+entities, go to the concrete layer. The three layers follow systems that organize
+memory by degree of semantic abstraction \citep{sun2026hmemhierarchical,li2026timem}.
+Semantic links between the two cylinders are created in the manner of an
+interconnected note network built from embedding similarity \citep{xu2026amem},
+but only between entries on the same layer, so a link always relates two
+statements at comparable generality. The cylinders, the layers and the
+intra-layer link restriction are design choices; Section~\ref{subsec:memory-forgetting}
+shows that none of them has a measurable effect on accuracy.
+
+The mechanism that distinguishes this store from a flat retrieval index is that
+canonicalization happens when a fact is written, not when it is read. The
+principle follows Mem0's write-time conflict resolution \citep{chhikara2025mem0}
+(Section~\ref{subsec:related-memory-architectures}); DCM integrates it with the
+routing above rather than introducing a new consolidation algorithm. An incoming
+statement is first normalized, which strips conversational fillers and regularizes
+casing, quoting and punctuation. It is then compared with the most similar active
+entry in its own cylinder and layer. It counts as a duplicate when the cosine
+similarity of the two is at least 0.85, their polarity agrees, and they carry the
+same numbers and ordinals; the last condition prevents templated statements that
+differ only in a date or a count from being merged. A duplicate is merged into the
+existing entry, which records how many raw statements it now represents. A
+statement that is not a duplicate is checked for conflicts. Under the default rule
+it conflicts with an active entry when both carry the same attribute and come from
+the same speaker, or when they have opposite polarity and share at least 60\% of
+their subject tokens. A learned alternative replaces this rule with a fine-tuned
+pair classifier that scores the three most similar active entries of the same
+speaker and supersedes those it judges to be replaced. A superseded entry is marked
+inactive and retained with a pointer to the entry that replaced it, so the history
+remains inspectable. For example, after \emph{I live in Boston} and later \emph{I
+moved to Denver}, both statements carry the residence attribute, so the second
+supersedes the first. The rules do not distinguish a lasting change from a
+temporary or contextual statement, and a statement that matches an attribute
+supersedes the previous value whatever its intended duration.
+Algorithm~\ref{alg:memory} states the write path.
+
+\begin{algorithm}[h]
+\caption{Write-time canonicalization}\label{alg:memory}
+\begin{algorithmic}[1]\footnotesize
+\Require raw statement $u$ from speaker $\sigma$, store $M$, thresholds $\tau_{\text{dup}} = 0.85$, $\tau_{\text{conf}} = 0.60$
+\Ensure updated store $M$
+\State $x \gets$ the normalized form of $u$
+\State $(c, \ell, a) \gets$ the cylinder (from polarity), layer (from cues) and attribute slot of $u$
+\State $e^{*} \gets$ the active entry in $M[c][\ell]$ most similar to $x$
+\If{$\cos(x, e^{*}) \ge \tau_{\text{dup}}$, polarities agree, and numbers and ordinals agree}
+    \State $e^{*}.\text{support} \gets e^{*}.\text{support} + 1$
+    \State \Return $M$
+\EndIf
+\State $R \gets$ active entries at layer $\ell$ with slot $a$ and speaker $\sigma$, or with opposite polarity and subject-token overlap $\ge \tau_{\text{conf}}$
+\For{each $e \in R$}
+    \State $e.\text{active} \gets \textsc{false}$; \ $e.\text{supersededBy} \gets$ the new entry
+\EndFor
+\State add $x$ as a new active entry in $M[c][\ell]$ with slot $a$ and speaker $\sigma$
+\State \Return $M$
+\end{algorithmic}
+\end{algorithm}
+
+Two read paths are evaluated. The stored read path embeds the query and returns
+the most similar active entries, optionally restricted to one cylinder or layer,
+with no reranking, so that results measure the store rather than a retrieval
+method. The history-preserving read path also considers superseded entries: it
+takes the 60 entries most similar to the query, active or not, reranks them with
+the cross-encoder of Section~\ref{subsec:pruner}, and keeps at most a quarter of
+the returned entries from superseded ones (five of 20), which are marked as
+historical for the reader. No flag at query time tells the system whether a
+question concerns the current state or the history.
+
+Two benchmarks are used. LoCoMo \citep{maharana2024evaluating} supplies 1,540
+answerable questions and 446 adversarial questions over ten long-term
+conversations. LongMemEval-S \citep{wu2025longmemeval} supplies 500 instances with
+histories of approximately 115K tokens. Retrieval uses all-MiniLM-L6-v2 at $k=20$.
+In the main runs both the reader and the judge are gpt-5.4-nano, on both
+benchmarks, so the judged accuracy $J$ of these runs is self-judged and token-F1,
+which needs no judge, is the more reliable measure. A second set of runs uses
+Qwen3.8-27B as reader and judge on 307 answerable LoCoMo questions and a
+144-question LongMemEval-S subset, compares DCM with flat memory on the same items,
+and has the answers re-judged by an independent model, gpt-6-luna.
+
+\subsection{Memory Results}\label{subsec:memory-results}
+
+On LongMemEval-S the main runs reach a self-judged overall $J$ of 69.2
+(Table~\ref{tab:longmemeval-memory}). Performance varies strongly by question type:
+$J$ is 86.1 on knowledge updates, the type that write-time supersession targets,
+but 54.5 on multi-session questions and 36.7 on single-session preference
+questions, where token-F1 is only 6.10. On LoCoMo the overall $J$ is 49.4
+(Table~\ref{tab:locomo-memory}). By token-F1, which is comparable across sources,
+DCM's average of 36.2 equals the highest published value in that panel, with the
+strongest single-hop and temporal scores and a weak multi-hop score. Both tables
+place published systems alongside for orientation. Their backbones, readers,
+judges and splits differ from ours, so we draw no ranking from them.
+
+\begin{table}[H]
+\caption{LongMemEval-S per-question-type performance (gpt-5.4-nano reader and judge) and published systems for orientation. The positioning panel mixes backbones, readers and judges and is not a ranking; our $J$ is self-judged.}
+\label{tab:longmemeval-memory}
+\centering
+\footnotesize
+\textit{Per-question-type performance (ours)}\\
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Question type & $N$ & Token-F1 & $J$ (\%) \\
+\midrule
+Single-session assistant & 56 & 74.36 & 94.64 \\
+Single-session user & 64 & 73.44 & 85.94 \\
+Knowledge update & 72 & 54.83 & 86.11 \\
+Temporal reasoning & 127 & 34.20 & 61.42 \\
+Multi-session & 121 & 29.25 & 54.55 \\
+Single-session preference & 30 & 6.10 & 36.67 \\
+\bottomrule
+\end{tabular}
+\\
+\textit{Published systems for orientation (not matched)}\\
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+System & Backbone & Overall $J$ & Know.-upd. & Multi-sess. & Temporal \\
+\midrule
+EverMemOS & GPT-4o-mini & 83.0 & 89.7 & 73.7 & 77.4 \\
+MemReader & --- & 80.0 & --- & --- & --- \\
+MemOS & GPT-4o-mini & 77.8 & 74.3 & 70.7 & 77.4 \\
+Best-retrieval ceiling & GPT-4o & 71.4 & --- & --- & --- \\
+DCM (ours, self-judged) & gpt-5.4-nano & 69.2 & 86.1 & 54.5 & 61.4 \\
+Mem0 & GPT-4o & 66.4 & 66.7 & 63.2 & 72.2 \\
+Zep / Graphiti & GPT-4o-mini & 63.8 & 74.4 & 47.4 & 54.1 \\
+GPT-4o full context & GPT-4o & 60.6 & --- & --- & --- \\
+Naive / standard RAG & GPT-4o-mini & 40.1--52.0 & --- & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\caption{LoCoMo accuracy (gpt-5.4-nano reader) with published memory systems for orientation, under the two answer-matching conventions reported by their respective sources. Our $J$ is self-judged (Section~\ref{subsec:memory-limitations}); token-F1 needs no judge. Published rows use other backbones and are not matched comparisons.}
+\label{tab:locomo-memory}
+\centering
+\footnotesize
+\textit{LLM-judge accuracy ($J$)}\\
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Category & Ours & Mem0 & A-MEM & MemOS & TiMem \\
+& (nano) & (4o-mini) & (4o-mini) & (4o-mini) & (4o-mini) \\
+\midrule
+Single-hop & 60.8 & 67.1 & 39.8 & --- & --- \\
+Multi-hop & 28.0 & 51.2 & 38.4 & 56.9 & 62.2 \\
+Temporal & 43.0 & --- & 60.9 & 69.5 & 77.6 \\
+Open-domain & 33.3 & --- & 43.8 & --- & --- \\
+Adversarial$^{\ddagger}$ & 67.9 & --- & --- & --- & --- \\
+\midrule
+Overall $J$ & 49.4 & 66.9 & 51.3 & --- & --- \\
+\bottomrule
+\end{tabular}
+\\
+\textit{Token-F1}\\
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+System & Memory type & Single-hop & Multi-hop & Temporal & Avg. \\
+\midrule
+GPT-4o-mini (base) & none & 27.0 & \textbf{45.9} & 12.1 & $\sim$32.2 \\
+MemGPT & assisted paging & 26.7 & 25.5 & 9.2 & 25.1 \\
+TiM & CoT-stored & 16.3 & 18.4 & 8.4 & 16.6 \\
+MemoryBank & forgetting-curve & 5.0 & 9.7 & 5.6 & 6.2 \\
+A-Mem & note graph & 27.0 & 45.8 & 12.1 & 32.4 \\
+MemoryOS & hierarchical & 35.3 & 41.1 & 20.0 & \textbf{36.2} \\
+DCM (ours) & write-time canonic. & \textbf{41.1} & 27.2 & \textbf{37.3} & \textbf{36.2} \\
+\bottomrule
+\end{tabular}
+\par\raggedright\footnotesize Bold: best token-F1 in each column. Mem0 reports temporal accuracy as F1 (48.9) rather than $J$, so it is omitted from the $J$ panel.
+\par\raggedright\footnotesize$^{\ddagger}$Abstention rate on the adversarial split (446 questions with no correct
+answer), not answer accuracy; no comparable rate is published for the other
+systems. Category sample sizes: single-hop 841, temporal 321, multi-hop 282,
+open-domain 96 (total 1{,}540 excluding the adversarial split). Exact match
+by category (stricter than token-F1 or $J$): single-hop 18.6, temporal 9.0,
+multi-hop 3.2, open-domain 6.3.
+\end{table}
+
+A matched comparison on real conversations shows what the store adds over flat
+memory, which keeps every statement as written (Table~\ref{tab:memory-real}). With
+the stored read path and Qwen3.8-27B as reader, DCM is level with flat memory on
+LoCoMo ($-0.3$ points, 95\% conversation-bootstrap CI $[-2.1, +1.7]$) and below it
+on LongMemEval-S (52.8 against 56.9; 4 : 10 questions, $p = 0.18$). With the
+history-preserving read path, DCM matches a flat store with the same cross-encoder
+reranking (LoCoMo $+0.7$ points, CI $[-1.5, +2.8]$; LongMemEval-S 61.8 against
+63.2, 4 : 6, $p = 0.75$), and reranking raises both stores by a similar amount.
+Real conversations contain few duplicates and conflicts, so the store changes
+little: on LoCoMo the 5,882 raw statements leave 5,726 active entries ($-2.7\%$),
+and on LongMemEval-S the active store shrinks by 8.7\%. On real conversations
+write-time consolidation therefore neither helps nor hurts answer accuracy.
+
+The independent judge agrees closely with the reader-model judge overall, with
+Cohen's $\kappa$ of 0.93 and 0.91 on LoCoMo and 0.90 and 0.96 on LongMemEval-S for
+the DCM and flat-memory answers, and re-judging leaves the DCM--flat comparison
+unchanged (LoCoMo 34.2 against 34.5). Agreement is lowest on single-session
+preference questions, $\kappa = 0.44$ for the DCM answers ($n = 20$), which is
+also the category where DCM is weakest.
+
+\begin{table}[!htbp]
+\caption{Memory on real conversations with the Qwen3.8-27B reader and judge. (a) Judged accuracy on LoCoMo (307 answerable questions) and a 144-question LongMemEval-S subset; the reranked DCM read path keeps superseded entries retrievable. Reranked DCM minus reranked flat memory: LoCoMo $+0.7$ points (95\% conversation-bootstrap CI [$-1.5$, $+2.8$]); LongMemEval-S 4 : 6 questions, $p = 0.754$ (exact McNemar). (b) Agreement between the reader-model judge and an independent judge (gpt-6-luna), overall and by question category.}
+\label{tab:memory-real}
+\centering
+\scriptsize
+\begin{tabular}{@{}llccc@{}}
+\toprule
+\multicolumn{5}{@{}l}{\textit{(a) Judged accuracy (\%)}} \\
+\multicolumn{3}{@{}l}{Read path} & LoCoMo & LongMemEval-S \\
+\midrule
+\multicolumn{3}{@{}l}{Flat memory} & 34.5 & 56.9 \\
+\multicolumn{3}{@{}l}{DCM} & 34.2 & 52.8 \\
+\multicolumn{3}{@{}l}{Flat memory, reranked} & 37.1 & \textbf{63.2} \\
+\multicolumn{3}{@{}l}{DCM, reranked, history kept} & \textbf{37.8} & 61.8 \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{(b) Judge agreement, Cohen's $\kappa$}} \\
+Benchmark & Category & $n$ & DCM & Flat memory \\
+\midrule
+LoCoMo & Overall & 307 & 0.93 & 0.91 \\
+ & Single-hop & 164 & 0.93 & 0.93 \\
+ & Multi-hop & 55 & 0.81 & 0.73 \\
+ & Temporal & 63 & 1.00 & 1.00 \\
+ & Open-domain & 25 & 0.83 & 0.75 \\
+\cmidrule(lr){1-5}
+LongMemEval-S & Overall & 144 & 0.90 & 0.96 \\
+ & Knowledge update & 20 & 1.00 & 1.00 \\
+ & Multi-session & 32 & 0.87 & 0.93 \\
+ & Single-session, assistant & 20 & 1.00 & 1.00 \\
+ & Single-session, preference & 20 & 0.44 & 0.79 \\
+ & Single-session, user & 20 & 1.00 & 1.00 \\
+ & Temporal reasoning & 32 & 1.00 & 1.00 \\
+\bottomrule
+\end{tabular}
+\par\raggedright\footnotesize Bold in (a): best read path on each benchmark.
+\end{table}
+
+\subsection{Selective Forgetting and Fact Consolidation}\label{subsec:memory-forgetting}
+
+Write-time canonicalization is designed for streams in which facts change, and it
+is there that it is measured directly. On the FactConsolidation tasks of
+MemoryAgentBench, which ask for the latest value of facts that are updated in a
+long stream, DCM gains 16 and 12 points over a flat retrieval store on the same
+stack for single-hop questions at the 6K and 32K budgets
+(Table~\ref{tab:fact-consolidation}). Multi-hop consolidation more than doubles at
+6K (39 against 15), but the margin narrows to 1.7 times at 32K (25 against 15),
+while the store keeps 59 to 65\% of the raw entries. A replication with
+Qwen3.8-27B and the benchmark's own reader prompt confirms the direction
+(Fig.~\ref{fig:memory-write-path}C): single-hop accuracy at 32K is 95 against 87
+for flat memory (9 : 1, Holm $p = 0.043$), and multi-hop accuracy is 35 against 5
+at 6K and 18 against 6 at 32K. The o4-mini column of
+Table~\ref{tab:fact-consolidation} is a reference model run under a different
+setup, not a matched comparison. It is stronger at the small budget (100 and 80)
+and weaker at the large one (61 and 14), where the raw stream no longer fits its
+context.
+
+\begin{table}[!htbp]
+\caption{Fact-consolidation exact match (SubEM, gpt-5.4-nano reader), 100 questions per cell. FC-SH and FC-MH are single- and multi-hop consolidation; the store column gives the canonical store as a percentage of the raw store (455 raw entries at 6K, 2{,}310 at 32K). The o4-mini column is a reference model under a different setup.}
+\label{tab:fact-consolidation}
+\centering
+\footnotesize
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Task & Budget & Ours & Flat-RAG & o4-mini & Store kept (\% of raw) \\
+\midrule
+FC-SH & 6K & 97 & 81 & \textbf{100} & 63.7 \\
+FC-SH & 32K & \textbf{94} & 82 & 61 & 59.3 \\
+FC-MH & 6K & 39 & 15 & \textbf{80} & 63.7 \\
+FC-MH & 32K & \textbf{25} & 15 & 14 & 64.8 \\
+\bottomrule
+\end{tabular}
+\par\raggedright\footnotesize Bold: best SubEM in each row.
+\end{table}
+
+Compression alone does not show that the right facts were retired, so we measured
+conflict detection against labelled conflicts (Fig.~\ref{fig:memory-write-path}A).
+The default attribute rules are conservative: on a blind consolidation benchmark
+they find 24.2\% of the conflicts at 55.8\% precision and wrongly retire 4.1\% of
+non-conflicting facts, and on an independently written conflict set, whose
+phrasing the eight attribute patterns do not match, they find none. The learned
+pair classifier finds 89.2\% of the conflicts on the blind benchmark but wrongly
+retires 25.9\% of non-conflicting facts there, whereas on the independent set it
+reaches 87.5\% recall with no false retirement. Its error rate therefore depends
+on how far a stream departs from the data it was trained on. LLM extractors and a
+zero-shot entailment model fall between these points, trading recall against false
+forgetting.
+
+The component ablation on the blind benchmark (720 writes;
+Fig.~\ref{fig:memory-write-path}B) shows which part of the design matters.
+Removing supersession lowers accuracy at top-3 retrieval by 9.6 points (34 : 11,
+$p = 0.001$), while duplicate merging, the cylinder split, the layers and the
+link restriction have no detectable effect; at top-12 every variant is close to
+flat memory. Supersession also accounts for most of the compaction, halving both
+the active entries (720 to 375) and their tokens. Duplicate merging needs the
+number-and-ordinal guard: without it, 180 of the 220 merges on this benchmark
+joined templated statements that differed only in a count, a precision of 18.2\%,
+and with the guard every merge was correct.
+
+The history-preserving read path recovers a superseded fact without being told
+that the question concerns the past (Fig.~\ref{fig:memory-write-path}D). It answers
+history questions correctly in 92.5\% and 85.0\% of cases at top-3 and top-12
+retrieval, less often than a reranked flat store, which keeps every statement
+(100\% and 97.5\%), while it gains 5.0 to 12.5 points on current-state updates.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_memory_write_path.pdf}
+\caption{Write-path evaluation of DCM. (A) Precision, recall and false-forgetting rate (true facts wrongly superseded) of supersession detectors on a blind benchmark and on an independently authored conflict set. (B) Overall SubEM on the blind consolidation benchmark (720 writes) when one component is removed or changed, at top-3 and top-12 retrieval; dashed lines mark the full system. Removing supersession costs 9.6 points at top-3 (34 : 11, $p = 0.001$); the other changes have no detectable effect. (C) MemoryAgentBench FactConsolidation with Qwen3.8-27B and the benchmark's reader prompt ($n = 100$ per cell); single-hop at 32k facts: 95 versus 87 (Holm $p = 0.043$). (D) DCM with superseded entries kept retrievable minus a reranked flat store, in points, for current-state updates, history recovery and retention at top-3 and top-12 retrieval; no history flag is given at query time.}
+\label{fig:memory-write-path}
+\end{figure}
+
+\subsection{Memory and Retrieval Together}\label{subsec:memory-joint}
+
+The joint task combines both subsystems (Table~\ref{tab:joint-task}). In 120
+conversations over an OpenAlex graph of 1,172 papers, a user's research interests
+change, and the system must recommend papers for the current interest from the
+graph and recall the previous interest when asked. HDQA retrieves and prunes the
+candidate papers in every configuration; only the memory differs. Without memory
+the system has no access to the user's interests, and almost none of its
+recommendations are relevant (3.7\%). Any memory fixes most of this: flat memory
+and DCM both reach about 97 to 99\% relevant recommendations with almost no
+recommendations from an abandoned interest. The difference lies in history. With
+DCM the previous interest is recalled in 98.3\% of conversations, against 88.3\%
+with flat memory (12 : 0, $p = 0.0005$), at about 6\% more input tokens. DCM
+without supersession recalls it no more often than flat memory, so the gain comes
+from retiring the old interest while keeping it retrievable. Pasting the full
+transcript into the prompt, a reference whose cost grows with the conversation,
+recovers it in every conversation.
+
+\begin{table}[!htbp]
+\caption{Joint task: 120 conversations over an OpenAlex graph of 1{,}172 papers in 12 research areas, in which the user's interests change. Relevant recommendations: share of the five recommendations in the user's current area and preferred years. Stale-preference violations: share of conversations with a recommendation from an abandoned interest. History recovered: share of conversations in which the previous interest is recalled, with no history flag; DCM versus flat memory 12 : 0, $p = 0.0005$ (exact McNemar). Input tokens: mean per conversation.}
+\label{tab:joint-task}
+\centering
+\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}cccc@{}}
+\toprule
+System & \makecell{Relevant\\recommendations (\%)} & \makecell{Stale-preference\\violations (\%)} & \makecell{History\\recovered (\%)} & \makecell{Input\\tokens} \\
+\midrule
+HDQA, no memory & 3.7 & 10.8 & 0.0 & 1{,}607 \\
+HDQA + flat memory & 97.0 & 1.7 & 88.3 & 2{,}350 \\
+HDQA + DCM without supersession & 97.8 & \textbf{0.8} & 88.3 & 2{,}340 \\
+HDQA + DCM & 98.5 & \textbf{0.8} & \textbf{98.3} & 2{,}494 \\
+HDQA + full transcript (reference) & 99.3 & 0.0 & 100.0 & 2{,}448 \\
+HDQA with structure-preserving pruning + DCM & \textbf{99.0} & \textbf{0.8} & \textbf{98.3} & 2{,}504 \\
+\bottomrule
+\end{tabular}
+\par\raggedright\footnotesize Bold: best value in each quality column; the full-transcript row is a reference and is not ranked.
+\end{table}
+
+\subsection{Memory Limitations}\label{subsec:memory-limitations}
+
+Several limitations constrain what these results support. \emph{The judge is the
+reader.} In the main runs gpt-5.4-nano judged its own answers on both LoCoMo and
+LongMemEval-S, whereas the published columns used independent judges, and
+self-judging is a recognized source of inflation. The independent re-judgment of
+the Qwen3.8-27B runs agrees closely overall but poorly on preference questions
+($\kappa = 0.44$). A multi-agent evaluation design, in which separate judges score
+distinct dimensions before an explicit aggregation step, is one way to reduce
+reliance on a single self-judging model \citep{yousefimehr2025systematic}. The
+token-F1 panels are unaffected, since token-F1 requires no judge, and are the
+sounder basis for a cross-system statement.
+
+\emph{Backbones and setups are not matched.} The main runs use gpt-5.4-nano while
+the published systems use GPT-4o or GPT-4o-mini with their own readers and
+prompts, so the published rows indicate the difficulty of each task and no more.
+
+\emph{Multi-hop retrieval is the weakest capability.} LoCoMo multi-hop $J$ is 28.0
+against Mem0's 51.2 \citep{chhikara2025mem0}, LoCoMo multi-hop token-F1 is 27.2
+against A-Mem's 45.8 \citep{xu2026amem}, and LongMemEval-S multi-session $J$ is
+54.5 against MemOS's 70.7 \citep{li2025memos}. These comparisons are not matched,
+but they point the same way.
+
+\emph{Preference questions are the weakest category.} Token-F1 is 6.10 and $J$
+36.67 on the single-session preference split with gpt-5.4-nano, and token-F1
+remains low with Qwen3.8-27B (11.65). Two properties of the write path may
+contribute. Deduplication merges a restated preference into the existing entry and
+keeps the older wording, so a more specific restatement never reaches what
+retrieval returns, and polarity is a binary flag with no notion of degree, so a
+question about which of two liked things is preferred more has no signal to answer
+from. Neither explanation has been tested, so the preference mechanism the design
+intends is not yet demonstrated.
+
+\emph{The write rules are narrow.} The eight attribute patterns mirror the phrasing
+of the consolidation benchmarks and detect no conflict in independently written
+text; the learned detector generalizes better but wrongly retires a quarter of
+non-conflicting facts on an unfamiliar stream. On real conversations, which contain
+few updates, write-time consolidation neither improves accuracy nor saves much
+storage, so its benefits are confined to streams in which facts change. Each memory
+configuration was run once.
