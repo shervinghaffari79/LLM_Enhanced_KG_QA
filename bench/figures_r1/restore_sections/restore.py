@@ -2,6 +2,7 @@
 keeping the current floats (tables, figures, algorithms) so their captions and notes stay as they are."""
 import re,sys
 cur_p,pre_p,out_p=sys.argv[1:4]
+KEEP_CURRENT_FLOATS=len(sys.argv)>4 and sys.argv[4]=='keep-current-floats'
 cur=open(cur_p).read(); pre=open(pre_p).read()
 TOK=re.compile(r'\\(if[a-zA-Z@]+|else|fi)(?![a-zA-Z@])')
 def blocks(t):
@@ -36,7 +37,7 @@ for key in sorted(cb,key=lambda k:-cb[k][0]):   # replace from the end so offset
             if curfl[lab.group(1)]!=m.group(0): log.append(lab.group(1))
             return curfl[lab.group(1)]
         return m.group(0)
-    body=FL.sub(swap,body)
+    if KEEP_CURRENT_FLOATS: body=FL.sub(swap,body)
     cs,ce=cb[key]; out=out[:cs]+body+out[ce:]
 open(out_p,'w').write(out)
 print('sections restored:',[k for k in cb if k!='front matter' and k in pb])

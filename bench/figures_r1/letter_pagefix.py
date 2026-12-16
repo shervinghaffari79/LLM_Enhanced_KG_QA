@@ -1,47 +1,59 @@
-import re,sys,subprocess
-sys.path.insert(0,'/tmp/claude-0/s/137078306542/scratchpad/letter')
-def labels(aux):
+import re,sys,json
+def labels(p):
     d={}
-    for l in open(aux):
+    for l in open(p):
         m=re.match(r'\\newlabel\{([^}]*)\}\{\{(.*?)\}\{(\d+)\}',l)
         if m and not m.group(1).startswith('rv:'):
             lab,num,pg=m.groups(); num=num.replace('Appendix~','').replace('Appendix ~','').strip(); d[lab]=(num,int(pg))
     return d
-KIND={'tab':'Table','fig':'Fig.','sec':'Sec.','subsec':'Sec.','app':'Appendix','alg':'Algorithm','eq':'Eq.'}
 def index(d):
     idx={}
     for lab,(num,pg) in d.items():
-        k=KIND.get(lab.split(':')[0])
+        kind=lab.split(':')[0]
+        k={'tab':'Table','fig':'Fig','sec':'Section','subsec':'Section','app':'Appendix','alg':'Algorithm','eq':'Eq'}.get(kind)
         if k: idx[(k,num)]=lab
     return idx
-def refpage(pdf,off=2):
-    pages=subprocess.run(['pdftotext','-layout',pdf,'-'],capture_output=True,text=True).stdout.split('\f')
-    for i,p in enumerate(pages,1):
-        if re.search(r'(?m)^\s*References\s*$',p): return i-off
-PAT=re.compile(r'(Table|Fig\.|Sec\.|Algorithm|Appendix)~([A-Z]?\.?\d+(?:\.\d+)?) \(p\.~(\d+)\)|Eq\.~\((\d+)\) \(p\.~(\d+)\)|References \(p\.~(\d+)\)')
-def run(letter,b_aux,a_aux,b_pdf,a_pdf,apply):
-    b=labels(b_aux); a=labels(a_aux); ib=index(b); t=open(letter).read()
-    stats={'ok':0,'changed':0,'unknown':[],'wrong_before':[]}
-    rb,ra=refpage(b_pdf),refpage(a_pdf)
-    def sub(m):
-        if m.group(6):
-            old=int(m.group(6)); 
-            if old!=rb: stats['wrong_before'].append(('References',old,rb))
-            stats['changed']+= (ra!=rb); return f'References (p.~{old+(ra-rb)})'
-        if m.group(4): kind,num,old='Eq.',m.group(4),int(m.group(5))
-        else: kind,num,old=m.group(1),m.group(2),int(m.group(3))
-        lab=ib.get((kind,num))
-        if lab is None or lab not in a: stats['unknown'].append((kind,num,old)); return m.group(0)
-        bp,ap=b[lab][1],a[lab][1]
-        if old!=bp: stats['wrong_before'].append((kind,num,old,bp))
-        else: stats['ok']+=1
-        if ap!=bp: stats['changed']+=1
-        new=f'{kind}~({num})' if kind=='Eq.' else f'{kind}~{num}'
-        return f'{new} (p.~{old+(ap-bp)})'   # shift by the change measured between the two builds
-    nt=PAT.sub(sub,t)
-    if apply: open(letter,'w').write(nt)
-    return stats
+ITEM=re.compile(r'(Section|Sections|Table|Tables|Fig\.|Figs\.|Appendix|Algorithm)~([A-Z]?\.?[0-9]+(?:\.[0-9]+)?[a-z]?)')
+PAGE=re.compile(r'pp?\.~(\d+)(?:--(\d+))?')
+def process(text,before,after,apply,mp=None):
+    ib=index(before); stats={'match':0,'mismatch':[],'changed':0,'untied':0}
+    out=[];pos=0
+    for m in PAGE.finditer(text):
+        a,b=int(m.group(1)),m.group(2)
+        # find nearest preceding item within 60 chars, with no sentence break in between
+        win=text[max(0,m.start()-70):m.start()]
+        its=list(ITEM.finditer(win))
+        if not its: stats['untied']+=1; continue
+        it=its[-1]; k=it.group(1).rstrip('s') if it.group(1) in('Sections','Tables','Figs.') else it.group(1)
+        k={'Fig.':'Fig','Figs':'Fig'}.get(k,k)
+        lab=ib.get((k,it.group(2)))
+        if lab is None: stats['untied']+=1; continue
+        bp=before[lab][1]; ap=after[lab][1]
+        if a==bp or (a==bp+1 and False):
+            stats['match']+=1
+            if ap!=bp:
+                shift=ap-bp
+                new=f"{ap}" if not b else f"{ap}--{int(b)+shift}"
+                rep='p.~' if not b else 'pp.~'
+                out.append((m.start(),m.end(),rep+new)); stats['changed']+=1
+        else:
+            stats['mismatch'].append((it.group(0),a,b,lab,bp))
+            if mp is not None:
+                shift=ap-bp
+                na=mp.get(a,a+shift); nb=mp.get(int(b),int(b)+shift) if b else None
+                if (na,nb)!=(a,int(b) if b else None):
+                    rep='p.~' if not b else 'pp.~'
+                    out.append((m.start(),m.end(),rep+(str(na) if not b else f"{na}--{nb}"))); stats['changed']+=1
+    if apply:
+        for s,e,r in sorted(out,reverse=True): text=text[:s]+r+text[e:]
+    return text,stats
 if __name__=='__main__':
-    letter,b_aux,a_aux,mode=sys.argv[1:5]
-    st=run(letter,b_aux,a_aux,b_aux.replace('.aux','.pdf'),a_aux.replace('.aux','.pdf'),mode=='apply')
-    print('before-build matches:',st['ok'],'| would change:',st['changed'],'| unknown items:',st['unknown'],'| letter page != before-build page:',st['wrong_before'])
+    tex,b,a,mode=sys.argv[1:5]
+    sys.path.insert(0,__import__("os").path.dirname(__import__("os").path.abspath(__file__))); import pagemap
+    raw=pagemap.build(b.replace('.aux','.pdf'),a.replace('.aux','.pdf'))
+    OFF=int(sys.argv[5]) if len(sys.argv)>5 else 2   # PDF index minus printed page number
+    mp={k-OFF:v-OFF for k,v in raw.items() if k-OFF>0}
+    t=open(tex).read(); nt,st=process(t,labels(b),labels(a),mode=='apply',mp)
+    print('matched before-build:',st['match'],'| would change:',st['changed'],'| untied:',st['untied'],'| not matching before-build:',len(st['mismatch']))
+    for x in st['mismatch']: print('  MISMATCH',x)
+    if mode=='apply': open(tex,'w').write(nt)
