@@ -75,7 +75,7 @@ Beyond the main runs, a set of smaller evaluations replicates the main results o
 other backbones, controls for confounds in the main ablations, and compares HDQA
 with external systems (Table~\ref{tab:eval-sets}). The replications use the first
 200 questions of the WebQSP and CWQ samples, and the held-out evaluations use the
-next 200, which no analysis or parameter choice had seen before. MetaQA adds 2-hop and 3-hop questions over a movie knowledge
+next 200, which no analysis or parameter choice had seen before. MetaQA \citep{zhang2018variational} adds 2-hop and 3-hop questions over a movie knowledge
 graph outside Freebase.
 
 \begin{table}[!htbp]
@@ -146,7 +146,8 @@ Two further groups of comparators were run with Qwen3.8-27B. Chain-of-thought
 comparators ask the reader to decompose the question in its own reasoning,
 with up to 1,024 output tokens, over dense or relation-guided evidence under the
 strict instruction. External systems are compared in four ways. The per-question
-predictions released for RoG \citep{luo2024reasoning} and SubgraphRAG are scored
+predictions released for RoG \citep{luo2024reasoning} and SubgraphRAG
+\citep{li2025simple} are scored
 with our parser on identical questions. SubgraphRAG's trained retriever feeds the
 same reader and prompts as HDQA at HDQA's token budget. The released RoG checkpoint
 runs on graphs outside its training data. Think-on-Graph \citep{sun2024think} runs with the
