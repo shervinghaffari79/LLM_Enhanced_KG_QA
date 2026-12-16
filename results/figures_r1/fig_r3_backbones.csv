@@ -1,8 +1,8 @@
 set,backbone,items,policy,acc,source
-webqsp,gpt-5.4-nano,"manuscript sample (n=1,000)",IO,71.4,"manuscript Tables 6, E"
-webqsp,gpt-5.4-nano,"manuscript sample (n=1,000)",strict,69.3,"manuscript Tables 6, E"
-webqsp,gpt-5.4-nano,"manuscript sample (n=1,000)",complementary,85.5,"manuscript Tables 6, E"
-webqsp,gpt-5.4-nano,"manuscript sample (n=1,000)",cascade,81.5,"manuscript Tables 6, E"
+webqsp,gpt-5.4-nano,"manuscript sample (n=1,000)",IO,71.4,manuscript Table 6; cascade recomputed from per-question records
+webqsp,gpt-5.4-nano,"manuscript sample (n=1,000)",strict,69.3,manuscript Table 6; cascade recomputed from per-question records
+webqsp,gpt-5.4-nano,"manuscript sample (n=1,000)",complementary,85.5,manuscript Table 6; cascade recomputed from per-question records
+webqsp,gpt-5.4-nano,"manuscript sample (n=1,000)",cascade,82.5,manuscript Table 6; cascade recomputed from per-question records
 webqsp,gpt-6-luna,items 0-149 (n=150),IO,74.0,results/gpt6_luna_replication.json
 webqsp,gpt-6-luna,items 0-149 (n=150),strict,68.7,results/gpt6_luna_replication.json
 webqsp,gpt-6-luna,items 0-149 (n=150),complementary,84.0,results/gpt6_luna_replication.json
@@ -16,10 +16,10 @@ webqsp,Qwen3.8-27B held-out,items 200-399 (n=200),IO,65.5,results/v3/v3_exp9_pol
 webqsp,Qwen3.8-27B held-out,items 200-399 (n=200),strict,69.5,results/v3/v3_exp9_policy.json
 webqsp,Qwen3.8-27B held-out,items 200-399 (n=200),complementary,77.5,results/v3/v3_exp9_policy.json
 webqsp,Qwen3.8-27B held-out,items 200-399 (n=200),cascade,75.5,results/v3/v3_exp9_policy.json
-cwq,gpt-5.4-nano,"manuscript sample (n=1,000)",IO,45.5,"manuscript Tables 6, E"
-cwq,gpt-5.4-nano,"manuscript sample (n=1,000)",strict,29.1,"manuscript Tables 6, E"
-cwq,gpt-5.4-nano,"manuscript sample (n=1,000)",complementary,58.9,"manuscript Tables 6, E"
-cwq,gpt-5.4-nano,"manuscript sample (n=1,000)",cascade,52.5,"manuscript Tables 6, E"
+cwq,gpt-5.4-nano,"manuscript sample (n=1,000)",IO,45.5,manuscript Table 6; cascade recomputed from per-question records
+cwq,gpt-5.4-nano,"manuscript sample (n=1,000)",strict,29.1,manuscript Table 6; cascade recomputed from per-question records
+cwq,gpt-5.4-nano,"manuscript sample (n=1,000)",complementary,58.9,manuscript Table 6; cascade recomputed from per-question records
+cwq,gpt-5.4-nano,"manuscript sample (n=1,000)",cascade,58.3,manuscript Table 6; cascade recomputed from per-question records
 cwq,gpt-6-luna,items 0-149 (n=150),IO,61.3,results/gpt6_luna_replication.json
 cwq,gpt-6-luna,items 0-149 (n=150),strict,33.3,results/gpt6_luna_replication.json
 cwq,gpt-6-luna,items 0-149 (n=150),complementary,76.0,results/gpt6_luna_replication.json

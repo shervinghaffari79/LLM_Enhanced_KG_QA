@@ -1,0 +1,13 @@
+benchmark,category,n,kappa_dcm,agree_dcm,kappa_flat,agree_flat
+LoCoMo,single_hop,164,0.926,96.3,0.927,96.3
+LoCoMo,overall,307,0.928,96.7,0.914,96.1
+LoCoMo,temporal,63,1.0,100.0,1.0,100.0
+LoCoMo,multi_hop,55,0.809,94.5,0.734,92.7
+LoCoMo,open_domain,25,0.834,96.0,0.752,92.0
+LongMemEval-S,knowledge-update,20,1.0,100.0,1.0,100.0
+LongMemEval-S,overall,144,0.903,95.1,0.958,97.9
+LongMemEval-S,multi-session,32,0.867,93.8,0.934,96.9
+LongMemEval-S,single-session-assistant,20,1.0,100.0,1.0,100.0
+LongMemEval-S,single-session-preference,20,0.444,75.0,0.794,90.0
+LongMemEval-S,single-session-user,20,1.0,100.0,1.0,100.0
+LongMemEval-S,temporal-reasoning,32,1.0,100.0,1.0,100.0

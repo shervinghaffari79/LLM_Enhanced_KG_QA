@@ -1,0 +1,9 @@
+set,variant,component,n_paired,acc_strict,acc_variant,effect_pp,ci_lo,ci_hi,p_mcnemar,budget_matched,holm_significant
+webqsp,w/o decomposition,decomposition,1000,69.3,63.6,5.7,3.7,7.7,1.0649065058934644e-07,False,True
+webqsp,w/o typed retrieval,relation-guided retrieval,1000,69.3,56.2,13.1,9.8,16.4,4.579966084439081e-14,True,True
+webqsp,w/o pruning,pruning,1000,69.3,73.9,-4.6,-6.4,-2.8,2.1014359560124386e-06,True,True
+cwq,w/o decomposition,decomposition,1000,29.1,25.1,4.0,2.1,5.9,8.161930359704398e-05,False,True
+cwq,w/o typed retrieval,relation-guided retrieval,1000,29.1,23.4,5.7,3.1,8.3,2.843680923480804e-05,True,True
+cwq,w/o pruning,pruning,1000,29.1,32.3,-3.2,-5.0,-1.4,0.0007186137244377023,True,True
+kgqagen,w/o typed retrieval,relation-guided retrieval,1079,85.8,85.9,-0.1,-0.3,0.1,1.0,True,False
+kgqagen_pool,w/o typed retrieval,relation-guided retrieval,1079,86.1,70.7,15.4,13.1,17.7,5.080884309320252e-33,True,True

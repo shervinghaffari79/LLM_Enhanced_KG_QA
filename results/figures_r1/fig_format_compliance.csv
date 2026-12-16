@@ -1,0 +1,8 @@
+backbone,set,n,source_label_given,answer_field_given
+gpt-5.4-nano,webqsp,1000,100.0,
+gpt-6-luna,webqsp,150,100.0,100.0
+Qwen3.8-27B,webqsp,200,98.0,99.5
+gpt-5.4-nano,cwq,1000,100.0,
+gpt-6-luna,cwq,150,100.0,100.0
+Qwen3.8-27B,cwq,200,66.5,67.5
+Qwen3.8-27B,metaqa3,100,22.0,23.0

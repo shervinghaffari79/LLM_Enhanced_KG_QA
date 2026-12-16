@@ -1,0 +1,13 @@
+set,stratum,n,arm,diff_pp,ci_lo,ci_hi,acc_strict,acc_arm,coverage_strict,coverage_dense
+webqsp,small,199,dense,-27.1,-35.2,-19.1,68.3,41.2,79.4,67.8
+webqsp,small,199,complementary,14.6,9.0,20.1,68.3,82.9,79.4,67.8
+webqsp,medium,407,dense,-16.2,-21.4,-11.1,72.2,56.0,82.3,75.7
+webqsp,medium,407,complementary,15.2,11.5,18.9,72.2,87.5,82.3,75.7
+webqsp,large,394,dense,-2.8,-7.4,1.8,66.8,64.0,81.0,80.7
+webqsp,large,394,complementary,18.0,14.0,22.1,66.8,84.8,81.0,80.7
+cwq,small,245,dense,-3.3,-7.8,1.2,22.4,19.2,39.2,35.5
+cwq,small,245,complementary,38.4,32.2,44.9,22.4,60.8,39.2,35.5
+cwq,medium,358,dense,-5.9,-10.3,-1.4,35.5,29.6,47.2,38.8
+cwq,medium,358,complementary,26.8,22.3,31.6,35.5,62.3,47.2,38.8
+cwq,large,397,dense,-7.1,-11.3,-2.5,27.5,20.4,34.5,28.7
+cwq,large,397,complementary,27.2,22.7,31.7,27.5,54.7,34.5,28.7

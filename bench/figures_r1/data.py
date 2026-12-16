@@ -110,9 +110,16 @@ NANO = {  # submitted manuscript, Table 6 (main) and Table E (derived cascade); 
 def backbones() -> list[dict]:
     rows = []
     for ds in ("webqsp", "cwq"):
+        # one cascade definition for every backbone: strict answer if given, otherwise the complementary answer. Table E of
+        # the manuscript falls back to the no-retrieval answer instead; that variant is reproduced here only as a check.
+        pq = nano_run(ds)["per_question"]
+        st_c = lambda fb: pct((q["results"]["HDQA (full)"]["hit"] if q["results"]["HDQA (full)"]["pred"] else q["results"][fb]["hit"]) for q in pq)
+        check(f"nano {ds} strict->IO cascade (Table E)", st_c("IO (no-KG)"), NANO[ds]["cascade"], "manuscript Table E")
         for pol, v in NANO[ds].items():
+            if pol == "cascade":
+                v = st_c("HDQA + complementary prompt")
             rows.append({"set": ds, "backbone": "gpt-5.4-nano", "items": "manuscript sample (n=1,000)", "policy": pol, "acc": v,
-                         "source": "manuscript Tables 6, E"})
+                         "source": "manuscript Table 6; cascade recomputed from per-question records"})
         L = J(R / "gpt6_luna_replication.json")[ds]
         pq = L["per_question"]
         acc = {"IO": L["summary"]["IO (no-KG)"]["acc"], "strict": L["summary"]["HDQA-strict"]["acc"],
@@ -418,11 +425,280 @@ def judge_confusion() -> list[dict]:
     return write("fig_judge_confusion", rows)
 
 
+# --------------------------------------------------------------------------------------------- documented-value discrepancies
+def discrepancy(name: str, value: float, documented: float, source: str, note: str) -> float:
+    """A documented number that the stored data does not reproduce: recorded, and the recomputed value is used."""
+    CHECKS.append((name, round(float(value), 3), documented, source, "DIFFERS: " + note))
+    return value
+
+
+# --------------------------------------------------------------------------------------------- gpt-5.4-nano per-question runs
+NANO_FILES = {"webqsp": "benchmark_modal_webqsp_20260814_025456.json", "cwq": "benchmark_modal_cwq_20260814_025730.json",
+        "kgqagen": "benchmark_modal_kgqagen_20260814_130651.json", "kgqagen_pool": "benchmark_modal_kgqagen_pool_20260814_152030.json"}
+_NANO: dict = {}
+
+
+def nano_run(ds: str) -> dict:
+    """Main gpt-5.4-nano run, rescored under the dataset's convention by bench.analysis exactly as for the manuscript
+    (the as-run full-output containment is kept in `hit_containment_output`)."""
+    if ds not in _NANO:
+        import contextlib
+        import io
+        import sys
+        sys.path.insert(0, str(REPO))
+        from bench.analysis import load_runs
+        with contextlib.redirect_stdout(io.StringIO()):
+            _NANO[ds] = list(load_runs([str(R / NANO_FILES[ds])]).values())[0][0]
+    return _NANO[ds]
+
+
+def _boot_mean_ci(d: list[float], B: int = 10000, seed: int = 16) -> tuple[float, float]:
+    import random
+    rng, n = random.Random(seed), len(d)
+    st = sorted(sum(d[rng.randrange(n)] for _ in range(n)) / n for _ in range(B))
+    return 100 * st[int(0.025 * B)], 100 * st[int(0.975 * B) - 1]
+
+
+def subgraph_strata() -> list[dict]:
+    """Paired accuracy differences to HDQA-strict by supplied-subgraph size (gpt-5.4-nano, n = 1,000 per dataset)."""
+    import sys
+    sys.path.insert(0, str(REPO))
+    from bench.analysis import strata
+    rows = []
+    for ds in ("webqsp", "cwq"):
+        pq = nano_run(ds)["per_question"]
+        for b, lab in (("small (<2k)", "small"), ("medium (2-5k)", "medium"), ("large (>=5k)", "large")):
+            qs = [q for q in pq if strata(q)["subgraph_size"] == b]
+            s = [q["results"]["HDQA (full)"]["hit"] for q in qs]
+            cov = {k: pct(bool(q["results"][c]["pred"]) for q in qs) for k, c in (("strict", "HDQA (full)"), ("dense", "w/o typed retrieval"))}
+            for arm, cfg in (("dense", "w/o typed retrieval"), ("complementary", "HDQA + complementary prompt")):
+                d = [x - y for x, y in zip((q["results"][cfg]["hit"] for q in qs), s)]
+                lo, hi = _boot_mean_ci(d)
+                rows.append({"set": ds, "stratum": lab, "n": len(qs), "arm": arm, "diff_pp": round(100 * sum(d) / len(d), 1),
+                             "ci_lo": round(lo, 1), "ci_hi": round(hi, 1), "acc_strict": pct(s),
+                             "acc_arm": pct(q["results"][cfg]["hit"] for q in qs), "coverage_strict": cov["strict"],
+                             "coverage_dense": cov["dense"]})
+    g = {(r["set"], r["stratum"], r["arm"]): r["diff_pp"] for r in rows}
+    for k, v in ((("webqsp", "small"), -27.1), (("webqsp", "medium"), -16.2), (("webqsp", "large"), -2.8),
+                 (("cwq", "small"), -3.2), (("cwq", "medium"), -5.9), (("cwq", "large"), -7.1)):
+        check(f"strata dense-strict {k}", g[(*k, "dense")], v, "manuscript Fig. D.18(a, b)", 0.1)
+    return write("fig_subgraph_strata", rows)
+
+
+_TABLE_A16 = {  # submitted manuscript, Table A.16: output cont., answer cont., any entity, strict EM
+    ("webqsp", "strict"): (69.3, 69.3, 68.4, 47.4), ("webqsp", "complementary"): (86.2, 85.5, 80.0, 49.2), ("webqsp", "IO"): (74.2, 71.4, 50.2, 14.8),
+    ("cwq", "strict"): (29.1, 29.1, 28.6, 20.8), ("cwq", "complementary"): (59.8, 58.9, 51.5, 35.5), ("cwq", "IO"): (47.4, 45.5, 32.6, 21.0),
+    ("kgqagen", "strict"): (95.3, 95.3, 94.8, 85.8), ("kgqagen", "complementary"): (97.4, 97.1, 96.0, 84.4), ("kgqagen", "IO"): (51.3, 49.7, 42.1, 35.3),
+    ("kgqagen_pool", "strict"): (95.2, 95.2, 94.8, 86.1), ("kgqagen_pool", "complementary"): (97.3, 97.3, 96.5, 84.9),
+    ("kgqagen_pool", "IO"): (51.3, 49.7, 42.1, 35.3)}
+_TABLE_B17 = {("kgqagen", "IO"): 51.6, ("kgqagen", "strict"): 86.5, ("kgqagen", "complementary"): 86.7,
+              ("kgqagen_pool", "IO"): 51.6, ("kgqagen_pool", "strict"): 86.7, ("kgqagen_pool", "complementary"): 86.7}
+
+
+def metric_conventions() -> list[dict]:
+    """Identical gpt-5.4-nano predictions under each answer-matching convention (recomputed from stored predictions)."""
+    import re
+    import string
+    import sys
+    sys.path.insert(0, str(REPO))
+    from bench import metric_defs as M
+
+    def norm_keep_qid(x: str) -> str:   # the normalisation WITHOUT the trailing-identifier removal
+        x = x.strip().lower()
+        x = "".join(ch for ch in x if ch not in set(string.punctuation))
+        return M._WS.sub(" ", M._ARTICLES.sub(" ", x)).strip()
+
+    def em_keep_qid(pred, gold) -> float:
+        P = {norm_keep_qid(p) for p in pred if norm_keep_qid(p)}
+        G = {norm_keep_qid(g) for g in gold if norm_keep_qid(g)}
+        return float(bool(P) and P == G)
+
+    lasm = J(R / "lasm_verdicts.json")["summary"]
+    rows = []
+    for ds in ("webqsp", "cwq", "kgqagen", "kgqagen_pool"):
+        pq = nano_run(ds)["per_question"]
+        for cfg, lab in (("HDQA (full)", "strict"), ("HDQA + complementary prompt", "complementary"), ("IO (no-KG)", "IO")):
+            recs = [(q["results"][cfg], q["gold"]) for q in pq]
+            vals = (pct(r["hit_containment_output"] for r, _ in recs), pct(M.containment_answer(r["pred"] or [], g) for r, g in recs),
+                    pct(M.em_any_exact(r["pred"] or [], g) for r, g in recs), pct(M.em_set_strict(r["pred"] or [], g) for r, g in recs))
+            row = {"set": ds, "system": lab, "output_containment": vals[0], "answer_containment": vals[1], "any_entity": vals[2],
+                   "strict_em": vals[3], "n": len(recs)}
+            for name, v, doc in zip(("output containment", "answer containment", "any entity", "strict EM"), vals, _TABLE_A16[(ds, lab)]):
+                if ds.startswith("kgqagen") and lab == "strict" and name == "output containment" and abs(v - doc) > 0.051:
+                    discrepancy(f"A.16 {ds} {lab} {name}", v, doc, "manuscript Table A.16",
+                                "stored as-run value; the table cell repeats answer containment (Section 8.4 quotes 95.0)")
+                else:
+                    check(f"A.16 {ds} {lab} {name}", v, doc, "manuscript Table A.16")
+            if ds.startswith("kgqagen"):
+                c = lasm[ds]["configs"][cfg]
+                row["lasm"] = round(100 * c["lasm"] / c["n"], 1)
+                row["strict_em_with_qid_suffix"] = pct(em_keep_qid(r["pred"] or [], g) for r, g in recs)
+                check(f"B.17 {ds} {lab} LASM", row["lasm"], _TABLE_B17[(ds, lab)], "manuscript Table B.17")
+            rows.append(row)
+    g = {(r["set"], r["system"]): r for r in rows}
+    check("QID suffix kept, KGQAGen-SP strict EM", g[("kgqagen", "strict")]["strict_em_with_qid_suffix"], 18.2, "manuscript Sec. 5.3 / 8.4")
+    check("QID suffix kept, KGQAGen-SP IO strict EM", g[("kgqagen", "IO")]["strict_em_with_qid_suffix"], 35.3, "manuscript Sec. 8.4")
+    return write("fig_metric_conventions", rows)
+
+
+# --------------------------------------------------------------------------------------------- knowledge suppression x pipeline stage
+STAGES = ["not_retrieved", "pruned_out", "in_context_abstained", "in_context_wrong", "in_context_correct"]
+VERDICTS = ["preserved", "lost", "gained", "still_wrong"]
+
+
+def suppression_flows() -> list[dict]:
+    """Per-question paths: backbone without retrieval (known / unknown) -> stage -> verdict, Qwen3.8-27B (n = 200 per set).
+    The retrieval stage is shared by both policies (same retrieval and pruned context; only the strict arm logs it)."""
+    from collections import Counter
+    rows = []
+    for ds in ("webqsp", "cwq"):
+        Q = J(R2 / "qwen_exp1_5_cross_backbone_cot.json")[ds]
+        for pol, arm in (("strict", "HDQA-strict"), ("complementary", "HDQA-complementary")):
+            cnt = Counter()
+            for q in Q["per_question"]:
+                r = q["results"]; st, x = r["HDQA-strict"], r[arm]
+                assert bool(st["gold_in_context"]) == bool(x["gold_in_context"])
+                known = bool(r["IO (no-KG)"]["hit"])
+                if not st.get("gold_in_retrieved"):
+                    stage = "not_retrieved"
+                elif not st.get("gold_in_context"):
+                    stage = "pruned_out"
+                else:
+                    stage = "in_context_correct" if x["hit"] else ("in_context_abstained" if not x["pred"] else "in_context_wrong")
+                verdict = ("preserved" if x["hit"] else "lost") if known else ("gained" if x["hit"] else "still_wrong")
+                cnt[(known, stage, verdict)] += 1
+            for (known, stage, verdict), n in sorted(cnt.items()):
+                rows.append({"set": ds, "policy": pol, "backbone": "known" if known else "unknown", "stage": stage, "verdict": verdict, "n": n})
+            ki = Q["knowledge_interaction"][pol]
+            lost = sum(n for (k, s_, v), n in cnt.items() if v == "lost"); gained = sum(n for (k, s_, v), n in cnt.items() if v == "gained")
+            check(f"flows {ds} {pol} lost", lost, ki["lost"], "qwen_exp1_5 knowledge_interaction", 0.01)
+            check(f"flows {ds} {pol} gained", gained, ki["gained"], "qwen_exp1_5 knowledge_interaction", 0.01)
+            check(f"flows {ds} {pol} backbone-correct", sum(n for (k, s_, v), n in cnt.items() if k), ki["backbone_correct"],
+                  "qwen_exp1_5 knowledge_interaction", 0.01)
+    return write("fig_suppression_flows", rows)
+
+
+# --------------------------------------------------------------------------------------------- provenance audit and format compliance
+LABELS = {"graph", "parametric", "mixed"}
+
+
+def provenance_audit() -> dict:
+    P = J(R / "provenance_audit_90.json")
+    aud = []
+    for src in ("graph", "mixed", "parametric"):
+        v = P["by_declared_source"][src]
+        ec = v["entailment_counts"]
+        aud.append({"declared_source": src, "n": v["n"], "full": ec.get("FULL", 0), "partial": ec.get("PARTIAL", 0), "none": ec.get("NONE", 0),
+                    "label_valid": v["source_label_valid_n"], "label_invalid": v["n"] - v["source_label_valid_n"]})
+    check("audit n", sum(r["n"] for r in aud), 88, "[A] Sec. 8.1 R2-6", 0.01)
+    check("audit graph fully entailed %", P["by_declared_source"]["graph"]["full_entailment_pct"], 75.7, "[A] Sec. 8.1 R2-6")
+    check("audit parametric label valid %", P["by_declared_source"]["parametric"]["source_label_valid_pct"], 34.8, "[A] Sec. 8.1 R2-6")
+    check("audit CWQ graph fully entailed %", P["by_dataset"]["cwq"]["graph_declared_full_entailment_pct"], 60.0, "[A] Sec. 8.1 R2-6")
+    import re
+    comp = []
+
+    def add(backbone, ds, recs, answer):
+        comp.append({"backbone": backbone, "set": ds, "n": len(recs), "source_label_given": pct(r.get("source") in LABELS for r in recs),
+                     "answer_field_given": answer})
+
+    for ds in ("webqsp", "cwq"):
+        add("gpt-5.4-nano", ds, [q["results"]["HDQA + complementary prompt"] for q in nano_run(ds)["per_question"]], "")
+        L = [q["results"]["HDQA-complementary"] for q in J(R / "gpt6_luna_replication.json")[ds]["per_question"]]
+        add("gpt-6-luna", ds, L, pct(bool(re.search(r"ANSWER\s*:", r.get("answer_text") or "", re.I)) for r in L))
+        Q = [q["results"]["HDQA-complementary"] for q in J(R2 / "qwen_exp1_5_cross_backbone_cot.json")[ds]["per_question"]]
+        add("Qwen3.8-27B", ds, Q, pct(bool(r.get("format_ok")) for r in Q))
+    m = J(R2 / "qwen_exp6b_metaqa_predhops.json")["metaqa3"]["summary"]["HDQA-complementary (hops=pred)"]
+    comp.append({"backbone": "Qwen3.8-27B", "set": "metaqa3", "n": m["n"],
+                 "source_label_given": round(100 - m["sources"]["unspecified"]["share_pct"], 1),
+                 "answer_field_given": round(100 - m["format_noncompliance_pct"], 1)})
+    g = {(r["backbone"], r["set"]): r for r in comp}
+    check("Qwen CWQ SOURCE omitted %", 100 - g[("Qwen3.8-27B", "cwq")]["source_label_given"], 34.0, "[A] Sec. 8.2 R5-8", 0.51)
+    check("Qwen CWQ ANSWER missing %", 100 - g[("Qwen3.8-27B", "cwq")]["answer_field_given"], 32.5, "[A] Sec. 8.1 R2-1", 0.051)
+    check("nano CWQ SOURCE omitted %", 100 - g[("gpt-5.4-nano", "cwq")]["source_label_given"], 0.0, "[A] Sec. 8.2 R5-8")
+    check("MetaQA complementary non-compliance %", 100 - g[("Qwen3.8-27B", "metaqa3")]["answer_field_given"], 77.0, "[P] Sec. 7")
+    return {"audit": write("fig_provenance_audit", aud), "compliance": write("fig_format_compliance", comp)}
+
+
+# --------------------------------------------------------------------------------------------- judge agreement by category
+def kappa_by_category() -> list[dict]:
+    from collections import defaultdict
+    Jd = J(R2 / "dcm_independent_judge_v2.json")
+    lo = {(q["conv_id"], q["question"]): q for q in J(R2 / "qwen_dcm_locomo.json")["per_question"] if not q.get("is_adversarial")}
+    lm = {q["question_id"]: q for q in J(R2 / "qwen_dcm_longmemeval.json")["per_question"]}
+
+    def lo_get(v):
+        hits = [q for (c, text), q in lo.items() if c == v["i"] and text.startswith(v["q"])]
+        assert len(hits) == 1
+        return hits[0]
+
+    def kappa(pairs):
+        n = len(pairs); po = sum(a == b for a, b in pairs) / n
+        pa = sum(a for a, _ in pairs) / n; pb = sum(b for _, b in pairs) / n
+        pe = pa * pb + (1 - pa) * (1 - pb)
+        return (None if pe >= 1 else (po - pe) / (1 - pe)), 100 * po
+
+    rows = []
+    for bench, lab, get, catk in (("locomo", "LoCoMo", lo_get, "category"), ("longmemeval", "LongMemEval-S", lambda v: lm[v["i"]], "question_type")):
+        groups = defaultdict(lambda: {"dcm": [], "flat": []})
+        for v in Jd[bench]["verdicts"]:
+            q = get(v)
+            for arm, sk in (("dcm", "judge_self_qwen"), ("flat", "flat_judge_self_qwen")):
+                groups[q[catk]][arm].append((int(q[sk]), int(v[arm])))
+                groups["overall"][arm].append((int(q[sk]), int(v[arm])))
+        for cat, gr in groups.items():
+            kd, ad = kappa(gr["dcm"]); kf, af = kappa(gr["flat"])
+            rows.append({"benchmark": lab, "category": cat, "n": len(gr["dcm"]), "kappa_dcm": round(kd, 3) if kd is not None else "",
+                         "agree_dcm": round(ad, 1), "kappa_flat": round(kf, 3) if kf is not None else "", "agree_flat": round(af, 1)})
+    g = {(r["benchmark"], r["category"]): r for r in rows}
+    check("kappa LoCoMo DCM overall", g[("LoCoMo", "overall")]["kappa_dcm"], Jd["locomo"]["agreement_with_self_judge"]["dcm_kappa"], "dcm_independent_judge_v2.json", 0.001)
+    check("kappa LongMemEval flat overall", g[("LongMemEval-S", "overall")]["kappa_flat"], Jd["longmemeval"]["agreement_with_self_judge"]["flat_kappa"],
+          "dcm_independent_judge_v2.json", 0.001)
+    discrepancy("kappa LongMemEval preference, DCM", g[("LongMemEval-S", "single-session-preference")]["kappa_dcm"], 0.39, "[A] Sec. 8.1 R2-8",
+                "0.39 is from the superseded first judging run (dcm_independent_judge_summary.json); the current run gives 0.444")
+    return write("fig_kappa_by_category", rows)
+
+
+_TABLE_7 = {  # submitted manuscript, Table 7: HDQA-strict minus variant, 95% CI, continuity-corrected McNemar p
+    ("webqsp", "w/o decomposition"): (5.7, 3.7, 7.7, 1.06e-7), ("webqsp", "w/o typed retrieval"): (13.1, 9.8, 16.4, 4.58e-14),
+    ("webqsp", "w/o pruning"): (-4.6, -6.4, -2.8, 2.10e-6), ("cwq", "w/o decomposition"): (4.0, 2.1, 5.9, 8.16e-5),
+    ("cwq", "w/o typed retrieval"): (5.7, 3.1, 8.3, 2.84e-5), ("cwq", "w/o pruning"): (-3.2, -5.0, -1.4, 7.19e-4),
+    ("kgqagen", "w/o typed retrieval"): (-0.1, -0.3, 0.1, 1.0), ("kgqagen_pool", "w/o typed retrieval"): (15.4, 13.1, 17.7, 5.08e-33)}
+
+
+def ablation_forest() -> list[dict]:
+    """Table 7 recomputed from the gpt-5.4-nano per-question runs: paired effect of each component (HDQA-strict minus the
+    variant), Wald CI on the paired differences, continuity-corrected McNemar p, Holm correction over the eight tests of
+    Table 7. The no-decomposition arm is kept in the CSV but flagged: its context budget is not matched (Fig. 5A)."""
+    import sys
+    sys.path.insert(0, str(REPO))
+    from bench.analysis import diff_ci, holm_bonferroni, paired_vectors
+    from bench.metrics import mcnemar
+    rows = []
+    for (ds, cfg), (e, lo_doc, hi_doc, p_doc) in _TABLE_7.items():
+        va, vb = paired_vectors(nano_run(ds), "HDQA (full)", cfg)
+        eff, lo, hi = diff_ci(va, vb)
+        p = mcnemar(va, vb)["p"]
+        check(f"Table 7 effect {ds} {cfg}", eff, e, "manuscript Table 7", 0.051)
+        check(f"Table 7 CI low {ds} {cfg}", lo, lo_doc, "manuscript Table 7", 0.051)
+        check(f"Table 7 CI high {ds} {cfg}", hi, hi_doc, "manuscript Table 7", 0.051)
+        check(f"Table 7 McNemar p {ds} {cfg} (relative)", p / p_doc, 1.0, "manuscript Table 7", 0.006)
+        rows.append({"set": ds, "variant": cfg, "component": {"w/o decomposition": "decomposition", "w/o typed retrieval":
+                     "relation-guided retrieval", "w/o pruning": "pruning"}[cfg], "n_paired": len(va),
+                     "acc_strict": pct(va), "acc_variant": pct(vb), "effect_pp": round(eff, 1), "ci_lo": round(lo, 1),
+                     "ci_hi": round(hi, 1), "p_mcnemar": p, "budget_matched": cfg != "w/o decomposition"})
+    holm = holm_bonferroni({f"{r['set']}|{r['variant']}": r["p_mcnemar"] for r in rows})
+    for r in rows:
+        r["holm_significant"] = holm[f"{r['set']}|{r['variant']}"]["significant_corrected"]
+    return write("fig_ablation_forest", rows)
+
+
 def load_all() -> dict:
     d = {"comparators": comparators(), "efficiency": efficiency(), "backbones": backbones(), "stages": stages(),
          "counterfactual": counterfactual(), "stress": stress(), "bounds": bounds(), "decomposition": decomposition(),
          "memory_write": memory_write(), "memory_real": memory_real(), "linking": linking(),
-         "calls": calls_per_question(), "judge_cm": judge_confusion()}
+         "calls": calls_per_question(), "judge_cm": judge_confusion(), "strata": subgraph_strata(),
+         "metrics": metric_conventions(), "flows": suppression_flows(), "provenance": provenance_audit(), "kappa": kappa_by_category(),
+         "forest": ablation_forest()}
     with open(OUT / "verification.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["quantity", "value_from_result_file", "documented_value", "documented_in", "status"])
@@ -432,4 +708,5 @@ def load_all() -> dict:
 
 if __name__ == "__main__":
     load_all()
-    print(f"{len(CHECKS)} checks passed; CSVs in {OUT.relative_to(REPO)}")
+    n_diff = sum(1 for c in CHECKS if c[4].startswith("DIFFERS"))
+    print(f"{len(CHECKS) - n_diff} checks passed, {n_diff} documented values differ (recorded); CSVs in {OUT.relative_to(REPO)}")
