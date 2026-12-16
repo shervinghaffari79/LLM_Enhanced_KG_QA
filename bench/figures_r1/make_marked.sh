@@ -24,6 +24,8 @@ open('diffbib.bib','w').write(open('sn-bibliography.bib').read()+'\n'+'\n\n'.joi
 PY
 sed -i 's/\\bibliography{sn-bibliography}/\\bibliography{diffbib}/' diff.tex
 fi
+# additions blue, deletions small red type (strike-through breaks on \ref inside deleted text)
+sed -i 's|^\\providecommand{\\DIFaddtex}\[1\]{.*|\\providecommand{\\DIFaddtex}[1]{{\\protect\\color{blue}#1}} %DIF PREAMBLE|; s|^\\providecommand{\\DIFdeltex}\[1\]{.*|\\providecommand{\\DIFdeltex}[1]{{\\protect\\color{red}\\small #1}} %DIF PREAMBLE|' diff.tex
 latexmk -pdf -interaction=nonstopmode diff.tex >/dev/null 2>&1 || true
 python3 -I - "$OLDAUX" <<'PY'
 import re,sys
