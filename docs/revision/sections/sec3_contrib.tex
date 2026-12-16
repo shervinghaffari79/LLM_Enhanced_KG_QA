@@ -1,0 +1,73 @@
+\section{Contributions and Research Questions}\label{sec:objectives}
+
+This paper studies both gaps with one retrieval pipeline and one memory store,
+each evaluated on its own benchmarks and then together. HDQA (Hierarchical
+Decomposition for Question Answering) decomposes a question into single-hop
+sub-questions, retrieves evidence by following relations from the entities the
+question names rather than by flat similarity, prunes the result to a budget that
+grows with the number of sub-questions, and answers under a source policy that
+sets how strictly the model is held to that evidence. The memory store, DCM
+(Dual-Cylinder Memory), combines known techniques: it resolves conflicts when a
+statement is written, as Mem0 does \citep{chhikara2025mem0}, and keeps a retired
+statement with a pointer to its replacement instead of deleting it. The paper
+makes four contributions, each defined by what it adds to prior work.
+
+\begin{enumerate}
+\item \emph{Relation-guided, entity-anchored retrieval without training.} Trained
+KG retrievers and planners such as RoG, GNN-RAG and SubgraphRAG must be fitted to
+a graph, and training-free agents such as Think-on-Graph pay for their search
+with many model calls. HDQA ranks relations from the anchor entities with
+off-the-shelf encoders, and the model is called only to decompose the question and to
+answer it, a few calls per question rather than one per search step. At equal evidence
+budgets it places the answer in the context more often than dense retrieval over
+the same subgraph, and it transfers to graphs outside the Freebase benchmarks.
+On WebQSP and CWQ it remains below the trained systems, which we report alongside
+its advantages (Section~\ref{sec:results}).
+\item \emph{A measured cost of strict grounding.} The knowledge-conflict
+literature shows that retrieved evidence can override correct parametric
+knowledge; we quantify this per question. Under a strict policy the pipeline
+loses a substantial share of the questions its backbone answers correctly without
+retrieval, and a complementary policy that declares when it used the model's own
+knowledge recovers most of that loss. A strict-first cascade keeps a strict answer
+wherever one exists. We test whether strict answers depend on the evidence by
+removing or editing it, and we audit the declared sources rather than trusting
+them.
+\item \emph{An empirical study of write-time supersession in conversational
+memory.} Write-time conflict handling and versioning are not new; the
+contribution is a component-level measurement of what they do. Of the design
+elements of DCM, only supersession has a measurable effect. It improves accuracy
+on streams in which facts change and keeps retired facts recoverable, but it does
+not improve answer accuracy on real conversations, which contain few conflicts.
+The organization into two cylinders and several layers is an engineering choice
+with no measured benefit.
+\item \emph{Two measurement findings for the field.} The answer-matching
+convention alone can change a grounded system's score by more than any component
+does, and benchmarks that supply only the minimal proof for each question cannot
+reveal a retrieval effect, because there is nothing to retrieve. We report every
+result under its convention and evaluate the same questions with and without a
+distractor pool.
+\end{enumerate}
+
+Table~\ref{tab:rqs} states the eight questions the evaluation answers and the
+evidence used to answer each.
+
+\begin{table}[h]
+\caption{Research questions and the evidence used to answer them.}
+\label{tab:rqs}
+\centering
+\footnotesize
+\begin{tabular}{@{}P{0.07\textwidth}P{0.58\textwidth}P{0.25\textwidth}@{}}
+\toprule
+ID & Research question & Primary evidence \\
+\midrule
+RQ1 & Does relation-guided retrieval from anchor entities find the answer more often than flat dense retrieval at equal evidence budgets, and does this improve accuracy? & Table~\ref{tab:ablation}; Fig.~\ref{fig:decomposition-controls}; Table~\ref{tab:kgqagen-stress} \\
+RQ2 & Which HDQA components contribute to answer accuracy once the evidence budget is held fixed? & Table~\ref{tab:ablation}; Fig.~\ref{fig:decomposition-controls} \\
+RQ3 & How does source policy affect the interaction between retrieved and parametric knowledge? & Tables~\ref{tab:main} and \ref{tab:knowledge}; Figs.~\ref{fig:outcomes} and \ref{fig:policy-backbones} \\
+RQ4 & What accuracy, coverage, grounding, and efficiency trade-offs result from the design? & Tables~\ref{tab:coverage}, \ref{tab:provenance-detail}, \ref{tab:efficiency}; Fig.~\ref{fig:counterfactual} \\
+RQ5 & Do the findings persist across legacy Freebase benchmarks, a newer Wikidata benchmark, and three backbones? & Tables~\ref{tab:main} and \ref{tab:ablation}; Fig.~\ref{fig:policy-backbones} \\
+RQ6 & How does HDQA compare with trained and training-free KG-RAG systems on identical questions, and at what cost? & Figs.~\ref{fig:external-comparators} and \ref{fig:efficiency-tog} \\
+RQ7 & Does write-time supersession improve persistent conversational memory over a flat store, on streams in which facts change and on real conversations? & Tables~\ref{tab:longmemeval-memory}--\ref{tab:fact-consolidation}; Fig.~\ref{fig:memory-write-path} \\
+RQ8 & What does the memory store add when it is combined with HDQA in one task? & Table~\ref{tab:joint-task} \\
+\bottomrule
+\end{tabular}
+\end{table}
