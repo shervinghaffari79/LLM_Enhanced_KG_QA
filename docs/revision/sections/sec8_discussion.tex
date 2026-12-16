@@ -1,0 +1,298 @@
+\section{Discussion and Implications}\label{sec:discussion}
+
+The sections below cover what the results mean and where they matter in
+practice. Section~\ref{subsec:discussion-retrieval} and
+Section~\ref{subsec:discussion-pruning} address the pipeline's own design
+choices. Section~\ref{subsec:discussion-source} gives the paper's main practical
+implication: the choice between strict and complementary grounding should follow
+from how complete the deployment's knowledge graph is and how reliably the
+backbone follows the answer format, not be fixed in advance.
+Section~\ref{subsec:discussion-metrics} is a methodological implication for the
+field: two measurement choices moved results more than any system component did,
+so results in this area are hard to compare across papers unless the metric and
+benchmark are stated alongside them.
+
+\subsection{Contribution of Relation-Guided Graph Retrieval}\label{subsec:discussion-retrieval}
+
+The evidence for relation-guided retrieval rests less on the size of one effect
+than on where its effects appear. On KGQAGen the substitution of dense retrieval
+costs 15.4 points when the proof is embedded in a pool of distractors and nothing
+when only the proof is supplied (Table~\ref{tab:ablation}). A component that
+helped everywhere by the same margin would be hard to interpret, since it could
+reflect the pipeline's overall advantage over the baseline; a component that helps
+only when there is something to retrieve is behaving like a retriever. On the
+Freebase benchmarks the cleanest estimate is the difference between the arm
+without decomposition and dense retrieval, which share a single retrieval pass and
+the same budget: 7.4 points on WebQSP and 1.7 on CWQ. The larger gaps of 13.1 and
+5.7 points between the full system and dense retrieval also contain the extra
+budget that the plan unlocks (Section~\ref{subsec:ablation}).
+
+At equal budgets the advantage shows most clearly in the evidence rather than in
+the answers. On held-out CWQ questions, relation-guided retrieval places the answer
+in the context more often than dense retrieval (65.5 against 56.5\%, 33 : 15,
+$p = 0.013$; 66.5 against 55.5\% at 1{,}000 tokens, 36 : 14, $p = 0.003$), yet the
+accuracy gain is not significant (20 : 12, $p = 0.22$), because the strict reader
+abstains on many questions whose answer is in its context. Where questions need
+more hops the gain reaches the answers: on MetaQA 3-hop, over a graph outside
+Freebase, relation-guided retrieval is 20 points more accurate at equal budget
+(26 : 6, $p = 0.0005$). The advantage also depends on complete evidence. In the
+KGQAGen stress test it holds with the full proof in the pool and disappears once
+proof edges are removed (Table~\ref{tab:kgqagen-stress}).
+
+Stratifying by supplied subgraph size refines the picture
+(\ref{app:stratified}, Fig.~\ref{fig:strata-subgraph}). On WebQSP the gap to
+dense retrieval is largest on small subgraphs and closes as they grow, from 27.1
+to 16.2 and 2.8 points, the last within noise. The change comes from dense
+retrieval: the share of questions it answers rises from 67.8\% to 80.7\% with
+subgraph size, while HDQA-strict answers about 80\% throughout
+(Table~\ref{tab:strata-levels}). On CWQ the gap widens slightly instead, from 3.3
+to 7.1 points. The advantage of relation-guided retrieval is therefore not
+concentrated in the larger subgraphs, and we do not have a tested explanation for
+why dense retrieval abstains more often on the small WebQSP subgraphs.
+
+The comparison is narrow by construction. The dense comparator sees the same
+subgraph, keeps the same number of candidates, and passes them through the same
+pruner and the same generator. What it does not do is use the topic entities or
+follow relations. Only the difference measured at equal budget can therefore be
+attributed to graph structure, not to evidence volume or to the language model.
+
+Our hypothesis for why structure helps is that ranking relations is a better use
+of a weak similarity signal than ranking triples. A subgraph contains far fewer
+distinct relations than edges, so the encoder is asked an easier question, and
+the traversal of Section~\ref{subsec:retrieval} then lets graph structure decide
+which triples can be reached at all. The experiments are consistent with this
+account but do not test it directly.
+
+Measured against other systems, HDQA's contribution is not higher in-distribution
+accuracy. Trained retrievers are more accurate on the benchmarks they were trained
+for, because they retrieve the answer more often
+(Section~\ref{subsec:main-results}). RoG plans whole relation paths for the
+question as a single unit, and on graphs outside its training data none of those
+paths exist, so it falls 39 and 75 points behind HDQA. Think-on-Graph explores the
+graph step by step with the same backbone and is level with HDQA on three
+datasets, but it needs three to five times as many LLM calls per correct answer
+(Section~\ref{subsec:efficiency}), and it answers 29\% of WebQSP and 59\% of CWQ
+questions through its fallback to the model's own knowledge after the search
+exhausts its depth. That fallback is close in spirit to the complementary policy,
+but it is an implicit failure mode rather than a policy the system declares, as
+the strict and complementary arms do here. FiDeLiS's candidate pre-selection is
+the closest precedent for a pruning stage, though it narrows candidates inside the
+search loop rather than after retrieval and so does not isolate the accuracy--cost
+trade-off of Section~\ref{subsec:discussion-pruning}. What HDQA offers is a
+training-free pipeline whose stages are measured separately, which transfers to
+unseen graphs and costs a fraction of iterative search.
+
+This is also why the retrieval regime matters, not only the proof-only one
+(Section~\ref{subsec:related-kgrag}): our own proof-only numbers alone would have
+suggested that relation-guided retrieval contributes nothing, when the flat result
+was a property of that evaluation, not of the system.
+
+\subsection{Pruning as an Accuracy--Efficiency Trade-off}\label{subsec:discussion-pruning}
+
+Pruning is the one HDQA component our results do not support as an accuracy
+mechanism. Removing it improves accuracy by 4.6 points on WebQSP and 3.2 on CWQ,
+and both effects hold after correction (Table~\ref{tab:ablation}). We state this
+plainly rather than present the pruner as a contribution just because the full
+pipeline performs well overall.
+
+The pruner is rarely where an answer disappears. In the Qwen3.8-27B stage logs it
+is the first point of failure for only 2.5\% of questions
+(Fig.~\ref{fig:failure-stages}), and on the questions it costs the main backbone
+it discarded the answer-bearing triple in 41.2\% of WebQSP and 10.3\% of CWQ
+cases; otherwise the answer stayed in the context and the reader did worse with
+less around it. Selecting connected paths instead of top-scoring triples did not
+help (Section~\ref{subsec:ablation}). The budget, rather than the traversal or the
+selection rule, is what limits the evidence: retrieving deeper or wider raises the
+share of questions whose answer is retrieved, but the share whose answer survives
+into the context stays at 76.7\% on WebQSP in every setting tested
+(Fig.~\ref{fig:retrieval-bounds}).
+
+The defensible claim is therefore narrower. The pruner reduces the evidence the
+generator must read, and the accuracy it costs is the price of that reduction.
+Whether the price is worth paying depends on the deployment. At the context sizes
+in Table~\ref{tab:efficiency} the saving is not large enough to justify losing
+three to five points, so for the settings measured here we recommend a larger
+budget than our default. The adaptive budget of Eq.~\eqref{eq:budget} addresses
+the case where the budget is too small for a compositional question, but not the
+case where it exceeds the useful evidence, in which a greedy selection keeps
+adding weakly related triples (Section~\ref{subsec:ablation}).
+
+A relevance-gated policy rather than a budget-filling one is the obvious next step,
+and the relative score floor described in Section~\ref{subsec:pruner} is
+implemented for it. We have not swept the threshold, so we do not report it as a
+result. Establishing where relevance gating overtakes budget filling is the
+experiment we would prioritize next.
+
+\subsection{Knowledge Suppression and Source-Aware Generation}\label{subsec:discussion-source}
+
+The largest effect measured in this paper is not a retrieval component but the
+instruction given to the generator. On the main backbone it is worth 16.2 points
+on WebQSP and 29.8 on CWQ, more than any structural component
+(Tables~\ref{tab:main} and \ref{tab:ablation}). Its size depends on the backbone,
+from 8.0 to 42.7 points across the four backbone samples
+(Fig.~\ref{fig:policy-backbones}), but it favors the complementary policy on all
+of them.
+
+Instructing a model to answer only from retrieved triples does not merely fail to
+add knowledge when retrieval is incomplete; it removes knowledge the model already
+had. Strict grounding loses 25.9\% of the questions the backbone answers correctly
+on its own on WebQSP and 58.7\% on CWQ (Table~\ref{tab:lost-stages}), in two ways.
+In 30.8\% and 44.6\% of the lost questions the reader abstains although the answer
+string is in its context, and in 27.6\% and 39.7\% it abstains because retrieval
+never found the answer, a retrieval failure that the instruction converts into an
+abstention. Strict grounding is usually justified as a safeguard against
+unsupported generation, and the counterfactual test shows that it does make
+answers follow the evidence (Fig.~\ref{fig:counterfactual}), but the cost is rarely
+quantified, and on the Freebase benchmarks it exceeds what the retrieval pipeline
+contributes.
+
+The complementary policy is a modest change with a large effect. It keeps the
+graph authoritative where it speaks, allows parametric knowledge where the graph is
+silent, and asks the model to declare which it used. The declaration is a
+self-report and is only as reliable as the backbone makes it. In the audited
+sample, graph declarations were mostly supported by the context, but parametric
+ones were correct for only about a third of answers, and one backbone omits the
+declaration on a third of CWQ replies (Table~\ref{tab:provenance-audit}). Provenance
+at the level of the individual answer therefore remains a claim about what the
+model reports, not about what it used. What the policy preserves is that
+grounding stays measurable, because groundedness and citation checks are computed
+from the answer and the context and do not depend on the declaration.
+
+The size of the effect depends on how often retrieval fails, which is why it is
+large on CWQ, smaller on WebQSP, and near zero on both KGQAGen regimes, where the
+graph nearly always contains the answer. The choice of policy should therefore
+follow from properties of the deployment rather than be fixed in advance. A system
+operating over a complete and trusted graph loses little by grounding strictly. A
+system operating over a partial graph, which is the normal case for scholarly and
+enterprise knowledge bases, gives up a great deal. The backbone matters as well.
+Where it follows the answer format reliably, as both OpenAI models do, the
+complementary policy is the most accurate. Where it does not, the strict-first
+cascade keeps most of the benefit while returning the strict answer whenever one
+exists; with Qwen3.8-27B on CWQ it reaches 51.0 against 48.5 for the complementary
+policy (Section~\ref{subsec:knowledge-interaction}).
+
+\subsection{Benchmark and Metric Sensitivity}\label{subsec:discussion-metrics}
+
+Two measurement choices in this work moved results by more than any component we
+studied, and both would have been invisible in a paper that reported only its
+headline numbers (Fig.~\ref{fig:metric-conventions}). The first is the
+answer-matching convention. The same HDQA-strict predictions score 95.0 under
+output containment and 85.8 under strict set equality on KGQAGen-SP, and the
+spread is wider still on WebQSP, where the no-retrieval baseline falls from 74.2
+to 14.8 (Table~\ref{tab:metric-sensitivity}). Both conventions are called exact
+match in the literature we compare against. A comparison drawn across that
+boundary is not merely weak but arbitrary, and the direction of the error depends
+on which convention each side happened to use. This is why every table in this
+paper names its convention and why no table mixes two.
+
+The second is more specific and, we think, more instructive. KGQAGen linearizes
+entities together with their Wikidata identifiers, so a system that grounds its
+answer in the supplied context copies the identifier along with the label, while a
+system answering from memory does not. Under strict set equality the identifier
+makes the answer wrong. Removing it raises HDQA-strict from 18.2 to 85.8, a
+difference of 67.6 points, and HDQA-complementary by 51.4 points, while the
+no-retrieval baseline does not move. Before normalization the grounded
+configuration scores below the parametric baseline, 18.2 against 35.3, so the
+artifact is large enough to reverse their order. It looks like a system failure
+and is entirely a formatting interaction between how the benchmark linearizes
+evidence and how it scores answers. We would not have found it by inspecting
+aggregate scores, since 18.2 against 35.3 is a plausible-looking result; it was
+found by reading the predicted strings. The semantic judge used by KGQAGen is
+asymmetric in the same way, adding 16.3 points to the no-retrieval baseline but
+only 0.7 to HDQA-strict (Table~\ref{tab:lasm}).
+
+The general point is that in KG-augmented generation the evidence format and the
+scoring rule are coupled, because grounded systems copy from the evidence and
+ungrounded ones do not. Any normalization that touches surface form will
+therefore affect grounded and parametric systems asymmetrically. We recommend
+reporting at least two conventions, as Table~\ref{tab:metric-sensitivity} does,
+so that a reader can see whether a result depends on the rule that produced it.
+
+A related caution applies to the benchmarks themselves. WebQSP and CWQ remain the
+standard comparison points, but on both of them the parametric baseline is strong,
+which is consistent with these datasets being well represented in pretraining data
+and with their known label noise. A newer and verified benchmark gives a different
+and more favorable picture of grounding (Table~\ref{tab:main}). Neither picture is
+the whole truth, and reporting only the more favorable one would be a choice about
+presentation rather than a finding.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_metric_conventions.pdf}
+\caption{The same predictions scored under different answer-matching conventions (gpt-5.4-nano). (A--C) Output containment, answer containment, any-entity match and strict set EM (and LASM on KGQAGen) for the no-retrieval baseline, HDQA-strict and HDQA-complementary on WebQSP, CWQ and KGQAGen with the supplied proof. (D) Strict set EM on KGQAGen before and after the trailing Wikidata identifier is removed from answers. (E) Strict set EM and the semantic judge (LASM) on KGQAGen. Numbers give the change in points.}
+\label{fig:metric-conventions}
+\end{figure}
+
+\subsection{Limitations}\label{subsec:limitations}
+
+The source-policy results hold on three backbones, but most other results rest on
+fewer. The structural ablations and the main tables use one backbone,
+gpt-5.4-nano; the controls for decomposition and retrieval, the stress test, the
+counterfactual test and the external comparisons use Qwen3.8-27B; and the
+replications with gpt-6-luna and with Qwen3.8-27B cover 150 to 400 questions per
+dataset rather than 1{,}000. Whether the component effects hold for a larger or
+differently trained model is therefore not established, and since the largest
+effect in the paper is a prompt policy, its size is more plausibly model-specific
+than a retrieval effect. Meta-learning methods designed to adapt across models and
+task distributions from limited data offer one way to test such transfer more
+systematically than by re-running the full benchmark suite on every new model
+\citep{bahranifard2026comprehensive}.
+
+Each configuration was run once per dataset. Three repeat runs on 150 CWQ
+questions put the run-to-run standard deviation at 0.4 to 0.8 points for the HDQA
+arms and 1.9 points for the no-retrieval baseline, with 8.7 to 14.7\% of
+individual answers changing between runs, so differences of one or two points
+should not be interpreted; the differences we draw conclusions from are several
+times larger and are tested on paired questions. The WebQSP and CWQ runs pre-date
+the counter for failed API calls, and a failed call parses as an abstention. The
+logs bound this effect: no empty prediction in any run came from a call that
+returned no output, so the abstentions in Table~\ref{tab:coverage} are genuine.
+
+The Freebase results use random 1{,}000-question samples rather than the full test
+splits. The sampling filters require a non-empty subgraph, answer and topic entity,
+which excluded no question from either split, but the absolute numbers are still
+not directly comparable to work that evaluates the complete split. Topic entities
+are benchmark-provided strings. A linker that sees only the question recovered a
+gold anchor for 85\% of questions and left accuracy within noise of the benchmark
+anchors, and removing 20 or 40\% of anchors at random had no significant effect
+(\ref{app:stratified}, Fig.~\ref{fig:entity-linking}), but linking mentions
+against an open knowledge base remains untested.
+
+The KGQAGen retrieval regime is constructed rather than natural. Distractors are
+drawn from the proofs of other questions, which keeps them in-domain and keeps the
+gold proof always present. The stress test shows that the retrieval advantage
+depends on that completeness (Table~\ref{tab:kgqagen-stress}), and it does not
+test contradictory facts about the same entity or near-duplicate evidence, which a
+real corpus would contain and which would make retrieval harder.
+
+Comparisons with published systems are matched only where stated. The published
+rows of Table~\ref{tab:main} and the systems in Tables~\ref{tab:locomo-memory} and
+\ref{tab:longmemeval-memory} use different backbones, prompts, splits and scoring
+implementations; they indicate the difficulty of each task, and we draw no ranking
+claims from them. On identical questions, trained retrievers remain more accurate
+than HDQA on the benchmarks they were trained for.
+
+Several implementation values were fixed rather than tuned, including the
+retrieval bounds, the candidate cap, the base budget and the per-node budget
+increment (Table~\ref{tab:hyperparameters}). The retrieval bounds were evaluated
+end to end on only 60 questions per dataset, where no setting differed
+significantly (Fig.~\ref{fig:retrieval-bounds}), and the pruning result in
+Section~\ref{subsec:discussion-pruning} indicates that the budget is not optimal.
+Decomposition has no measurable effect on accuracy once budgets are matched, and
+the control could only have detected effects of about six to seven points.
+
+The provenance measures are limited in what they establish. A resolved citation
+shows that the model pointed at evidence it was given, and groundedness shows that
+the answer string appears in the context; neither verifies that the evidence
+entails the answer. The entailment audit covers 88 answers and was judged by
+another language model rather than by human annotators, and the counterfactual
+test uses synthetic edits on one dataset with one reader.
+
+The memory results carry further limitations. On both conversational
+benchmarks the answers are judged by the model that produced them; an independent judge
+agrees closely overall ($\kappa$ 0.90 to 0.96) but much less on single-session
+preference questions ($\kappa = 0.44$) (Table~\ref{tab:memory-real},
+Section~\ref{subsec:memory-limitations}). On real conversations DCM matches a
+reranked flat store but does not improve on it, the learned supersession detector
+wrongly supersedes 25.9\% of non-conflicting facts on the blind benchmark
+(Fig.~\ref{fig:memory-write-path}), and each memory configuration was run once.
