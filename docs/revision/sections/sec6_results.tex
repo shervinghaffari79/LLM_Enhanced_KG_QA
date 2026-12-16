@@ -1,0 +1,695 @@
+\section{Results}\label{sec:results}
+
+\subsection{End-to-End Accuracy and External Comparisons}\label{subsec:main-results}
+
+Table~\ref{tab:main} gives the end-to-end results for the main backbone, and the
+first thing worth noting is how strict grounding compares with the same backbone
+answering without retrieval. On WebQSP the strictly grounded pipeline reaches 69.3
+against 71.4 for the no-retrieval baseline, a difference that is not significant
+(185 questions lost against 164 gained, $p = 0.28$). On CWQ it reaches 29.1
+against 45.5, and here the deficit is large and significant ($p < 10^{-16}$). On
+this backbone, retrieval under a policy that forbids any other source therefore
+does not improve on answering from memory, and on CWQ it is clearly worse. The
+pattern depends on the backbone: it recurs with gpt-6-luna but not with
+Qwen3.8-27B (Section~\ref{subsec:knowledge-interaction}), and
+Section~\ref{subsec:knowledge-interaction} also traces where the losses arise.
+
+The same pipeline behaves very differently on KGQAGen-10k. In the retrieval regime
+HDQA-strict reaches 86.1 against 35.3 for the no-retrieval baseline, and the same
+ordering holds when only the proof is supplied. The benchmarks differ in several
+respects at once, so no single factor explains the contrast. The backbone already
+knows much of WebQSP and CWQ, which are old enough to overlap with its training data
+\citep{magar2022data}, whereas it answers only 35.3\% of KGQAGen questions without
+retrieval. The evidence also differs: the gold answer appears in the supplied
+subgraph for 96.7\% of WebQSP and 80.1\% of CWQ questions but for 99.9\% of
+KGQAGen questions, whose answers are verified against the proof, while the gold
+labels of the older benchmarks are noisy
+\citep{nahum2025labelerrors,northcutt2021pervasive}. Finally, the two benchmark
+families are scored under different conventions (Section~\ref{subsec:metrics}).
+Where the backbone's prior knowledge is weak and the graph reliably contains the
+answer, grounding pays off; Section~\ref{subsec:knowledge-interaction} returns to
+this contrast at the level of individual questions.
+
+On the Freebase benchmarks it is the source policy, not the retrieval, that
+changes the outcome. The complementary policy scores 85.5 on WebQSP and 58.9 on
+CWQ, 16.2 and 29.8 points above the strict policy and 14.1 and 13.4 points above
+the no-retrieval baseline. It is the best configuration measured on both
+datasets and comes within two points of the best on both KGQAGen regimes. The
+strict-first cascade of Eq.~\eqref{eq:cascade}, which falls back to the
+complementary answer only when the strict reader abstains, reaches 82.5 and 58.3
+on the same questions. We keep the strict arm throughout, because it measures
+what grounding costs.
+
+\begin{table}[h]
+\caption{Main measured comparison on the main backbone (gpt-5.4-nano), with published KGQA systems on WebQSP and CWQ for context.}
+\label{tab:main}
+\centering
+\scriptsize
+\begin{tabular}{@{}P{0.38\textwidth}rrrr@{}}
+\toprule
+Configuration & WebQSP & CWQ & KGQAGen-SP & KGQAGen-ret. \\
+& Containment & Containment & Strict EM & Strict EM \\
+\midrule
+IO (no KG) & 71.4 & 45.5 & 35.3 & 35.3 \\
+Dense RAG & 56.2 & 23.4 & \textbf{85.9} & 70.7 \\
+HDQA-strict & 69.3 & 29.1 & 85.8 & \textbf{86.1} \\
+HDQA-complementary & \textbf{85.5} & \textbf{58.9} & 84.4 & 84.9 \\
+\midrule
+RoG (LLaMA-2-7B, fine-tuned) & 85.7$^{H}$ & 62.6$^{H}$ & --- & --- \\
+GNN-RAG (LLaMA-2-7B+GNN, trained) & 85.7$^{H}$ & 66.8$^{H}$ & --- & --- \\
+Think-on-Graph (GPT-4) & 82.6$^{H}$ & 69.5$^{E}$ & --- & --- \\
+FiDeLiS (GPT-4-turbo) & 84.4$^{H}$ & 71.5$^{H}$ & --- & --- \\
+Decoding on Graphs (Qwen-2.5-7B)$^{\ddagger}$ & 92.7$^{H}$ & 76.2$^{H}$ & --- & --- \\
+KG-Agent (LLaMA-2-7B agent)$^{\dagger}$ & 83.3$^{H}$ & 72.2$^{H}$ & --- & --- \\
+Interactive-KBQA (GPT-4-Turbo) & 72.5$^{R}$ & 59.2$^{E}$ & --- & --- \\
+UniKGQA (RoBERTa PLM, non-LLM) & 77.2$^{H}$ & 51.2$^{H}$ & --- & --- \\
+\bottomrule
+\end{tabular}
+\par\raggedright\footnotesize
+Bold = best value per column, our configurations only. Dense RAG shares HDQA's
+candidate pool and pruner (Section~\ref{subsec:retrieval}). H = Hits@1, E = EM,
+R = RHits@1; unmarked cells use containment (this work). External rows use each
+system's own reported split rather than our 1{,}000-question sample and are not
+directly comparable with our rows; Fig.~\ref{fig:external-comparators} compares
+systems on identical questions. They report no KGQAGen result, since its only
+published baselines are the benchmark's own \citep{zhang2025diagnosing}.
+$^{\dagger}$Preprint. $^{\ddagger}$Filtered subset keeping only questions whose
+graph already contains the gold answer.
+\end{table}
+
+The published rows of Table~\ref{tab:main} come from other splits and partly
+other metrics, so we also compare HDQA with external systems on identical
+questions (Fig.~\ref{fig:external-comparators}), with Qwen3.8-27B as the HDQA
+backbone. On 400 WebQSP and 400 CWQ test questions, scored with our parser from
+the per-question predictions released for RoG and SubgraphRAG, the HDQA cascade
+reaches 77.8 and 49.2 and is 7.8 to 14.2 points below every trained comparator
+(Holm-corrected exact McNemar, $p \le 0.002$). The gap follows retrieval recall.
+The trained retrievers place the gold answer in their evidence for 87.0--94.5\% of
+WebQSP and 71.2--75.5\% of CWQ questions, against 78.8\% and 64.0\% for HDQA. When
+SubgraphRAG's trained retriever and HDQA's retrieval feed the same reader at
+HDQA's token budget (Fig.~\ref{fig:external-comparators}B), SubgraphRAG puts the
+answer in context more often (97\% against 79\% on WebQSP, 74\% against 64\% on
+CWQ) and is more accurate (94 against 75, 59 against 45). On the benchmarks they
+were trained for, trained retrievers are therefore more accurate than HDQA,
+because they retrieve the answer more often. Published graph-constrained and
+reasoning-alignment systems report higher numbers still, with a fine-tuned or
+substantially larger backbone \citep{luo2025graphconstrained,shen2025reasonalign}.
+
+The advantage of training does not carry over to graphs outside the training data.
+The released RoG checkpoint reaches 32 on MetaQA 3-hop and 11 on KGQAGen, against
+71 and 86 for HDQA (Fig.~\ref{fig:external-comparators}C; Holm $p < 10^{-7}$),
+because none of the relation paths it plans exist in either graph, and mapping its
+relations onto the graph does not recover the loss (32 and 33). Against a
+training-free method on the same backbone, Think-on-Graph
+(Fig.~\ref{fig:external-comparators}D), HDQA scores 75 against 80 on WebQSP, 45
+against 39 on CWQ, 71 against 51 on MetaQA 3-hop and 86 against 81 on KGQAGen.
+Only the MetaQA difference is significant (Holm $p = 0.0013$), so HDQA is level
+with Think-on-Graph on three datasets and ahead on the one requiring three hops,
+at a fraction of its cost (Section~\ref{subsec:efficiency}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_external_comparators.pdf}
+\caption{Comparison with external KG-RAG systems. (A) Accuracy on identical WebQSP and CWQ test questions ($n = 400$ per dataset), scoring the per-question predictions released for RoG and SubgraphRAG with the same answer parser as HDQA; HDQA-cascade is 7.8--14.2 points below every comparator (Holm-corrected exact McNemar, $p \le 0.002$). (B) HDQA retrieval and SubgraphRAG's trained retriever feeding the same Qwen3.8-27B reader and prompts at HDQA's token budget ($n = 100$ per dataset); diamonds mark the share of questions whose answer is in the reader's context (Holm $p < 0.0001$ and $p = 0.001$). (C) The released RoG checkpoint on graphs outside its training data ($n = 100$ per dataset); RoG's planned relation paths exist in neither graph, and numbers above bars are HDQA's margin in points (Holm $p < 10^{-7}$). (D) Think-on-Graph with the same backbone ($n = 100$ per dataset); numbers above bars are HDQA minus Think-on-Graph in points (Holm $p = 0.57, 0.57, 0.0013, 0.54$); the shaded group is significant. Parsed-answer containment except KGQAGen (strict set EM).}
+\label{fig:external-comparators}
+\end{figure}
+
+\subsection{Component Effects and Graph-vs-Dense Retrieval}\label{subsec:ablation}
+
+Table~\ref{tab:ablation} reports each component against the strict reference
+pipeline, so that the retrieval components are compared without the source policy
+changing at the same time. Replacing decomposition and relation-guided retrieval
+together with flat dense retrieval costs 13.1 points on WebQSP and 5.7 on CWQ, and
+removing decomposition alone costs 5.7 and 4.0 points; all four effects survive
+Holm--Bonferroni correction. Both comparisons, however, change two things at once.
+Without a plan, the ablated arm also receives the single-step budget $B_0$
+(Section~\ref{subsec:decomposer}), so on multi-step questions it answers from a
+smaller context than HDQA, which is visible in the lower input-token counts of
+dense retrieval in Table~\ref{tab:efficiency}.
+
+\begin{table}[!htbp]
+\caption{Structural ablations under the strict policy (gpt-5.4-nano). Effect is HDQA-strict minus the variant: a positive effect means the pipeline is better with the component than without it, and a negative effect means the pipeline is better without it. Score is the variant's own accuracy under the dataset's primary convention.}
+\label{tab:ablation}
+\centering
+\scriptsize
+\begin{tabular}{@{}p{3cm}p{3cm}p{2cm}p{2cm}p{2cm}p{2cm}@{}}
+\toprule
+Dataset & Variant & Score & Effect &95\% CI& $p$ \\
+\midrule
+\multirow{3}{*}{WebQSP} & No decomposition & 63.6 & $+5.7$ &$[+3.7, +7.7]$& $1.06\times10^{-7}$ \\
+& Flat dense retrieval & 56.2 & $+13.1$ & $[+9.8, +16.4]$&$4.58\times10^{-14}$ \\
+& No pruning & 73.9 & $-4.6$ & $[-6.4, -2.8]$&$2.10\times10^{-6}$ \\
+\hline
+\multirow{3}{*}{CWQ} & No decomposition & 25.1 & $+4.0$ &$[+2.1, +5.9]$& $8.16\times10^{-5}$ \\
+& Flat dense retrieval & 23.4 & $+5.7$ & $[+3.1, +8.3]$& $2.84\times10^{-5}$ \\
+& No pruning & 32.3 & $-3.2$ & $[-5.0, -1.4]$&$7.19\times10^{-4}$ \\
+\hline
+KGQAGen-SP & Flat dense retrieval & 85.9 & $-0.1$ & $[-0.3, +0.1]$& $1.000$ \\
+KGQAGen-ret& Flat dense retrieval & 70.7 & $+15.4$ & $[+13.1, +17.7]$ &$5.08\times10^{-33}$ \\
+\bottomrule
+\end{tabular}
+\par\raggedright\footnotesize All $p$-values are from continuity-corrected McNemar tests on discordant pairs. The no-decomposition and flat dense arms also receive the single-step budget $B_0$ on multi-step questions; Fig.~\ref{fig:decomposition-controls}A compares them at equal budgets.
+\end{table}
+
+With Qwen3.8-27B as the backbone, a control on 200 held-out CWQ questions
+separates the two (Fig.~\ref{fig:decomposition-controls}A). When the arms with and without
+decomposition receive the same budget, decomposition changes accuracy by $+0.5$,
+$0.0$ and $+1.5$ points at the adaptive budget and at fixed budgets of 600 and
+1{,}000 tokens (Holm $p = 1.0$ at each), and the comparison could have detected an effect of
+about six to seven points. The decomposition effect in Table~\ref{tab:ablation}
+is therefore attributable to the larger budget the plan unlocks rather than to
+the sub-questions themselves. Relation-guided retrieval, by contrast, places the
+answer in the context more often than dense retrieval at every budget (62.5
+against 56.5\%, 59.5 against 51.5\% and 63.0 against 55.5\%), which is where its
+advantage comes from. The same holds on MetaQA, where the plan predicts the hop
+depth correctly for 94\% of 3-hop questions and both retrievers receive equal
+budgets (Fig.~\ref{fig:decomposition-controls}B). On 3-hop questions HDQA-strict
+reaches 62 against 42 for dense retrieval (26 : 6, $p = 0.0005$), with the answer
+in context for 95\% of questions against 80\%. Relation-guided retrieval without
+decomposition, given the same predicted depth, also reaches 62, so on MetaQA too
+the plan contributes through the depth and budget it sets. Against
+chain-of-thought prompting over the same relation-guided evidence
+(Fig.~\ref{fig:decomposition-controls}C), HDQA-strict scores 72.0 against 67.0
+on WebQSP (14 : 4, $p = 0.031$) and 34.0 against 27.5 on CWQ (23 : 10,
+$p = 0.035$); neither difference survives Holm correction ($p = 0.062$ and
+$0.070$), and both remain ahead of chain-of-thought with dense retrieval (59.5 and
+28.5).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_decomposition_controls.pdf}
+\caption{Controls for decomposition and retrieval (Qwen3.8-27B). (A) CWQ accuracy (bars) and share of questions with the answer in context (diamonds) for HDQA-strict, relation-guided retrieval without decomposition, and dense retrieval at matched context budgets ($n = 200$); decomposition has no detectable effect (Holm $p = 1.0$ at every budget). (B) MetaQA 2-hop and 3-hop with hop depth predicted from the decomposition and equal budgets ($n = 100$ each); on 3-hop, HDQA-strict exceeds dense retrieval by 20 points (26 : 6, $p = 0.0005$). (C) HDQA-strict against chain-of-thought prompting with dense or relation-guided retrieval ($n = 200$ per dataset; versus CoT with relation-guided retrieval $p = 0.031$ and $0.035$, Holm 0.062 and 0.070).}
+\label{fig:decomposition-controls}
+\end{figure}
+
+The KGQAGen regimes test when a retrieval effect can appear at all. With only the
+proof supplied, replacing relation-guided retrieval with dense retrieval changes
+accuracy by $-0.1$ points, because with a median of five triples there is nothing
+for either retriever to select. When the same questions are placed in a pool of
+about four thousand triples, the same substitution costs 15.4 points
+($p = 5.1 \times 10^{-33}$), so the component matters exactly where retrieval is
+required. These runs anchor retrieval on the subjects of the gold proof. A stress
+test with anchors predicted from the question (Table~\ref{tab:kgqagen-stress})
+shows that the advantage depends on complete evidence. With the full proof in the
+pool HDQA-strict is ahead of dense retrieval by 3.5 points against hard
+distractors (8 : 1, $p = 0.039$) and by 3.0 points against random ones (7 : 1,
+$p = 0.070$), but once a quarter or half of the proof edges are removed dense
+retrieval is slightly ahead ($-1.5$ and $-3.0$ points, not significant).
+Retrieval components evaluated only with complete, proof-sized evidence can thus
+neither show nor rule out such an effect, consistent with audits finding that
+KG-RAG benchmark construction can mask component effects
+\citep{zhang2025diagnosing}. The complementary policy loses accuracy as the proof
+thins mainly because more of its replies omit the answer field (8.0\% with the
+full proof, 27.5\% with half of it).
+
+\begin{table}[!htbp]
+\caption{KGQAGen accuracy with complete proofs (hard or random distractors) and with 75\% or 50\% of proof edges kept, using anchors derived from the question (Qwen3.8-27B, $n = 200$ per regime). Accuracy in \%, 95\% Wilson intervals in brackets. Strict $-$ dense is the paired difference in points; pairs are questions answered only by HDQA-strict : only by dense retrieval ($p$, exact McNemar test). The last column is the share of HDQA-complementary replies without an \texttt{ANSWER:} field. The no-retrieval baseline scores 28.0 [22.2, 34.6].}
+\label{tab:kgqagen-stress}
+\centering
+\scriptsize
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+\makecell{Proof\\edges} & Distractors & HDQA-strict & \makecell{Dense\\retrieval} & \makecell{HDQA-\\complementary} & \makecell{Strict $-$\\dense} & Pairs & $p$ & \makecell{No \texttt{ANSWER:}\\(\%)} \\
+\midrule
+100\% & hard & \textbf{87.5} [82.2, 91.4] & 84.0 [78.3, 88.4] & 81.0 [75.0, 85.8] & $+3.5$ & 8 : 1 & 0.039 & 8.5 \\
+100\% & random & \textbf{87.0} [81.6, 91.0] & 84.0 [78.3, 88.4] & 83.0 [77.2, 87.6] & $+3.0$ & 7 : 1 & 0.070 & 8.0 \\
+75\% & random & 76.5 [70.2, 81.8] & \textbf{78.0} [71.8, 83.2] & 70.0 [63.3, 75.9] & $-1.5$ & 7 : 10 & 0.629 & 17.0 \\
+50\% & random & 62.5 [55.6, 68.9] & \textbf{65.5} [58.7, 71.7] & 60.5 [53.6, 67.0] & $-3.0$ & 9 : 15 & 0.307 & 27.5 \\
+\bottomrule
+\end{tabular}
+\par\raggedright\footnotesize Bold: best accuracy in each row. Hard distractors are triples from other questions, not contradicting facts about the same entity.
+\end{table}
+
+Pruning is the one component with a negative effect. Removing it improves strict
+accuracy by 4.6 points on WebQSP and 3.2 on CWQ, both significant, and raises
+coverage and selective accuracy together (Table~\ref{tab:coverage}). Two
+mechanisms contribute. On the questions answered only without pruning (68 on
+WebQSP, 58 on CWQ), the pruner discarded the answer-bearing triple in 41.2\% and
+10.3\% of cases; in the rest the answer remained in the pruned context but the
+reader abstained or answered wrongly. At the same time 78\% and 81\% of the
+triples the pruner keeps receive a negative cross-encoder score, so the budget is
+largely filled with weakly related triples. A structure-preserving selector that
+favours connected paths did not place the answer in context more often than
+cross-encoder ranking at equal budgets on CWQ (4 : 1, 4 : 4 and 2 : 0 at three
+budgets; none significant), and on MetaQA both were already at ceiling. The
+pruner is therefore not an accuracy mechanism in these experiments. What it buys
+is context size, which Section~\ref{subsec:efficiency} quantifies, and
+Section~\ref{subsec:discussion-pruning} discusses whether that trade is worth
+making.
+
+\subsection{Interaction Between Retrieved and Parametric Knowledge}\label{subsec:knowledge-interaction}
+
+Table~\ref{tab:knowledge} explains the results of
+Section~\ref{subsec:main-results} by separating what retrieval adds from what it
+removes. It takes the questions the backbone answers correctly without retrieval
+and records how many of them the grounded pipeline gets wrong (lost), and how many
+of the remaining questions it answers correctly (gained), both as percentages of
+all questions. Under the strict policy the pipeline loses 18.5\% of WebQSP and
+26.7\% of CWQ questions, which is 185 of the 714 questions the backbone knew on
+WebQSP and 267 of 455 on CWQ, while it gains 16.4\% and 10.3\%. The net change
+equals the difference from the no-retrieval baseline in Table~\ref{tab:main}.
+Fig.~\ref{fig:outcomes} shows how the outcomes divide into correct, wrong and
+abstained answers for every configuration.
+
+\begin{table}[h]
+\caption{Effect on questions already answered correctly by the parametric backbone (gpt-5.4-nano). All values are percentages of the evaluated questions (1{,}000 per Freebase dataset, 1{,}079 per KGQAGen regime): backbone-correct is the accuracy without retrieval, and net, gained minus lost, is the accuracy change from retrieval in points.}
+\label{tab:knowledge}
+\centering
+\footnotesize
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Dataset & Policy & Backbone-correct (\%) & Lost (\%) & Gained (\%) & Net (points) \\
+\midrule
+WebQSP & Strict & 71.4 & 18.5 & 16.4 & $-2.1$ \\
+WebQSP & Complementary & 71.4 & \textbf{4.7} & \textbf{18.8} & \textbf{{\boldmath$+14.1$}} \\
+CWQ & Strict & 45.5 & 26.7 & 10.3 & $-16.4$ \\
+CWQ & Complementary & 45.5 & \textbf{8.9} & \textbf{22.3} & \textbf{{\boldmath$+13.4$}} \\
+KGQAGen-SP & Strict & 35.3 & \textbf{1.0} & \textbf{51.5} & \textbf{{\boldmath$+50.5$}} \\
+KGQAGen-SP & Complementary & 35.3 & 1.2 & 50.3 & $+49.1$ \\
+KGQAGen-retrieval & Strict & 35.3 & 1.0 & \textbf{51.8} & \textbf{{\boldmath$+50.8$}} \\
+KGQAGen-retrieval & Complementary & 35.3 & \textbf{0.9} & 50.5 & $+49.6$ \\
+\bottomrule
+\end{tabular}
+\par\raggedright\footnotesize Bold: the better policy within each dataset.
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/fig8_outcome_decomposition.pdf}
+\caption{Outcome of every question by configuration (gpt-5.4-nano): share answered correctly, answered wrongly, and abstained on WebQSP (a), CWQ (b), and KGQAGen with the supplied proof (c) or with the retrieval pool (d). Which known answers retrieval preserves or loses is reported in Table~\ref{tab:knowledge}.}
+\label{fig:outcomes}
+\end{figure}
+
+Replaying the pipeline on the lost questions shows that the losses have several
+sources (Table~\ref{tab:lost-stages}). On WebQSP, 34.1\% of the lost questions are
+answered with a wrong entity, and in 28 of these 63 cases the correct answer was
+present in the context. Another 30.8\% are abstentions although the answer string
+appears in the context, 27.6\% are abstentions because the answer never reached the
+candidate set (absent from the subgraph or missed by the traversal), and 7.6\% are
+abstentions after the pruner removed the answer. On CWQ abstentions dominate
+(87.6\% of the lost questions): 44.6\% with the answer string in the context and
+39.7\% because retrieval never found it, with 3.4\% lost at the pruner and 12.4\%
+answered wrongly. Presence of the answer string is not entailment, so the
+in-context category is an upper bound on what the context actually supported.
+Strict grounding therefore loses knowledge in two ways. The reader declines to
+use, or overrides, an answer that the context contains, which suppresses knowledge
+the model already had \citep{xu2024knowledgeconflict,xie2024chameleon}, and
+retrieval fails to supply the answer at all, which under the strict instruction
+also turns a known answer into an abstention.
+
+\begin{table}[!htbp]
+\caption{Where the questions the backbone answers without retrieval (known) are lost under the strict policy (gpt-5.4-nano, the sample of Table~\ref{tab:knowledge}; $n = 1{,}000$ per dataset, of which 185 and 267 known answers are lost). Lost abstentions are assigned to the first stage at which the gold answer is missing; lost questions answered with a wrong entity are counted separately (wrong answer), so the five middle columns add up to 100\%. Known is the share of all questions. The last two columns give the share of lost questions answered correctly without pruning or under the complementary policy.}
+\label{tab:lost-stages}
+\centering
+\scriptsize
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+& & & \multicolumn{5}{c}{\% of lost questions} & \multicolumn{2}{c}{Recovered, \% of lost} \\
+\cmidrule(lr){4-8}\cmidrule(lr){9-10}
+& & & \multicolumn{4}{c}{Abstained; answer first missing} & & & \\
+\cmidrule(lr){4-7}
+Dataset & \makecell{Known\\(\%)} & \makecell{Lost (\%\\of known)} & \makecell{Not in\\subgraph} & \makecell{Missed by\\traversal} & \makecell{Pruned\\out} & \makecell{In\\context} & \makecell{Wrong\\answer} & \makecell{No\\pruning} & \makecell{Compl.\\policy} \\
+\midrule
+WebQSP & 71.4 & 25.9 & 2.7 & 24.9 & 7.6 & 30.8 & 34.1 & 25.4 & \textbf{75.1} \\
+CWQ & 45.5 & 58.7 & 21.3 & 18.4 & 3.4 & 44.6 & 12.4 & 10.1 & \textbf{67.0} \\
+\bottomrule
+\end{tabular}
+\par\raggedright\footnotesize Bold: the remedy that recovers more lost questions.
+\end{table}
+
+Per-question stage logs with Qwen3.8-27B give the same picture for every question,
+not only for the lost ones (Fig.~\ref{fig:failure-stages}). Under the strict
+policy the first point of failure is missing retrieval for 19.0\% of WebQSP and
+35.0\% of CWQ questions, an answer present in the context but not given for 6.5\%
+and 28.5\%, and the pruner for 2.5\% on both. Table~\ref{tab:knowledge-stages}
+splits these flows by whether the backbone knew the answer. On CWQ the strict
+policy keeps 48.5\% of the known answers, losing 26.5\% of them to missing
+retrieval and 20.6\% to abstentions with the answer in context.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_failure_stages.pdf}
+\caption{First point of failure per question under the strict and complementary policies (Qwen3.8-27B, $n = 200$ per dataset). A question counts as \emph{not retrieved} when no retrieved triple contains a gold answer string, \emph{pruned out} when a retrieved answer is not kept in the context, and \emph{in context, not given} when the answer string is in the context but the reply is wrong or abstains. String presence does not imply that the context entails the answer.}
+\label{fig:failure-stages}
+\end{figure}
+
+\begin{table}[!htbp]
+\caption{What retrieval does to the questions the backbone answers correctly without retrieval (known) and to the rest (unknown), by the first pipeline stage at which the gold answer is missing (Qwen3.8-27B, $n = 200$ per dataset). Known is the share of all questions; preserved and the four lost columns are percentages of the known questions and add up to 100\%; gained and still wrong are percentages of the unknown questions. \emph{Not retrieved}: no retrieved triple contains a gold answer string; \emph{pruned out}: a retrieved answer is not kept in the context; \emph{in context}: the answer string is in the context. Both policies share the retrieval and the pruned context.}
+\label{tab:knowledge-stages}
+\centering
+\scriptsize
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+& & & \multicolumn{5}{c}{\% of known questions} & \multicolumn{2}{c}{\% of unknown} \\
+\cmidrule(lr){4-8}\cmidrule(lr){9-10}
+& & & & \multicolumn{4}{c}{Lost; answer first missing} & & \\
+\cmidrule(lr){5-8}
+Dataset & Policy & \makecell{Known\\(\%)} & Preserved & \makecell{Not\\retrieved} & \makecell{Pruned\\out} & \makecell{In context,\\abstained} & \makecell{In context,\\wrong} & Gained & \makecell{Still\\wrong} \\
+\midrule
+WebQSP & Strict & 69.0 & 79.0 & 15.9 & 2.9 & 2.2 & \textbf{0.0} & 56.5 & 43.5 \\
+ & Complementary & 69.0 & \textbf{89.1} & \textbf{7.2} & 2.9 & \textbf{0.0} & 0.7 & \textbf{66.1} & \textbf{33.9} \\
+\midrule
+CWQ & Strict & 34.0 & 48.5 & 26.5 & 2.9 & 20.6 & \textbf{1.5} & 26.5 & 73.5 \\
+ & Complementary & 34.0 & \textbf{77.9} & \textbf{11.8} & \textbf{1.5} & \textbf{2.9} & 5.9 & \textbf{33.3} & \textbf{66.7} \\
+\bottomrule
+\end{tabular}
+\par\raggedright\footnotesize Bold: the better policy within each dataset (more preserved or gained, fewer lost or still wrong).
+\end{table}
+
+The complementary policy mitigates these losses without removing them. On the
+main backbone it lowers the loss from 18.5\% to 4.7\% of WebQSP questions and from
+26.7\% to 8.9\% on CWQ, recovering 75.1\% and 67.0\% of the questions lost under
+the strict policy (Table~\ref{tab:lost-stages}), and raises the gain to 18.8\%
+and 22.3\%. Both datasets turn net positive because the remaining gains outweigh
+the residual losses. The reduction in loss (13.8 and 17.8 points) is larger than
+the increase in gain (2.4 and 12.0 points), so the policy mainly repairs lost
+knowledge rather than improving retrieval. With Qwen3.8-27B the same shift is
+visible stage by stage: on CWQ the complementary policy keeps 77.9\% of the known
+answers, and abstentions with the answer in context fall from 20.6\% to 2.9\% of
+them (Table~\ref{tab:knowledge-stages}).
+
+The sources the model declares under the complementary policy are consistent with
+this reading (Table~\ref{tab:source-declaration}). On WebQSP the model attributes
+76.6\% of its answers to the graph and is correct on 90.9\% of them, against
+65.8\% for the 19.9\% it attributes to its own knowledge. CWQ shows the same
+ordering, with 62.3\% accuracy on graph-attributed answers against 46.7\% on
+parametric ones, and it is the only dataset with a substantial share of mixed
+declarations (22.9\%), which are answered correctly 71.2\% of the time. The
+declarations are self-reports. In an audited sample (Section~\ref{subsec:provenance-results})
+graph and mixed labels were mostly correct, whereas parametric labels were correct
+for only about a third of answers, so the ordering supports the reading that the
+graph is the more reliable source where it speaks without establishing it. On
+both KGQAGen regimes nearly all answers are attributed to the graph.
+
+\begin{table}[h]
+\caption{Declared answer source under the complementary policy (gpt-5.4-nano). Share is the percentage of answers that declare each source (1{,}000 answers per Freebase dataset, 1{,}079 per KGQAGen regime); accuracy is conditional on the declared source.}
+\label{tab:source-declaration}
+\centering
+\footnotesize
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Dataset & Source & Share & Accuracy \\
+\midrule
+\multirow{3}{*}{WebQSP} & Graph & 76.6\% & \textbf{90.9\%} \\
+& Parametric & 19.9\% & 65.8\% \\
+& Mixed & 3.5\% & 80.0\% \\
+\addlinespace
+\multirow{3}{*}{CWQ} & Graph & 42.4\% & 62.3\% \\
+& Parametric & 34.7\% & 46.7\% \\
+& Mixed & 22.9\% & \textbf{71.2\%} \\
+\addlinespace
+\multirow{3}{*}{KGQAGen-SP} & Graph & 95.7\% & \textbf{86.2\%} \\
+& Parametric & 0.8\% & 11.1\% \\
+& Mixed & 3.4\% & 54.1\% \\
+\addlinespace
+\multirow{3}{*}{KGQAGen-ret.} & Graph & 95.7\% & \textbf{86.5\%} \\
+& Parametric & 0.5\% & 0.0\% \\
+& Mixed & 3.8\% & 53.7\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+KGQAGen produces a different picture. The strict pipeline loses only 1.0\% of the
+questions and gains more than half of them (51.5\% and 51.8\%), and the
+complementary policy changes little. Two properties of the benchmark explain the
+size of the gain. The backbone answers only 35.3\% of its questions without
+retrieval, so most answers can only come from the graph, and the verified proof
+that contains the answer is always part of the supplied evidence. Where retrieved
+evidence is reliable and nearly always present, strict grounding costs almost
+nothing. Its cost is therefore not a fixed property of grounding but depends on
+how often the graph fails to contain the answer and on how much the backbone
+already knows.
+
+These conclusions hold across backbones (Fig.~\ref{fig:policy-backbones}). The
+complementary policy is more accurate than the strict one on every backbone, by
+8.0 to 42.7 points. Strict grounding falls below the no-retrieval baseline on
+both OpenAI models, by 2.1 and 16.4 points with gpt-5.4-nano and by 5.3 and 28.0
+points with gpt-6-luna, but not with Qwen3.8-27B, which reaches 72.0 against 69.0
+on WebQSP and 34.0 against 34.0 on CWQ. On 200 further questions per dataset not
+used in any other analysis, Qwen3.8-27B confirms these results: the complementary
+policy beats the no-retrieval baseline (77.5 against 65.5, 43 : 19, $p = 0.003$;
+47.0 against 33.0, 42 : 14, $p = 0.0002$), the strict-first cascade does too (75.5
+against 65.5, $p = 0.021$; 47.5 against 33.0, $p = 0.0002$), and strict
+grounding again does not differ from the baseline. The policies also differ in
+how much they depend on the reply format. Qwen3.8-27B omits the answer field in
+32.5\% of its complementary CWQ replies; scored strictly, its complementary
+accuracy falls from 48.5 to 42.5, below the 51.0 of the cascade, which consults
+the complementary reply only when the strict reader abstains.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_policy_backbones.pdf}
+\caption{Effect of the source policy across backbones on WebQSP (A) and CWQ (B): no-retrieval baseline, HDQA-strict, the strict-first cascade (the strict answer, or the complementary answer when strict abstains) and HDQA-complementary for gpt-5.4-nano ($n = 1{,}000$), gpt-6-luna ($n = 150$), Qwen3.8-27B ($n = 200$) and Qwen3.8-27B on 200 further questions not used in any other analysis. Arrows and numbers give complementary minus strict in points. The red tick marks Qwen's CWQ complementary accuracy when replies without an \texttt{ANSWER:} field are scored as wrong. Parsed-answer containment.}
+\label{fig:policy-backbones}
+\end{figure}
+
+\subsection{Selective Prediction and Abstention}\label{subsec:selective}
+
+Accuracy over all questions hides an important difference between the policies,
+since a system that abstains and a system that answers wrongly get scored the same
+way \citep{kamath2020selective}, and Table~\ref{tab:coverage} separates the two.
+
+The strict pipeline is precise but narrow. On WebQSP it answers 81.2\% of
+questions and is correct on 85.3\% of the answered ones, against 99.4\% coverage
+at 71.8\% selective accuracy for the parametric baseline. On CWQ the same pattern
+is much stronger, with coverage of 40.2\% at 72.4\% selective accuracy against
+97.1\% at 46.9\%. The low coverage is the counterpart of the losses in
+Table~\ref{tab:knowledge}: most of the 26.7\% of CWQ questions that strict
+grounding loses are abstentions (Table~\ref{tab:lost-stages}). When the strict
+pipeline answers, it is right considerably more often than the backbone is, and
+its errors are concentrated in what it declines to attempt rather than in what it
+asserts.
+
+The complementary policy raises coverage to 99.6\% on WebQSP while selective
+accuracy also rises slightly to 85.8\%, so on that dataset it is better on both
+axes. CWQ involves a real trade. Coverage rises from 40.2\% to 87.9\%, but
+selective accuracy falls from 72.4\% to 67.0\%. The policy more than doubles the
+number of questions attempted and pays for it with a 5.4-point reduction in
+precision on the attempted set. Overall accuracy rises sharply, as
+Table~\ref{tab:main} shows, but a deployment that values silence over a plausible
+wrong answer would not accept that exchange, and the strict configuration remains
+available for it. Removing the pruner raises both coverage and selective accuracy
+under the strict policy, to 83.5\% and 88.5\% on WebQSP and 43.5\% and 74.3\% on
+CWQ, the highest selective accuracy of any configuration.
+
+Both KGQAGen regimes behave like WebQSP rather than CWQ, with coverage above 97\%
+under either policy. Abstention is only a live question when the graph frequently
+fails to supply the answer, which on these datasets means CWQ.
+
+\begin{table}[h]
+\caption{Coverage and selective accuracy by configuration (gpt-5.4-nano). Each cell is coverage / selective accuracy, both in \%. The no-decomposition and no-pruning arms are not part of the KGQAGen configuration set.}
+\label{tab:coverage}
+\centering
+\scriptsize
+\begin{tabular}{@{}P{0.24\textwidth}rrrr@{}}
+\toprule
+Configuration & WebQSP & CWQ & KGQAGen-SP & KGQAGen-ret. \\
+\midrule
+IO (no KG) & 99.4 / 71.8 & \textbf{97.1} / 46.9 & 99.1 / 35.6 & 99.1 / 35.6 \\
+Dense retrieval & 76.1 / 73.9 & 34.0 / 68.8 & 97.6 / \textbf{88.0} & 81.8 / 86.4 \\
+No decomposition & 78.0 / 81.5 & 36.3 / 69.1 & --- & --- \\
+HDQA-strict & 81.2 / 85.3 & 40.2 / 72.4 & 97.5 / \textbf{88.0} & 97.7 / \textbf{88.1} \\
+No pruning & 83.5 / \textbf{88.5} & 43.5 / \textbf{74.3} & --- & --- \\
+HDQA-complementary & \textbf{99.6} / 85.8 & 87.9 / 67.0 & \textbf{99.7} / 84.7 & \textbf{99.7} / 85.1 \\
+\bottomrule
+\end{tabular}
+\par\raggedright\footnotesize Bold: best coverage and best selective accuracy in each column.
+\end{table}
+
+\subsection{Provenance and Grounding}\label{subsec:provenance-results}
+
+Table~\ref{tab:provenance-detail} reports the two provenance measures defined in
+Section~\ref{subsec:provenance-method}. Citation faithfulness is 100\% for every
+grounded configuration on every dataset. Every citation index the model produced
+resolved to a triple actually supplied to it, and no configuration invented an
+index outside the numbered context. The citation mechanism therefore works as
+intended, but this is a weak result. Faithfulness only asks whether the model
+pointed at evidence it was given, not whether that evidence supports the answer,
+the same distinction between citation quality and answer correctness drawn in
+prior citation-generation work \citep{gao2023enabling,zhang2025longcite}. It
+should not be read as claim-level entailment.
+
+Groundedness checks the answer rather than the citation: it records whether the
+answer string appears in the retrieved context. Under the strict policy it is
+81.1\% on WebQSP, 40.2\% on CWQ and 97.3\% on KGQAGen-SP, close to the coverage in
+Table~\ref{tab:coverage}, because a strictly grounded system mostly answers when
+its context contains the answer string. On CWQ the complementary policy raises
+groundedness from 40.2\% to 65.8\%, which may look surprising for a policy that
+permits ungrounded answers. Many questions on which the strict reader abstains
+have the answer string in their context (Table~\ref{tab:lost-stages}), and under
+the complementary instruction these are answered, with the answer string present.
+The parametric baseline has groundedness of zero by construction, since it is
+given no context in which its answers could appear; it is shown in
+Table~\ref{tab:provenance-detail} to make the contrast explicit rather than to
+rank it.
+
+\begin{table}[h]
+\caption{Groundedness and citation rate by configuration (gpt-5.4-nano). Each cell is groundedness / citation rate, both in \%. Groundedness is surface-form presence of the answer in the context, not entailment. Citation faithfulness is 100\% for every cell shown and is omitted from the table for that reason.}
+\label{tab:provenance-detail}
+\centering
+\scriptsize
+\begin{tabular}{@{}P{0.28\textwidth}rrrr@{}}
+\toprule
+Configuration & WebQSP & CWQ & KGQAGen-SP & KGQAGen-ret. \\
+\midrule
+IO (no KG) & 0.0 / 0.0 & 0.0 / 0.0 & 0.0 / 0.0 & 0.0 / 0.0 \\
+Dense retrieval & 75.8 / 76.7 & 33.8 / 34.4 & 97.4 / 97.8 & 81.7 / 82.0 \\
+No decomposition & 77.9 / 78.0 & 36.2 / 37.1 & --- & --- \\
+HDQA-strict & 81.1 / 81.3 & 40.2 / 40.6 & 97.3 / 97.9 & 97.7 / 98.0 \\
+No pruning & \textbf{83.5} / \textbf{83.5} & 43.3 / 44.2 & --- & --- \\
+HDQA-complementary & 83.1 / 80.2 & \textbf{65.8} / \textbf{61.6} & \textbf{97.5} / \textbf{99.2} & \textbf{98.6} / \textbf{99.4} \\
+\bottomrule
+\end{tabular}
+\par\raggedright\footnotesize Bold: best groundedness and best citation rate in each column.
+\end{table}
+
+Because neither measure tests entailment, we audited 88 complementary answers of
+the main backbone, sampled across declared sources, with an independent model
+(gpt-6-luna) that judged whether the replayed context entails the answer and
+whether the declared source is correct (Table~\ref{tab:provenance-audit}a). Of the
+answers declared as coming from the graph, 75.7\% were fully entailed by the
+context (60.0\% on CWQ) and 18.9\% partly. Mixed declarations were judged correct
+for 92.9\% of answers, most of them partly entailed. Parametric declarations were
+the least reliable: only 34.8\% were judged correct, because many of these answers
+are in fact partly supported by the context. The audit is model-judged and was not
+verified by human annotators. Whether the source line is produced at all depends on
+the backbone (Table~\ref{tab:provenance-audit}b). Both OpenAI models state a
+source in every reply, whereas Qwen3.8-27B omits it in 33.5\% of complementary CWQ
+replies and 78.0\% of MetaQA 3-hop replies. The declared source is therefore a
+useful but unverified signal, and the grounding measures above do not rely on it.
+
+\begin{table}[!htbp]
+\caption{Provenance and reply format under the complementary policy. (a) 88 gpt-5.4-nano answers (30 WebQSP, 30 CWQ, 28 KGQAGen-ret.) sampled across declared sources; an independent model (gpt-6-luna) judged whether the replayed context entails the answer and whether the declared \texttt{SOURCE} label is correct; percentages of $n$. (b) Share of complementary replies that state a \texttt{SOURCE} label and an \texttt{ANSWER:} field.}
+\label{tab:provenance-audit}
+\centering
+\scriptsize
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\multicolumn{6}{@{}l}{\textit{(a) Audit of the declared source}} \\
+Declared source & $n$ & \makecell{Fully\\entailed (\%)} & \makecell{Partly\\entailed (\%)} & \makecell{Not\\entailed (\%)} & \makecell{Label\\correct (\%)} \\
+\midrule
+Graph & 37 & 75.7 & 18.9 & 5.4 & 75.7 \\
+Mixed & 28 & 21.4 & 75.0 & 3.6 & 92.9 \\
+Parametric & 23 & 4.3 & 60.9 & 34.8 & 34.8 \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{(b) Reply format}} \\
+Backbone & Dataset & $n$ & \multicolumn{2}{c}{\texttt{SOURCE} label given (\%)} & \texttt{ANSWER:} field given (\%) \\
+\midrule
+gpt-5.4-nano & WebQSP & 1{,}000 & \multicolumn{2}{c}{\textbf{100.0}} & not logged \\
+gpt-6-luna & WebQSP & 150 & \multicolumn{2}{c}{\textbf{100.0}} & \textbf{100.0} \\
+Qwen3.8-27B & WebQSP & 200 & \multicolumn{2}{c}{98.0} & 99.5 \\
+gpt-5.4-nano & CWQ & 1{,}000 & \multicolumn{2}{c}{\textbf{100.0}} & not logged \\
+gpt-6-luna & CWQ & 150 & \multicolumn{2}{c}{\textbf{100.0}} & \textbf{100.0} \\
+Qwen3.8-27B & CWQ & 200 & \multicolumn{2}{c}{66.5} & 67.5 \\
+Qwen3.8-27B & MetaQA 3-hop & 100 & \multicolumn{2}{c}{22.0} & 23.0 \\
+\bottomrule
+\end{tabular}
+\par\raggedright\footnotesize Bold in (b): highest share within each dataset.
+\end{table}
+
+Whether strict answers actually depend on the retrieved evidence can be tested
+directly by intervening on it (Fig.~\ref{fig:counterfactual}). For 130 held-out CWQ
+questions whose pruned context contains the answer, removing every triple that
+mentions the answer lowers strict accuracy to 4.6\%, against 50.8\% when the same
+number of unrelated triples is removed (61 : 1, Holm $p < 10^{-15}$). The strict
+reader then abstains on 60.0\% of the questions, against 16.2\% for the
+complementary reader, which recovers 22.3\% of them from its own knowledge, its
+intended trade-off. When the answer in the supporting triples is replaced by
+another entity, the strict reader never returns the original answer, against
+5.4\% for the complementary reader. Strict answers therefore follow the evidence
+rather than parametric memory, which also means that the strict reader is wrong
+whenever the graph is. The interventions are synthetic edits on one dataset with
+one reader, and they do not show that the strict reader follows edited evidence
+more often than the complementary one, since that difference largely reflects the
+complementary reader's format errors.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_counterfactual_grounding.pdf}
+\caption{Dependence of answers on the retrieved evidence, 130 held-out CWQ questions whose pruned context contains the answer (Qwen3.8-27B). (A) Accuracy with the original context, after removing as many unrelated triples, after removing every triple that mentions the answer, and after replacing the answer in those triples with another entity. (B) Outcomes after removal and after editing. Removing the answer-bearing triples lowers strict accuracy to 4.6\%, against 50.8\% when as many unrelated triples are removed (61 : 1, Holm $p < 10^{-15}$); the strict reader then abstains (60\% versus 16\%), and with an edited graph it never returns the original answer (0\%, complementary 5.4\%).}
+\label{fig:counterfactual}
+\end{figure}
+
+\subsection{Accuracy--Efficiency Trade-offs}\label{subsec:efficiency}
+
+Table~\ref{tab:efficiency} reports what this accuracy costs. The parametric
+baseline uses only 57 to 82 input tokens per question, since it receives just the
+question itself. Every retrieval configuration uses roughly 450 to 1{,}650
+tokens, so grounding costs more than an order of magnitude more in input tokens.
+On WebQSP and CWQ the complementary policy buys 14.1 and 13.4 points over the
+parametric baseline at that price, and where tokens matter more than accuracy the
+baseline remains the cheapest reasonable choice.
+
+\begin{table}[h]
+\caption{Selected efficiency results (gpt-5.4-nano). Tokens are average input tokens per question. Decomposition is computed once per question and shared by both HDQA arms in deployment; the complementary-policy figures reported here exclude that shared cost, measured separately at 116 input tokens per question on WebQSP and 124 on CWQ.}
+\label{tab:efficiency}
+\centering
+\scriptsize
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Dataset & Configuration & Input tokens & LLM calls \\
+\midrule
+\multirow{4}{*}{WebQSP} & IO & 57 & 1.00 \\
+& Dense RAG & 1,027 & 1.00 \\
+& HDQA-strict & 1,336 & 2.00 \\
+& HDQA-complementary & 1,282 & 2.00 \\
+\addlinespace
+\multirow{4}{*}{CWQ} & IO & 65 & 1.00 \\
+& Dense RAG & 1,036 & 1.00 \\
+& HDQA-strict & 1,640 & 2.00 \\
+& HDQA-complementary & 1,552 & 2.00 \\
+\addlinespace
+\multirow{4}{*}{KGQAGen-SP} & IO & 82 & 1.00 \\
+& Dense RAG & 481 & 1.00 \\
+& HDQA-strict & 485 & 2.00 \\
+& HDQA-complementary & 452 & 2.00 \\
+\addlinespace
+\multirow{4}{*}{KGQAGen-ret.} & IO & 82 & 1.00 \\
+& Dense RAG & 1,413 & 1.00 \\
+& HDQA-strict & 714 & 2.00 \\
+& HDQA-complementary & 613 & 2.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both HDQA arms make two generator calls per question, one to decompose and one to
+answer. The two arms are within a few percent of each other in total input tokens
+once the shared decomposition call is attributed to both, as explained in the
+caption of Table~\ref{tab:efficiency}. The complementary policy is therefore not
+cheaper than the strict one. It is the same pipeline with a different instruction,
+and its advantage lies in accuracy and coverage rather than in cost.
+
+The efficiency argument for the pruner has to rest on context size alone.
+Section~\ref{subsec:ablation} showed that removing it improves accuracy by 4.6 and
+3.2 points, so it cannot be justified on accuracy grounds, and what it buys is a
+shorter context. This is a genuine trade-off rather than a free saving.
+
+One comparison in Table~\ref{tab:efficiency} deserves care. On the KGQAGen
+retrieval regime the dense baseline consumes 1{,}413 input tokens against 714 for
+the strict pipeline, so relation-guided retrieval is both more accurate and uses
+roughly half the context here. This is not a general efficiency property of
+relation-guided retrieval. It follows from the pool construction, where a
+similarity-ranked selection over four thousand mostly irrelevant triples fills its
+budget while an anchored traversal stops early.
+
+Against Think-on-Graph, the training-free comparator of
+Section~\ref{subsec:main-results}, the difference in cost is large
+(Fig.~\ref{fig:efficiency-tog}). We computed it after the fact from the stored
+outputs of that comparison, on the same Qwen3.8-27B backbone. HDQA makes 2.0 to
+3.4 LLM calls per question on average and at most 3 to 5, against 5.6 to 11.8 on
+average and up to 17 to 24 for Think-on-Graph. Per correct answer, HDQA needs 0.21
+to 0.35 times Think-on-Graph's LLM calls and 0.07 to 0.29 times its generated
+tokens on every dataset, and 0.23 to 0.38 times its total tokens except on MetaQA
+3-hop. There HDQA uses 20\% more total tokens per question, but because it answers
+20 points more questions correctly, its total tokens per correct answer are 0.86
+times Think-on-Graph's (95\% CI 0.69--1.06), which is not distinguishable from
+parity. HDQA also gives fewer wrong answers on CWQ (31 against 61) and MetaQA
+3-hop (26 against 49; Holm $p < 0.0001$ and $p = 0.0002$), partly because it
+abstains where Think-on-Graph always answers.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_efficiency.pdf}
+\caption{Cost of HDQA and Think-on-Graph with the same Qwen3.8-27B backbone ($n = 100$ per dataset), computed from the stored outputs of Fig.~\ref{fig:external-comparators}D. (A) Mean LLM calls per question; the maximum over questions is 3--5 for HDQA and 17--24 for Think-on-Graph. (B) HDQA's cost per correct answer divided by Think-on-Graph's, for LLM calls, total tokens and generated tokens, with 95\% paired-bootstrap intervals; the dashed line marks equal cost. On MetaQA 3-hop HDQA uses 20\% more total tokens per question but 0.86 times Think-on-Graph's total tokens per correct answer, because it answers 20 points more questions correctly. (C) Questions answered incorrectly; HDQA gives fewer wrong answers on CWQ and MetaQA 3-hop (Holm-corrected exact McNemar, $p < 0.0001$ and $p = 0.0002$). HDQA's decomposition call is counted at an upper bound where it was not metered.}
+\label{fig:efficiency-tog}
+\end{figure}
