@@ -1,0 +1,431 @@
+\section{HDQA Methodology}\label{sec:method}
+
+\subsection{Problem Formulation}\label{subsec:formulation}
+
+We are given a natural language question $q$ and a knowledge graph
+$G=(V,E)$, where every edge $e \in E$ is a triple $(h,r,t)$ with head entity
+$h \in V$, relation $r$, and tail entity $t \in V$. A small set of topic-entity
+strings $M$ accompanies the question: the benchmark's topic entities on WebQSP
+and CWQ, and the subject entities of the gold proof on KGQAGen. Matching each
+string in $M$ against node labels in $V$ yields the anchor set $A \subseteq V$
+from which retrieval starts (Section~\ref{subsec:retrieval}). The task is to
+produce the set of entities that answer $q$.
+
+Supplied topic entities are a form of gold information, so the pipeline can
+also run with anchors predicted from the question alone. This linker selects
+node labels of at least three characters that occur as whole words in the
+normalized question and keeps the three longest. When no label occurs in the
+question, it takes the three node labels closest to the question under the
+bi-encoder of Eq.~\eqref{eq:relscore}. If no anchor is found at all, traversal
+is skipped and the first 800 triples of the subgraph, in the order supplied,
+form the candidate set. \ref{app:stratified} compares benchmark anchors,
+randomly degraded anchors and predicted anchors (Fig.~\ref{fig:entity-linking}).
+
+The system does not pass the whole graph to the language model. It first
+produces a candidate evidence set $C \subseteq E$ by retrieval, then selects a
+context $S \subseteq C$ that fits a token budget $B$, and finally generates an
+answer from $q$ and $S$ alone. Writing the generator as a function $f$, the
+output is:
+\begin{equation}
+(Y, Z, s) = f(q, S), \qquad S \subseteq C \subseteq E, \qquad \tau(S) \le B ,
+\label{eq:pipeline}
+\end{equation}
+where $Y$ is the predicted answer set, $Z \subseteq S$ is the set of triples the
+model cites in support of $Y$, $s$ is a declared knowledge source, and $\tau(\cdot)$
+estimates the token length of a context. The budget $B$ is not a constant. It
+depends on how many reasoning steps the question needs, and
+Section~\ref{subsec:pruner} defines it.
+
+The generator receives $S$ as a numbered list of triples and answers under a
+source policy $\pi \in \{\text{strict}, \text{comp}\}$, so that
+$(Y, Z, s) = f_\pi(q, S)$. Its reply ends with an answer line that lists the
+predicted entities and a citation line that lists the numbers of the supporting
+triples. $Y$ is parsed from the answer line, and $Z$ consists of the cited
+numbers that resolve to triples in $S$. Under the complementary policy the reply
+also carries a source line, and $s \in \{\text{graph}, \text{parametric},
+\text{mixed}\}$ is the model's own declaration. The strict policy requests no
+source; $s$ is then recorded as graph when the reply cites at least one triple
+and as unspecified otherwise. Section~\ref{subsec:source-policy} states both
+instructions. The two policies can also be chained into a cascade that keeps the
+strict answer whenever there is one,
+\begin{equation}
+f_{\text{casc}}(q, S) =
+\begin{cases}
+f_{\text{strict}}(q, S) & \text{if } Y_{\text{strict}} \neq \emptyset, \\
+f_{\text{fb}}(q, S) & \text{otherwise,}
+\end{cases}
+\label{eq:cascade}
+\end{equation}
+where the fallback $f_{\text{fb}}$ is the complementary generator on the same
+context unless stated otherwise (Section~\ref{subsec:provenance-method}).
+
+Three parts of Eq.~\eqref{eq:pipeline} are varied in the experiments. The first
+is how $C$ is built, because a retriever that ignores graph structure produces a
+different candidate set from one that follows relations. The second is how $S$
+is selected from $C$ under the budget. The third is the policy $\pi$, which
+decides what the generator may use besides $S$. The citations $Z$ and the
+declared source $s$ do not enter answer accuracy. They are recorded so that
+grounding can be measured separately (Section~\ref{subsec:provenance-method},
+Table~\ref{tab:provenance-detail}).
+
+When $Y$ is empty the system has abstained. We treat this as a distinct outcome
+rather than as a wrong answer, because a system that declines to answer is
+useful in a way that a confidently wrong one is not. Table~\ref{tab:coverage}
+reports coverage together with accuracy for this reason.
+
+\subsection{Method Overview}\label{subsec:overview}
+
+HDQA runs five stages in sequence, and Table~\ref{tab:stages} lists them
+together with the experimental control that isolates each one.
+Algorithm~\ref{alg:hdqa} gives the same pipeline in compact form. The question is
+first decomposed into single-hop sub-questions. Each sub-question then drives a
+relation-guided traversal of the graph from the topic entities. The retrieved
+triples are merged into one candidate pool, which a bi-encoder filters for
+recall and a cross-encoder reranks and truncates to the token budget. The
+generator finally answers from the selected context and reports which triples it
+used \citep{gao2023enabling}. Fig.~\ref{fig:hdqa-overview} illustrates the five
+stages on one worked example.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/hdqa_pipeline_overview.jpg}
+\caption{HDQA inference pipeline on a worked example, showing decomposition,
+relation-guided retrieval, bi-encoder recall, cross-encoder pruning, and
+generation under the strict and complementary source policies.}
+\label{fig:hdqa-overview}
+\end{figure}
+\begin{algorithm}[h]
+\caption{HDQA inference pipeline}\label{alg:hdqa}
+\begin{algorithmic}[1]\footnotesize
+\Require question $q$, per-question graph $G$, anchors $A$, base budget $B_0$, source policy $\pi$
+\Ensure answer set $Y$, citations $Z$, declared source $s$
+\State $Q \gets$ decompose $q$ into an ordered list of sub-questions
+\State $C \gets \emptyset$
+\For{each sub-question $q_i \in Q$}
+    \State $C \gets C \cup$ the triples from relation-guided retrieval over $G$ anchored at $A$ for $q_i$
+\EndFor
+\State $C' \gets$ the candidates in $C$ recalled by the bi-encoder against $q$
+\State $S \gets$ the candidates in $C'$ kept by adaptive pruning under budget $B(|Q|)$
+\State $(Y,Z,s) \gets$ the answer set, citations, and declared source generated from $q$ and $S$ under policy $\pi$
+\State \Return $(Y,Z,s)$
+\end{algorithmic}
+\end{algorithm}
+
+The design follows one principle, which is that evidence should be narrowed
+structurally before it is narrowed semantically. Traversal decides which region
+of the graph is relevant, and only afterwards does a reranker decide which
+triples inside that region are worth the budget \citep{nogueira2020document}. A
+flat dense retriever inverts this order and scores every triple in the graph
+independently of how the triples connect, using the kind of embedding-similarity
+scoring that ensemble embedding methods have been shown to improve for related
+retrieval-adjacent tasks such as semantic caching \citep{ghaffari2025ensemble}.
+Both orders are measured in this paper, and Table~\ref{tab:ablation} reports the
+difference.
+
+Every stage is a separate component that can be removed or replaced without
+touching the rest of the pipeline. Each ablation replaces only the component
+under test and keeps the decomposition, the subgraph and the backbone fixed. One
+dependency remains by design: the evidence budget grows with the plan size
+(Section~\ref{subsec:pruner}), so an arm that does without the plan, such as the
+arms without decomposition or without graph traversal, also receives a smaller
+budget on multi-step questions. Section~\ref{subsec:ablation} therefore also
+compares these arms at equal budgets.
+
+\begin{table}[h]
+\caption{Implemented stages of HDQA and the corresponding experimental controls.}
+\label{tab:stages}
+\centering
+\scriptsize
+\begin{tabular}{@{}P{0.14\textwidth}P{0.18\textwidth}P{0.43\textwidth}P{0.18\textwidth}@{}}
+\toprule
+Stage & Input $\rightarrow$ output & Implemented mechanism & Control or ablation \\
+\midrule
+Decompose & Question $\rightarrow$ sub-questions & A single prompt to the LLM produces minimal ordered single-hop sub-questions; one decomposition is shared across configurations. & No decomposition; equal-budget control \\
+Relation-guided retrieval & Anchored KG $\rightarrow$ triples & Two-hop breadth-first traversal from the anchors; incident edges are ranked by the similarity of their relation to the sub-question, with at most 12 per node and 800 per sub-question. & Flat dense retrieval \\
+Assembly and recall & Retrieved edges $\rightarrow$ candidate pool & Duplicate removal followed by all-MiniLM-L6-v2 top-600 recall filtering. & Candidate-cap sensitivity \\
+Evidence pruning & Candidate pool $\rightarrow$ context & Reranking with the off-the-shelf ms-marco-MiniLM-L-6-v2 cross-encoder under a plan-size-adaptive token budget; no score threshold is applied by default. & No pruning \\
+Generation & Question + evidence $\rightarrow$ answers & A common LLM backbone answers under the strict or complementary policy, or their cascade, and emits cited triple numbers and, under the complementary policy, a declared source. & Policy comparison \\
+Analysis & Per-question outputs $\rightarrow$ inference & Dataset-specific matching, Wilson intervals, paired McNemar tests, and Holm–Bonferroni correction. & Convention sensitivity \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Hierarchical Question Decomposition}\label{subsec:decomposer}
+
+The first stage is a single prompt to the backbone, which rewrites $q$ as an
+ordered list of minimal sub-questions $Q = (q_1,\dots,q_k)$, each intended to be
+answerable by a single relational hop \citep{perez2020unsupervised}. The
+decomposer is not trained. A later sub-question may refer in words to the answer
+of an earlier one, which is how compositional questions are expressed without
+requiring the model to emit a formal query. The model returns a JSON object, and
+if the reply is empty or cannot be parsed the pipeline falls back to $Q = (q)$,
+so a malformed decomposition degrades to the undecomposed system instead of
+losing the question \citep{press2023compositionality}.
+
+A simple question yields $k=1$, and the stage then costs one extra call with no
+change in behavior. For the method the plan matters less as a list of
+sub-questions than as an estimate of reasoning depth. Each sub-question drives
+its own retrieval (Section~\ref{subsec:retrieval}), and the plan size $k$ sets
+the evidence budget (Section~\ref{subsec:pruner}), because the number of hops a
+question needs is a reasonable estimate of how much evidence its answer
+requires. On MetaQA, whose questions need up to three hops, $k$ also sets the
+traversal depth, with three hops when $k \ge 3$ and two otherwise.
+
+The decomposition is computed once per question and shared by every
+configuration that uses it, so all configurations work from identical
+sub-questions. The arm without decomposition retrieves once for $q$ and, with
+$k = 1$, also receives the base budget $B_0$ instead of $B(k)$. Its difference
+from the full system therefore combines the effect of the plan with that of a
+smaller context. Section~\ref{subsec:ablation} separates the two with a control
+in which both arms receive the same budget, either the full system's $B(k)$ or a
+fixed 600 or 1{,}000 tokens (Fig.~\ref{fig:decomposition-controls}A), and
+compares decomposition with chain-of-thought prompting under dense and
+relation-guided retrieval (Fig.~\ref{fig:decomposition-controls}C).
+
+In the deployed scholarly system the same stage emits a richer typed plan, where
+a node is labelled as an entity lookup, a traversal, an intersection, or a
+temporal filter. The benchmarks in this paper use the ordered sub-question form
+only, so no claim here depends on the typed plan.
+
+\subsection{Relation-Guided Entity-Anchored Graph Retrieval}\label{subsec:retrieval}
+
+Retrieval is a breadth-first traversal of at most $h = 2$ hops, started from the
+anchors $A$ and guided by relation \citep{polonuer2026autonomous}. The topic-entity
+strings $M$ are matched to graph nodes by exact string match first and then by a
+normalized match \citep{kartsaklis2018mapping}. Before traversal begins, every
+distinct relation in the subgraph is rendered into a readable phrase and embedded
+once. For Freebase the phrase is built from the last two segments of the relation
+identifier, so that \texttt{people.person.place\_of\_birth} becomes
+\emph{person place of birth}; Wikidata relations are used as supplied, as a label
+followed by the property identifier. For sub-question $q_i$, each relation $r$
+receives the score
+\begin{equation}
+\sigma(r, q_i) = \cos\!\big(\phi(\tilde{r}),\, \phi(q_i)\big),
+\label{eq:relscore}
+\end{equation}
+where $\phi$ is the all-MiniLM-L6-v2 bi-encoder and $\tilde{r}$ is the readable
+form of $r$ \citep{shang2024knowledge}.
+
+Let $F_0 = A$ be the initial frontier and $U_0 = A$ the set of visited nodes. At
+hop $j = 1, \dots, h$, the edges incident to each frontier node $v \in F_{j-1}$,
+in either direction, are sorted by the score of their relation, and only the
+$m = 12$ highest-scoring edges $E_m(v)$ are kept \citep{di2021efficient}. These
+edges join the candidate set $C_i$ of the sub-question, and their endpoints that
+have not yet been visited form the next frontier,
+\begin{equation}
+F_j = \Big(\bigcup_{v \in F_{j-1}} N_m(v)\Big) \setminus U_{j-1},
+\qquad U_j = U_{j-1} \cup F_j ,
+\label{eq:frontier}
+\end{equation}
+where $N_m(v)$ is the set of neighbors of $v$ reached through $E_m(v)$. The
+traversal stops after $h$ hops, or after the first hop at which $C_i$ holds at
+least $T = 800$ triples, and $C_i$ is then truncated to $T$. Each frontier node
+contributes at most $m$ edges and at most $m$ new nodes, so the candidate set is
+bounded by
+\begin{equation}
+|C_i| \le \min\!\Big(T,\; |A| \sum_{j=1}^{h} m^{j}\Big),
+\label{eq:growth}
+\end{equation}
+which for $h = 2$ and $m = 12$ is $\min(800, 156\,|A|)$ triples per
+sub-question.
+
+Relation ranking is what makes the traversal selective. A Freebase entity can
+carry hundreds of incident edges, and expanding all of them at the first hop
+would exhaust any reasonable budget before the second hop is reached, whereas
+Eq.~\eqref{eq:growth} keeps the candidate set linear in the number of anchors.
+The contribution of this stage is therefore not a new traversal algorithm but the
+ordering of edges by relation relevance under fixed caps. This also separates it
+from embedding-based triple retrieval. Scores are computed for the distinct
+relations of a subgraph rather than for its triples, one score per relation is
+shared by every frontier node of a traversal, and graph structure rather than
+embedding similarity decides which triples can be reached at all. Because a subgraph has
+far fewer distinct relations than edges, scoring relations is also cheaper than
+scoring triples.
+
+The hop limit $h$, the relation cap $m$ and the triple cap $T$ were fixed during
+implementation and not tuned on either benchmark, and we treat them as
+implementation choices rather than validated settings.
+\ref{app:hyperparameters} reports how gold-answer recall responds to each bound
+and evaluates four combinations of hop limit and relation cap end to end
+(Fig.~\ref{fig:retrieval-bounds}), and Section~\ref{subsec:limitations} returns
+to their limits.
+
+The comparator used throughout the paper takes the same subgraph and removes
+only the structure. It embeds every triple in the subgraph, keeps the 600 triples
+most similar to the question, and passes them to the same pruner. It uses no
+anchors, follows no relations, and performs no traversal.
+Table~\ref{tab:systems} lists it as Dense RAG \citep{singh2020noone}. The
+candidate pool and the pruner are thus shared, so the comparison concerns whether
+graph structure helps rather than how many candidates each system may consider
+\citep{hu2023empirical}. The final context budget is shared only for single-step
+questions. Without a plan the comparator receives the base budget $B_0$, so on
+multi-step questions it works with less context than HDQA, which is visible in
+the input tokens of Table~\ref{tab:efficiency}. Section~\ref{subsec:ablation}
+therefore also compares the two retrievers at equal budgets
+(Fig.~\ref{fig:decomposition-controls}A).
+
+How much this comparison can reveal depends on how much there is to retrieve. In
+the KGQAGen-SP regime \citep{lianglz2026kgqagen} the supplied subgraph is the
+minimal proof, with a median of five triples (Table~\ref{tab:datasets}), so both
+retrievers see essentially the same evidence. In the retrieval regime the same
+proof is embedded in a pool of about four thousand triples drawn from the proofs
+of other questions (Section~\ref{subsec:datasets}), and the retriever has to find
+it \citep{chen2026spimprag}. Running the comparison in both regimes separates a
+retrieval effect from properties of the questions themselves.
+
+\subsection{Subgraph Assembly and Candidate Recall}\label{subsec:assembler}
+
+Each sub-question produces its own candidate set $C_i$, and these sets overlap
+because sub-questions of one compositional question usually share entities. The
+assembler takes their union $C = \bigcup_i C_i$, removes duplicate triples while
+preserving the order in which they were first retrieved, and renders each triple
+as the string \texttt{head | relation | tail} with the relation in its readable
+form \citep{pan2019entity}. The answer generator never sees a raw Freebase
+relation identifier \citep{xu2016question}. Wikidata entities and relations keep
+their identifiers, so a KGQAGen triple reads, for example,
+\texttt{Tsugaru Strait (Q271521) | country (P17) | Japan (Q17)}. The identifiers
+distinguish entities that share a label, and the generator may return them as
+part of an answer; answer matching removes a trailing identifier before
+comparison (Section~\ref{subsec:metrics}). They also lengthen the context in
+tokens, which matters for the budget (Section~\ref{subsec:pruner}).
+
+The union can still be larger than the pruner should score, so a recall filter is
+applied when the candidate pool exceeds 600 triples. The filter embeds the pool
+with the same bi-encoder used in Eq.~\eqref{eq:relscore} and keeps the 600
+triples most similar to the original question, not to the sub-questions
+\citep{buzaaba2021question}. This gives a fixed upper bound on the cost of the
+next stage.
+
+The 600 candidates are a recall target rather than a final selection. Recall at
+this point is cheap and errors here cannot be repaired later, since a triple
+dropped by the filter can never be recovered by the pruner
+\citep{diaz2025recall}. The cross-encoder that follows is more accurate but costs
+far more per pair, so the two stages divide the work between a cheap filter with
+high recall and an expensive ranker on a bounded pool
+\citep{emergentmind2025crossencoder}.
+
+\subsection{Complexity-Adaptive Evidence Pruning}\label{subsec:pruner}
+
+The pruner scores every candidate triple against the original question with the
+ms-marco-MiniLM-L-6-v2 cross-encoder, used off the shelf without fine-tuning,
+and fills the budget in descending score order. On short triple strings its
+scores are uncalibrated logits, so they serve only to rank. The budget is not
+fixed. A question whose plan has $k$ sub-questions needs roughly $k$ times the
+evidence of a single-hop lookup, so the budget grows with the plan,
+\begin{equation}
+B(k) = \min\!\big(B_{\max},\; B_0 \left[1 + \alpha (k-1)\right]\big),
+\label{eq:budget}
+\end{equation}
+with base budget $B_0 = 600$ estimated tokens \citep{fang2026inference},
+increment $\alpha = 0.6$ per extra plan node, and ceiling $B_{\max} = 2400$
+tokens. These values are implementation choices and were not tuned on the
+benchmarks: $B_0$ is the budget of a single-hop question, $\alpha < 1$ makes the
+budget grow more slowly than the plan, and the ceiling, reached at $k = 6$,
+prevents an unusually long plan from inflating the context.
+Table~\ref{tab:hyperparameters} lists the values and their treatment.
+
+Token length is estimated as word count multiplied by $1.3$. Measured against the
+o200k byte-pair tokenizer on 2{,}000 sampled triples from each Freebase dataset
+and 690 from KGQAGen, this estimate recovers 91.4\% (WebQSP) and 93.0\% (CWQ) of
+the true token count, but only 55.5\% on KGQAGen, where Wikidata identifiers
+split into many sub-word tokens. A nominal budget therefore admits 7--9\% more
+true tokens on the Freebase datasets and about 80\% more on KGQAGen.
+
+A budget that ignores $k$ would give a three-step question the same evidence
+as a single-hop lookup; Eq.~\eqref{eq:budget} exists to avoid this
+\citep{trimwise2026how}. Filling a fixed budget greedily has a second, larger
+problem: when a question has little supporting evidence, the leftover budget
+fills up with low-scoring triples that act as distractors, so the context
+grows without becoming more useful.
+
+A relevance floor is the natural remedy. The pruner defines it relative to the
+best-scoring triple of the same question rather than as an absolute threshold,
+because the scores are not calibrated, and disables it by default. A
+minimum-keep parameter, set to five, exists to stop the floor from discarding
+every candidate when the floor is active; under the default disabled floor this
+parameter is inactive, since nothing is excluded for it to override, and the
+token budget alone determines how many triples are kept
+(Table~\ref{tab:hyperparameters}).
+
+We evaluate this stage as a cost control rather than as an accuracy mechanism.
+Section~\ref{subsec:ablation} reports its effect on accuracy,
+Section~\ref{subsec:efficiency} its effect on the input tokens the generator
+consumes, and Section~\ref{subsec:discussion-pruning} weighs the two.
+
+\subsection{Strict and Complementary Source Policies}\label{subsec:source-policy}
+
+The generator receives the selected context as a numbered list and answers under
+one of two instructions, which differ only in what the model may use besides the
+context. The strict policy allows the retrieved triples and nothing else. If the
+triples are insufficient the model must answer that the answer is unknown, and it
+must not introduce entities absent from the context. This is the usual
+formulation of grounded generation, and it is the policy under which the
+structural ablations in Table~\ref{tab:ablation} are measured.
+
+Under this policy the judgment that the triples are sufficient is made by the
+generator itself, the same model whose parametric knowledge the policy is meant
+to exclude. The instruction cannot stop the model from recognizing an answer it
+already knows in a thin context, or from citing triples that merely mention that
+answer. Whether strict answers depend on the evidence is therefore an empirical
+question, which Section~\ref{subsec:provenance-results} tests by removing or
+editing the answer-bearing triples (Fig.~\ref{fig:counterfactual}).
+
+The complementary policy lets the graph decide whenever it supports an answer and
+lets the model fall back on its own knowledge only where the graph is silent. Two
+rules are made explicit to the model: a graph-supported answer wins even when it
+contradicts what the model itself believes, and abstaining is acceptable only
+when the model has no answer at all. The model must also state, on a separate
+line, whether it answered from the graph, from its own knowledge, or from both.
+
+This declaration is a self-report, and its reliability depends on the backbone,
+since a model may omit the line or name the wrong source.
+Section~\ref{subsec:provenance-results} audits the declared sources against the
+evidence and reports how often each backbone produces the required lines
+(Table~\ref{tab:provenance-audit}). The grounding measures of
+Section~\ref{subsec:provenance-method} are computed from the answer and the
+context and do not use the declaration, so a mislabeled source cannot inflate
+them.
+
+We treat the policy as an experimental variable rather than an implementation
+detail \citep{um2026rporag}. Section~\ref{subsec:knowledge-interaction} measures
+how each policy treats the questions the backbone already answers correctly
+without retrieval \citep{stolfo2024groundedness}, and
+Fig.~\ref{fig:policy-backbones} compares the policies across backbones.
+
+\subsection{Provenance Capture and Abstention}\label{subsec:provenance-method}
+
+Because the context is numbered, a citation is an index rather than a quotation,
+and it can be checked. Cited indices are resolved back to triple strings, and an
+index outside the supplied range is dropped and counted as invalid. Faithfulness
+is the fraction of citations that resolve to triples actually present in the
+context. A model that cites nothing is vacuously faithful, so faithfulness is
+always reported together with the citation rate in
+Table~\ref{tab:provenance-detail}.
+
+Groundedness is measured separately and on the answer rather than on the
+citations. It is the fraction of predicted answer entities whose surface form
+appears somewhere in the retrieved context. An entity that the graph never
+surfaced was invented by the model, whatever the model claims to have cited.
+Neither measure is claim-level entailment. A resolved citation shows that the
+model pointed at evidence it was given, not that the evidence supports the
+answer, and we do not present it as more than that.
+
+Abstention is defined by an empty answer set $Y$, which arises when the answer
+line reads unknown or names no entity. The strict instruction asks the model to
+abstain when the context does not support an answer, but the model applies this
+rule itself. It can abstain although the answer is in the context, and it can
+answer, sometimes wrongly, when the answer was never retrieved.
+Section~\ref{subsec:knowledge-interaction} measures both cases from the stage
+logs (Fig.~\ref{fig:failure-stages}).
+
+Abstention also makes the cascade of Eq.~\eqref{eq:cascade} possible without
+any additional design. Routing depends only on whether $Y_{\text{strict}}$ is
+empty and never on a gold label, so the cascade is deployable. The fallback
+prompt does not depend on the strict output, which allows the cascade to be
+derived from the stored outputs of both arms: the fallback completion recorded
+for a question is drawn from the same distribution a live cascade would sample,
+and its cost is counted only on the questions where the fallback fires. The
+cross-backbone and external comparisons use the complementary generator as the
+fallback (Section~\ref{subsec:main-results}, Fig.~\ref{fig:policy-backbones}).
+\ref{app:cascades} also reports, for the main backbone, the cascade that falls
+back to the no-retrieval answer, whose answers are scored as ungrounded.
