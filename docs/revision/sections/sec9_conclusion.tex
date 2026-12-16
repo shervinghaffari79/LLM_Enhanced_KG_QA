@@ -1,0 +1,59 @@
+\section{Conclusion}\label{sec:conclusion}
+
+We evaluated HDQA, a pipeline that decomposes a question and retrieves evidence by
+relation-guided traversal from the entities it names, on two Freebase benchmarks,
+on two regimes of a verified Wikidata benchmark, on MetaQA, and with three
+backbones. The retrieval component behaves like a retriever: it helps where there
+is something to retrieve and not otherwise. Relation-guided traversal beats dense
+retrieval over the same subgraph by 7.4 points on WebQSP and 1.7 on CWQ in a single
+retrieval pass, places the answer in the context more often at every budget we
+tested, and leads by 20 points on 3-hop MetaQA. On KGQAGen it is worth 15.4 points
+when the proof is hidden in a pool of distractors and nothing when the proof is
+supplied alone, and the advantage disappears once part of the proof is removed.
+Decomposition, by contrast, has no measurable effect on accuracy once budgets are
+matched; its value lies in the budget and depth the plan sets. Pruning lowers
+accuracy by 4.6 and 3.2 points, so we report it as a cost control and read the
+result as a sign that the default budget prunes too aggressively.
+
+Compared on identical questions, HDQA is less accurate than trained retrievers on
+the benchmarks they were trained for, by 7.8 to 14.2 points, because those
+retrievers find the answer more often. Their advantage does not transfer: a
+released RoG checkpoint falls far below HDQA on graphs outside its training data.
+Against Think-on-Graph on the same backbone, HDQA is level on three datasets and
+ahead by 20 points on 3-hop MetaQA, with 0.21 to 0.35 times its model calls per
+correct answer. A training-free retriever is therefore a reasonable choice where
+the graph or its schema differs from the training data, and a trained one where it
+does not.
+
+The largest effect in the paper is not a retrieval component but the instruction
+given to the generator. On the main backbone, strict grounding loses 185 of the
+714 WebQSP questions and 267 of the 455 CWQ questions that the same model answers
+correctly without retrieval, partly because retrieval misses the answer and partly
+because the reader declines or overrides evidence it was given. A complementary
+policy, which lets the model answer from its own knowledge where the graph is
+silent and requires it to say so, is more accurate than strict grounding on all
+three backbones, by 8.0 to 42.7 points. Its declarations are useful but not
+reliable enough to trust on their own: an audit found most graph-sourced answers
+entailed by their context but only about a third of the parametric declarations
+correct. Strict answers, in turn, demonstrably depend on the evidence, which also
+means they are wrong wherever the graph is. The choice between the policies
+therefore follows from the deployment. A system that must not assert unsupported
+answers should stay strict, or use the strict-first cascade, which keeps a strict
+answer wherever one exists; a system that must attempt more questions can use the
+complementary policy, accepting on CWQ a 5.4-point loss in precision for more than
+twice the coverage.
+
+For conversational memory, only one element of DCM has a measurable effect:
+retiring a contradicted fact when the new one is written. On streams in which
+facts change it adds 16 and 12 points on single-hop fact consolidation, and
+combined with HDQA it recalls a user's previous interest in 98.3\% of
+conversations against 88.3\% for flat memory. On real conversations, which contain
+few conflicts, it neither helps nor hurts, and the store shrinks by only 2.7 to 8.7\%. Conflict detection is the weak point: the default rules miss most conflicts, and the learned detector, which finds most of them, wrongly retires a quarter of the non-conflicting facts on one of the two test sets. Preference questions remain the weakest category.
+
+Section~\ref{subsec:limitations} states the limits on these conclusions in full.
+The main ones are that the component ablations rest on one backbone and the
+controls on another, that the KGQAGen retrieval regime and the consolidation
+streams are constructed, and that the memory scores on LoCoMo and LongMemEval-S
+were judged by the model that produced the answers.
+%\clearpage
+\appendix
