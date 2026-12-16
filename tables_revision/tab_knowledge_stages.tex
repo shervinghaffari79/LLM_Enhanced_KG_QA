@@ -9,11 +9,12 @@
 \cmidrule(lr){4-7}\cmidrule(lr){8-9}
 Dataset & Policy & \makecell{Known,\\preserved} & \makecell{Not\\retrieved} & \makecell{Pruned\\out} & \makecell{In context,\\abstained} & \makecell{In context,\\wrong} & Gained & \makecell{Still\\wrong} \\
 \midrule
-WebQSP & Strict & 109 & 22 & 4 & 3 & 0 & 35 & 27 \\
- & Complementary & 123 & 10 & 4 & 0 & 1 & 41 & 21 \\
+WebQSP & Strict & 109 & 22 & 4 & 3 & \textbf{0} & 35 & 27 \\
+ & Complementary & \textbf{123} & \textbf{10} & 4 & \textbf{0} & 1 & \textbf{41} & \textbf{21} \\
 \midrule
-CWQ & Strict & 33 & 18 & 2 & 14 & 1 & 35 & 97 \\
- & Complementary & 53 & 8 & 1 & 2 & 4 & 44 & 88 \\
+CWQ & Strict & 33 & 18 & 2 & 14 & \textbf{1} & 35 & 97 \\
+ & Complementary & \textbf{53} & \textbf{8} & \textbf{1} & \textbf{2} & 4 & \textbf{44} & \textbf{88} \\
 \bottomrule
 \end{tabular}
+\par\raggedright\footnotesize Bold: the better policy within each dataset (more preserved or gained, fewer lost or still wrong).
 \end{table}

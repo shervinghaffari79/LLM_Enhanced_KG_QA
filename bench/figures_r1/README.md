@@ -18,12 +18,18 @@ results.
     margins match.
   * PDF and SVG carry no timestamps, so rerunning leaves unchanged charts byte-identical.
 * `tables.py` writes 7 tables to `tables_revision/` as complete LaTeX floats in the manuscript's style.
-* `insert_figures.py` and `consolidate.py` edit the manuscript, in that order. Each refuses to run twice.
+  * Each table bolds the best value for the comparison it makes, following the convention Table 6 states ("best value
+    per column").
+  * Ties are all bold; nothing is bolded when every value is equal.
+  * A one-line key under each table says what is compared.
+* `insert_figures.py`, `consolidate.py` and `bold_best.py` edit the manuscript, in that order. Each refuses to run twice.
   * `insert_figures.py` inserts the revision charts with captions and temporary
     `[REVISION NOTE — REMOVE BEFORE SUBMISSION]` boxes.
   * `consolidate.py` applies the chosen figure set. It hides the figures that tables replace and points their text
     references to those tables, replaces Fig. D.18, adds the metric chart and the tables with notes, and turns the
     hard-coded table numbers in the notes into references.
+  * `bold_best.py` refreshes the new tables and bolds the best values in Tables 9, 15, A.16 and B.17, the submitted
+    results tables that had no bold. It uses `\rvbest`, so the bold appears only with `\rvtabstrue`.
 
 ```
 python3 -I bench/figures_r1/data.py
@@ -31,15 +37,16 @@ python3 -I bench/figures_r1/plot.py
 python3 -I bench/figures_r1/tables.py
 python3 -I bench/figures_r1/insert_figures.py <manuscript.tex>   # submitted manuscript + annotation layer
 python3 -I bench/figures_r1/consolidate.py <manuscript.tex>
+python3 -I bench/figures_r1/bold_best.py <manuscript.tex>
 ```
 
 ## Switches in the manuscript preamble
 
 * `\rvfigstrue`: the revised figure set. `\rvfigsfalse` restores the submitted figures and Table C.19.
-* `\rvtabstrue`: the new tables.
+* `\rvtabstrue`: the new tables, and bold best values in Tables 9, 15, A.16 and B.17.
 * `\rvannottrue`: highlights and notes. A note is shown only when the change it describes is switched on.
 
-With all three false, the compiled text is the submitted manuscript; only the date line differs. All eight combinations
+With all three false, the PDF is pixel-identical to the submitted manuscript on every page except the date line. All eight combinations
 compile without undefined references.
 
 The gpt-5.4-nano runs are `benchmark_modal_{webqsp,cwq,kgqagen,kgqagen_pool}_*.json`. They are rescored by

@@ -10,8 +10,8 @@
 \midrule
 \multicolumn{3}{@{}l}{Flat memory} & 34.5 & 56.9 \\
 \multicolumn{3}{@{}l}{DCM} & 34.2 & 52.8 \\
-\multicolumn{3}{@{}l}{Flat memory, reranked} & 37.1 & 63.2 \\
-\multicolumn{3}{@{}l}{DCM, reranked, history kept} & 37.8 & 61.8 \\
+\multicolumn{3}{@{}l}{Flat memory, reranked} & 37.1 & \textbf{63.2} \\
+\multicolumn{3}{@{}l}{DCM, reranked, history kept} & \textbf{37.8} & 61.8 \\
 \midrule
 \multicolumn{5}{@{}l}{\textit{(b) Judge agreement, Cohen's $\kappa$}} \\
 Benchmark & Category & $n$ & DCM & Flat memory \\
@@ -31,4 +31,5 @@ LongMemEval-S & Overall & 144 & 0.90 & 0.96 \\
  & Temporal reasoning & 32 & 1.00 & 1.00 \\
 \bottomrule
 \end{tabular}
+\par\raggedright\footnotesize Bold in (a): best read path on each benchmark.
 \end{table}
