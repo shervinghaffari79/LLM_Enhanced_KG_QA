@@ -1,0 +1,60 @@
+\section{Derived Cascades}\label{app:cascades}
+
+A strict-first cascade emits the strict answer when the strict reader produced one
+and falls back to a second answer otherwise. Routing depends only on whether the
+strict prediction is empty; no gold label is consulted, so the cascade is a
+deployable policy rather than an oracle. Section~\ref{subsec:source-policy} and
+Eq.~\eqref{eq:cascade} define the cascade used in the main text, whose fallback is
+the complementary answer. Here we also report a second variant that falls back to
+the no-retrieval backbone, which needs no graph for the fallback call. Neither
+fallback prompt depends on the strict output, and every arm was executed on every
+question, so both cascades are derived from the stored outputs of
+the main gpt-5.4-nano runs. The token columns charge the fallback call only on the
+questions where it fires.
+
+\begin{table}[!htbp]
+\caption{Derived strict-first cascades (gpt-5.4-nano). Fired is the share of questions on which the strict reader abstains and the fallback answer is used; it is the same for both fallbacks. Accuracy and coverage in \%; tokens are mean input tokens per question. The strict and complementary policies on their own are in Tables~\ref{tab:main}, \ref{tab:coverage} and \ref{tab:efficiency}.}
+\label{tab:cascade}
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+& & \multicolumn{3}{c}{Fallback: complementary} & \multicolumn{3}{c}{Fallback: no retrieval} \\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+Dataset & Fired & Accuracy & Coverage & Tokens & Accuracy & Coverage & Tokens \\
+\midrule
+WebQSP & 18.8 & \textbf{82.5} & 99.6 & 1,576 & 81.5 & \textbf{99.8} & \textbf{1,347} \\
+CWQ & 59.8 & \textbf{58.3} & 87.9 & 2,592 & 52.5 & \textbf{97.9} & \textbf{1,679} \\
+KGQAGen-SP & 2.5 & \textbf{87.1} & 99.7 & 496 & 86.3 & \textbf{100.0} & \textbf{487} \\
+KGQAGen-ret. & 2.3 & \textbf{87.3} & 99.7 & 727 & 86.5 & \textbf{100.0} & \textbf{716} \\
+\bottomrule
+\end{tabular}
+\par\raggedright\footnotesize Bold: the better cascade on each dataset for accuracy, coverage and tokens.
+\end{table}
+
+Both cascades recover most of the accuracy that strict grounding gives up
+(Table~\ref{tab:cascade}). On WebQSP they do so mainly by restoring coverage, since
+the strict reader abstains on 18.8\% of questions. On CWQ, where it abstains on
+59.8\%, the choice of fallback matters. The complementary fallback still sees the
+retrieved evidence and reaches 58.3, against 52.5 for the fallback without
+retrieval; the latter answers more questions, but answers them only from the
+backbone's own knowledge, which is weaker on CWQ. The no-retrieval fallback is
+cheaper, because its call carries no retrieved context. Where the graph is dense and
+reliable, as in both KGQAGen regimes, the strict reader rarely abstains, each
+cascade fires on under 3\% of questions, and the two variants differ by less than
+one point.
+
+On this backbone the complementary policy alone is slightly more accurate than
+either cascade on the Freebase benchmarks (85.5 on WebQSP and 58.9 on CWQ;
+Table~\ref{tab:main}), and it needs one answering call where the cascade needs a
+second whenever it fires. The cascade has two other properties. Its answer is the
+strict answer wherever one exists, so the questions answered from retrieved
+evidence alone are identified by construction rather than by the model's own
+source declaration. And it depends less on the reply format: with Qwen3.8-27B,
+which often omits the answer field under the complementary instruction, the
+cascade is more accurate than the complementary policy once missing fields are
+scored as wrong (Section~\ref{subsec:knowledge-interaction}), and it is the policy
+used for the external comparisons (Section~\ref{subsec:main-results}). Which of
+the two to deploy therefore depends on the backbone and on whether answers
+grounded in the graph must be separable from the rest without relying on a
+self-report.

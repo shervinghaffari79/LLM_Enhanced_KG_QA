@@ -28,9 +28,9 @@ def main(path: str, revised_path: str) -> None:
     text = open(path, encoding="utf-8").read()
     revised = Path(revised_path).read_text().strip("\n")
     head = revised.split("\n", 1)[0]
-    m = re.match(r"\\section\{[^}]*\}\\label\{(sec:[^}]*)\}", head)
+    m = re.match(r"\\section\{[^}]*\}\\label\{((?:sec|app):[^}]*)\}", head)
     if not m:
-        raise SystemExit("the revised file must start with \\section{...}\\label{sec:...}")
+        raise SystemExit("the revised file must start with \\section{...}\\label{sec:...} or \\label{app:...}")
     label = m.group(1)
     marker = f"% revised section: {label}"
     if marker in text:
@@ -40,8 +40,9 @@ def main(path: str, revised_path: str) -> None:
         text = text[:k] + PREAMBLE + text[k:]
     i = text.index("\\label{" + label + "}")
     s = text.rfind("\\section{", 0, i)
-    ends = [k for k in (text.find("\n\\section{", i), text.find("\n% revised section:", i)) if k != -1]
-    e = min(ends) + 1   # stop before the next section, or before the wrapper of an already revised one
+    ends = [k for k in (text.find("\n\\section{", i), text.find("\n\\section*{", i), text.find("\n% revised section:", i))
+            if k != -1]
+    e = min(ends) + 1   # stop before the next (starred) section, or the wrapper of a revised one
     original = text[s:e]
     done = re.findall(r"\\rvbox\{[A-Z]+\}\{([^}]+)\}", original)
     body = revised.split("\n", 1)
