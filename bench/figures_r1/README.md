@@ -1,48 +1,85 @@
-# Revision figures
+# Revision figures and tables
 
-Reproducible charts for the revised manuscript. Nothing here calls a model: every value is read from stored results.
+Reproducible charts and tables for the revised manuscript. Nothing here calls a model: every value is read from stored
+results.
 
-* `data.py` reads `results/`, `results/v2/` and `results/v3/`. It checks every plotted value against the number documented
-  in the manuscript or in `docs/revision/` (194 checks) and stops on any mismatch. Three documented numbers are known to
-  differ from the stored data. They are logged as `DIFFERS` with the reason, and the stored value is plotted:
-  * the two KGQAGen output-containment cells in Table A.16;
-  * the superseded preference-split κ.
+## Scripts
 
-  It writes the plotted data to `results/figures_r1/*.csv` and the check log to `results/figures_r1/verification.csv`.
-* `plot.py` draws the 16 charts into `figures_revision/` as PNG (300 dpi), PDF and SVG.
-  * All charts use the text width (7.0 in), one font scale and a fixed canvas, so margins match.
+* `data.py` reads the result folders and checks every value.
+  * Inputs: `results/`, `results/v2/` and `results/v3/`.
+  * It compares each plotted or tabulated value with the number documented in the manuscript, a revision note or
+    `docs/revision/` (222 checks), and stops on any mismatch.
+  * Three documented numbers are known to differ from the stored data: the two KGQAGen output-containment cells in
+    Table A.16 and the superseded preference-split κ. They are logged as `DIFFERS` with the reason, and the stored value
+    is used.
+  * Outputs: the data to `results/figures_r1/*.csv` and the check log to `results/figures_r1/verification.csv`.
+* `plot.py` draws the 11 charts in the manuscript into `figures_revision/` as PNG (300 dpi), PDF and SVG.
+  * All charts share one width (7.0 in), font scale, label style (sentence case, one minus sign) and canvas, so their
+    margins match.
   * PDF and SVG carry no timestamps, so rerunning leaves unchanged charts byte-identical.
-* `insert_figures.py` inserts the charts into the manuscript with captions and temporary
-  `[REVISION NOTE — REMOVE BEFORE SUBMISSION]` boxes. `\rvfigsfalse` hides the figures and `\rvannotfalse` the notes.
+* `tables.py` writes 7 tables to `tables_revision/` as complete LaTeX floats in the manuscript's style.
+* `insert_figures.py` and `consolidate.py` edit the manuscript, in that order. Each refuses to run twice.
+  * `insert_figures.py` inserts the revision charts with captions and temporary
+    `[REVISION NOTE — REMOVE BEFORE SUBMISSION]` boxes.
+  * `consolidate.py` applies the chosen figure set. It hides the figures that tables replace and points their text
+    references to those tables, replaces Fig. D.18, adds the metric chart and the tables with notes, and turns the
+    hard-coded table numbers in the notes into references.
 
 ```
 python3 -I bench/figures_r1/data.py
 python3 -I bench/figures_r1/plot.py
+python3 -I bench/figures_r1/tables.py
+python3 -I bench/figures_r1/insert_figures.py <manuscript.tex>   # submitted manuscript + annotation layer
+python3 -I bench/figures_r1/consolidate.py <manuscript.tex>
 ```
 
-Status values in the table:
-* **in manuscript**: inserted in the Overleaf manuscript.
-* **reworked**: the manuscript holds the earlier version of this chart, which is in commit 8a24fa5.
-* **candidate**: not inserted yet.
+## Switches in the manuscript preamble
 
-The gpt-5.4-nano runs are `benchmark_modal_{webqsp,cwq,kgqagen,kgqagen_pool}_*.json`, rescored by `bench.analysis.load_runs`
-exactly as for the manuscript tables.
+* `\rvfigstrue`: the revised figure set. `\rvfigsfalse` restores the submitted figures and Table C.19.
+* `\rvtabstrue`: the new tables.
+* `\rvannottrue`: highlights and notes. A note is shown only when the change it describes is switched on.
 
-| Chart | Section | Status | Main source |
+With all three false, the compiled text is the submitted manuscript; only the date line differs. All eight combinations
+compile without undefined references.
+
+The gpt-5.4-nano runs are `benchmark_modal_{webqsp,cwq,kgqagen,kgqagen_pool}_*.json`. They are rescored by
+`bench.analysis.load_runs` exactly as for the manuscript tables.
+
+## Charts in the manuscript
+
+| Chart | Figure (revised numbering) | Main source |
+|---|---|---|
+| fig_external_comparators | §6.1 (Fig. 3 of the submitted numbering) | v3_external_comparators.json, v3_comparators_summary.json |
+| fig_decomposition_controls | §6.2 | qwen_exp7_decomp_matched.json, qwen_exp6b_metaqa_predhops.json, qwen_exp1_5_cross_backbone_cot.json |
+| fig_failure_stages | §6.3 | qwen_exp1_5_cross_backbone_cot.json (per question) |
+| fig_policy_backbones | §6.3, dot plot; cascade = strict, else complementary, for every backbone | gpt-5.4-nano runs, gpt6_luna_replication.json, qwen_exp1_5…, v3_exp9_policy.json |
+| fig_counterfactual_grounding | §6.5 | v3_counterfactual.json |
+| fig_efficiency | §6.6 | v3_efficiency_profile.json |
+| fig_memory_write_path | §7.4; panel D as DCM minus reranked flat | qwen_dcm_blind_*.json, qwen_dcm_luna_conflict.json, learned_conflict_router.json, v3_dcm_ablation.json, qwen_dcm_factconsolidation_v3.json |
+| fig_metric_conventions | §8.4 | gpt-5.4-nano runs, lasm_verdicts.json |
+| fig_retrieval_bounds | App. C (replaces Table C.19) | sweep_retrieval_*.json (n = 1,000), modal_sweep_*.json (n = 150), qwen_exp2_retrieval_bounds.json |
+| fig_subgraph_strata | App. D (replaces Fig. D.18) | gpt-5.4-nano runs |
+| fig_entity_linking | App. D | qwen_exp3_entity_linking.json |
+
+The charts that were not chosen are in commit dca17bc: forest plot, Sankey flows, provenance audit, KGQAGen stress test
+and memory on real conversations. Their data are in the tables below.
+
+## Tables
+
+| Table | Placed after | Replaces | Main source |
 |---|---|---|---|
-| fig_external_comparators | §6.1 | in manuscript | v3_external_comparators.json, v3_comparators_summary.json |
-| fig_ablation_forest | §6.2 | candidate (would replace Fig. 4) | gpt-5.4-nano runs (reproduces Table 7) |
-| fig_decomposition_controls | §6.2 | in manuscript | qwen_exp7_decomp_matched.json, qwen_exp6b_metaqa_predhops.json, qwen_exp1_5_cross_backbone_cot.json |
-| fig_kgqagen_stress | §6.2 | reworked (broken axis) | qwen_exp4_kgqagen_stress_predicted_anchors.json |
-| fig_failure_stages | §6.3 | in manuscript | qwen_exp1_5_cross_backbone_cot.json (per question) |
-| fig_suppression_flows | §6.3 | candidate (would replace Figs. 7 and 8) | qwen_exp1_5_cross_backbone_cot.json (per question) |
-| fig_policy_backbones | §6.3 | reworked (slopegraph; one cascade definition) | gpt-5.4-nano runs, gpt6_luna_replication.json, qwen_exp1_5…, v3_exp9_policy.json |
-| fig_provenance_audit | §6.5 | candidate (would replace Fig. 11) | provenance_audit_90.json, gpt6_luna_replication.json, qwen_exp1_5…, qwen_exp6b…, gpt-5.4-nano runs |
-| fig_counterfactual_grounding | §6.5 | in manuscript | v3_counterfactual.json |
-| fig_efficiency | §6.6 | in manuscript | v3_efficiency_profile.json |
-| fig_memory_real_joint | §7.2 | reworked (panel B by category) | qwen_dcm_locomo/longmemeval.json, v3_rawrag_lite.json, v3_dcm_overlay_real.json, dcm_independent_judge_v2.json, v3_joint_eval.json |
-| fig_memory_write_path | §7.4 | reworked (panels A and D) | qwen_dcm_blind_*.json, qwen_dcm_luna_conflict.json, learned_conflict_router.json, v3_dcm_ablation.json, qwen_dcm_factconsolidation_v3.json |
-| fig_metric_conventions | §8.4 | candidate | gpt-5.4-nano runs, lasm_verdicts.json |
-| fig_retrieval_bounds | App. C | reworked (panels C and D; replaces Table C.19) | sweep_retrieval_*.json (n = 1,000), modal_sweep_*.json (n = 150), qwen_exp2_retrieval_bounds.json |
-| fig_subgraph_strata | App. D | candidate (would replace Fig. D.18) | gpt-5.4-nano runs |
-| fig_entity_linking | App. D | in manuscript | qwen_exp3_entity_linking.json |
+| tab:kgqagen-stress | Table 7 (§6.2) | the KGQAGen stress-test chart | qwen_exp4_kgqagen_stress_predicted_anchors.json |
+| tab:lost-stages | Table 9 (§6.3) | | revision_diagnostics.json (gpt-5.4-nano lost cases) |
+| tab:knowledge-stages | the failure-stage chart (§6.3) | the Sankey candidate | qwen_exp1_5_cross_backbone_cot.json |
+| tab:provenance-audit | Table 11 (§6.5) | the provenance-audit candidate; with Table 11, Fig. 11 | provenance_audit_90.json, format logs of all backbones |
+| tab:memory-real | §7 | Fig. 15 A–B | qwen_dcm_locomo/longmemeval.json, v3_rawrag_lite.json, v3_dcm_overlay_real.json, dcm_independent_judge_v2.json |
+| tab:joint-task | §7 | Fig. 15 C | v3_joint_eval.json |
+| tab:strata-levels | the strata chart (App. D) | | gpt-5.4-nano runs |
+
+Figures hidden in the revised set, and the tables that hold their numbers:
+* Fig. 2 → Table 6.
+* Fig. 4 → Table 7, whose 32 values all reproduce.
+* Fig. 10 → Table 10.
+* Fig. 11 → Table 11 and the audit table.
+* Fig. 13 → Table 12.
+* Fig. E.20 → Table E.20.

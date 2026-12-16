@@ -49,7 +49,7 @@ L 0 3.5
       </g>
      </g>
      <g id="text_1">
-      <text style="font-size: 6.4px; font-family: 'DejaVu Sans'" transform="translate(65.828755 144.458344)">small</text>
+      <text style="font-size: 6.4px; font-family: 'DejaVu Sans'" transform="translate(65.464255 144.458344)">Small</text>
       <text style="font-size: 6.4px; font-family: 'DejaVu Sans'" transform="translate(54.251755 152.140094)">(&lt;2k triples)</text>
       <text style="font-size: 6.4px; font-family: 'DejaVu Sans'" transform="translate(61.500255 159.821344)">n = 199</text>
      </g>
@@ -61,7 +61,7 @@ L 0 3.5
       </g>
      </g>
      <g id="text_2">
-      <text style="font-size: 6.4px; font-family: 'DejaVu Sans'" transform="translate(135.3089 144.458344)">medium</text>
+      <text style="font-size: 6.4px; font-family: 'DejaVu Sans'" transform="translate(135.6649 144.458344)">Medium</text>
       <text style="font-size: 6.4px; font-family: 'DejaVu Sans'" transform="translate(136.5854 152.140094)">(2k–5k)</text>
       <text style="font-size: 6.4px; font-family: 'DejaVu Sans'" transform="translate(135.6089 159.821344)">n = 407</text>
      </g>
@@ -73,9 +73,9 @@ L 0 3.5
       </g>
      </g>
      <g id="text_3">
-      <text style="font-size: 6.4px; font-family: 'DejaVu Sans'" transform="translate(214.459046 144.458344)">large</text>
-      <text style="font-size: 6.4px; font-family: 'DejaVu Sans'" transform="translate(213.501546 152.140094)">(≥5k)</text>
-      <text style="font-size: 6.4px; font-family: 'DejaVu Sans'" transform="translate(209.717546 159.821344)">n = 394</text>
+      <text style="font-size: 6.4px; font-family: 'DejaVu Sans'" transform="translate(213.565046 144.457844)">Large</text>
+      <text style="font-size: 6.4px; font-family: 'DejaVu Sans'" transform="translate(213.501546 152.139594)">(≥5k)</text>
+      <text style="font-size: 6.4px; font-family: 'DejaVu Sans'" transform="translate(209.717546 159.820844)">n = 394</text>
      </g>
     </g>
    </g>
@@ -283,13 +283,13 @@ L 259.326934 131.954719
 " style="fill: none; stroke: #555555; stroke-width: 0.7; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_10">
-    <text style="font-size: 6.2px; font-family: 'DejaVu Sans'; text-anchor: middle" x="61.012199" y="130.114914" transform="rotate(-0 61.012199 130.114914)">-27.1</text>
+    <text style="font-size: 6.2px; font-family: 'DejaVu Sans'; text-anchor: middle" x="61.012199" y="130.114914" transform="rotate(-0 61.012199 130.114914)">−27.1</text>
    </g>
    <g id="text_11">
-    <text style="font-size: 6.2px; font-family: 'DejaVu Sans'; text-anchor: middle" x="135.120844" y="113.059282" transform="rotate(-0 135.120844 113.059282)">-16.2</text>
+    <text style="font-size: 6.2px; font-family: 'DejaVu Sans'; text-anchor: middle" x="135.120844" y="113.059282" transform="rotate(-0 135.120844 113.059282)">−16.2</text>
    </g>
    <g id="text_12">
-    <text style="font-size: 6.2px; font-family: 'DejaVu Sans'; text-anchor: middle" x="209.229489" y="95.756466" transform="rotate(-0 209.229489 95.756466)">-2.8</text>
+    <text style="font-size: 6.2px; font-family: 'DejaVu Sans'; text-anchor: middle" x="209.229489" y="95.756466" transform="rotate(-0 209.229489 95.756466)">−2.8</text>
    </g>
    <g id="text_13">
     <text style="font-size: 6.2px; font-family: 'DejaVu Sans'; text-anchor: middle" x="87.691311" y="51.861047" transform="rotate(-0 87.691311 51.861047)">+14.6</text>
@@ -321,7 +321,7 @@ z
       </g>
      </g>
      <g id="text_17">
-      <text style="font-size: 6.4px; font-family: 'DejaVu Sans'" transform="translate(306.181822 144.458344)">small</text>
+      <text style="font-size: 6.4px; font-family: 'DejaVu Sans'" transform="translate(305.817322 144.458344)">Small</text>
       <text style="font-size: 6.4px; font-family: 'DejaVu Sans'" transform="translate(294.604822 152.140094)">(&lt;2k triples)</text>
       <text style="font-size: 6.4px; font-family: 'DejaVu Sans'" transform="translate(301.853322 159.821344)">n = 245</text>
      </g>
@@ -333,7 +333,7 @@ z
       </g>
      </g>
      <g id="text_18">
-      <text style="font-size: 6.4px; font-family: 'DejaVu Sans'" transform="translate(375.661967 144.458344)">medium</text>
+      <text style="font-size: 6.4px; font-family: 'DejaVu Sans'" transform="translate(376.017967 144.458344)">Medium</text>
       <text style="font-size: 6.4px; font-family: 'DejaVu Sans'" transform="translate(376.938467 152.140094)">(2k–5k)</text>
       <text style="font-size: 6.4px; font-family: 'DejaVu Sans'" transform="translate(375.961967 159.821344)">n = 358</text>
      </g>
@@ -345,9 +345,9 @@ z
       </g>
      </g>
      <g id="text_19">
-      <text style="font-size: 6.4px; font-family: 'DejaVu Sans'" transform="translate(454.812112 144.458344)">large</text>
-      <text style="font-size: 6.4px; font-family: 'DejaVu Sans'" transform="translate(453.854612 152.140094)">(≥5k)</text>
-      <text style="font-size: 6.4px; font-family: 'DejaVu Sans'" transform="translate(450.070612 159.821344)">n = 397</text>
+      <text style="font-size: 6.4px; font-family: 'DejaVu Sans'" transform="translate(453.918112 144.457844)">Large</text>
+      <text style="font-size: 6.4px; font-family: 'DejaVu Sans'" transform="translate(453.854612 152.139594)">(≥5k)</text>
+      <text style="font-size: 6.4px; font-family: 'DejaVu Sans'" transform="translate(450.070612 159.820844)">n = 397</text>
      </g>
     </g>
    </g>
@@ -527,13 +527,13 @@ L 499.68 131.954719
 " style="fill: none; stroke: #555555; stroke-width: 0.7; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_20">
-    <text style="font-size: 6.2px; font-family: 'DejaVu Sans'; text-anchor: middle" x="301.365265" y="96.250832" transform="rotate(-0 301.365265 96.250832)">-3.3</text>
+    <text style="font-size: 6.2px; font-family: 'DejaVu Sans'; text-anchor: middle" x="301.365265" y="96.250832" transform="rotate(-0 301.365265 96.250832)">−3.3</text>
    </g>
    <g id="text_21">
-    <text style="font-size: 6.2px; font-family: 'DejaVu Sans'; text-anchor: middle" x="375.473911" y="99.340621" transform="rotate(-0 375.473911 99.340621)">-5.9</text>
+    <text style="font-size: 6.2px; font-family: 'DejaVu Sans'; text-anchor: middle" x="375.473911" y="99.340621" transform="rotate(-0 375.473911 99.340621)">−5.9</text>
    </g>
    <g id="text_22">
-    <text style="font-size: 6.2px; font-family: 'DejaVu Sans'; text-anchor: middle" x="449.582556" y="100.576536" transform="rotate(-0 449.582556 100.576536)">-7.1</text>
+    <text style="font-size: 6.2px; font-family: 'DejaVu Sans'; text-anchor: middle" x="449.582556" y="100.576536" transform="rotate(-0 449.582556 100.576536)">−7.1</text>
    </g>
    <g id="text_23">
     <text style="font-size: 6.2px; font-family: 'DejaVu Sans'; text-anchor: middle" x="328.044378" y="21.210345" transform="rotate(-0 328.044378 21.210345)">+38.4</text>

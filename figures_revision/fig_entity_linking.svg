@@ -49,7 +49,7 @@ L 0 3.5
       </g>
      </g>
      <g id="text_1">
-      <text style="font-size: 6.4px; font-family: 'DejaVu Sans'" transform="translate(47.799077 144.939594)">benchmark</text>
+      <text style="font-size: 6.4px; font-family: 'DejaVu Sans'" transform="translate(47.635077 144.939594)">Benchmark</text>
       <text style="font-size: 6.4px; font-family: 'DejaVu Sans'" transform="translate(53.941577 152.621344)">entities</text>
      </g>
     </g>
@@ -82,7 +82,7 @@ L 0 3.5
       </g>
      </g>
      <g id="text_4">
-      <text style="font-size: 6.4px; font-family: 'DejaVu Sans'" transform="translate(207.132298 144.939594)">question-only</text>
+      <text style="font-size: 6.4px; font-family: 'DejaVu Sans'" transform="translate(206.644798 144.939594)">Question-only</text>
       <text style="font-size: 6.4px; font-family: 'DejaVu Sans'" transform="translate(220.110798 152.621344)">linker</text>
      </g>
     </g>
@@ -371,7 +371,7 @@ z
       </g>
      </g>
      <g id="text_21">
-      <text style="font-size: 6.4px; font-family: 'DejaVu Sans'" transform="translate(288.858452 144.939594)">benchmark</text>
+      <text style="font-size: 6.4px; font-family: 'DejaVu Sans'" transform="translate(288.694452 144.939594)">Benchmark</text>
       <text style="font-size: 6.4px; font-family: 'DejaVu Sans'" transform="translate(295.000952 152.621344)">entities</text>
      </g>
     </g>
@@ -404,7 +404,7 @@ z
       </g>
      </g>
      <g id="text_24">
-      <text style="font-size: 6.4px; font-family: 'DejaVu Sans'" transform="translate(448.191673 144.939594)">question-only</text>
+      <text style="font-size: 6.4px; font-family: 'DejaVu Sans'" transform="translate(447.704173 144.939594)">Question-only</text>
       <text style="font-size: 6.4px; font-family: 'DejaVu Sans'" transform="translate(461.170173 152.621344)">linker</text>
      </g>
     </g>

@@ -547,7 +547,7 @@ z
      </g>
     </g>
     <g id="text_39">
-     <text style="font-size: 6px; font-family: 'DejaVu Sans'; text-anchor: start" x="425.715" y="25.737734" transform="rotate(-0 425.715 25.737734)">answer in context</text>
+     <text style="font-size: 6px; font-family: 'DejaVu Sans'; text-anchor: start" x="425.715" y="25.737734" transform="rotate(-0 425.715 25.737734)">Answer in context</text>
     </g>
     <g id="patch_27">
      <path d="M 408.915 34.738203 
@@ -767,7 +767,7 @@ L 250.19 384.879453
     <text style="font-size: 6.2px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(89.209484 381.604317) rotate(-90)">32.0</text>
    </g>
    <g id="text_54">
-    <text style="font-size: 6.2px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(200.38286 381.604317) rotate(-90)">11.0</text>
+    <text style="font-size: 6.2px; font-family: 'DejaVu Sans'; fill: #202124" transform="translate(200.38286 366.538694) rotate(-90)">11.0</text>
    </g>
    <g id="text_55">
     <text style="font-size: 6.2px; font-family: 'DejaVu Sans'; fill: #202124" transform="translate(117.002828 381.604317) rotate(-90)">32.0</text>
@@ -1070,7 +1070,7 @@ L 499.68 384.879453
     <text style="font-size: 6.2px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(482.149002 381.604317) rotate(-90)">81.0</text>
    </g>
    <g id="text_81">
-    <text style="font-weight: 700; font-size: 6.6px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5f6368" x="314.22667" y="259.731971" transform="rotate(-0 314.22667 259.731971)">-5</text>
+    <text style="font-weight: 700; font-size: 6.6px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5f6368" x="314.22667" y="259.731971" transform="rotate(-0 314.22667 259.731971)">−5</text>
    </g>
    <g id="text_82">
     <text style="font-weight: 700; font-size: 6.6px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5f6368" x="366.525973" y="311.836402" transform="rotate(-0 366.525973 311.836402)">+6</text>

@@ -196,3 +196,31 @@ Table 7 effect kgqagen_pool w/o typed retrieval,15.385,15.4,manuscript Table 7,o
 Table 7 CI low kgqagen_pool w/o typed retrieval,13.054,13.1,manuscript Table 7,ok
 Table 7 CI high kgqagen_pool w/o typed retrieval,17.715,17.7,manuscript Table 7,ok
 Table 7 McNemar p kgqagen_pool w/o typed retrieval (relative),1.0,1.0,manuscript Table 7,ok
+Exp4 complete_hard strict-only,8.0,8,"Fig. 6 caption (8 : 1, p = 0.039)",ok
+Exp4 complete_hard dense-only,1.0,1,Fig. 6 caption,ok
+Exp4 complete_hard p,0.039,0.039,Fig. 6 caption,ok
+Exp4 complete_random strict-only,7.0,7,"Fig. 6 caption (7 : 1, p = 0.07)",ok
+Exp4 complete_random p,0.07,0.07,Fig. 6 caption,ok
+Exp4 proof75 diff,-1.5,-1.5,Fig. 6 caption,ok
+Exp4 proof50 diff,-3.0,-3.0,Fig. 6 caption,ok
+Table 9 lost webqsp,185.0,185,manuscript Sec. 6.3 / Table 9,ok
+Table 9 known webqsp,714.0,714,manuscript Sec. 6.3 / Table 9,ok
+Table 9 gained webqsp,164.0,164,manuscript Sec. 6.3 / Table 9,ok
+lost stages sum webqsp,185.0,185,stage counts add up,ok
+lost abstained webqsp,122.0,122,revision_diagnostics.json,ok
+Table 9 lost cwq,267.0,267,manuscript Sec. 6.3 / Table 9,ok
+Table 9 known cwq,455.0,455,manuscript Sec. 6.3 / Table 9,ok
+Table 9 gained cwq,103.0,103,manuscript Sec. 6.3 / Table 9,ok
+lost stages sum cwq,267.0,267,stage counts add up,ok
+lost abstained cwq,234.0,234,revision_diagnostics.json,ok
+LoCoMo reranked DCM - flat diff,0.7,0.7,Fig. 15 caption,ok
+LoCoMo reranked DCM - flat CI low,-1.5,-1.5,Fig. 15 caption,ok
+LoCoMo reranked DCM - flat CI high,2.8,2.8,Fig. 15 caption,ok
+LoCoMo DCM-only,6.0,6,validation audit (6 : 4),ok
+LoCoMo flat-only,4.0,4,validation audit (6 : 4),ok
+LongMemEval DCM-only,4.0,4,Fig. 15 caption (4 : 6),ok
+LongMemEval flat-only,6.0,6,Fig. 15 caption (4 : 6),ok
+LongMemEval p,0.754,0.75,Fig. 15 caption,ok
+joint history DCM-only,12.0,12,Fig. 15 caption (12 : 0),ok
+joint history flat-only,0.0,0,Fig. 15 caption (12 : 0),ok
+joint history p,0.001,0.0005,Fig. 15 caption,ok

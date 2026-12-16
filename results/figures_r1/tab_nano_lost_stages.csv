@@ -1,0 +1,3 @@
+set,known,lost,not_in_subgraph,missed_by_traversal,dropped_by_pruning,in_context_abstained,answered_wrongly,recovered_without_pruning,recovered_by_complementary
+webqsp,714,185,5,46,14,57,63,47,139
+cwq,455,267,57,49,9,119,33,27,179

@@ -1,0 +1,5 @@
+regime,n,strict_only,dense_only,diff_pp,p_exact_mcnemar
+complete_hard,200,8,1,3.5,0.0391
+complete_random,200,7,1,3.0,0.0703
+proof75_random,200,7,10,-1.5,0.6291
+proof50_random,200,9,15,-3.0,0.3075

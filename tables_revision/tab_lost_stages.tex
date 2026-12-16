@@ -1,0 +1,16 @@
+\begin{table}[!htbp]
+\caption{Where the questions the backbone answers without retrieval (known) are lost under the strict policy (gpt-5.4-nano, the sample of Table~\ref{tab:knowledge}). Lost abstentions are assigned to the first stage at which the gold answer is missing; lost questions answered with a wrong entity are counted separately. The last two columns count lost questions that are answered correctly without pruning or under the complementary policy.}
+\label{tab:lost-stages}
+\centering
+\scriptsize
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+& & & \multicolumn{4}{c}{Abstained; answer first missing} & & \multicolumn{2}{c}{Recovered} \\
+\cmidrule(lr){4-7}\cmidrule(lr){9-10}
+Dataset & Known & Lost & \makecell{Not in\\subgraph} & \makecell{Missed by\\traversal} & \makecell{Pruned\\out} & \makecell{In\\context} & \makecell{Answered\\wrongly} & \makecell{No\\pruning} & \makecell{Compl.\\policy} \\
+\midrule
+WebQSP & 714 & 185 & 5 & 46 & 14 & 57 & 63 & 47 & 139 \\
+CWQ & 455 & 267 & 57 & 49 & 9 & 119 & 33 & 27 & 179 \\
+\bottomrule
+\end{tabular}
+\end{table}

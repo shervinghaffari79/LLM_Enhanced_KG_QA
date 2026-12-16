@@ -692,13 +692,109 @@ def ablation_forest() -> list[dict]:
     return write("fig_ablation_forest", rows)
 
 
+def _exact_mcnemar(b: int, c: int) -> float:
+    """Two-sided exact McNemar test (binomial on the discordant pairs)."""
+    from math import comb
+    n, k = b + c, min(b, c)
+    return 1.0 if n == 0 else min(1.0, 2 * sum(comb(n, i) for i in range(k + 1)) / 2 ** n)
+
+
+def stress_paired() -> list[dict]:
+    """KGQAGen stress test: HDQA-strict against dense retrieval on the same 200 questions per regime."""
+    pq = J(R2 / "qwen_exp4_kgqagen_stress_predicted_anchors.json")["per_question"]
+    rows = []
+    for reg in ("complete_hard", "complete_random", "proof75_random", "proof50_random"):
+        b = sum(1 for q in pq if q["results"][f"{reg}__strict"]["hit"] and not q["results"][f"{reg}__dense"]["hit"])
+        c = sum(1 for q in pq if q["results"][f"{reg}__dense"]["hit"] and not q["results"][f"{reg}__strict"]["hit"])
+        rows.append({"regime": reg, "n": len(pq), "strict_only": b, "dense_only": c, "diff_pp": round(100 * (b - c) / len(pq), 1),
+                     "p_exact_mcnemar": round(_exact_mcnemar(b, c), 4)})
+    g = {r["regime"]: r for r in rows}
+    check("Exp4 complete_hard strict-only", g["complete_hard"]["strict_only"], 8, "Fig. 6 caption (8 : 1, p = 0.039)", 0.01)
+    check("Exp4 complete_hard dense-only", g["complete_hard"]["dense_only"], 1, "Fig. 6 caption", 0.01)
+    check("Exp4 complete_hard p", g["complete_hard"]["p_exact_mcnemar"], 0.039, "Fig. 6 caption", 0.001)
+    check("Exp4 complete_random strict-only", g["complete_random"]["strict_only"], 7, "Fig. 6 caption (7 : 1, p = 0.07)", 0.01)
+    check("Exp4 complete_random p", g["complete_random"]["p_exact_mcnemar"], 0.07, "Fig. 6 caption", 0.001)
+    check("Exp4 proof75 diff", g["proof75_random"]["diff_pp"], -1.5, "Fig. 6 caption")
+    check("Exp4 proof50 diff", g["proof50_random"]["diff_pp"], -3.0, "Fig. 6 caption")
+    return write("tab_stress_paired", rows)
+
+
+def nano_lost_stages() -> list[dict]:
+    """Where the known answers lost under strict grounding fail (gpt-5.4-nano, the Table 9 sample), from the replayed stage logs."""
+    D_ = J(R / "revision_diagnostics.json")["stage_and_pruning"]
+    rows = []
+    for ds, (lost_doc, gained_doc, known_doc) in (("webqsp", (185, 164, 714)), ("cwq", (267, 103, 455))):
+        v, t = D_[ds]["strict_lost_5stage"], D_[ds]["table9_verification"]
+        sc = v["stage_counts"]
+        r = {"set": ds, "known": t["backbone_correct"], "lost": v["total_lost"], "not_in_subgraph": sc["i_absent_in_subgraph"],
+             "missed_by_traversal": sc["ii_missed_in_traversal"], "dropped_by_pruning": sc["iii_b_dropped_in_pruning"],
+             "in_context_abstained": sc["iv_present_in_context_yet_abstained"], "answered_wrongly": sc["v_wrong_answer_override"],
+             "recovered_without_pruning": v["recovered_by_no_pruning"], "recovered_by_complementary": v["recovered_by_complementary"]}
+        check(f"Table 9 lost {ds}", r["lost"], lost_doc, "manuscript Sec. 6.3 / Table 9", 0.01)
+        check(f"Table 9 known {ds}", r["known"], known_doc, "manuscript Sec. 6.3 / Table 9", 0.01)
+        check(f"Table 9 gained {ds}", t["strict_gained"], gained_doc, "manuscript Sec. 6.3 / Table 9", 0.01)
+        check(f"lost stages sum {ds}", sum(r[k] for k in ("not_in_subgraph", "missed_by_traversal", "dropped_by_pruning",
+                                                         "in_context_abstained", "answered_wrongly")), r["lost"], "stage counts add up", 0.01)
+        check(f"lost abstained {ds}", r["lost"] - r["answered_wrongly"], v["total_abstained"], "revision_diagnostics.json", 0.01)
+        rows.append(r)
+    return write("tab_nano_lost_stages", rows)
+
+
+def memory_paired() -> dict:
+    """Paired comparisons quoted with the memory results: reranked DCM read path against the reranked flat store on real
+    conversations, and full DCM against flat memory on history recovery in the joint task."""
+    import sys
+    sys.path.insert(0, str(REPO))
+    from bench.analysis import diff_ci
+    from bench.analyze_v3_results import _cluster_boot
+    rr, ov = J(R3 / "v3_rawrag_lite.json"), J(R3 / "v3_dcm_overlay_real.json")
+    out = {}
+    for b in ("locomo", "longmemeval"):
+        a, o = rr[b]["per_question"], ov[b]["per_question"]
+        assert len(a) == len(o) and all(x["question"] == y["question"] for x, y in zip(a, o))
+        keep = [(x, y) for x, y in zip(a, o) if not x.get("is_adversarial")]
+        dcm, flat = [int(bool(y["rag_judge_self_qwen"])) for _, y in keep], [int(bool(x["rag_judge_self_qwen"])) for x, _ in keep]
+        pairs = list(zip(dcm, flat))
+        if b == "locomo":   # questions share conversations: bootstrap over conversations, as in bench/analyze_v3_results.py
+            by = {}
+            for (x, y), u, v in zip(keep, dcm, flat):
+                by.setdefault(x["conv_id"], []).append(float(u) - float(v))
+            m_, lo, hi = _cluster_boot(by)
+            d, lo, hi = 100 * m_, 100 * lo, 100 * hi
+        else:
+            d, lo, hi = diff_ci(dcm, flat)
+        b_, c_ = sum(1 for u, v in zip(dcm, flat) if u and not v), sum(1 for u, v in zip(dcm, flat) if v and not u)
+        out[b] = {"n": len(pairs), "diff_pp": round(d, 1), "ci_lo": round(lo, 1), "ci_hi": round(hi, 1), "dcm_only": b_, "flat_only": c_,
+                  "p_exact_mcnemar": round(_exact_mcnemar(b_, c_), 4)}
+    check("LoCoMo reranked DCM - flat diff", out["locomo"]["diff_pp"], 0.7, "Fig. 15 caption", 0.051)
+    check("LoCoMo reranked DCM - flat CI low", out["locomo"]["ci_lo"], -1.5, "Fig. 15 caption", 0.051)
+    check("LoCoMo reranked DCM - flat CI high", out["locomo"]["ci_hi"], 2.8, "Fig. 15 caption", 0.051)
+    check("LoCoMo DCM-only", out["locomo"]["dcm_only"], 6, "validation audit (6 : 4)", 0.01)
+    check("LoCoMo flat-only", out["locomo"]["flat_only"], 4, "validation audit (6 : 4)", 0.01)
+    check("LongMemEval DCM-only", out["longmemeval"]["dcm_only"], 4, "Fig. 15 caption (4 : 6)", 0.01)
+    check("LongMemEval flat-only", out["longmemeval"]["flat_only"], 6, "Fig. 15 caption (4 : 6)", 0.01)
+    check("LongMemEval p", out["longmemeval"]["p_exact_mcnemar"], 0.75, "Fig. 15 caption", 0.006)
+    it = J(R3 / "v3_joint_eval.json")["per_item"]
+    h = {(r["system"], r["id"]): int(r["hist_correct"]) for r in it}
+    ids = sorted({r["id"] for r in it})
+    b_ = sum(1 for i in ids if h[("HDQA + full DCM", i)] and not h[("HDQA + flat memory", i)])
+    c_ = sum(1 for i in ids if h[("HDQA + flat memory", i)] and not h[("HDQA + full DCM", i)])
+    out["joint_history"] = {"n": len(ids), "dcm_only": b_, "flat_only": c_, "p_exact_mcnemar": round(_exact_mcnemar(b_, c_), 4)}
+    check("joint history DCM-only", b_, 12, "Fig. 15 caption (12 : 0)", 0.01)
+    check("joint history flat-only", c_, 0, "Fig. 15 caption (12 : 0)", 0.01)
+    check("joint history p", out["joint_history"]["p_exact_mcnemar"], 0.0005, "Fig. 15 caption", 0.0001)
+    write("tab_memory_paired", [{"comparison": k, **v} for k, v in out.items()])
+    return out
+
+
 def load_all() -> dict:
     d = {"comparators": comparators(), "efficiency": efficiency(), "backbones": backbones(), "stages": stages(),
          "counterfactual": counterfactual(), "stress": stress(), "bounds": bounds(), "decomposition": decomposition(),
          "memory_write": memory_write(), "memory_real": memory_real(), "linking": linking(),
          "calls": calls_per_question(), "judge_cm": judge_confusion(), "strata": subgraph_strata(),
          "metrics": metric_conventions(), "flows": suppression_flows(), "provenance": provenance_audit(), "kappa": kappa_by_category(),
-         "forest": ablation_forest()}
+         "forest": ablation_forest(), "stress_paired": stress_paired(), "lost_stages": nano_lost_stages(),
+         "memory_paired": memory_paired()}
     with open(OUT / "verification.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["quantity", "value_from_result_file", "documented_value", "documented_in", "status"])

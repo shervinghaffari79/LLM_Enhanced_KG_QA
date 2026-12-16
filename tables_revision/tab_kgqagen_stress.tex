@@ -1,0 +1,17 @@
+\begin{table}[!htbp]
+\caption{KGQAGen accuracy with complete proofs (hard or random distractors) and with 75\% or 50\% of proof edges kept, using anchors derived from the question (Qwen3.8-27B, $n = 200$ per regime). Accuracy in \%, 95\% Wilson intervals in brackets. Strict $-$ dense is the paired difference in points; pairs are questions answered only by HDQA-strict : only by dense retrieval ($p$, exact McNemar test). The last column is the share of HDQA-complementary replies without an \texttt{ANSWER:} field. The no-retrieval baseline scores 28.0 [22.2, 34.6].}
+\label{tab:kgqagen-stress}
+\centering
+\scriptsize
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+\makecell{Proof\\edges} & Distractors & HDQA-strict & \makecell{Dense\\retrieval} & \makecell{HDQA-\\complementary} & \makecell{Strict $-$\\dense} & Pairs & $p$ & \makecell{No \texttt{ANSWER:}\\(\%)} \\
+\midrule
+100\% & hard & 87.5 [82.2, 91.4] & 84.0 [78.3, 88.4] & 81.0 [75.0, 85.8] & $+3.5$ & 8 : 1 & 0.039 & 8.5 \\
+100\% & random & 87.0 [81.6, 91.0] & 84.0 [78.3, 88.4] & 83.0 [77.2, 87.6] & $+3.0$ & 7 : 1 & 0.070 & 8.0 \\
+75\% & random & 76.5 [70.2, 81.8] & 78.0 [71.8, 83.2] & 70.0 [63.3, 75.9] & $-1.5$ & 7 : 10 & 0.629 & 17.0 \\
+50\% & random & 62.5 [55.6, 68.9] & 65.5 [58.7, 71.7] & 60.5 [53.6, 67.0] & $-3.0$ & 9 : 15 & 0.307 & 27.5 \\
+\bottomrule
+\end{tabular}
+\par\raggedright\footnotesize Hard distractors are triples from other questions, not contradicting facts about the same entity.
+\end{table}

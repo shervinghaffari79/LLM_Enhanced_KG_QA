@@ -8,17 +8,15 @@ names only; sample sizes and test statistics are given in the captions.
 """
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 
 import matplotlib
 
 matplotlib.use("Agg")
-import matplotlib.patheffects as pe  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
-from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
-from matplotlib.patches import Patch, PathPatch, Rectangle  # noqa: E402
-from matplotlib.path import Path as MPath  # noqa: E402
+from matplotlib.text import Text  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import data as D  # noqa: E402
@@ -60,7 +58,10 @@ def vbars(ax, xs, vals, width, color, label=None, fmt="{:.1f}", inside=True, bol
     ax.bar(xs, vals, width, color=color, label=label, linewidth=0)
     top = ax.get_ylim()[1]
     for x, v in zip(xs, vals):
-        if inside:
+        if inside and v < 0.16 * top:   # too short to hold its label: put it on top of the bar
+            ax.text(x, v + top * 0.012, fmt.format(v), rotation=90, ha="center", va="bottom", fontsize=6.2,
+                    color="#202124", fontweight="bold" if bold else "normal")
+        elif inside:
             ax.text(x, top * 0.02, fmt.format(v), rotation=90, ha="center", va="bottom", fontsize=6.2,
                     color="white" if color in DARK else "#202124", fontweight="bold" if bold else "normal")
         else:
@@ -74,6 +75,9 @@ def delta(ax, x, y, text, color=BLUE):
 
 def save(fig, name):
     FIG.mkdir(exist_ok=True)
+    for t in fig.findobj(Text):   # one minus sign everywhere: "-5" in a label becomes "\u22125", as on the axes
+        if "-" in t.get_text():
+            t.set_text(re.sub(r"(?<![\w.])-(?=\d)", "\u2212", t.get_text()))
     meta = {"pdf": {"CreationDate": None}, "svg": {"Date": None}, "png": {}}   # no timestamps: reruns are byte-stable
     for ext in ("png", "pdf", "svg"):
         fig.savefig(FIG / f"{name}.{ext}", dpi=300, metadata=meta[ext])   # fixed canvas: identical margins
@@ -96,7 +100,7 @@ def fig_comparators(d):
     vbars(ax, [x - w / 2 for x in xs], [r["hdqa"] for r in p3], w, BLUE, "HDQA retrieval", bold=True)
     vbars(ax, [x + w / 2 for x in xs], [r["sgr"] for r in p3], w, GREY, "SubgraphRAG retrieval")
     ax.scatter([x - w / 2 for x in xs] + [x + w / 2 for x in xs], [r["gic_hdqa"] for r in p3] + [r["gic_sgr"] for r in p3],
-               marker="D", s=16, color="white", edgecolor="#202124", zorder=4, label="answer in context")
+               marker="D", s=16, color="white", edgecolor="#202124", zorder=4, label="Answer in context")
     ax.set_xticks(xs, [SET[r["set"]] for r in p3]); ax.legend(loc="upper right", fontsize=6)
     ax = axs[1, 0]; ax.set_ylim(0, 110); ax.set_title("C. Transfer to unseen graphs")
     p2 = d["p2"]; xs = list(range(len(p2))); w = 0.25
@@ -122,7 +126,7 @@ def fig_comparators(d):
 
 # ------------------------------------------------------------------------------ efficiency
 def fig_efficiency(d):
-    fig, axs = new(2.7, 1, 3, gridspec_kw={"width_ratios": [1.05, 1.15, 1.0]})
+    fig, axs = new(2.7, 1, 3, gridspec_kw={"width_ratios": [1.0, 1.1, 1.15]})
     cost = d["cost"]; names = ["WebQSP", "CWQ", "MetaQA\n3-hop", "KGQAGen"]
     ax = axs[0]; ax.grid(axis="x"); ax.grid(axis="y", visible=False); ax.set_title("A. LLM calls per question")
     y = list(range(len(cost))); h = 0.36
@@ -134,7 +138,7 @@ def fig_efficiency(d):
         ax.text(r["calls_tog"] + 0.3, i + h / 2, f"{r['calls_tog']:.1f}", va="center", fontsize=6.2)
     ax.set_yticks(y, names); ax.invert_yaxis(); ax.set_xlim(0, 14); ax.set_xlabel("Calls per question (mean)")
     ax = axs[1]; ax.grid(axis="x"); ax.grid(axis="y", visible=False); ax.set_title("B. Cost per correct answer")
-    mets = [("calls", "LLM calls", BLUE, "o"), ("total_tok", "total tokens", ORANGE, "s"), ("out_tok", "generated tokens", RED, "^")]
+    mets = [("calls", "LLM calls", BLUE, "o"), ("total_tok", "Total tokens", ORANGE, "s"), ("out_tok", "Generated tokens", RED, "^")]
     ratio = {(r["set"], r["metric"]): r for r in d["ratio"]}
     for i, s in enumerate([r["set"] for r in cost]):
         for j, (m, lab, col, mk) in enumerate(mets):
@@ -148,114 +152,43 @@ def fig_efficiency(d):
     q = d["qual"]; xs = list(range(len(q))); w = 0.36
     vbars(ax, [x - w / 2 for x in xs], [r["wrong_hdqa"] for r in q], w, BLUE, None, fmt="{:.0f}", inside=False, bold=True)
     vbars(ax, [x + w / 2 for x in xs], [r["wrong_tog"] for r in q], w, TEAL, None, fmt="{:.0f}", inside=False)
-    ax.set_xticks(xs, ["WebQSP", "CWQ", "MetaQA\n3-hop", "KGQA-\nGen"], fontsize=6.3); ax.set_ylabel("% of questions")
+    ax.set_xticks(xs, ["WebQSP", "CWQ", "MetaQA\n3-hop", "KGQAGen"], fontsize=6.0); ax.set_ylabel("Share of questions (%)")
     legend_below(fig, ncol=6)
     save(fig, "fig_efficiency")
 
 
-# ------------------------------------------------------------------------------ source policy across backbones (slopegraph)
+# ------------------------------------------------------------------------------ source policy across backbones (dot plot)
 def fig_backbones(rows):
-    """Slopegraph: policies along x, one line per backbone, so the dip from no retrieval to strict reads as a V."""
-    fig, axs = new(2.9, 1, 2, sharey=True)
-    pols = [("IO", "No\nretrieval"), ("strict", "HDQA-\nstrict"), ("cascade", "Strict-first\ncascade"), ("complementary", "HDQA-\ncomplementary")]
-    bbs = [("gpt-5.4-nano", "gpt-5.4-nano (n = 1,000)", NAVY, "o", "-"), ("gpt-6-luna", "gpt-6-luna (n = 150)", ORANGE, "s", "-"),
-           ("Qwen3.8-27B", "Qwen3.8-27B (n = 200)", TEAL, "D", "-"),
-           ("Qwen3.8-27B held-out", "Qwen3.8-27B, held-out (n = 200)", TEAL, "D", "--")]
+    """Dot plot: one row per backbone, the four policies as markers on a shared accuracy axis."""
+    fig, axs = new(2.6, 1, 2, sharey=True)
+    bbs = [("gpt-5.4-nano", "gpt-5.4-nano (n = 1,000)"), ("gpt-6-luna", "gpt-6-luna (n = 150)"),
+           ("Qwen3.8-27B", "Qwen3.8-27B (n = 200)"), ("Qwen3.8-27B held-out", "Qwen3.8-27B, held-out (n = 200)")]
+    pols = [("IO", "No retrieval", GREY, "s"), ("strict", "HDQA-strict", TEAL, "o"), ("cascade", "Strict-first cascade", ORANGE, "D"),
+            ("complementary", "HDQA-complementary", BLUE, "o")]
     g = {(r["set"], r["backbone"], r["policy"]): float(r["acc"]) for r in rows}
     for ax, s, letter in zip(axs, ("webqsp", "cwq"), "AB"):
-        ax.set_title(f"{letter}. {SET[s]}")
-        for b, lab, col, mk, ls in bbs:
-            ys = [g[(s, b, p)] for p, _ in pols]
-            ax.plot(range(4), ys, ls=ls, color=col, lw=1.5, marker=mk, ms=4.6, mfc="white" if ls == "--" else col, mec=col, label=lab)
-        fsv = g.get((s, "Qwen3.8-27B", "complementary_format_strict"))
-        if fsv is not None and abs(fsv - g[(s, "Qwen3.8-27B", "complementary")]) >= 1:
-            ax.scatter(3, fsv, marker="_", s=110, color=RED, zorder=4, linewidths=1.8, label="Qwen3.8-27B, format-strict scoring")
-        ax.set_xticks(range(4), [l for _, l in pols]); ax.set_xlim(-0.3, 3.3); ax.set_ylim(20, 92)
-    axs[0].set_ylabel("Accuracy (%)")
-    legend_below(fig, ncol=3)
+        ax.grid(axis="x"); ax.grid(axis="y", visible=False); ax.set_title(f"{letter}. {SET[s]}")
+        for j, (b, _) in enumerate(bbs):
+            vals = [g[(s, b, p)] for p, *_ in pols]
+            ax.plot([min(vals), max(vals)], [j, j], color="#D5D8DC", lw=2.2, zorder=1, solid_capstyle="round")
+            ax.annotate("", xy=(g[(s, b, "complementary")], j), xytext=(g[(s, b, "strict")], j),
+                        arrowprops=dict(arrowstyle="-|>", color=BLUE, lw=1.0, shrinkA=4, shrinkB=4), zorder=2)
+            for p, lab, col, mk in pols:
+                if p == "cascade":   # drawn last and open, so it stays visible where it meets another marker
+                    ax.scatter(g[(s, b, p)], j, facecolor="white", marker=mk, s=34, zorder=5, label=lab if j == 0 else None,
+                               edgecolor=col, linewidth=1.3)
+                else:
+                    ax.scatter(g[(s, b, p)], j, color=col, marker=mk, s=30 if p != "complementary" else 38, zorder=3,
+                               label=lab if j == 0 else None, edgecolor="white", linewidth=0.5)
+            ax.text(max(vals + [g.get((s, b, "complementary_format_strict"), 0)]) + 2.6, j, f"{g[(s, b, 'complementary')] - g[(s, b, 'strict')]:+.1f}", va="center",
+                    fontsize=6.4, color=BLUE, fontweight="bold")
+            fsv = g.get((s, b, "complementary_format_strict"))
+            if fsv is not None and abs(fsv - g[(s, b, "complementary")]) >= 1:
+                ax.scatter(fsv, j, marker="|", s=60, color=RED, zorder=3, label="Complementary, format-strict scoring")
+        ax.set_yticks(range(len(bbs)), [lab for _, lab in bbs]); ax.invert_yaxis(); ax.set_ylim(len(bbs) - 0.5, -0.6)
+        ax.set_xlim(20, 100); ax.set_xlabel("Accuracy (%)")
+    legend_below(fig, ncol=5)
     save(fig, "fig_policy_backbones")
-
-
-# ------------------------------------------------------------------------------ knowledge suppression x pipeline stage (alluvial)
-VCOL = {"preserved": BLUE, "lost": RED, "gained": TEAL, "still_wrong": LGREY}
-VLAB = {"preserved": "Preserved", "lost": "Lost", "gained": "Gained", "still_wrong": "Still wrong"}
-SORDER = ["in_context_correct", "in_context_abstained", "in_context_wrong", "pruned_out", "not_retrieved"]
-SLAB = {"in_context_correct": "In context, correct", "in_context_abstained": "In context, abstained",
-        "in_context_wrong": "In context, wrong", "pruned_out": "Retrieved, pruned out", "not_retrieved": "Not retrieved"}
-VORDER = ["preserved", "lost", "gained", "still_wrong"]
-
-
-def _ribbon(ax, x0, y0, x1, y1, h, color):
-    xm = (x0 + x1) / 2
-    verts = [(x0, y0), (xm, y0), (xm, y1), (x1, y1), (x1, y1 - h), (xm, y1 - h), (xm, y0 - h), (x0, y0 - h), (x0, y0)]
-    codes = [MPath.MOVETO, MPath.CURVE4, MPath.CURVE4, MPath.CURVE4, MPath.LINETO, MPath.CURVE4, MPath.CURVE4, MPath.CURVE4,
-             MPath.CLOSEPOLY]
-    ax.add_patch(PathPatch(MPath(verts, codes), facecolor=color, edgecolor="none", alpha=0.55, zorder=1))
-
-
-def _alluvial(ax, flows, headers):
-    """flows: {(backbone, stage, verdict): n}. Columns: backbone without retrieval -> stage -> verdict; ribbons coloured by verdict."""
-    halo = [pe.withStroke(linewidth=2.4, foreground="white")]
-    N = sum(flows.values()); gap = 0.058; bw = 0.05
-    cols = [["known", "unknown"], SORDER, VORDER]
-    unit = (1 - gap * (max(len(c) for c in cols) - 1)) / N
-    tops = []
-    for ci, nodes in enumerate(cols):
-        tot = {k: sum(n for key, n in flows.items() if key[ci] == k) for k in nodes}
-        h = sum(tot.values()) * unit + gap * (sum(1 for k in nodes if tot[k]) - 1)
-        y, pos = 1 - (1 - h) / 2, {}
-        for k in nodes:
-            if tot[k]:
-                pos[k] = (y, tot[k]); y -= tot[k] * unit + gap
-        tops.append(pos)
-    xs = [0.0, 1.0, 2.0]
-    out0 = {k: v[0] for k, v in tops[0].items()}; in1 = {k: v[0] for k, v in tops[1].items()}
-    out1 = {k: v[0] for k, v in tops[1].items()}; in2 = {k: v[0] for k, v in tops[2].items()}
-    o_b = {"known": 0, "unknown": 1}
-    left = sorted(flows.items(), key=lambda kv: (SORDER.index(kv[0][1]), VORDER.index(kv[0][2])))
-    ys0 = {}
-    for (b, s, v), n in left:
-        ys0[(b, s, v)] = out0[b]; out0[b] -= n * unit
-    for (b, s, v), n in sorted(flows.items(), key=lambda kv: (VORDER.index(kv[0][2]), o_b[kv[0][0]])):
-        _ribbon(ax, xs[0] + bw / 2, ys0[(b, s, v)], xs[1] - bw / 2, in1[s], n * unit, VCOL[v]); in1[s] -= n * unit
-    right = {}
-    for (b, s, v), n in flows.items():
-        right[(s, v)] = right.get((s, v), 0) + n
-    ys1 = {}
-    for s in SORDER:
-        for v in VORDER:
-            if (s, v) in right:
-                ys1[(s, v)] = out1[s]; out1[s] -= right[(s, v)] * unit
-    for (s, v), n in sorted(right.items(), key=lambda kv: (VORDER.index(kv[0][1]), SORDER.index(kv[0][0]))):
-        _ribbon(ax, xs[1] + bw / 2, ys1[(s, v)], xs[2] - bw / 2, in2[v], n * unit, VCOL[v]); in2[v] -= n * unit
-    for ci, pos in enumerate(tops):
-        for k, (y, n) in pos.items():
-            col = (NAVY if k == "known" else GREY) if ci == 0 else (MUTED if ci == 1 else VCOL[k])
-            ax.add_patch(Rectangle((xs[ci] - bw / 2, y - n * unit), bw, n * unit, color=col, lw=0, zorder=2))
-            yc = y - n * unit / 2
-            if ci == 0:
-                ax.text(xs[0] - bw, yc, f"{'Known' if k == 'known' else 'Unknown'}\n{n}", ha="right", va="center", fontsize=6.6)
-            elif ci == 1:
-                ax.text(xs[1] + bw * 0.9, yc, f"{SLAB[k]} {n}", ha="left", va="center", fontsize=5.9, zorder=3, path_effects=halo)
-            else:
-                ax.text(xs[2] + bw, yc, f"{VLAB[k]} {n}", ha="left", va="center", fontsize=6.6)
-    if headers:
-        for x, t in zip(xs, ("Without retrieval", "Evidence and reply", "Verdict")):
-            ax.text(x, 1.06, t, ha="center", va="bottom", fontsize=6.8, color=MUTED, fontweight="bold")
-    ax.set_xlim(-0.5, 2.75); ax.set_ylim(-0.02, 1.1); ax.axis("off")
-
-
-def fig_flows(rows):
-    fig, axs = new(5.0, 2, 2)
-    letters = iter("ABCD")
-    for i, s in enumerate(("webqsp", "cwq")):
-        for j, (pol, name) in enumerate((("strict", "strict"), ("complementary", "complementary"))):
-            ax = axs[i, j]
-            flows = {(r["backbone"], r["stage"], r["verdict"]): int(r["n"]) for r in rows if r["set"] == s and r["policy"] == pol}
-            _alluvial(ax, flows, headers=(i == 0))
-            ax.set_title(f"{next(letters)}. {SET[s]}, HDQA-{name}", pad=12 if i == 0 else 4)
-    legend_below(fig, [Patch(color=VCOL[v], alpha=0.7) for v in VORDER], [VLAB[v] for v in VORDER], ncol=4)
-    save(fig, "fig_suppression_flows")
 
 
 # ------------------------------------------------------------------------------ failure stages
@@ -275,47 +208,6 @@ def fig_stages(rows):
     ax.set_xlim(0, 100); ax.set_xlabel("Share of questions (%)")
     legend_below(fig, ncol=4)
     save(fig, "fig_failure_stages")
-
-
-# ------------------------------------------------------------------------------ provenance audit and format compliance
-def fig_provenance(d):
-    fig, axs = new(2.75, 1, 3, gridspec_kw={"width_ratios": [1.15, 0.7, 1.4]})
-    aud = {r["declared_source"]: r for r in d["audit"]}
-    srcs = [("graph", "Graph"), ("mixed", "Mixed"), ("parametric", "Parametric")]
-    ax = axs[0]; ax.grid(axis="x"); ax.grid(axis="y", visible=False); ax.set_title("A. Entailed by context")
-    for i, (k, _) in enumerate(srcs):
-        r = aud[k]; left = 0
-        for part, col, lab in (("full", NAVY, "fully"), ("partial", LBLUE, "partly"), ("none", "#F6AEA9", "not")):
-            v = 100 * r[part] / r["n"]
-            ax.barh(i, v, left=left, color=col, height=0.62, label=lab if i == 0 else None, edgecolor="white", linewidth=0.6)
-            if v >= 9:
-                ax.text(left + v / 2, i, f"{v:.0f}", ha="center", va="center", fontsize=6.4, color="white" if col == NAVY else "#202124")
-            left += v
-    ax.set_yticks(range(3), [f"{lab} (n = {aud[k]['n']})" for k, lab in srcs]); ax.invert_yaxis(); ax.set_xlim(0, 100)
-    ax.set_xlabel("% of audited answers"); ax.set_ylabel("Declared source")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.27), ncol=3, fontsize=6.2, handlelength=1)
-    ax = axs[1]; ax.grid(axis="x"); ax.grid(axis="y", visible=False); ax.set_title("B. Label correct")
-    for i, (k, _) in enumerate(srcs):
-        r = aud[k]; v = 100 * r["label_valid"] / r["n"]
-        ax.barh(i, v, color=TEAL, height=0.62, label="correct" if i == 0 else None)
-        ax.barh(i, 100 - v, left=v, color=LGREY, height=0.62, label="incorrect" if i == 0 else None)
-        ax.text(v / 2, i, f"{v:.0f}", ha="center", va="center", fontsize=6.4, color="white")
-    ax.set_yticks(range(3), [""] * 3); ax.invert_yaxis(); ax.set_xlim(0, 100); ax.set_xlabel("%")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.27), ncol=2, fontsize=6.2, handlelength=1)
-    ax = axs[2]; ax.grid(axis="x"); ax.grid(axis="y", visible=False); ax.set_title("C. Reply format")
-    comp = d["compliance"]
-    for i, r in enumerate(comp):
-        ax.scatter(float(r["source_label_given"]), i, marker="o", s=26, color=BLUE, zorder=3, label="SOURCE label given" if i == 0 else None)
-        if r["answer_field_given"] != "":
-            ax.scatter(float(r["answer_field_given"]), i, marker="s", s=22, color="white", edgecolor=NAVY, zorder=3,
-                       label="ANSWER field given" if i == 1 else None)
-        else:
-            ax.text(2, i, "ANSWER field not logged", va="center", fontsize=5.8, color=MUTED)
-    names = {"webqsp": "WebQSP", "cwq": "CWQ", "metaqa3": "MetaQA 3-hop"}
-    ax.set_yticks(range(len(comp)), [f"{r['backbone']}, {names[r['set']]}" for r in comp], fontsize=6.2); ax.invert_yaxis()
-    ax.set_xlim(0, 104); ax.set_xlabel("% of replies")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.4, -0.2), ncol=2, fontsize=6.2, handletextpad=0.3)
-    save(fig, "fig_provenance_audit")
 
 
 # ------------------------------------------------------------------------------ metric-convention sensitivity
@@ -359,58 +251,27 @@ def fig_counterfactual(rows):
     g = {(r["policy"], r["condition"]): r for r in rows}
     fig, axs = new(2.7, 1, 2, gridspec_kw={"width_ratios": [1.1, 1]})
     ax = axs[0]; ax.set_ylim(0, 70); ax.set_title("A. Accuracy under evidence interventions")
-    conds = [("full", "original\ngraph"), ("del_irr", "other triples\nremoved"), ("del_supp", "supporting\ntriples removed"),
-             ("swap", "answer edited\nin graph")]
+    conds = [("full", "Original\ngraph"), ("del_irr", "Other triples\nremoved"), ("del_supp", "Supporting\ntriples removed"),
+             ("swap", "Answer edited\nin graph")]
     w = 0.36
     for i, (pol, col, lab) in enumerate((("strict", TEAL, "HDQA-strict"), ("complementary", BLUE, "HDQA-complementary"))):
         vbars(ax, [j + (i - 0.5) * w for j in range(4)], [g[(pol, c)]["acc"] for c, _ in conds], w, col, lab, inside=False)
     ax.set_xticks(range(4), [l for _, l in conds], fontsize=6.4); ax.set_ylabel("Accuracy (%)"); ax.legend(loc="upper right", fontsize=6.3)
     ax = axs[1]; ax.grid(axis="x"); ax.grid(axis="y", visible=False); ax.set_title("B. Outcomes after the intervention")
-    seg = [("acc", "correct", NAVY), ("abstain", "abstained", GREY), ("wrong", "wrong", RED), ("unparsed", "unparsable", LGREY)]
+    seg = [("acc", "Correct", NAVY), ("abstain", "Abstained", GREY), ("wrong", "Wrong", RED), ("unparsed", "Unparsable", LGREY)]
     order = [("strict", "del_supp"), ("complementary", "del_supp"), ("strict", "swap"), ("complementary", "swap")]
     for i, (p, c) in enumerate(order):
         r = dict(g[(p, c)]); r["wrong"] = round(100 - r["acc"] - r["abstain"] - r["unparsed"], 1)
         left = 0
         for k, lab, col in seg:
             ax.barh(i, r[k], left=left, color=col, height=0.6, label=lab if i == 0 else None, edgecolor="white", linewidth=0.5)
-            if r[k] >= 7:
-                ax.text(left + r[k] / 2, i, f"{r[k]:.0f}", ha="center", va="center", fontsize=6.2, color="white" if col != LGREY else "#202124")
+            if r[k] >= 9:
+                ax.text(left + r[k] / 2, i, f"{r[k]:.1f}", ha="center", va="center", fontsize=6.2, color="white" if col != LGREY else "#202124")
             left += r[k]
-    ax.set_yticks(range(4), ["strict, removed", "complementary, removed", "strict, edited", "complementary, edited"])
+    ax.set_yticks(range(4), ["Strict, removed", "Complementary, removed", "Strict, edited", "Complementary, edited"])
     ax.invert_yaxis(); ax.set_xlim(0, 100); ax.set_xlabel("Share of questions (%)")
     ax.legend(loc="upper center", bbox_to_anchor=(0.4, -0.2), ncol=4, fontsize=6.3, handlelength=1)
     save(fig, "fig_counterfactual_grounding")
-
-
-# ------------------------------------------------------------------------------ KGQAGen stress test (broken axis)
-def fig_stress(rows):
-    g = {(r["regime"], r["arm"]): r for r in rows}
-    regs = [("complete_hard", "complete proof,\nhard distractors"), ("complete_random", "complete proof,\nrandom distractors"),
-            ("proof75_random", "75% of proof\nedges"), ("proof50_random", "50% of proof\nedges")]
-    fig = plt.figure(figsize=(WIDTH, 2.85), layout="constrained")
-    fig.get_layout_engine().set(w_pad=0.06, h_pad=0.03, hspace=0.0, wspace=0.06)
-    gs = fig.add_gridspec(2, 1, height_ratios=[4.3, 1.0])
-    ax = fig.add_subplot(gs[0]); axb = fig.add_subplot(gs[1], sharex=ax)
-    for a in (ax, axb):
-        a.axvspan(-0.45, 1.5, color=SHADE, zorder=0)
-    for arm, lab, col, mk, off in (("strict", "HDQA-strict", BLUE, "o", -0.06), ("dense", "Dense RAG", GREY, "s", 0.0),
-                                   ("comp", "HDQA-complementary", ORANGE, "^", 0.06)):
-        ys = [g[(r, arm)]["acc"] for r, _ in regs]
-        lo = [y - g[(r, arm)]["ci_lo"] for y, (r, _) in zip(ys, regs)]; hi = [g[(r, arm)]["ci_hi"] - y for y, (r, _) in zip(ys, regs)]
-        ax.errorbar([i + off for i in range(4)], ys, yerr=[lo, hi], fmt=f"-{mk}", color=col, lw=1.3, ms=4, capsize=2, label=lab)
-    io = g[("all", "IO")]
-    axb.axhspan(io["ci_lo"], io["ci_hi"], color=LGREY, alpha=0.45, lw=0)
-    axb.axhline(io["acc"], color=MUTED, ls="--", lw=0.9, label="No retrieval (95% CI shaded)")
-    ax.set_ylim(50, 96); axb.set_ylim(18, 38); axb.set_yticks([20, 30])
-    ax.spines["bottom"].set_visible(False); ax.tick_params(axis="x", bottom=False, labelbottom=False)
-    axb.spines["top"].set_visible(False)
-    kw = dict(marker=[(-1, -0.6), (1, 0.6)], markersize=7, linestyle="none", color="#555555", mec="#555555", mew=0.8, clip_on=False)
-    ax.plot([0], [0], transform=ax.transAxes, **kw); axb.plot([0], [1], transform=axb.transAxes, **kw)
-    axb.set_xticks(range(4), [l for _, l in regs]); ax.set_xlim(-0.45, 3.45)
-    ax.set_ylabel("Strict set EM (%)")
-    h1, l1 = ax.get_legend_handles_labels(); h2, l2 = axb.get_legend_handles_labels()
-    ax.legend(h1 + h2, l1 + l2, loc="lower left", ncol=2, fontsize=6.4)
-    save(fig, "fig_kgqagen_stress")
 
 
 # ------------------------------------------------------------------------------ retrieval bounds
@@ -423,57 +284,23 @@ def fig_bounds(d):
         for s, col in (("webqsp", BLUE), ("cwq", ORANGE)):
             pts = sorted((r["value"], r["recall"]) for r in sw if r["set"] == s and r["bound"] == bound)
             ax.plot([p[0] for p in pts], [100 * p[1] for p in pts], "-o", color=col, ms=3.6, lw=1.3, label=SET[s])
+            ax.set_xticks([p[0] for p in pts])   # the settings that were run (whole hops, whole relations)
         ax.axvline(shipped, color=MUTED, ls=":", lw=0.9)
         ax.set_ylim(30, 95); ax.set_xlabel(xl); ax.set_ylabel("Answer among retrieved triples (%)")
         ax.legend(loc="lower right", fontsize=6.4)
     for ax, s, ttl in ((axs[1, 0], "webqsp", "C. End-to-end, WebQSP"), (axs[1, 1], "cwq", "D. End-to-end, CWQ")):
-        rows = [r for r in e2 if r["set"] == s]; xs = list(range(len(rows))); w = 0.34
-        ax.set_ylim(0, 100); ax.set_title(ttl)
-        vbars(ax, [x - w / 2 for x in xs], [r["acc_strict"] for r in rows], w, TEAL, "accuracy, strict")
-        vbars(ax, [x + w / 2 for x in xs], [r["acc_comp"] for r in rows], w, BLUE, "accuracy, complementary")
-        ax.scatter(xs, [r["gold_recall_retrieved"] for r in rows], marker="D", s=24, color="white", edgecolor="#202124", zorder=4,
-                   label="answer retrieved")
-        ax.scatter(xs, [r["gold_recall_context"] for r in rows], marker="D", s=24, color="#202124", zorder=4, label="answer in context")
-        ax.set_xticks(xs, [r["setting"].replace(" shipped", "") for r in rows])
-        ax.set_xlabel("(hops, relations per node)"); ax.set_ylabel("%")
+        rows = [r for r in e2 if r["set"] == s]; xs = list(range(len(rows)))
+        ax.set_ylim(30, 100); ax.set_title(ttl)
+        for k, lab, col, mk, ls in (("gold_recall_retrieved", "Answer retrieved", GREY, "s", "--"),
+                                    ("gold_recall_context", "Answer in context", MUTED, "s", "-"),
+                                    ("acc_strict", "Accuracy, strict", TEAL, "o", "-"), ("acc_comp", "Accuracy, complementary", BLUE, "o", "-")):
+            ys = [r[k] for r in rows]
+            ax.plot(xs, ys, ls, marker=mk, color=col, lw=1.3, ms=3.8, label=lab)
+        ax.set_xticks(xs, [r["setting"].replace(" shipped", "").replace(", ", ", ") for r in rows]); ax.set_xlim(-0.25, 3.25)
+        ax.set_xlabel("Setting (hops, relations per node)"); ax.set_ylabel("Share of questions (%)")
     h, l = axs[1, 0].get_legend_handles_labels()
     legend_below(fig, h, l, ncol=4)
     save(fig, "fig_retrieval_bounds")
-
-
-# ------------------------------------------------------------------------------ component effects (compact forest plot)
-def fig_forest(rows):
-    """Budget-matched structural ablations of Table 7 on one shared axis; the no-decomposition arm is left out because
-    its context budget is not matched (Fig. 5A)."""
-    groups = [("relation-guided retrieval", "Relation-guided retrieval (vs flat dense)", BLUE,
-               ["webqsp", "cwq", "kgqagen", "kgqagen_pool"]), ("pruning", "Pruning (vs no pruning)", ORANGE, ["webqsp", "cwq"])]
-    names = {"webqsp": "WebQSP", "cwq": "CWQ", "kgqagen": "KGQAGen, proof only", "kgqagen_pool": "KGQAGen, retrieval pool"}
-    by = {(r["component"], r["set"]): r for r in rows if r["budget_matched"]}
-    fig, ax = new(2.25)
-    ax.grid(axis="y", visible=False); ax.grid(axis="x")
-    ticks, labels, heads, y = [], [], [], 0.0
-    for comp, head, col, sets in groups:
-        ticks.append(y); labels.append(head); heads.append(len(ticks) - 1); y += 1
-        for ds in sets:
-            r = by[(comp, ds)]
-            sig = r["holm_significant"]
-            ax.plot([r["ci_lo"], r["ci_hi"]], [y, y], color=col, lw=1.6, solid_capstyle="butt", zorder=2)
-            ax.plot(r["effect_pp"], y, "o", ms=6.2, mfc=col if sig else "white", mec=col, mew=1.4, zorder=3)
-            left = r["ci_hi"] < 0   # wholly negative: label on the left, clear of the zero line
-            ax.text(r["ci_lo"] - 0.5 if left else r["ci_hi"] + 0.5, y, f"{r['effect_pp']:+.1f}".replace("-", "\u2212"),
-                    va="center", ha="right" if left else "left", fontsize=6.6, color=col)
-            ticks.append(y); labels.append(names[ds]); y += 1
-        y += 0.35
-    ax.axvline(0, color="#555555", lw=0.8, zorder=1)
-    ax.set_yticks(ticks, labels)
-    for i in heads:
-        ax.get_yticklabels()[i].set_fontweight("bold")
-    ax.tick_params(axis="y", length=0)
-    ax.spines["left"].set_visible(False)
-    ax.set_ylim(y - 0.85, -0.6)
-    ax.set_xlim(-11, 20)
-    ax.set_xlabel("Accuracy with the component minus without it, points (95% CI)")
-    save(fig, "fig_ablation_forest")
 
 
 # ------------------------------------------------------------------------------ decomposition controls
@@ -482,28 +309,28 @@ def fig_decomposition(d):
     ax = axs[0]; ax.set_ylim(0, 75); ax.set_title("A. Matched budgets, CWQ")
     e7 = d["e7"]; buds = ["adaptive", "600", "1000"]
     arms = [("decomposition + relation-guided", "HDQA-strict", NAVY),
-            ("no decomposition + relation-guided", "relation-guided, no decomposition", TEAL), ("dense", "Dense RAG", GREY)]
+            ("no decomposition + relation-guided", "Relation-guided, no decomposition", TEAL), ("dense", "Dense retrieval", GREY)]
     g = {(r["budget"], r["arm"]): r for r in e7}; w = 0.26
     for i, (a, lab, col) in enumerate(arms):
         xs = [j + (i - 1) * w for j in range(3)]
         vbars(ax, xs, [g[(b, a)]["acc"] for b in buds], w, col, lab)
         ax.scatter(xs, [g[(b, a)]["gold_in_context"] for b in buds], marker="D", s=13, color="white", edgecolor=col, zorder=4)
-    ax.scatter([], [], marker="D", s=13, color="white", edgecolor="#202124", label="answer in context")
-    ax.set_xticks(range(3), ["adaptive", "600", "1,000"]); ax.set_xlabel("Context budget (tokens)"); ax.set_ylabel("% of questions")
+    ax.scatter([], [], marker="D", s=13, color="white", edgecolor="#202124", label="Answer in context")
+    ax.set_xticks(range(3), ["Adaptive", "600", "1,000"]); ax.set_xlabel("Context budget (tokens)"); ax.set_ylabel("Share of questions (%)")
     ax = axs[1]; ax.set_ylim(0, 108); ax.set_title("B. MetaQA")
-    mq = d["mq"]; marms = [("Dense RAG (budget = HDQA)", "Dense RAG", GREY), ("No decomposition (hops=pred, budget = HDQA)", "relation-guided, no decomposition", TEAL),
+    mq = d["mq"]; marms = [("Dense RAG (budget = HDQA)", "Dense retrieval", GREY), ("No decomposition (hops=pred, budget = HDQA)", "Relation-guided, no decomposition", TEAL),
                            ("HDQA-strict (hops=pred)", "HDQA-strict", NAVY), ("HDQA-cascade (hops=pred)", "HDQA-cascade", ORANGE)]
     g2 = {(r["set"], r["arm"]): r for r in mq}; w = 0.2
     for i, (a, lab, col) in enumerate(marms):
-        vbars(ax, [j + (i - 1.5) * w for j in range(2)], [g2[(s, a)]["acc"] for s in ("metaqa2", "metaqa3")], w, col, lab, fmt="{:.0f}")
+        vbars(ax, [j + (i - 1.5) * w for j in range(2)], [g2[(s, a)]["acc"] for s in ("metaqa2", "metaqa3")], w, col, lab)
     ax.set_xticks(range(2), ["2-hop", "3-hop"]); ax.set_ylabel("Accuracy (%)")
     ax = axs[2]; ax.set_ylim(0, 90); ax.set_title("C. CoT baselines")
     cot = d["cot"]; carms = [("CoT + Dense RAG", "CoT + dense", LGREY), ("CoT + Relation-Guided", "CoT + relation-guided", LORANGE),
-                             ("No decomposition", "relation-guided, no decomposition", TEAL), ("HDQA-strict", "HDQA-strict", NAVY)]
+                             ("No decomposition", "Relation-guided, no decomposition", TEAL), ("HDQA-strict", "HDQA-strict", NAVY)]
     g3 = {(r["set"], r["arm"]): r["acc"] for r in cot}
     for i, (a, lab, col) in enumerate(carms):
         vbars(ax, [j + (i - 1.5) * w for j in range(2)], [g3[(s, a)] for s in ("webqsp", "cwq")], w, col, lab, fmt="{:.1f}")
-    ax.set_xticks(range(2), ["WebQSP", "CWQ"])
+    ax.set_xticks(range(2), ["WebQSP", "CWQ"]); ax.set_ylabel("Accuracy (%)")
     legend_below(fig, ncol=4)
     save(fig, "fig_decomposition_controls")
 
@@ -512,32 +339,27 @@ def fig_decomposition(d):
 ABL = {"Flat memory": "Flat memory", "Dedup only (no guard)": "Deduplication only", "Dedup only (+numeric guard)": "Deduplication + guard",
        "Supersession only (learned)": "Supersession only", "Single cylinder": "Single cylinder", "Dual cylinder, no layers": "No abstraction layers",
        "Unrestricted semantic links": "Unrestricted links", "Full DCM (learned supersession + guard)": "Full DCM"}
-DET_SHORT = {"Regex router (shipped)": "Regex router", "Fine-tuned pair classifier": "Fine-tuned classifier",
-             "LLM extractor, closed schema": "LLM, closed schema", "LLM extractor, open schema": "LLM, open schema", "Zero-shot NLI": "Zero-shot NLI"}
-DET_LABEL = {("blind", "Regex router (shipped)"): (27, 72), ("blind", "Fine-tuned pair classifier"): (28, 22),
-             ("indep", "Regex router (shipped)"): (7, 8), ("indep", "LLM extractor, closed schema"): (14, 90),
-             ("indep", "LLM extractor, open schema"): (23, 40), ("indep", "Zero-shot NLI"): (47, 5),
-             ("indep", "Fine-tuned pair classifier"): (26, 105)}
 
 
 def fig_memory_write(d):
-    fig, axs = new(5.6, 2, 2)
-    ax = axs[0, 0]; ax.grid(axis="both"); ax.set_title("A. Conflict detection")
-    ffmap = LinearSegmentedColormap.from_list("ff", ["#F6C7C3", RED, "#7A1410"])
-    for r in d["det"]:
-        ff = float(r["false_forgetting"]); blind = r["set"].startswith("blind"); c = ffmap(min(ff, 40) / 40)
-        ax.scatter(float(r["recall"]), float(r["precision"]), s=20 + 9 * ff, facecolor="white" if blind else c,
-                   edgecolor=c if blind else "#202124", linewidth=1.4 if blind else 0.4, zorder=3)
-        tx, ty = DET_LABEL[("blind" if blind else "indep", r["detector"])]
-        ax.annotate(f"{DET_SHORT[r['detector']]}, {'blind' if blind else 'indep.'} (FF {ff:.1f}%)", (float(r["recall"]), float(r["precision"])),
-                    xytext=(tx, ty), textcoords="data", ha="left", va="center", fontsize=5.9,
-                    arrowprops=dict(arrowstyle="-", color="#9AA0A6", lw=0.5, shrinkA=1, shrinkB=4))
-    ax.set_xlim(-6, 106); ax.set_ylim(-8, 112); ax.set_xlabel("Recall (%)"); ax.set_ylabel("Precision (%)")
+    fig, axs = new(5.4, 2, 2)
+    ax = axs[0, 0]; ax.grid(axis="x"); ax.grid(axis="y", visible=False); ax.set_title("A. Conflict detection")
+    det = d["det"]
+    for i, r in enumerate(det):
+        ax.plot([min(r["precision"], r["recall"]), max(r["precision"], r["recall"])], [i, i], color="#C9CCD0", lw=1, zorder=1)
+        for k, col, mk, lab in (("precision", BLUE, "o", "Precision"), ("recall", TEAL, "s", "Recall"), ("false_forgetting", RED, "X", "False forgetting")):
+            ax.scatter(r[k], i, color=col, marker=mk, s=20, zorder=3, label=lab if i == 0 else None)
+    ax.axhline(1.5, color=MUTED, lw=0.5)
+    short = {"Regex router (shipped)": "Regex router", "Fine-tuned pair classifier": "Fine-tuned classifier",
+             "LLM extractor, closed schema": "LLM, closed schema", "LLM extractor, open schema": "LLM, open schema", "Zero-shot NLI": "Zero-shot NLI"}
+    ax.set_yticks(range(len(det)), [short[r["detector"]] + (" (blind)" if r["set"].startswith("blind") else " (indep.)") for r in det], fontsize=6.3)
+    ax.invert_yaxis(); ax.set_xlim(-3, 103); ax.set_xlabel("Rate (%)")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.3, -0.14), ncol=3, fontsize=6.2)
     ax = axs[0, 1]; ax.grid(axis="x"); ax.grid(axis="y", visible=False); ax.set_title("B. Component ablation")
     abl = d["abl"]
     for i, r in enumerate(abl):
-        ax.scatter(r["k3"], i - 0.15, color=BLUE, s=18, zorder=3, label="top-3 retrieval" if i == 0 else None)
-        ax.scatter(r["k12"], i + 0.15, color=ORANGE, s=18, zorder=3, label="top-12 retrieval" if i == 0 else None)
+        ax.scatter(r["k3"], i - 0.15, color=BLUE, s=18, zorder=3, label="Top-3 retrieval" if i == 0 else None)
+        ax.scatter(r["k12"], i + 0.15, color=ORANGE, s=18, zorder=3, label="Top-12 retrieval" if i == 0 else None)
     full = [r for r in abl if r["config"].startswith("Full DCM")][0]
     ax.axvline(full["k3"], color=BLUE, ls="--", lw=0.7); ax.axvline(full["k12"], color=ORANGE, ls="--", lw=0.7)
     ax.set_yticks(range(len(abl)), [ABL.get(r["config"], r["config"]) for r in abl], fontsize=6.3); ax.invert_yaxis()
@@ -547,80 +369,30 @@ def fig_memory_write(d):
     groups = [("6k", "sh"), ("32k", "sh"), ("6k", "mh"), ("32k", "mh")]; w = 0.36
     vbars(ax, [j - w / 2 for j in range(4)], [g[(s, t, "Flat memory")] for s, t in groups], w, GREY, "Flat memory", fmt="{:.0f}")
     vbars(ax, [j + w / 2 for j in range(4)], [g[(s, t, "DCM (LLM slots)")] for s, t in groups], w, BLUE, "DCM", fmt="{:.0f}", bold=True)
-    ax.set_xticks(range(4), ["single\n6k", "single\n32k", "multi\n6k", "multi\n32k"], fontsize=6.3); ax.set_ylabel("SubEM (%)")
+    ax.set_xticks(range(4), ["Single\n6k", "Single\n32k", "Multi\n6k", "Multi\n32k"], fontsize=6.3); ax.set_xlabel("Hops and context length"); ax.set_ylabel("SubEM (%)")
     ax.legend(loc="upper right", fontsize=6)
-    ax = axs[1, 1]; ax.grid(axis="x"); ax.grid(axis="y", visible=False); ax.set_title("D. History-preserving read path")
+    ax = axs[1, 1]; ax.grid(axis="x"); ax.grid(axis="y", visible=False); ax.set_title("D. Read path keeping history")
     ov = {(r["arm"], r["k"]): r for r in d["ov"]}
-    tasks = [("update_sh", "update, single"), ("update_mh", "update, multi"), ("history", "history"), ("retention", "retention")]
+    tasks = [("update_sh", "Update, single-hop"), ("update_mh", "Update, multi-hop"), ("history", "History"), ("retention", "Retention")]
     ys, labs, y = [], [], 0.0
     for k in (3, 12):
         for key, lab in tasks:
             dv = ov[("DCM overlay + rerank", k)][key] - ov[("Flat memory + rerank", k)][key]
             ax.barh(y, dv, 0.62, color=BLUE if dv > 0 else "#F28B82")
-            ax.text(dv + (1 if dv >= 0 else -1), y, f"{dv:+.1f}", va="center", ha="left" if dv >= 0 else "right", fontsize=6.2)
+            ax.text(dv + (1 if dv >= 0 else -1), y, f"{dv:+.1f}".replace("-", "\u2212"), va="center", ha="left" if dv >= 0 else "right", fontsize=6.2)
             ys.append(y); labs.append(f"{lab} (top-{k})"); y += 1
         y += 0.6
     ax.axvline(0, color="#202124", lw=0.8)
-    ax.set_yticks(ys, labs, fontsize=6.3); ax.invert_yaxis(); ax.set_xlim(-20, 32)
-    ax.set_xlabel("DCM minus reranked flat memory (points)")
+    ax.set_yticks(ys, labs, fontsize=6.3); ax.invert_yaxis(); ax.set_xlim(-26, 32)
+    ax.set_xlabel("DCM minus reranked flat (points)")
     save(fig, "fig_memory_write_path")
-
-
-# ------------------------------------------------------------------------------ memory on real conversations, judge agreement, joint task
-KCAT = [("LoCoMo", "overall", "LoCoMo, all"), ("LoCoMo", "single_hop", "single-hop"), ("LoCoMo", "temporal", "temporal"),
-        ("LoCoMo", "multi_hop", "multi-hop"), ("LoCoMo", "open_domain", "open-domain"),
-        ("LongMemEval-S", "overall", "LongMemEval-S, all"), ("LongMemEval-S", "single-session-assistant", "single-session assistant"),
-        ("LongMemEval-S", "single-session-user", "single-session user"), ("LongMemEval-S", "knowledge-update", "knowledge update"),
-        ("LongMemEval-S", "temporal-reasoning", "temporal reasoning"), ("LongMemEval-S", "multi-session", "multi-session"),
-        ("LongMemEval-S", "single-session-preference", "single-session preference")]
-
-
-def fig_memory_real(d):
-    fig, axs = new(3.1, 1, 3, gridspec_kw={"width_ratios": [1.1, 1.35, 1.0]})
-    ax = axs[0]; ax.set_ylim(0, 70); ax.set_title("A. Real conversations")
-    real = d["real"]; benches = list(dict.fromkeys(r["benchmark"] for r in real))
-    arms = [("Flat memory", "Flat memory", GREY), ("DCM (stored read path)", "DCM", LBLUE),
-            ("Flat + rerank (RAW-RAG-lite)", "Flat memory, reranked", ORANGE), ("DCM overlay + rerank", "DCM, history kept, reranked", BLUE)]
-    g = {(r["benchmark"], r["arm"]): r["judged_acc"] for r in real}; w = 0.2
-    for i, (a, lab, col) in enumerate(arms):
-        vbars(ax, [j + (i - 1.5) * w for j in range(2)], [g[(b, a)] for b in benches], w, col, lab)
-    ax.set_xticks(range(2), ["LoCoMo", "LongMem-\nEval-S"], fontsize=6.4); ax.set_ylabel("Judged accuracy (%)")
-    ax = axs[1]; ax.grid(axis="x"); ax.grid(axis="y", visible=False); ax.set_title("B. Judge agreement")
-    kk = {(r["benchmark"], r["category"]): r for r in d["kappa"]}
-    ys, labs, y = [], [], 0.0
-    for i, (b, c, lab) in enumerate(KCAT):
-        if i == 5:
-            y += 0.6
-        r = kk[(b, c)]; kd, kf = float(r["kappa_dcm"]), float(r["kappa_flat"])
-        weak = kd < 0.6
-        ax.hlines(y, 0, kd, color=RED if weak else BLUE, lw=1.3)
-        ax.scatter(kd, y, s=22, color=RED if weak else BLUE, zorder=3)
-        ax.scatter(kf, y, s=20, color="white", edgecolor=MUTED, zorder=3)
-        if weak:
-            ax.text(kd + 0.04, y - 0.05, f"{kd:.2f}", fontsize=6.2, color=RED, va="center", fontweight="bold")
-        ys.append(y); labs.append(f"{lab} ({r['n']})"); y += 1
-    ax.set_yticks(ys, labs, fontsize=6.1); ax.invert_yaxis(); ax.set_xlim(0, 1.05)
-    ax.set_xlabel("Cohen's κ  (filled: DCM; open: flat memory)")
-    ax = axs[2]; ax.grid(axis="x"); ax.grid(axis="y", visible=False); ax.set_title("C. Joint task")
-    jt = [r for r in d["joint"] if r["system"] != "HDQA(PPAP) + full DCM"]
-    names = {"HDQA only": "HDQA only", "HDQA + flat memory": "+ flat memory", "HDQA + DCM without supersession": "+ DCM, no supersession",
-             "HDQA + full DCM": "+ DCM", "HDQA + full transcript (reference)": "+ full transcript"}
-    for i, r in enumerate(jt):
-        v = float(r["history_recovery"]); col = BLUE if r["system"] == "HDQA + full DCM" else GREY
-        ax.barh(i, v, 0.6, color=col)
-        ax.text(v + 1.5, i, f"{v:.1f}", va="center", fontsize=6.3, color=NAVY if col == BLUE else "#202124", fontweight="bold" if col == BLUE else "normal")
-    ax.set_yticks(range(len(jt)), [names[r["system"]] for r in jt]); ax.invert_yaxis(); ax.set_xlim(0, 118)
-    ax.set_xlabel("Preference recovered (%)")
-    h, l = axs[0].get_legend_handles_labels()
-    legend_below(fig, h, l, ncol=4)
-    save(fig, "fig_memory_real_joint")
 
 
 # ------------------------------------------------------------------------------ entity linking
 def fig_linking(rows):
     fig, axs = new(2.5, 1, 2, sharey=True)
-    conds = [("gold_anchors", "benchmark\nentities"), ("drop20_anchors", "20% of anchors\ndropped"), ("drop40_anchors", "40% of anchors\ndropped"),
-             ("predicted_open_anchors", "question-only\nlinker")]
+    conds = [("gold_anchors", "Benchmark\nentities"), ("drop20_anchors", "20% of anchors\ndropped"), ("drop40_anchors", "40% of anchors\ndropped"),
+             ("predicted_open_anchors", "Question-only\nlinker")]
     g = {(r["set"], r["anchors"], r["policy"]): r for r in rows}
     for ax, s, letter in zip(axs, ("webqsp", "cwq"), "AB"):
         ax.set_ylim(0, 100); ax.set_title(f"{letter}. {SET[s]}"); w = 0.36
@@ -643,7 +415,7 @@ def fig_linking(rows):
 def fig_strata(rows):
     fig, axs = new(2.6, 1, 2, sharey=True)
     g = {(r["set"], r["stratum"], r["arm"]): r for r in rows}
-    st = [("small", "small\n(<2k triples)"), ("medium", "medium\n(2k–5k)"), ("large", "large\n(≥5k)")]
+    st = [("small", "Small\n(<2k triples)"), ("medium", "Medium\n(2k–5k)"), ("large", "Large\n(≥5k)")]
     for ax, s, letter in zip(axs, ("webqsp", "cwq"), "AB"):
         ax.set_title(f"{letter}. {SET[s]}"); w = 0.36
         for i, (arm, lab, col) in enumerate((("dense", "Dense retrieval minus HDQA-strict", GREY),
@@ -664,18 +436,17 @@ def fig_strata(rows):
     save(fig, "fig_subgraph_strata")
 
 
-FIGS = [("fig_external_comparators", "comparators", fig_comparators), ("fig_ablation_forest", "forest", fig_forest), ("fig_decomposition_controls", "decomposition", fig_decomposition),
-        ("fig_kgqagen_stress", "stress", fig_stress), ("fig_suppression_flows", "flows", fig_flows), ("fig_failure_stages", "stages", fig_stages),
-        ("fig_policy_backbones", "backbones", fig_backbones), ("fig_provenance_audit", "provenance", fig_provenance),
+FIGS = [("fig_external_comparators", "comparators", fig_comparators),
+        ("fig_decomposition_controls", "decomposition", fig_decomposition),
+        ("fig_failure_stages", "stages", fig_stages), ("fig_policy_backbones", "backbones", fig_backbones),
         ("fig_counterfactual_grounding", "counterfactual", fig_counterfactual), ("fig_efficiency", "efficiency", fig_efficiency),
-        ("fig_memory_real_joint", "memory_real_k", fig_memory_real), ("fig_memory_write_path", "memory_write", fig_memory_write),
-        ("fig_metric_conventions", "metrics", fig_metrics), ("fig_retrieval_bounds", "bounds", fig_bounds),
-        ("fig_subgraph_strata", "strata", fig_strata), ("fig_entity_linking", "linking", fig_linking)]
+        ("fig_memory_write_path", "memory_write", fig_memory_write), ("fig_metric_conventions", "metrics", fig_metrics),
+        ("fig_retrieval_bounds", "bounds", fig_bounds), ("fig_subgraph_strata", "strata", fig_strata),
+        ("fig_entity_linking", "linking", fig_linking)]
 
 
 def main():
     d = D.load_all()
-    d["memory_real_k"] = {**d["memory_real"], "kappa": d["kappa"]}
     for _, key, fn in FIGS:
         fn(d[key])
     keep = {name for name, _, _ in FIGS}

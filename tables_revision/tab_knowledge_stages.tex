@@ -1,0 +1,19 @@
+\begin{table}[!htbp]
+\caption{What retrieval does to the questions the backbone answers correctly without retrieval (known) and to the rest (unknown), by the first pipeline stage at which the gold answer is missing (Qwen3.8-27B, $n = 200$ per dataset). \emph{Not retrieved}: no retrieved triple contains a gold answer string; \emph{pruned out}: a retrieved answer is not kept in the context; \emph{in context}: the answer string is in the context. Both policies share the retrieval and the pruned context.}
+\label{tab:knowledge-stages}
+\centering
+\scriptsize
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+& & & \multicolumn{4}{c}{Known, lost; answer first missing} & \multicolumn{2}{c}{Unknown} \\
+\cmidrule(lr){4-7}\cmidrule(lr){8-9}
+Dataset & Policy & \makecell{Known,\\preserved} & \makecell{Not\\retrieved} & \makecell{Pruned\\out} & \makecell{In context,\\abstained} & \makecell{In context,\\wrong} & Gained & \makecell{Still\\wrong} \\
+\midrule
+WebQSP & Strict & 109 & 22 & 4 & 3 & 0 & 35 & 27 \\
+ & Complementary & 123 & 10 & 4 & 0 & 1 & 41 & 21 \\
+\midrule
+CWQ & Strict & 33 & 18 & 2 & 14 & 1 & 35 & 97 \\
+ & Complementary & 53 & 8 & 1 & 2 & 4 & 44 & 88 \\
+\bottomrule
+\end{tabular}
+\end{table}
