@@ -1,0 +1,1190 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\newcommand{\makecell}[1]{\begin{tabular}{@{}c@{}}#1\end{tabular}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newsavebox{\fitbox}
+\newcommand{\fit}[1]{\sbox{\fitbox}{#1}\ifdim\wd\fitbox>\linewidth\resizebox{\linewidth}{!}{\usebox{\fitbox}}\else\usebox{\fitbox}\fi}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=blue, urlcolor=blue}
+\emergencystretch=1.5em
+
+\title{Response to the Reviewers \\ Information Processing \& Management --- Major Revision}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Title:} Relation-Guided Retrieval and Write-Time Memory for LLM-Enhanced Knowledge-Graph Question Answering
+
+\bigskip
+\noindent\textbf{Dear Associate Editor Cong Wang and Reviewers,\\
+Information Processing \& Management}
+
+We thank you and the three reviewers for your careful, constructive, and demanding assessment of our manuscript, and for the opportunity to submit a revised version. The revision replicates the source-policy comparison on two additional backbones (gpt-6-luna and Qwen3.8-27B, plus 200 further held-out questions per dataset) and replicates the memory evaluation on Qwen3.8-27B; adds matched-question external comparisons with RoG, SubgraphRAG, and Think-on-Graph, including cross-graph transfer to MetaQA and KGQAGen and cost per correct answer; isolates question decomposition from evidence budget through equal-budget controls and adds a chain-of-thought comparator; conducts an entity-linking sensitivity test, an end-to-end retrieval-bounds comparison, and a KGQAGen stress test varying proof completeness and hard distractors; decomposes strict-grounding losses across all pipeline stages and diagnoses both mechanisms behind pruning degradation; adds an independent-model provenance audit and counterfactual evidence interventions; specifies the complete DCM write path as an algorithm with a worked example, evaluates conflict detectors on a blind benchmark and an independently authored conflict set, ablates every DCM design element, re-judges the unreranked real-conversation arms with an independent model (gpt-6-luna), and evaluates HDQA and DCM together on a joint scholarly-recommendation task; renames typed retrieval to relation-guided entity-anchored retrieval, removes cache-distorted latency measurements, restructures the Related Work and Methodology sections, recalibrates claims throughout, and copy-edits the entire manuscript. The responses below follow the comments of each reviewer in the order of the decision letter.
+
+The reviewers' comments are reproduced verbatim in bold; the section, table, figure and page numbers inside them refer to the submitted manuscript. We also supply a marked-up version of the manuscript, generated with latexdiff from the submitted and revised sources, in which added text is shown in blue and deleted text in small red type; tables, figures and algorithms appear there in their revised form. Changed passages of the manuscript are reproduced in blue, unchanged from the revised manuscript, and section, table, figure, and page numbers refer to the clean revised manuscript. Full bibliographic details for all works cited in the quoted passages appear in the References section of the revised manuscript, and the works added to the reference list since the previous version of the manuscript are listed at the end of this letter.
+
+%=====================================================================
+\section*{Reviewer 2}
+\subsection*{Major Weaknesses}
+\begin{enumerate}[leftmargin=*, itemsep=1.2em]
+
+\item \textbf{The central findings are based on a single LLM backbone. \\
+Sections 5.5 and 8.5; Tables 6-9 and 13-14 (PDF pp. 28-29, 32-37, 45-46). \\
+The principal HDQA experiments and the DCM reader use gpt-5.4-nano. This is particularly consequential for the source-policy result: switching from strict to complementary grounding changes accuracy by 16.2 points on WebQSP and 29.8 points on CWQ, but the intervention is primarily an instruction-level change and may depend strongly on the model. The authors acknowledge this limitation. A focused replication of the strict-versus-complementary comparison with one model from a different family or capacity, and ideally a partial-scope DCM evaluation under the same alternative reader, would provide meaningful evidence of transfer without requiring a full re-run of every ablation. If this is not feasible, the central claims should remain explicitly conditional on the evaluated backbone.}
+
+We replicated the source-policy comparison on two additional backbones from distinct model tiers and families: gpt-6-luna ($n = 150$ per dataset) and the open-weight Qwen3.8-27B ($n = 200$ per dataset, plus 200 further held-out questions per dataset not used by any other analysis; Table~4, p.~28, and Section~6.3, p.~48). The central source-policy finding replicates across every backbone: HDQA-complementary outperforms HDQA-strict by 8.0 to 42.7 percentage points on every backbone and sample (Fig.~6, p.~49). One finding proved backbone-dependent, and we now state it conditionally everywhere in the manuscript (Abstract, Highlights, Sections~6.1, 6.3, 8.3, 8.5, and 9): strict grounding falls below the no-retrieval baseline on both OpenAI models ($-2.1$ and $-16.4$ points with gpt-5.4-nano; $-5.3$ and $-28.0$ points with gpt-6-luna), whereas on Qwen3.8-27B strict grounding matches or slightly exceeds the no-retrieval baseline (72.0 against 69.0 on WebQSP and 34.0 against 34.0 on CWQ). On Qwen3.8-27B we also found format non-compliance under the complementary prompt (omitting the \texttt{ANSWER:} field in 32.5\% of CWQ replies), where the strict-first cascade outperforms the standalone complementary policy (51.0 against 48.5, or 42.5 when missing fields are scored as wrong).
+
+We likewise performed the requested partial-scope DCM replication using Qwen3.8-27B as reader on LoCoMo ($n = 307$ answerable questions), LongMemEval-S ($n = 144$), and MemoryAgentBench FactConsolidation ($n = 100$ per cell), with real-conversation answers independently re-judged by gpt-6-luna (Section~7.2, Table~20, p.~65; Section~7.3, Fig.~9C, p.~68). Finally, Section~8.5 (p.~78) explicitly notes which analyses remain single-backbone (the main gpt-5.4-nano structural ablations and the Qwen3.8-27B controls).
+
+\textbf{5.1. Datasets and Evaluation Regimes}\\
+\begingroup\color{blue}
+\par\noindent\begin{minipage}{\linewidth}
+\par\medskip\noindent\phantomsection\label{ex:tab_eval_sets}\textbf{Table 4.} Replication, control and comparison sets. Items are positions in the seed-13 samples of Table~3; held-out items were not used by any other analysis or for any parameter choice.\par\smallskip
+\begin{center}\footnotesize
+\fit{\begin{tabular}{@{}P{0.30\textwidth}P{0.15\textwidth}R{0.11\textwidth}P{0.37\textwidth}@{}}
+\toprule
+Set & Backbone & $n$ & Purpose \\
+\midrule
+WebQSP, CWQ (items 0--149) & gpt-6-luna & 150 each & Policy replication \\
+WebQSP, CWQ (items 0--199) & Qwen3.8-27B & 200 each & Policy replication, stage logs, chain-of-thought comparison \\
+WebQSP, CWQ (items 200--399) & Qwen3.8-27B & 200 each & Held-out replication; equal-budget control (CWQ) \\
+WebQSP, CWQ (items 0--399) & Qwen3.8-27B & 400 each & External systems on identical questions \\
+CWQ, held out & Qwen3.8-27B & 130 & Evidence interventions \\
+MetaQA 2-hop, 3-hop & Qwen3.8-27B & 100 each & Retrieval on a non-Freebase graph \\
+KGQAGen stress regimes & Qwen3.8-27B & 200 & Incomplete proofs, hard distractors \\
+WebQSP, CWQ, MetaQA 3-hop, KGQAGen & Qwen3.8-27B & 100 each & Retriever exchange, transfer, Think-on-Graph, cost \\
+WebQSP, CWQ & Qwen3.8-27B & 100 each & Anchor sensitivity \\
+WebQSP, CWQ & Qwen3.8-27B & 60 each & Retrieval bounds end to end \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Memory subsystem}} \\
+LoCoMo, LongMemEval-S subsets & Qwen3.8-27B & 307, 144 & DCM against flat memory; independent judge \\
+Blind consolidation benchmark & Qwen3.8-27B & 720 writes & Conflict detection, component ablation, history \\
+FactConsolidation & Qwen3.8-27B & 100 per cell & Consolidation with the benchmark's reader prompt \\
+Joint task (OpenAlex graph) & Qwen3.8-27B & 120 dialogues & HDQA with memory \\
+\bottomrule
+\end{tabular}}
+\end{center}
+\end{minipage}\par
+\endgroup
+
+\textbf{6.3. Interaction Between Retrieved and Parametric Knowledge}\\
+\phantomsection\label{ex:r2_1_policy_backbones}
+\begingroup\color{blue}
+These conclusions hold across backbones (Fig.~6). The complementary policy is more accurate than the strict one on every backbone, by 8.0 to 42.7 points. Strict grounding falls below the no-retrieval baseline on both OpenAI models, by 2.1 and 16.4 points with gpt-5.4-nano and by 5.3 and 28.0 points with gpt-6-luna, but not with Qwen3.8-27B, which reaches 72.0 against 69.0 on WebQSP and 34.0 against 34.0 on CWQ. On 200 further questions per dataset not used in any other analysis, Qwen3.8-27B confirms these results: the complementary policy beats the no-retrieval baseline (77.5 against 65.5, 43 : 19, $p = 0.003$; 47.0 against 33.0, 42 : 14, $p = 0.0002$), the strict-first cascade does too (75.5 against 65.5, $p = 0.021$; 47.5 against 33.0, $p = 0.0002$), and strict grounding again does not differ from the baseline. The policies also differ in how much they depend on the reply format. Qwen3.8-27B omits the answer field in 32.5\% of its complementary CWQ replies; scored strictly, its complementary accuracy falls from 48.5 to 42.5, below the 51.0 of the cascade, which consults the complementary reply only when the strict reader abstains.
+\endgroup
+
+\begingroup\color{blue}
+\par\noindent\begin{minipage}{\linewidth}\par\medskip\noindent\phantomsection\label{ex:fig_policy_backbones}\textbf{Figure 6.} Effect of the source policy across backbones on WebQSP (A) and CWQ (B): no-retrieval baseline, HDQA-strict, the strict-first cascade (the strict answer, or the complementary answer when strict abstains) and HDQA-complementary for gpt-5.4-nano ($n = 1{,}000$), gpt-6-luna ($n = 150$), Qwen3.8-27B ($n = 200$) and Qwen3.8-27B on 200 further questions not used in any other analysis. Arrows and numbers give complementary minus strict in points. The red tick marks Qwen's CWQ complementary accuracy when replies without an \texttt{ANSWER:} field are scored as wrong. Parsed-answer containment.\par\smallskip
+\begin{center}
+\includegraphics[width=0.92\linewidth,height=0.58\textheight,keepaspectratio]{figures/fig_policy_backbones.pdf}
+\end{center}
+\end{minipage}\par
+\endgroup
+
+\textbf{8.5. Limitations}\\
+\phantomsection\label{ex:limit_backbones}
+\begingroup\color{blue}
+The source-policy results hold on three backbones, but most other results rest on fewer. The structural ablations and the main tables use one backbone, gpt-5.4-nano; the controls for decomposition and retrieval, the stress test, the counterfactual test and the external comparisons use Qwen3.8-27B; and the replications with gpt-6-luna and with Qwen3.8-27B cover 150 to 400 questions per dataset rather than 1{,}000. Whether the component effects hold for a larger or differently trained model is therefore not established, and since the largest effect in the paper is a prompt policy, its size is more plausibly model-specific than a retrieval effect.
+\endgroup
+
+%---------------------------------------------------------------------
+\item \textbf{Dataset filtering and supplied topic entities limit the end-to-end applicability of the KGQA results. \\
+Sections 4.1, 4.4, 5.1, and 8.5; Table 3 (PDF pp. 14, 18, 23-24, 53). \\
+WebQSP and CWQ are evaluated on 1,000-question samples restricted to cases with nonempty supplied subgraphs, nonempty gold answers, and available topic entities. Moreover, retrieval begins from benchmark-provided topic-entity strings matched against nodes in the supplied subgraph; it is not evaluated with open-domain entity linking. These choices create a useful controlled retrieval setting, but exclude precisely the linking and evidence-availability failures a deployed KGQA system must handle. Please report the number and proportion of items excluded by each criterion and clarify the estimand for the retained subset. A small end-to-end test with imperfect or predicted topic entities, or a controlled entity-linking noise study, would help quantify the performance loss expected outside the benchmark-provided setting. Comparisons with published full-split results should remain explicitly non-equivalent.}
+
+We audited the sampling filters directly on the RoG-preprocessed test splits: zero questions (0 / 1,628 on WebQSP; 0 / 3,531 on CWQ; 0.0\%) fail any of the three conditions (non-empty subgraph, non-empty gold answer, at least one topic entity). The 1,000-question subsets are therefore unbiased random samples of the full, unfiltered test splits, and the estimand is accuracy on those splits (Section~5.1, p.~26). We also corrected the earlier inaccurate phrasing in Section~8.5 (p.~79) that had implied the filters restricted evaluation to answerable subgraphs, and kept the explicit non-equivalence warning next to the published full-split rows in Table~7 (p.~37) and Section~8.5 (p.~79).
+
+To quantify sensitivity to supplied topic entities, we added an anchor-sensitivity study on 100 WebQSP and 100 CWQ questions with Qwen3.8-27B (Section~4.1, p.~14; Appendix~D, Fig.~D.13, p.~91) comparing benchmark anchors against (i) random removal of 20\% or 40\% of anchors and (ii) a question-only linker that selects node labels occurring in the normalized question (or nearest bi-encoder labels when none match). The question-only linker recovers a gold anchor on 85\% of questions, and accuracy remains within 4 points of benchmark anchors under the strict policy (69 against 73 on WebQSP; 38 against 37 on CWQ), with none of the twelve comparisons significant after Holm correction. Because this linker still resolves mentions against the labels of the benchmark-supplied subgraph, we explicitly state in Section~8.5 and Appendix~D that linking against an open knowledge base remains untested.
+
+\textbf{4.1. Problem Formulation}\\
+\phantomsection\label{ex:r2_2_linker}
+\begingroup\color{blue}
+Supplied topic entities are a form of gold information, so the pipeline can also run with anchors predicted from the question alone. This linker selects node labels of at least three characters that occur as whole words in the normalized question and keeps the three longest. When no label occurs in the question, it takes the three node labels closest to the question under the bi-encoder of Eq.~(3). If no anchor is found at all, traversal is skipped and the first 800 triples of the subgraph, in the order supplied, form the candidate set. Appendix~D compares benchmark anchors, randomly degraded anchors and predicted anchors (Fig.~D.13).
+\endgroup
+
+\textbf{5.1. Datasets and Evaluation Regimes}\\
+\phantomsection\label{ex:r2_2_filtering}
+\begingroup\color{blue}
+From each split we draw a random sample of 1,000 questions with a fixed seed. The sampling also requires a non-empty subgraph, a non-empty gold answer and at least one topic entity, but no question in either split fails these conditions, so the samples are random samples of the full, unfiltered test splits of 1,628 (WebQSP) and 3,531 (CWQ) questions.
+\endgroup
+
+\textbf{Appendix D. Stratified Error Analysis}\\
+\phantomsection\label{ex:r2_2_entity_linking_text}
+\begingroup\color{blue}
+The benchmark topic entities are gold information, so Fig.~D.13 compares them with degraded and predicted anchors on 100 questions per dataset with Qwen3.8-27B. Removing 20\% or 40\% of the anchors at random, or replacing them with the anchors of the question-only linker of Section~4.1, changes HDQA-strict accuracy by between $-8$ and $+1$ points and complementary accuracy by between $-7$ and $+1$ points, and no difference is significant after Holm correction over the twelve comparisons. The predicted anchors include a gold anchor for 85\% of questions and leave accuracy within 4 points of the benchmark anchors (69 against 73 on WebQSP and 38 against 37 on CWQ under the strict policy). The linker matches the question against the labels of the supplied subgraph, so linking against an open knowledge base remains untested.
+\endgroup
+
+\begingroup\color{blue}
+\par\noindent\begin{minipage}{\linewidth}\par\medskip\noindent\phantomsection\label{ex:fig_entity_linking}\textbf{Figure D.13.} Sensitivity to topic-entity anchors: benchmark topic entities, 20\% or 40\% of anchors removed at random, and anchors from a linker that sees only the question and finds a gold anchor for 85\% of questions (Qwen3.8-27B, $n = 100$ per dataset, 95\% Wilson intervals). No difference is significant after Holm correction over the 12 comparisons.\par\smallskip
+\begin{center}
+\includegraphics[width=0.92\linewidth,height=0.55\textheight,keepaspectratio]{figures/fig_entity_linking.pdf}
+\end{center}
+\end{minipage}\par
+\endgroup
+
+\textbf{8.5. Limitations}\\
+\phantomsection\label{ex:limit_filtering}
+\begingroup\color{blue}
+The Freebase results use random 1{,}000-question samples rather than the full test splits. The sampling filters require a non-empty subgraph, answer and topic entity, which excluded no question from either split, but the absolute numbers are still not directly comparable to work that evaluates the complete split. Topic entities are benchmark-provided strings. A linker that sees only the question recovered a gold anchor for 85\% of questions and left accuracy within noise of the benchmark anchors, and removing 20 or 40\% of anchors at random had no significant effect (Appendix~D, Fig.~D.13), but linking mentions against an open knowledge base remains untested.
+\endgroup
+
+%---------------------------------------------------------------------
+\item \textbf{The retrieval-depth and relation-expansion settings are not validated against downstream accuracy. \\
+Section 4.4; Appendix C, Tables C.18-C.19 (PDF pp. 18-19, 57-59). \\
+The manuscript does contain useful retrieval-recall sensitivity sweeps, so the issue is not an absence of parameter analysis. However, the selected two-hop limit and 12-relations-per-node cap remain unvalidated choices for the final answering task. In Table C.19, increasing hop depth from two to four raises gold-entity recall from 0.753 to 0.893 on WebQSP and from 0.620 to 0.727 on CWQ; raising the relation cap from 12 to 20 also improves CWQ recall from 0.620 to 0.693. These are not negligible differences. A targeted end-to-end comparison for the shipped settings and one or two higher-recall alternatives should report answer accuracy, average evidence size, tokens, and latency. Exhaustive grid search is unnecessary, but a recall-only sweep cannot determine whether the chosen operating point offers an appropriate accuracy-efficiency trade-off. The other fixed thresholds should likewise be described as implementation choices rather than optimized parameters.}
+
+We ran the targeted end-to-end comparison across four `(hops, relations)` operating points---the default `(2, 12)` and three higher-recall alternatives `(2, 20)`, `(3, 12)`, and `(4, 12)`---on 60 questions per dataset with Qwen3.8-27B (Appendix~C, Fig.~C.11 and Table~C.26, pp.~87--88), reporting retrieved gold-answer recall, post-pruning in-context recall, mean retrieved triples, mean input tokens, and strict and complementary answer accuracy. (Latency is omitted throughout the revision because response-cache replay renders measured latencies non-comparable across runs; see Reviewer~4, specific comment~5.)
+
+The result clarifies the mechanism: although expanding traversal raises retrieved recall from 76.7\% to 91.7\% on WebQSP and expands candidate pools up to 6.6-fold (75.5 to 497.7 triples on WebQSP; 152.7 to 619.3 on CWQ), the pruner truncates every larger pool back to the same evidence budget. Post-pruning in-context recall stays flat at 76.7\% on WebQSP and 63.3--68.3\% on CWQ, input tokens barely change, and downstream accuracy does not improve under either policy ($p \ge 0.125$). We state candidly that $n = 60$ can detect only large effects and that the evidence budget, rather than the traversal bounds, is the binding constraint. In addition, Section~4.4 (p.~20), Section~4.6 (p.~22), Section~8.5 (pp.~78--80), and Table~C.25 (p.~86) now explicitly classify every fixed threshold as an untuned implementation choice.
+
+\textbf{Appendix C. Hyperparameter Provenance}\\
+\begingroup\color{blue}
+\par\noindent\begin{minipage}{\linewidth}
+\par\medskip\noindent\phantomsection\label{ex:tab_hyperparameters}\textbf{Table C.25.} Fixed implementation values and how each was examined. Model and encoder choices are given in Section~5.5.\par\smallskip
+\begin{center}\footnotesize
+\fit{\begin{tabular}{@{}llp{0.52\textwidth}@{}}
+\toprule
+Parameter & Value & Treatment \\
+\midrule
+Token budget $B_0$ & 600 & Not tuned; equal-budget control at 600 and 1{,}000 tokens (Fig.~3A) \\
+Budget per plan node & 0.6 & Not tuned \\
+Candidate cap & 600 & Not tuned \\
+Maximum budget & 2{,}400 & Reached by questions with six or more sub-questions: 1.8\% (WebQSP), 0.6\% (CWQ), 8.8\% (KGQAGen) \\
+No-prune cap & 6{,}000 & Upper bound for the no-pruning arm only \\
+Minimum keep & 5 & Inactive by default \\
+Score margin & Infinite & Disabled by default \\
+Hop limit & 2 & Recall sweep ($n = 150$); end to end ($n = 60$) \\
+Relations per node & 12 & Recall sweep ($n = 1{,}000$); end to end ($n = 60$) \\
+Traversal triple cap & 800 & Recall sweep ($n = 1{,}000$) \\
+\bottomrule
+\end{tabular}}
+\end{center}
+\end{minipage}\par
+\endgroup
+
+\begingroup\color{blue}
+\par\noindent\begin{minipage}{\linewidth}\par\medskip\noindent\phantomsection\label{ex:fig_retrieval_bounds}\textbf{Figure C.11.} Retrieval bounds. (A, B) Share of questions whose answer appears among the retrieved triples as the per-node relation cap ($n = 1{,}000$ per dataset) and the hop limit ($n = 150$ per dataset) vary, with the other bound at its default; dotted lines mark the defaults (12 relations, 2 hops). The traversal triple cap has no effect between 500 and 2{,}000 triples. (C, D) Four settings end to end ($n = 60$ per dataset, Qwen3.8-27B): answer retrieved, answer kept in the pruned context, and accuracy under both policies; no accuracy difference is significant ($p \ge 0.125$).\par\smallskip
+\begin{center}
+\includegraphics[width=0.92\linewidth,height=0.55\textheight,keepaspectratio]{figures/fig_retrieval_bounds.pdf}
+\end{center}
+\end{minipage}\par
+\endgroup
+
+\begingroup\color{blue}
+\par\noindent\begin{minipage}{\linewidth}
+\par\medskip\noindent\phantomsection\label{ex:tab_retrieval_sweep}\textbf{Table C.26.} Retrieval-bound sweeps. (a) Gold-answer recall of the traversal, in \%, varying one bound with the others at their defaults (bold); the hop sweep also gives the mean number of retrieved triples. (b) End-to-end results for four settings of hop limit and relation cap (Qwen3.8-27B, $n = 60$ per dataset): answer among the retrieved triples, answer in the pruned context, mean retrieved triples, mean input tokens, and accuracy under the strict and complementary policies.\par\smallskip
+\begin{center}\footnotesize
+\fit{\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\multicolumn{5}{@{}l}{\textit{(a) Gold-answer recall of the traversal (\%)}} \\
+Bound and value & $n$ & WebQSP & CWQ & \\
+\midrule
+Relations per node 8 & 1{,}000 & 75.0 & 54.4 & \\
+Relations per node \textbf{12} & 1{,}000 & \textbf{79.1} & \textbf{59.9} & \\
+Relations per node 16 & 1{,}000 & 82.0 & 62.9 & \\
+Relations per node 20 & 1{,}000 & 83.3 & 65.3 & \\
+Triple cap 500 to 2{,}000 (default \textbf{800}) & 1{,}000 & 79.1 & 59.9 & \\
+\addlinespace
+& & & & Mean triples \\
+Hops 1 & 150 & 50.7 & 33.3 & 11.8 / 17.0 \\
+Hops \textbf{2} & 150 & \textbf{75.3} & \textbf{62.0} & 76.4 / 103.6 \\
+Hops 3 & 150 & 83.3 & 69.3 & 210.6 / 278.2 \\
+Hops 4 & 150 & 89.3 & 72.7 & 466.7 / 467.3 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+\begin{center}\footnotesize
+\fit{\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+\multicolumn{8}{@{}l}{\textit{(b) End to end, $n = 60$ per dataset}} \\
+Dataset & (hops, relations) & Retrieved & In context & Triples & Tokens & Strict & Compl. \\
+\midrule
+WebQSP & \textbf{(2, 12)} & 76.7 & 76.7 & 75.5 & 1{,}105 & 75.0 & 90.0 \\
+& (2, 20) & 83.3 & 76.7 & 153.3 & 1{,}146 & 73.3 & 85.0 \\
+& (3, 12) & 88.3 & 76.7 & 216.6 & 1{,}121 & 70.0 & 83.3 \\
+& (4, 12) & 91.7 & 76.7 & 497.7 & 1{,}129 & 75.0 & 85.0 \\
+\addlinespace
+CWQ & \textbf{(2, 12)} & 68.3 & 66.7 & 152.7 & 1{,}524 & 41.7 & 56.7 \\
+& (2, 20) & 75.0 & 68.3 & 292.1 & 1{,}618 & 43.3 & 51.7 \\
+& (3, 12) & 70.0 & 65.0 & 388.4 & 1{,}581 & 36.7 & 51.7 \\
+& (4, 12) & 73.3 & 63.3 & 619.3 & 1{,}610 & 40.0 & 48.3 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+\footnotesize Bold: default values. In (a) the hop column gives WebQSP / CWQ mean triples; recall at the defaults differs between the two samples (79.1 and 59.9\% on 1{,}000 questions, 75.3 and 62.0\% on 150).
+\end{minipage}\par
+\endgroup
+
+\phantomsection\label{ex:r2_3_bounds_text}
+\begingroup\color{blue}
+Higher recall does not reach the reader. End to end, every setting places the answer in the pruned context for the same 76.7\% of WebQSP questions and for 63.3 to 68.3\% of CWQ questions, and input tokens barely change, because the pruner truncates the larger candidate pools to the same budget. Accuracy does not improve with deeper or wider retrieval under either policy, and no difference from the default is significant ($p \ge 0.125$). With 60 questions per dataset, this test can detect only large effects, so it does not rule out a small gain. On this evidence the evidence budget, not the traversal bounds, is the binding constraint, and raising a bound without raising the budget is unlikely to help; Section~8.5 returns to this.
+\endgroup
+
+%---------------------------------------------------------------------
+\item \textbf{The explanation of strict-grounding losses and Table 9 analysis require deeper sample-level breakdown and cross-table connection. \\
+Section 5.1 and 8.5; Table 3 (PDF pp. 23-24, 32-34, 53). \\
+The KGQAGen-retrieval condition inserts each question's complete gold proof into a roughly 4,000-triple pool of in-dataset distractors. This is a sensible controlled test of discriminating relevant evidence from distractors, and it supports the observed 15.4-point joint gap between the typed/decomposed pipeline and flat dense retrieval. However, by design, the proof is always present, and the distractors do not reproduce missing facts, near-duplicate contradictions, or partially relevant chains encountered in real graphs. The authors already acknowledge the artificial regime. To strengthen the generalization claim, a limited stress test varying proof completeness and the proportion of hard or partially relevant distractors would be more informative than adding another synthetic pool of the same type. Otherwise, conclusions should remain explicitly confined to the constructed retrieval-difficulty condition.}
+
+We ran the requested stress test on 200 KGQAGen questions with Qwen3.8-27B and anchors predicted from the question rather than taken from the proof (Section~5.1, p.~26; Section~6.2, Table~9, p.~42), varying proof completeness (100\%, 75\%, and 50\% of proof edges retained) and distractor type (random versus hard distractors disconnected from the anchors). With the complete proof present, HDQA-strict outperforms dense retrieval by 3.5 points against hard distractors (8 : 1, $p = 0.039$) and 3.0 points against random distractors (7 : 1, $p = 0.070$). Once 25\% or 50\% of proof edges are removed, however, the advantage disappears and dense retrieval is slightly ahead ($-1.5$ and $-3.0$ points, not significant). We therefore withdrew any claim of robustness under incomplete evidence, confined the KGQAGen retrieval advantage explicitly to complete-proof regimes (Sections~6.2, 8.1, 8.5, and 9), and explicitly noted in Table~9 and Section~8.5 that hard distractors drawn from other questions test topical confusability rather than contradictory facts about the same entity.
+
+\textbf{6.2. Component Effects and Graph-vs-Dense Retrieval}\\
+\phantomsection\label{ex:r2_4_stress_text}
+\begingroup\color{blue}
+These runs anchor retrieval on the subjects of the gold proof. A stress test with anchors predicted from the question (Table~9) shows that the advantage depends on complete evidence. With the full proof in the pool HDQA-strict is ahead of dense retrieval by 3.5 points against hard distractors (8 : 1, $p = 0.039$) and by 3.0 points against random ones (7 : 1, $p = 0.070$), but once a quarter or half of the proof edges are removed dense retrieval is slightly ahead ($-1.5$ and $-3.0$ points, not significant). Retrieval components evaluated only with complete, proof-sized evidence can thus neither show nor rule out such an effect, consistent with audits finding that KG-RAG benchmark construction can mask component effects (Zhang et al., 2025b). The complementary policy loses accuracy as the proof thins mainly because more of its replies omit the answer field (8.0\% with the full proof, 27.5\% with half of it).
+\endgroup
+
+\begingroup\color{blue}
+\par\noindent\begin{minipage}{\linewidth}
+\par\medskip\noindent\phantomsection\label{ex:tab_kgqagen_stress}\textbf{Table 9.} KGQAGen accuracy with complete proofs (hard or random distractors) and with 75\% or 50\% of proof edges kept, using anchors derived from the question (Qwen3.8-27B, $n = 200$ per regime). Accuracy in \%, 95\% Wilson intervals in brackets. Strict $-$ dense is the paired difference in points; pairs are questions answered only by HDQA-strict : only by dense retrieval ($p$, exact McNemar test). The last column is the share of HDQA-complementary replies without an \texttt{ANSWER:} field. The no-retrieval baseline scores 28.0 [22.2, 34.6].\par\smallskip
+\begin{center}\footnotesize
+\fit{\begin{tabular}{@{}llccccccc@{}}
+\toprule
+\makecell{Proof\\edges} & Distractors & HDQA-strict & \makecell{Dense\\retrieval} & \makecell{HDQA-\\complementary} & \makecell{Strict $-$\\dense} & Pairs & $p$ & \makecell{No \texttt{ANSWER:}\\(\%)} \\
+\midrule
+100\% & hard & \textbf{87.5} [82.2, 91.4] & 84.0 [78.3, 88.4] & 81.0 [75.0, 85.8] & $+3.5$ & 8 : 1 & 0.039 & 8.5 \\
+100\% & random & \textbf{87.0} [81.6, 91.0] & 84.0 [78.3, 88.4] & 83.0 [77.2, 87.6] & $+3.0$ & 7 : 1 & 0.070 & 8.0 \\
+75\% & random & 76.5 [70.2, 81.8] & \textbf{78.0} [71.8, 83.2] & 70.0 [63.3, 75.9] & $-1.5$ & 7 : 10 & 0.629 & 17.0 \\
+50\% & random & 62.5 [55.6, 68.9] & \textbf{65.5} [58.7, 71.7] & 60.5 [53.6, 67.0] & $-3.0$ & 9 : 15 & 0.307 & 27.5 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+\footnotesize Bold: best accuracy in each row. Hard distractors are triples from other questions, not contradicting facts about the same entity.
+\end{minipage}\par
+\endgroup
+
+\textbf{8.5. Limitations}\\
+\phantomsection\label{ex:limit_kgqagen}
+\begingroup\color{blue}
+The KGQAGen retrieval regime is constructed rather than natural. Distractors are drawn from the proofs of other questions, which keeps them in-domain and keeps the gold proof always present. The stress test shows that the retrieval advantage depends on that completeness (Table~9), and it does not test contradictory facts about the same entity or near-duplicate evidence, which a real corpus would contain and which would make retrieval harder.
+\endgroup
+
+%---------------------------------------------------------------------
+\item \textbf{The explanation of strict-grounding losses requires an evidence-stage error breakdown. \\
+Sections 6.3 and 8.3; Table 9 (PDF pp. 34-37, 50-51). \\
+Table 9 shows strict HDQA loses answers previously correctly answered by the no-retrieval backbone (185/714 for WebQSP, 267/455 for CWQ), an important empirical finding. Current text attributes these losses primarily to knowledge-suppression by the strict prompt policy, without disentangling multiple root causes. \\
+First, these `Lost' cases should be decomposed along the pipeline stages: \\
+(i) gold-answer evidence is absent in the input subgraph; \\
+(ii) gold evidence exists but is missed during typed graph traversal; \\
+(iii) gold evidence is retrieved but discarded at recall or adaptive-pruning step; \\
+(iv) gold evidence is present in final context yet strict prompt forbids leveraging parametric knowledge, leading to abstention. \\
+Beyond these retrieval-stage failures, one further possible source of `Lost' is: \\
+(v) noisy or incorrect retrieved triples override the backbone's correct knowledge and produce wrong answers. \\
+Currently the manuscript implicitly assumes all `Lost' cases stem from abstention due to insufficient evidence, without acknowledging scenario (v). Diagnosing which fraction of losses falls into each category is critical, as different categories demand different mitigation strategies. \\
+Further observations from Table 9 remain underexplored: \\
+- The large cross-dataset discrepancy in `Gained' counts (modest for WebQSP\slash CWQ, very large for KGQAGen-10k) should be explicitly discussed and linked to both gold-evidence quality and the backbone's pre-training knowledge coverage. \\
+- Even under complementary policy, non-trivial `Lost' values persist (e.g. 89 on CWQ). The paper should explicitly state that complementary policy mitigates rather than fully eliminates knowledge-suppression harms; positive net performance arises only because `Gained' outweighs these residual losses. \\
+- There is no explicit cross-reference between the sample-level Lost/Gained statistics of Table 9 and the coverage / selective-accuracy metrics in Table 10. Explicitly connecting these two tables will improve interpretability of the observed accuracy-coverage trade-offs.}
+
+We addressed every part of this comment in Sections~6.3, 6.4, and 8.3 (pp.~43--50, 75). First, we replayed the pipeline on all lost questions of the main backbone (185 on WebQSP, 267 on CWQ) and decomposed them across all five requested categories in Table~11 (p.~45): (i) absent from the supplied subgraph (2.7\% WebQSP, 21.3\% CWQ), (ii) missed by traversal (24.9\% WebQSP, 18.4\% CWQ), (iii) pruned out (7.6\% WebQSP, 3.4\% CWQ), (iv) abstention with the answer string present in context (30.8\% WebQSP, 44.6\% CWQ, stated explicitly as an upper bound because string presence does not imply entailment), and (v) wrong-entity overrides (34.1\% WebQSP---63 cases, 28 of which had the gold answer string in context---and 12.4\% CWQ). We therefore no longer treat strict losses as abstentions alone: on WebQSP, wrong-entity answers constitute the single largest share of lost questions, whereas abstentions dominate on CWQ (87.6\%). Per-question stage logs on Qwen3.8-27B confirm the same pattern across all questions (Fig.~5, p.~47) and split outcomes by whether the backbone knew the answer without retrieval (Table~12, p.~45).
+
+Second, Section~6.1 (p.~36) and Section~6.3 (p.~47) explicitly tie the cross-dataset `Gained' gap (16.4\% WebQSP and 10.3\% CWQ versus 51.5--51.8\% KGQAGen-10k) to both lower pretraining coverage on KGQAGen (35.3\% no-retrieval accuracy versus 71.4\% and 45.5\%) and higher verified proof availability (99.9\% versus 96.7\% and 80.1\%). Third, Section~6.3 explicitly notes that the complementary policy mitigates rather than eliminates losses (leaving 4.7\% lost on WebQSP and 8.9\%---89 questions---on CWQ) and turns net positive because remaining gains outweigh residual losses, with loss reduction (13.8 and 17.8 points) exceeding gain increase (2.4 and 12.0 points). Fourth, Section~6.4 (p.~49) explicitly connects the sample-level losses in Tables~10 and 11 to the coverage and selective-accuracy trade-offs in Table~14 (p.~50).
+
+\textbf{6.3. Interaction Between Retrieved and Parametric Knowledge}\\
+\phantomsection\label{ex:r2_5_lost_text}
+\begingroup\color{blue}
+Replaying the pipeline on the lost questions shows that the losses have several sources (Table~11). On WebQSP, 34.1\% of the lost questions are answered with a wrong entity, and in 28 of these 63 cases the correct answer was present in the context. Another 30.8\% are abstentions although the answer string appears in the context, 27.6\% are abstentions because the answer never reached the candidate set (absent from the subgraph or missed by the traversal), and 7.6\% are abstentions after the pruner removed the answer. On CWQ abstentions dominate (87.6\% of the lost questions): 44.6\% with the answer string in the context and 39.7\% because retrieval never found it, with 3.4\% lost at the pruner and 12.4\% answered wrongly. Presence of the answer string is not entailment, so the in-context category is an upper bound on what the context actually supported. Strict grounding therefore loses knowledge in two ways. The reader declines to use, or overrides, an answer that the context contains, which suppresses knowledge the model already had (Xu et al., 2024; Xie et al., 2024), and retrieval fails to supply the answer at all, which under the strict instruction also turns a known answer into an abstention.
+\endgroup
+
+\begingroup\color{blue}
+\par\noindent\begin{minipage}{\linewidth}
+\par\medskip\noindent\phantomsection\label{ex:tab_lost_stages}\textbf{Table 11.} Where the questions the backbone answers without retrieval (known) are lost under the strict policy (gpt-5.4-nano, the sample of Table~10; $n = 1{,}000$ per dataset, of which 185 and 267 known answers are lost). Lost abstentions are assigned to the first stage at which the gold answer is missing; lost questions answered with a wrong entity are counted separately (wrong answer), so the five middle columns add up to 100\%. Known is the share of all questions. The last two columns give the share of lost questions answered correctly without pruning or under the complementary policy.\par\smallskip
+\begin{center}\footnotesize
+\fit{\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+& & & \multicolumn{5}{c}{\% of lost questions} & \multicolumn{2}{c}{Recovered, \% of lost} \\
+\cmidrule(lr){4-8}\cmidrule(lr){9-10}
+& & & \multicolumn{4}{c}{Abstained; answer first missing} & & & \\
+\cmidrule(lr){4-7}
+Dataset & \makecell{Known\\(\%)} & \makecell{Lost (\%\\of known)} & \makecell{Not in\\subgraph} & \makecell{Missed by\\traversal} & \makecell{Pruned\\out} & \makecell{In\\context} & \makecell{Wrong\\answer} & \makecell{No\\pruning} & \makecell{Compl.\\policy} \\
+\midrule
+WebQSP & 71.4 & 25.9 & 2.7 & 24.9 & 7.6 & 30.8 & 34.1 & 25.4 & \textbf{75.1} \\
+CWQ & 45.5 & 58.7 & 21.3 & 18.4 & 3.4 & 44.6 & 12.4 & 10.1 & \textbf{67.0} \\
+\bottomrule
+\end{tabular}}
+\end{center}
+\footnotesize Bold: the remedy that recovers more lost questions.
+\end{minipage}\par
+\endgroup
+
+\begingroup\color{blue}
+\par\noindent\begin{minipage}{\linewidth}\par\medskip\noindent\phantomsection\label{ex:fig_failure_stages}\textbf{Figure 5.} First point of failure per question under the strict and complementary policies (Qwen3.8-27B, $n = 200$ per dataset). A question counts as \emph{not retrieved} when no retrieved triple contains a gold answer string, \emph{pruned out} when a retrieved answer is not kept in the context, and \emph{in context, not given} when the answer string is in the context but the reply is wrong or abstains. String presence does not imply that the context entails the answer.\par\smallskip
+\begin{center}
+\includegraphics[width=0.92\linewidth,height=0.52\textheight,keepaspectratio]{figures/fig_failure_stages.pdf}
+\end{center}
+\end{minipage}\par
+\endgroup
+
+\begingroup\color{blue}
+\par\noindent\begin{minipage}{\linewidth}
+\par\medskip\noindent\phantomsection\label{ex:tab_knowledge_stages}\textbf{Table 12.} What retrieval does to the questions the backbone answers correctly without retrieval (known) and to the rest (unknown), by the first pipeline stage at which the gold answer is missing (Qwen3.8-27B, $n = 200$ per dataset). Known is the share of all questions; preserved and the four lost columns are percentages of the known questions and add up to 100\%; gained and still wrong are percentages of the unknown questions. \emph{Not retrieved}: no retrieved triple contains a gold answer string; \emph{pruned out}: a retrieved answer is not kept in the context; \emph{in context}: the answer string is in the context. Both policies share the retrieval and the pruned context.\par\smallskip
+\begin{center}\footnotesize
+\fit{\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+& & & \multicolumn{5}{c}{\% of known questions} & \multicolumn{2}{c}{\% of unknown} \\
+\cmidrule(lr){4-8}\cmidrule(lr){9-10}
+& & & & \multicolumn{4}{c}{Lost; answer first missing} & & \\
+\cmidrule(lr){5-8}
+Dataset & Policy & \makecell{Known\\(\%)} & Preserved & \makecell{Not\\retrieved} & \makecell{Pruned\\out} & \makecell{In context,\\abstained} & \makecell{In context,\\wrong} & Gained & \makecell{Still\\wrong} \\
+\midrule
+WebQSP & Strict & 69.0 & 79.0 & 15.9 & 2.9 & 2.2 & \textbf{0.0} & 56.5 & 43.5 \\
+ & Complementary & 69.0 & \textbf{89.1} & \textbf{7.2} & 2.9 & \textbf{0.0} & 0.7 & \textbf{66.1} & \textbf{33.9} \\
+\midrule
+CWQ & Strict & 34.0 & 48.5 & 26.5 & 2.9 & 20.6 & \textbf{1.5} & 26.5 & 73.5 \\
+ & Complementary & 34.0 & \textbf{77.9} & \textbf{11.8} & \textbf{1.5} & \textbf{2.9} & 5.9 & \textbf{33.3} & \textbf{66.7} \\
+\bottomrule
+\end{tabular}}
+\end{center}
+\footnotesize Bold: the better policy within each dataset (more preserved or gained, fewer lost or still wrong).
+\end{minipage}\par
+\endgroup
+
+\phantomsection\label{ex:r2_5_mitig_gained}
+\begingroup\color{blue}
+The complementary policy mitigates these losses without removing them. On the main backbone it lowers the loss from 18.5\% to 4.7\% of WebQSP questions and from 26.7\% to 8.9\% on CWQ, recovering 75.1\% and 67.0\% of the questions lost under the strict policy (Table~11), and raises the gain to 18.8\% and 22.3\%. Both datasets turn net positive because the remaining gains outweigh the residual losses. The reduction in loss (13.8 and 17.8 points) is larger than the increase in gain (2.4 and 12.0 points), so the policy mainly repairs lost knowledge rather than improving retrieval. With Qwen3.8-27B the same shift is visible stage by stage: on CWQ the complementary policy keeps 77.9\% of the known answers, and abstentions with the answer in context fall from 20.6\% to 2.9\% of them (Table~12).
+
+KGQAGen produces a different picture. The strict pipeline loses only 1.0\% of the questions and gains more than half of them (51.5\% and 51.8\%), and the complementary policy changes little. Two properties of the benchmark explain the size of the gain. The backbone answers only 35.3\% of its questions without retrieval, so most answers can only come from the graph, and the verified proof that contains the answer is always part of the supplied evidence. Where retrieved evidence is reliable and nearly always present, strict grounding costs almost nothing. Its cost is therefore not a fixed property of grounding but depends on how often the graph fails to contain the answer and on how much the backbone already knows.
+\endgroup
+
+\textbf{6.4. Selective Prediction and Abstention}\\
+\phantomsection\label{ex:r2_5_selective_xref}
+\begingroup\color{blue}
+On CWQ the same pattern is much stronger, with coverage of 40.2\% at 72.4\% selective accuracy against 97.1\% at 46.9\%. The low coverage is the counterpart of the losses in Table~10: most of the 26.7\% of CWQ questions that strict grounding loses are abstentions (Table~11). When the strict pipeline answers, it is right considerably more often than the backbone is, and its errors are concentrated in what it declines to attempt rather than in what it asserts.
+\endgroup
+
+%---------------------------------------------------------------------
+\item \textbf{The provenance claims need stronger validation than citation resolution or model-declared source. \\
+Sections 4.7-4.8, 6.5, and 8.3; Table 11 (PDF pp. 21-22, 37-40, 50-51). \\
+The paper correctly states that a citation index resolving to a supplied triple is not the same as claim-level support, and that entity groundedness checks surface-form occurrence rather than entailment. Nevertheless, the discussion sometimes treats the model's graph/parametric/mixed declaration as preserving provenance for each answer. A declaration made by the same model is not independently verified attribution. Please either add a small manually checked sample of answer-evidence support and source-label correctness, including mixed cases, or restrict the claims to citation-index resolution and self-reported source use. The latter would still be informative, but it is a narrower property than validated provenance.}
+
+We both narrowed the provenance claims throughout the manuscript (Sections~4.7, 4.8, 6.5, 8.3, 8.5, and 9) and added two empirical validation studies. First, we restrict the core provenance metrics strictly to what they measure---citation-index resolution and surface-form groundedness---and explicitly describe the \texttt{SOURCE} line as an unverified self-report rather than verified attribution. Second, an independent model (gpt-6-luna) audited 88 complementary answers from the main backbone (30 WebQSP, 30 CWQ, 28 KGQAGen-ret.), stratified across Graph, Mixed, and Parametric declarations, checking both context entailment and source-label correctness (Table~16a, p.~53). Graph declarations were fully entailed in 75.7\% of cases (18.9\% partly) and Mixed declarations were judged correct in 92.9\% of cases, whereas Parametric declarations were correct in only 34.8\% of cases (60.9\% were partly entailed by context). Because this audit is model-judged rather than human-annotated, we explicitly note that limitation in Sections~6.5 and 8.5. We also document backbone-dependent format compliance in Table~16b (Qwen3.8-27B omits \texttt{SOURCE} on 33.5\% of complementary CWQ replies and 78.0\% of MetaQA 3-hop replies, versus 0\% on both OpenAI models). Third, a counterfactual evidence-intervention experiment on 130 held-out CWQ questions (Fig.~7, p.~54) tests directly whether strict answers depend on the supplied triples: removing answer-bearing triples lowers strict accuracy from 50.8\% to 4.6\% (61 : 1, Holm $p < 10^{-15}$) with 60.0\% abstention, and replacing the answer inside supporting triples yields 0.0\% persistence of the original answer inside formatted \texttt{ANSWER:} lines (2.3\% under unformatted fallback text matching, against 5.4\% / 10.8\% for the complementary reader) while inducing adoption of the planted entity on 36.9\% of questions.
+
+\textbf{6.5. Provenance and Grounding}\\
+\phantomsection\label{ex:r2_6_audit_text}
+\begingroup\color{blue}
+Because neither measure tests entailment, we audited 88 complementary answers of the main backbone, sampled across declared sources, with an independent model (gpt-6-luna) that judged whether the replayed context entails the answer and whether the declared source is correct (Table~16a). Of the answers declared as coming from the graph, 75.7\% were fully entailed by the context (60.0\% on CWQ) and 18.9\% partly. Mixed declarations were judged correct for 92.9\% of answers, most of them partly entailed. Parametric declarations were the least reliable: only 34.8\% were judged correct, because many of these answers are in fact partly supported by the context. The audit is model-judged and was not verified by human annotators. Whether the source line is produced at all depends on the backbone (Table~16b). Both OpenAI models state a source in every reply, whereas Qwen3.8-27B omits it in 33.5\% of complementary CWQ replies and 78.0\% of MetaQA 3-hop replies. The declared source is therefore a useful but unverified signal, and the grounding measures above do not rely on it.
+\endgroup
+
+\begingroup\color{blue}
+\par\noindent\begin{minipage}{\linewidth}
+\par\medskip\noindent\phantomsection\label{ex:tab_provenance_audit}\textbf{Table 16.} Provenance and reply format under the complementary policy. (a) 88 gpt-5.4-nano answers (30 WebQSP, 30 CWQ, 28 KGQAGen-ret.) sampled across declared sources; an independent model (gpt-6-luna) judged whether the replayed context entails the answer and whether the declared \texttt{SOURCE} label is correct; percentages of $n$. (b) Share of complementary replies that state a \texttt{SOURCE} label and an \texttt{ANSWER:} field.\par\smallskip
+\begin{center}\footnotesize
+\fit{\begin{tabular}{@{}llcccc@{}}
+\toprule
+\multicolumn{6}{@{}l}{\textit{(a) Audit of the declared source}} \\
+Declared source & $n$ & \makecell{Fully\\entailed (\%)} & \makecell{Partly\\entailed (\%)} & \makecell{Not\\entailed (\%)} & \makecell{Label\\correct (\%)} \\
+\midrule
+Graph & 37 & 75.7 & 18.9 & 5.4 & 75.7 \\
+Mixed & 28 & 21.4 & 75.0 & 3.6 & 92.9 \\
+Parametric & 23 & 4.3 & 60.9 & 34.8 & 34.8 \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{(b) Reply format}} \\
+Backbone & Dataset & $n$ & \multicolumn{2}{c}{\texttt{SOURCE} label given (\%)} & \texttt{ANSWER:} field given (\%) \\
+\midrule
+gpt-5.4-nano & WebQSP & 1{,}000 & \multicolumn{2}{c}{\textbf{100.0}} & not logged \\
+gpt-6-luna & WebQSP & 150 & \multicolumn{2}{c}{\textbf{100.0}} & \textbf{100.0} \\
+Qwen3.8-27B & WebQSP & 200 & \multicolumn{2}{c}{98.0} & 99.5 \\
+gpt-5.4-nano & CWQ & 1{,}000 & \multicolumn{2}{c}{\textbf{100.0}} & not logged \\
+gpt-6-luna & CWQ & 150 & \multicolumn{2}{c}{\textbf{100.0}} & \textbf{100.0} \\
+Qwen3.8-27B & CWQ & 200 & \multicolumn{2}{c}{66.5} & 67.5 \\
+Qwen3.8-27B & MetaQA 3-hop & 100 & \multicolumn{2}{c}{22.0} & 23.0 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+\footnotesize Bold in (b): highest share within each dataset.
+\end{minipage}\par
+\endgroup
+
+\phantomsection\label{ex:r2_6_counterfactual_text}
+\begingroup\color{blue}
+Whether strict answers actually depend on the retrieved evidence can be tested directly by intervening on it (Fig.~7). For 130 held-out CWQ questions whose pruned context contains the answer, removing every triple that mentions the answer lowers strict accuracy to 4.6\%, against 50.8\% when the same number of unrelated triples is removed (61 : 1, Holm $p < 10^{-15}$). The strict reader then abstains on 60.0\% of the questions, against 16.2\% for the complementary reader, which recovers 22.3\% of them from its own knowledge, its intended trade-off. When the answer in the supporting triples is replaced by another entity, the strict reader never returns the original answer inside a formatted \texttt{ANSWER:} line (0.0\%, against 5.4\% for the complementary reader), and adopts the planted entity on 36.9\% of questions (against 27.7\% for the complementary reader, counted inside the wrong-answer segment of Fig.~7B). When replies without an \texttt{ANSWER:} line are scored by fallback text matching (the accuracy bars in Fig.~7A), the original entity still appears in 2.3\% of strict and 10.8\% of complementary replies. Strict answers therefore follow the evidence rather than parametric memory, which also means that the strict reader is wrong whenever the graph is. The interventions are synthetic edits on one dataset with one reader, and they do not show that the strict reader follows edited evidence more often than the complementary one, since that difference largely reflects the complementary reader's format errors.
+\endgroup
+
+\begingroup\color{blue}
+\par\noindent\begin{minipage}{\linewidth}\par\medskip\noindent\phantomsection\label{ex:fig_counterfactual}\textbf{Figure 7.} Dependence of answers on the retrieved evidence, 130 held-out CWQ questions whose pruned context contains the answer (Qwen3.8-27B). (A) Accuracy (with fallback text matching when \texttt{ANSWER:} is omitted) under the original context, after removing as many unrelated triples, after removing every triple that mentions the answer, and after replacing the answer in those triples with another entity. (B) Outcomes after removal and after editing; the wrong-answer segment under editing includes induced following of the planted entity (36.9\% strict, 27.7\% complementary). Removing the answer-bearing triples lowers strict accuracy to 4.6\%, against 50.8\% when as many unrelated triples are removed (61 : 1, Holm $p < 10^{-15}$); the strict reader then abstains (60\% versus 16\%), and inside formatted \texttt{ANSWER:} lines under an edited graph it never returns the original answer (0.0\%, complementary 5.4\%; 2.3\% and 10.8\% with unformatted fallback matching).\par\smallskip
+\begin{center}
+\includegraphics[width=0.92\linewidth,height=0.55\textheight,keepaspectratio]{figures/fig_counterfactual_grounding.pdf}
+\end{center}
+\end{minipage}\par
+\endgroup
+
+\textbf{8.3. Knowledge Suppression and Source-Aware Generation}\\
+\phantomsection\label{ex:r2_6_disc_prov}
+\begingroup\color{blue}
+The declaration is a self-report and is only as reliable as the backbone makes it. In the audited sample, graph declarations were mostly supported by the context, but parametric ones were correct for only about a third of answers, and one backbone omits the declaration on a third of CWQ replies (Table~16). Provenance at the level of the individual answer therefore remains a claim about what the model reports, not about what it used. What the policy preserves is that grounding stays measurable, because groundedness and citation checks are computed from the answer and the context and do not depend on the declaration.
+\endgroup
+
+%---------------------------------------------------------------------
+\item \textbf{The DCM write path and the representation of non-preference facts are insufficiently specified. \\
+Sections 7.1 and 7.4; Algorithm 2; Table 13 (PDF pp. 41-47). \\
+DCM is described as two cylinders for preference and dispreference, each organized into three abstraction layers. Yet LoCoMo and LongMemEval-S require storage of events, identities, temporal changes, and other neutral facts as well as preferences. The paper does not clearly explain where such records reside, or how a raw utterance receives the cylinder and layer arguments that Algorithm 2 assumes as inputs. The operational tests for semantic duplication, contradiction, and supersession also require clearer specification. Please include the extraction/classification procedure, conflict criteria, treatment of temporally valid historical states, and one worked example of a non-preference fact being written and updated. The particularly weak single-session preference results in Table 13 (token-F1 6.10) underscore the need to distinguish the intended mechanism from the behavior actually demonstrated.}
+
+Section~7.1 (pp.~58--60) and Algorithm~2 (p.~60) now specify the exact write path from the implementation. Every utterance is routed at write time: statements with negation or rejection cues go to the dispreference cylinder, while all other statements---including neutral biographical and episodic facts---go to the preference cylinder. Eight patterns detect single-valued attributes (residence, employer, role, diet, phone, car, pet, and language) eligible for updating. Abstraction layers are assigned from cue words (general goals/dispositions to abstract; habits, patterns, and attribute-bearing facts to intermediate; specific events and entities to concrete). Deduplication fires at cosine similarity $\ge 0.85$ with agreeing polarity and identical numbers and ordinals. Under the default rule, a statement conflicts with an active entry when both carry the same attribute from the same speaker, or when they have opposite polarity and share at least 60\% of their subject tokens; a fine-tuned pair classifier is evaluated as an alternative, an LLM-assisted slot extractor is used on structured fact-consolidation streams, and Section~7.1 explicitly maps which conflict detector and read path each experiment uses. Superseded entries are marked inactive and retained with a \texttt{supersededBy} pointer so historical states remain inspectable (and recoverable under the history-preserving read path; see Reviewer~4, specific comment~2). Section~7.1 includes a worked non-preference update example (\emph{I live in Boston} followed by \emph{I moved to Denver}) and explicitly notes that the rules cannot distinguish lasting changes from temporary or contextual statements. Finally, Section~7.5 (p.~71) directly addresses the weak single-session preference result (token-F1 6.10 on gpt-5.4-nano and 11.65 on Qwen3.8-27B), noting that the intended preference mechanism is not yet demonstrated.
+
+\textbf{7.1. Memory Architecture and Benchmarks}\\
+\phantomsection\label{ex:r2_7_write_path}
+\begingroup\color{blue}
+Every statement is routed when it is written. Its polarity is determined from negation and rejection cues: a negative statement goes to the dispreference cylinder, and every other statement, including neutral biographical and episodic facts, goes to the preference cylinder. Eight patterns detect single-valued attributes (residence, employer, role, diet, phone, car, pet and language), which make a statement eligible for updating. The layer is assigned from cue words: statements about general goals and dispositions go to the abstract layer, statements about habits and patterns, and those carrying an attribute, go to the intermediate layer, and all other statements, mostly specific events and entities, go to the concrete layer. The three layers follow systems that organize memory by degree of semantic abstraction (Sun et al., 2026a; Li et al., 2026). Semantic links between the two cylinders are created in the manner of an interconnected note network built from embedding similarity (Xu et al., 2025), but only between entries on the same layer, so a link always relates two statements at comparable generality. The cylinders, the layers and the intra-layer link restriction are design choices; Section~7.3 shows that none of them has a measurable effect on accuracy.
+
+The mechanism that distinguishes this store from a flat retrieval index is that canonicalization happens when a fact is written, not when it is read. The principle follows Mem0's write-time conflict resolution (Chhikara et al., 2025) (Section~3.4); DCM integrates it with the routing above rather than introducing a new consolidation algorithm. An incoming statement is first normalized, which strips conversational fillers and regularizes casing, quoting and punctuation. It is then compared with the most similar active entry in its own cylinder and layer. It counts as a duplicate when the cosine similarity of the two is at least 0.85, their polarity agrees, and they carry the same numbers and ordinals; the last condition prevents templated statements that differ only in a date or a count from being merged. A duplicate is merged into the existing entry, which records how many raw statements it now represents. A statement that is not a duplicate is checked for conflicts. Under the default rule it conflicts with an active entry when both carry the same attribute and come from the same speaker, or when they have opposite polarity and share at least 60\% of their subject tokens. A learned alternative replaces this rule with a fine-tuned pair classifier that scores the three most similar active entries of the same speaker and supersedes those it judges to be replaced. On structured fact-consolidation streams (Table~21 and Fig.~9C), a third write-path variant uses an LLM-assisted slot extractor to map each statement to a subject--attribute--value slot so updates to the same slot supersede earlier values. A superseded entry is marked inactive and retained with a pointer to the entry that replaced it, so the history remains inspectable. For example, after \emph{I live in Boston} and later \emph{I moved to Denver}, both statements carry the residence attribute, so the second supersedes the first. The rules do not distinguish a lasting change from a temporary or contextual statement, and a statement that matches an attribute supersedes the previous value whatever its intended duration. Algorithm~2 states the write path.
+\endgroup
+
+\begingroup\color{blue}
+\par\noindent\begin{minipage}{\linewidth}\par\medskip\noindent\phantomsection\label{ex:alg_memory}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-4pt\relax}@{}}
+\toprule
+\textbf{Algorithm 2.} Write-time canonicalization \\
+\midrule
+\textbf{Require:} raw statement $u$ from speaker $\sigma$, store $M$, thresholds $\tau_{\text{dup}} = 0.85$, $\tau_{\text{conf}} = 0.60$ \\
+\textbf{Ensure:} updated store $M$ \\
+1:\quad $x \gets$ the normalized form of $u$ \\
+2:\quad $(c, \ell, a) \gets$ the cylinder (from polarity), layer (from cues) and attribute slot of $u$ \\
+3:\quad $e^{*} \gets$ the active entry in $M[c][\ell]$ most similar to $x$ \\
+4:\quad \textbf{if} $\cos(x, e^{*}) \ge \tau_{\text{dup}}$, polarities agree, and numbers and ordinals agree \textbf{then} \\
+5:\quad\qquad $e^{*}.\text{support} \gets e^{*}.\text{support} + 1$ \\
+6:\quad\qquad \textbf{return} $M$ \\
+7:\quad \textbf{end if} \\
+8:\quad $R \gets$ active entries at layer $\ell$ with slot $a$ and speaker $\sigma$, or with opposite polarity and subject-token overlap $\ge \tau_{\text{conf}}$ \\
+9:\quad \textbf{for each} $e \in R$ \textbf{do} \\
+10:\quad\qquad $e.\text{active} \gets \textsc{false}$; \ $e.\text{supersededBy} \gets$ the new entry \\
+11:\quad \textbf{end for} \\
+12:\quad add $x$ as a new active entry in $M[c][\ell]$ with slot $a$ and speaker $\sigma$ \\
+13:\quad \textbf{return} $M$ \\
+\bottomrule
+\end{tabular}
+\end{minipage}\par
+\endgroup
+
+\textbf{7.5. Memory Limitations}\\
+\phantomsection\label{ex:r2_7_pref_lim}
+\begingroup\color{blue}
+\emph{Preference questions are the weakest category.} Token-F1 is 6.10 and $J$ 36.67 on the single-session preference split with gpt-5.4-nano, and token-F1 remains low with Qwen3.8-27B (11.65). Two properties of the write path may contribute. Deduplication merges a restated preference into the existing entry and keeps the older wording, so a more specific restatement never reaches what retrieval returns, and polarity is a binary flag with no notion of degree, so a question about which of two liked things is preferred more has no signal to answer from. Neither explanation has been tested, so the preference mechanism the design intends is not yet demonstrated.
+\endgroup
+
+%---------------------------------------------------------------------
+\item \textbf{The memory judged-accuracy results need an evaluation independent of the answer-generating model. \\
+Sections 7.1-7.3; Tables 13-14 (PDF pp. 44-46). \\
+Section 7.1 describes gpt-5.4-nano as both reader and judge, and Section 7.3 explicitly identifies LoCoMo self-judging as a limitation. Please state equally clearly whether the LongMemEval-S judged-accuracy figure of 69.2 uses the same judge protocol. Since the headline judged scores and the published comparison columns use different readers, judges, and sometimes metric definitions, they should not be interpreted as matched system rankings. At minimum, a stratified subset should be reassessed by an independent judge or human annotators, with agreement against the present judgments reported; official or model-independent metrics should be emphasized where available. The current token-F1 results are useful, but do not by themselves validate the judged-accuracy claims.}
+
+Section~7.1 (p.~58), Section~7.2 (pp.~61--63), Table~18 (p.~62), Table~19 (p.~63), and Section~7.5 (p.~69) now state explicitly that in the main runs gpt-5.4-nano acts as both reader and judge on \emph{both} LoCoMo and LongMemEval-S (where the 69.2 score is self-judged over the $N = 470$ answerable instances, excluding the 30 abstention items of the 500-instance benchmark), that token-F1 is the more reliable model-independent metric for cross-system reading, and that the published rows in Tables~18 and 19 use different backbones, readers, judges, and splits and are included strictly for orientation rather than matched ranking.
+
+In addition, we ran a matched DCM-versus-flat-memory comparison on real conversations using Qwen3.8-27B as reader and judge on 307 answerable LoCoMo questions and a stratified 144-question LongMemEval-S subset, and had the two unreranked arms independently re-judged by gpt-6-luna (Table~20, p.~65). Overall agreement between the reader-judge and the independent judge is high (Cohen's $\kappa$ of 0.93 and 0.91 on LoCoMo; 0.90 and 0.96 on LongMemEval-S). Under independent judging, LoCoMo remains unchanged (34.2 against 34.5), whereas on LongMemEval-S DCM drops by 2.1 points (52.8 to 50.7) against 0.7 points for flat memory (56.9 to 56.2), widening DCM's deficit from 4.1 to 5.5 points (4 : 12, $p = 0.077$). Agreement is lowest on single-session preference questions ($\kappa = 0.44$ for DCM, $n = 20$), which we flag explicitly. Because the two reranked arms of Table~20a and the original gpt-5.4-nano runs were not re-judged and no human annotation was performed, self-judging remains listed as the first memory limitation in Sections~7.5 and 8.5.
+
+\textbf{7.1. Memory Architecture and Benchmarks}\\
+\phantomsection\label{ex:r2_8_protocol}
+\begingroup\color{blue}
+In the main runs both the reader and the judge are gpt-5.4-nano, on both benchmarks, so the judged accuracy $J$ of these runs is self-judged and token-F1, which needs no judge, is the more reliable measure. A second set of runs uses Qwen3.8-27B as reader and judge on 307 answerable LoCoMo questions and a 144-question LongMemEval-S subset, compares DCM with flat memory on the same items, and has the answers re-judged by an independent model, gpt-6-luna.
+\endgroup
+
+\textbf{7.2. Memory Results}\\
+\phantomsection\label{ex:r2_8_real_conv}
+\begingroup\color{blue}
+A matched comparison on real conversations shows what the store adds over flat memory, which keeps every statement as written (Table~20). With the stored read path and Qwen3.8-27B as reader, DCM is level with flat memory on LoCoMo ($-0.3$ points, 95\% conversation-bootstrap CI $[-2.1, +1.7]$) and below it on LongMemEval-S (52.8 against 56.9; 4 : 10 questions, $p = 0.18$). With the history-preserving read path, DCM matches a flat store with the same cross-encoder reranking (LoCoMo $+0.7$ points, CI $[-1.5, +2.8]$; LongMemEval-S 61.8 against 63.2, 4 : 6, $p = 0.75$), and reranking raises both stores by a similar amount. Real conversations contain few duplicates and conflicts, so the store changes little: on LoCoMo the 5,882 raw statements leave 5,726 active entries ($-2.7\%$), and on LongMemEval-S the active store shrinks by 8.7\%. On real conversations write-time consolidation therefore neither helps nor hurts answer accuracy.
+
+The independent judge agrees closely with the reader-model judge overall on the two unreranked arms, with Cohen's $\kappa$ of 0.93 and 0.91 on LoCoMo and 0.90 and 0.96 on LongMemEval-S for the DCM and flat-memory answers. Under independent re-judging, LoCoMo remains unchanged (34.2 against 34.5), whereas on LongMemEval-S DCM drops by 2.1 points from 52.8 to 50.7 and flat memory drops by 0.7 points from 56.9 to 56.2, widening DCM's deficit from 4.1 to 5.5 points (4 : 12 questions, exact McNemar $p = 0.077$). The two reranked arms in Table~20a were not independently re-judged. Agreement is lowest on single-session preference questions, $\kappa = 0.44$ for the DCM answers ($n = 20$), which is also the category where DCM is weakest.
+\endgroup
+
+\begingroup\color{blue}
+\par\noindent\begin{minipage}{\linewidth}
+\par\medskip\noindent\phantomsection\label{ex:tab_memory_real}\textbf{Table 20.} Memory on real conversations with the Qwen3.8-27B reader and judge (default regex rules). (a) Self-judged accuracy on LoCoMo (307 answerable questions) and a 144-question LongMemEval-S subset; the reranked DCM read path uses the fixed-$k$ cross-encoder overlay keeping superseded entries retrievable. Reranked DCM minus reranked flat memory: LoCoMo $+0.7$ points (95\% conversation-bootstrap CI [$-1.5$, $+2.8$]); LongMemEval-S 4 : 6 questions, $p = 0.754$ (exact McNemar). (b) Agreement between the reader-model judge and an independent judge (gpt-6-luna) on the two unreranked arms only (the reranked arms were not re-judged); under gpt-6-luna, overall accuracy is 34.2 vs.\ 34.5 on LoCoMo and 50.7 vs.\ 56.2 on LongMemEval-S ($p = 0.077$).\par\smallskip
+\begin{center}\footnotesize
+\fit{\begin{tabular}{@{}llccc@{}}
+\toprule
+\multicolumn{5}{@{}l}{\textit{(a) Judged accuracy (\%)}} \\
+\multicolumn{3}{@{}l}{Read path} & LoCoMo & LongMemEval-S \\
+\midrule
+\multicolumn{3}{@{}l}{Flat memory} & 34.5 & 56.9 \\
+\multicolumn{3}{@{}l}{DCM} & 34.2 & 52.8 \\
+\multicolumn{3}{@{}l}{Flat memory, reranked} & 37.1 & \textbf{63.2} \\
+\multicolumn{3}{@{}l}{DCM, reranked, history kept} & \textbf{37.8} & 61.8 \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{(b) Judge agreement, Cohen's $\kappa$}} \\
+Benchmark & Category & $n$ & DCM & Flat memory \\
+\midrule
+LoCoMo & Overall & 307 & 0.93 & 0.91 \\
+ & Single-hop & 164 & 0.93 & 0.93 \\
+ & Multi-hop & 55 & 0.81 & 0.73 \\
+ & Temporal & 63 & 1.00 & 1.00 \\
+ & Open-domain & 25 & 0.83 & 0.75 \\
+\cmidrule(lr){1-5}
+LongMemEval-S & Overall & 144 & 0.90 & 0.96 \\
+ & Knowledge update & 20 & 1.00 & 1.00 \\
+ & Multi-session & 32 & 0.87 & 0.93 \\
+ & Single-session, assistant & 20 & 1.00 & 1.00 \\
+ & Single-session, preference & 20 & 0.44 & 0.79 \\
+ & Single-session, user & 20 & 1.00 & 1.00 \\
+ & Temporal reasoning & 32 & 1.00 & 1.00 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+\footnotesize Bold in (a): best read path on each benchmark.
+\end{minipage}\par
+\endgroup
+
+\textbf{7.5. Memory Limitations}\\
+\phantomsection\label{ex:r2_8_judge_lim}
+\begingroup\color{blue}
+Several limitations constrain what these results support. \emph{The judge is the reader.} In the main runs gpt-5.4-nano judged its own answers on both LoCoMo and LongMemEval-S, whereas the published columns used independent judges, and self-judging is a recognized source of self-enhancement bias (Zheng et al., 2023). The independent re-judgment of the Qwen3.8-27B unreranked runs agrees closely overall but lowers DCM's LongMemEval-S score by 2.1 points (52.8 to 50.7) and agrees poorly on preference questions ($\kappa = 0.44$); the reranked real-conversation arms and the main gpt-5.4-nano runs were not independently re-judged. Using an independent stronger judge or a panel of judges mitigates single-model self-judging bias (Zheng et al., 2023). The token-F1 panels are unaffected, since token-F1 requires no judge, and are the sounder basis for a cross-system statement.
+\endgroup
+
+%---------------------------------------------------------------------
+\item \textbf{Memory consolidation gains and the reported 35-41\% compaction need clearer measurement and controls. \\
+Section 7.4; Table 15 (PDF p. 47). \\
+Table 15 isolates write-time consolidation against a flat retrieval store, but gives only 100 questions per task-budget cell and does not fully describe how these consolidation questions and gold answers were sourced or constructed. More importantly, ``raw to canonical'' appears to count consolidated entries, while superseded entries and history links are retained rather than physically deleted. Entry-count reduction therefore should not be presented unqualified as actual persistent-storage savings. Please clarify whether canonical counts refer to active retrievable entries, all stored entries, or another unit, and separately report memory footprint or retrieval-context token savings. A small ablation separating duplicate merging from conflict supersession, with task-level accuracy and storage statistics, would help establish which part of write-time canonicalization produces the observed benefit.}
+
+We revised Section~7.3 (pp.~64--68) and Table~21 (p.~66) to clarify the benchmark source, write-path configuration, measurement units, real-conversation contrast, and component-level ablation. First, the fact-consolidation tasks come directly from MemoryAgentBench FactConsolidation (Hu et al., 2026), which presents streams of updated facts and queries their latest values (100 questions per cell; DCM uses LLM-assisted slot extraction here, and the o4-mini column is explicitly cited as the benchmark authors' full-stream validation rather than a matched comparator). Second, Table~21 explicitly defines the compaction column as ``Store kept (\% of raw)''---the active canonical store as a percentage of raw entries (455 raw entries at 6K, 2,310 at 32K)---while noting that superseded entries remain stored with pointers rather than physically deleted. We also transparently disclose that the gpt-5.4-nano 32K summary records report two different active store sizes for the same 2,310-entry stream (59.3\% / 1,370 and 64.8\% / 1,496) without retained raw per-run logs, and anchor reproducible compaction on the fully logged single-store Qwen3.8-27B replication (keeping 307/455 = 67.5\% active at 6K and 1,533/2,310 = 66.4\% active plus 503 superseded entries at 32K). Moreover, we contrast this synthetic upper bound directly against real conversations (Section~7.2, p.~63), where active entries shrink by only 2.7\% on LoCoMo (5,882 to 5,726) and 8.7\% on LongMemEval-S, and we removed unqualified 35--41\% storage-compaction claims from the Abstract, Highlights, and Conclusion.
+
+Third, we ran the requested component ablation on a 720-write blind consolidation benchmark (with the fine-tuned pair classifier) separating duplicate merging, conflict supersession, the cylinder split, layers, and intra-layer links (Fig.~9B, p.~68). Supersession accounts for nearly all active compaction (halving active entries from 720 to 375 and halving their tokens) and is the \emph{only} component with a measurable effect on accuracy: removing supersession lowers top-3 SubEM by 9.6 points (34 : 11, $p = 0.001$), whereas removing duplicate merging, cylinders, layers, or link constraints has no detectable effect. At top-12, however, we report plainly that Full DCM (85.0\%) scores lowest of all eight variants---2.9 points below flat memory (87.9\%) and 5.0 points below guarded deduplication alone (90.0\%)---because the learned classifier's 25.9\% false-forgetting rate retires true facts when top-12 retrieval already has enough room. The ablation also revealed a defect in unguarded deduplication: without the number-and-ordinal guard, 180 of 220 merges combined statements differing only in a count (18.2\% precision); with the guard, every merge was correct. Finally, the fully logged replication on MemoryAgentBench FactConsolidation with Qwen3.8-27B, LLM slot extraction, and the benchmark's own reader prompt confirms the direction of the gain (single-hop at 32K: 95 against 87, 9 : 1, Holm $p = 0.043$; Fig.~9C).
+
+\textbf{7.3. Selective Forgetting and Fact Consolidation}\\
+\phantomsection\label{ex:r2_9_consolidation_text}
+\begingroup\color{blue}
+Write-time canonicalization is designed for streams in which facts change, and it is there that it is measured directly. On the FactConsolidation tasks of MemoryAgentBench, which ask for the latest value of facts that are updated in a long stream, DCM with LLM-assisted slot extraction gains 16 and 12 points over a flat retrieval store on the same stack for single-hop questions at the 6K and 32K budgets (Table~21). Multi-hop consolidation more than doubles at 6K (39 against 15), but the margin narrows to 1.7 times at 32K (25 against 15). In the gpt-5.4-nano summary records, the 32K single-hop and multi-hop rows report two different active store sizes for the same 2{,}310-entry stream (59.3\% and 64.8\%, or 1{,}370 and 1{,}496 canonical entries); because raw per-run logs from that run were not retained, we cannot verify whether those reflect two separate stochastic LLM-extractor builds or a logging discrepancy. A fully logged replication with Qwen3.8-27B, LLM slot extraction, and the benchmark's own reader prompt builds a single store per budget---keeping 307 of 455 active entries at 6K (67.5\%) and 1{,}533 of 2{,}310 active entries at 32K (66.4\%, plus 503 superseded entries retained for history)---and confirms the direction of the accuracy gain (Fig.~9C): single-hop accuracy at 32K is 95 against 87 for flat memory (9 : 1, Holm $p = 0.043$), and multi-hop accuracy is 35 against 5 at 6K and 18 against 6 at 32K. The o4-mini column of Table~21 is the benchmark authors' own validation of the task, in which o4-mini reads the whole stream with no memory store (Hu et al., 2026); it is a reference point, not a matched comparison. It is stronger at the small budget (100 and 80) and weaker at the large one (61 and 14), although the 32K stream still fits in its context.
+\endgroup
+
+\begingroup\color{blue}
+\par\noindent\begin{minipage}{\linewidth}
+\par\medskip\noindent\phantomsection\label{ex:tab_fact_consolidation}\textbf{Table 21.} Fact-consolidation exact match (SubEM, gpt-5.4-nano reader, DCM with LLM slot extraction), 100 questions per cell. FC-SH and FC-MH are single- and multi-hop consolidation; the store column gives active canonical entries as a percentage of raw entries (455 at 6K, 2{,}310 at 32K). At 32K the summary records report 1{,}370 (59.3\%) and 1{,}496 (64.8\%) active entries across the two rows without retained raw per-run logs; the reproducible single-store Qwen3.8-27B replication keeps 67.5\% at 6K and 66.4\% at 32K. The o4-mini column is reported by the benchmark authors reading the whole stream without a memory store (Hu et al., 2026) and is not a matched comparison.\par\smallskip
+\begin{center}\footnotesize
+\fit{\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Task & Budget & Ours & Flat-RAG & o4-mini & Store kept (\% of raw) \\
+\midrule
+FC-SH & 6K & 97 & 81 & \textbf{100} & 63.7 \\
+FC-SH & 32K & \textbf{94} & 82 & 61 & 59.3 \\
+FC-MH & 6K & 39 & 15 & \textbf{80} & 63.7 \\
+FC-MH & 32K & \textbf{25} & 15 & 14 & 64.8 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+\footnotesize Bold: best SubEM in each row.
+\end{minipage}\par
+\endgroup
+
+\phantomsection\label{ex:r2_9_ablation_text}
+\begingroup\color{blue}
+The component ablation on the blind benchmark (720 writes, using the fine-tuned pair classifier as conflict detector; Fig.~9B) shows which part of the design matters. Removing supersession lowers accuracy at top-3 retrieval by 9.6 points (34 : 11, $p = 0.001$), while duplicate merging, the cylinder split, the layers and the link restriction have no detectable effect. At top-12, however, Full DCM (85.0\%) scores lowest of all eight variants---2.9 points below flat memory (87.9\%) and 5.0 points below guarded deduplication alone (90.0\%)---because the learned classifier's 25.9\% false-forgetting rate retires true facts when top-12 retrieval already has enough room. Supersession also accounts for most of the compaction, halving both the active entries (720 to 375) and their tokens. Duplicate merging needs the number-and-ordinal guard: without it, 180 of the 220 merges on this benchmark joined templated statements that differed only in a count, a precision of 18.2\%, and with the guard every merge was correct.
+\endgroup
+
+\begingroup\color{blue}
+\par\noindent\begin{minipage}{\linewidth}\par\medskip\noindent\phantomsection\label{ex:fig_memory_write_path}\textbf{Figure 9.} Write-path evaluation of DCM. (A) Precision, recall and false-forgetting rate (true facts wrongly superseded) of supersession detectors on a blind benchmark and on an independently authored conflict set. (B) Overall SubEM on the blind consolidation benchmark (720 writes, fine-tuned pair classifier) when one component is removed or changed, at top-3 and top-12 retrieval; dashed lines mark Full DCM (78.8\% at top-3, 85.0\% at top-12). Removing supersession costs 9.6 points at top-3 (34 : 11, $p = 0.001$), whereas at top-12 Full DCM trails flat memory (87.9\%) and guarded deduplication (90.0\%) due to false forgetting. (C) MemoryAgentBench FactConsolidation with Qwen3.8-27B, LLM slot extraction and the benchmark's reader prompt ($n = 100$ per cell); single-hop at 32k facts: 95 versus 87 (Holm $p = 0.043$). (D) DCM with the fine-tuned classifier and fixed-$k$ reranked overlay minus a reranked flat store, in points, for current-state updates, history recovery and retention at top-3 and top-12 retrieval; no history flag is given at query time.\par\smallskip
+\begin{center}
+\includegraphics[width=0.92\linewidth,height=0.58\textheight,keepaspectratio]{figures/fig_memory_write_path.pdf}
+\end{center}
+\end{minipage}\par
+\endgroup
+
+%---------------------------------------------------------------------
+\item \textbf{The novelty of the proposed DCM is limited. \\
+Section 7 \\
+The proposed DCM memory architecture assembles well-known memory modules without substantially new underlying mechanisms. Hierarchical memory, write-time conflict handling, fact versioning, and negative preference modeling are all existing techniques from prior literature. The intra-layer only semantic link constraint is an ad-hoc architectural restriction lacking sufficient ablation or motivating justification. Contributions are mainly incremental system integration and empirical observations on write time consolidation rather than novel memory algorithms. The authors should carefully re-phrase their contribution statements in introduction and conclusion to avoid over-claiming architectural innovation. \\
+Where full experiments are not resource-feasible, post-hoc diagnostic sampling on representative subsets should be provided, or the relevant claims must be softened with explicit limitation statements, avoiding strong performance oriented assertions.}
+
+We agree completely. Throughout the Introduction, Section~2 (Contribution~3, p.~6), Section~3.4 (p.~11), Section~7.1 (p.~58), and Section~9 (p.~81), we removed all claims of architectural novelty for DCM. DCM is now explicitly described as an integration of known mechanisms---write-time conflict resolution following Mem0 (Chhikara et al., 2025) and versioned retention of retired statements---and our contribution is framed strictly as a component-level empirical measurement showing that only write-time supersession has a measurable effect, while the two cylinders, abstraction layers, and intra-layer link restriction are engineering choices with no measured benefit (Fig.~9B).
+
+\textbf{2. Contributions and Research Questions}\\
+\phantomsection\label{ex:r2_10_contrib3}
+\begingroup\color{blue}
+\emph{An empirical study of write-time supersession in conversational memory.} Write-time conflict handling and versioning are not new; the contribution is a component-level measurement of what they do. Of the design elements of DCM, only supersession has a measurable effect. It improves accuracy on streams in which facts change and keeps retired facts recoverable, but it does not improve answer accuracy on real conversations, which contain few conflicts. The organization into two cylinders and several layers is an engineering choice with no measured benefit.
+\endgroup
+
+\textbf{9. Conclusion}\\
+\phantomsection\label{ex:r2_10_conclusion}
+\begingroup\color{blue}
+For conversational memory, only one element of DCM has a measurable effect: retiring a contradicted fact when the new one is written. On streams in which facts change, LLM-assisted slot extraction adds 16 and 12 points on single-hop fact consolidation, and with the learned detector and a pointer-chasing read path combined with HDQA it recalls a user's previous interest in 98.3\% of conversations against 88.3\% for flat memory (though confounded with retrieving additional historical entries beyond flat memory's six-entry cap). On real conversations, which contain few conflicts, default-rule DCM neither helps nor hurts, and the store shrinks by only 2.7 to 8.7\%. Conflict detection is the weak point: the default rules miss most conflicts, and the learned detector, which finds most of them, wrongly retires a quarter of the non-conflicting facts on one of the two test sets and trails flat memory at top-12 retrieval. Preference questions remain the weakest category.
+\endgroup
+
+\end{enumerate}
+
+\subsection*{Minor Comments}
+\begin{enumerate}[leftmargin=*, itemsep=1.2em]
+
+\item \textbf{The distinction between one-run sampling uncertainty and run-to-run model variability should be maintained consistently. The Wilson score intervals and paired McNemar analyses are welcome, but the principal configurations were run only once; the smaller repeat-run study and its approximately one-point variability should be described with enough detail to interpret small effects (Sections 5.4 and 8.5).}
+
+Section~5.4 (p.~32) and Section~8.5 (p.~78) now explicitly distinguish sampling uncertainty (captured by Wilson intervals and paired McNemar tests) from generator run-to-run variability, and report the repeat-run statistics in detail: across three repeat runs on 150 CWQ questions, the run-to-run standard deviation is 0.4 to 0.8 points for HDQA arms and 1.9 points for IO, with 8.7 to 14.7\% of individual predictions changing between runs; differences of one or two points are therefore not interpreted.
+
+\textbf{5.4. Statistical Analysis}\\
+\phantomsection\label{ex:r2_m1_variance}
+\begingroup\color{blue}
+Sampling uncertainty, which the intervals and paired tests describe, is distinct from run-to-run variation of the generator, which they do not. The main result for each dataset comes from a single run of each configuration. Three repeat runs of the main configurations on 150 CWQ questions put the run-to-run standard deviation at 0.4 to 0.8 points for the HDQA arms and 1.9 points for the no-retrieval baseline, with 8.7 to 14.7\% of individual answers changing between runs, so effects of one or two points should not be interpreted (Huang and Lv, 2020). The effects the paper relies on are several times larger, but this limit on what the numbers can support is repeated in Section~8.5.
+\endgroup
+
+%---------------------------------------------------------------------
+\item \textbf{API failures that parse as empty answers may be counted as abstentions in the WebQSP/CWQ runs. The limitation is appropriately disclosed, but the likely magnitude should be bounded if logs or cached outputs permit, especially because coverage is an important conclusion (Sections 5.5 and 8.5).}
+
+We inspected the stored API logs for all runs and report the exact bound in Section~5.5 (p.~34) and Section~8.5 (p.~78): the KGQAGen runs record zero failed calls, and although WebQSP and CWQ pre-date that explicit counter, their logs show zero empty answers originating from calls with zero output tokens, establishing that the reported abstentions in Table~14 are genuine.
+
+\textbf{5.5. Implementation and Reproducibility}\\
+\phantomsection\label{ex:r2_m2_api}
+\begingroup\color{blue}
+A call that exhausts its retries returns an empty completion, which parses into an empty answer and could be mistaken for a genuine abstention. Later runs record the number of failed calls per question, and the KGQAGen runs contain none. The WebQSP and CWQ runs pre-date that counter, but their logs bound the problem: no empty answer in any run came from a call that returned no output tokens, so the abstentions reported for these datasets are genuine.
+\endgroup
+
+%---------------------------------------------------------------------
+\item \textbf{The integration of HDQA and DCM should be described more precisely. They are evaluated as distinct subsystems on distinct benchmarks; an explicit statement of the shared implementation, if any, would avoid implying that an integrated read-write system has been assessed end to end (Sections 2 and 7).}
+
+Section~1 (p.~3) and Section~7 (p.~58) now state explicitly what HDQA and DCM share in implementation (the same all-MiniLM-L6-v2 bi-encoder, ms-marco-MiniLM-L-6-v2 cross-encoder, and LLM backbones) and why their primary evaluations are reported separately on their respective benchmarks. In addition, we added a joint evaluation (Section~7.4, Table~22, pp.~67--70; RQ8) combining single-hop relation-guided retrieval ($h=1$, without decomposition) and DCM memory in 120 multi-turn scholarly-recommendation conversations over an OpenAlex graph of 1,172 papers. Because stale-preference violations are near ceiling for every memory store (0.8--1.7\%), we present the joint task strictly as a demonstration: full DCM recalls the previous interest in 98.3\% of conversations against 88.3\% with flat memory (12 : 0, $p = 0.0005$; DCM without supersession matches flat memory at 88.3\%), while we explicitly disclose that this margin is confounded with the pointer-chasing read path appending up to 12 additional superseded entries beyond flat memory's six-entry cap, and that pasting the full transcript reaches 100\% at this conversation length.
+
+\textbf{7. Persistent Conversational Memory}\\
+\phantomsection\label{ex:r2_m3_shared}
+\begingroup\color{blue}
+DCM shares its implementation with the retrieval pipeline: it uses the same all-MiniLM-L6-v2 bi-encoder for embedding, the same cross-encoder for reranking, and the same backbones. It is reported separately from Section~6 because it is a distinct subsystem measured on distinct data, and because its evaluation carries methodological caveats stated in Section~7.5.
+\endgroup
+
+\textbf{7.4. Memory and Retrieval Together}\\
+\phantomsection\label{ex:r2_m3_joint_text}
+\begingroup\color{blue}
+The joint task combines both subsystems as a demonstration (Table~22). In 120 conversations over an OpenAlex graph of 1,172 papers, a user's research interests change, and the system must recommend papers for the current interest from the graph and recall the previous interest when asked. On the graph side, every arm runs single-hop relation-guided retrieval ($h = 1$, $m = 150$, $T = 400$, 1{,}000-token cross-encoder pruning budget, without question decomposition) from area anchors linked to the rewritten query. On the memory side, flat memory and DCM without supersession retrieve $k = 6$ entries, whereas full DCM uses the fine-tuned pair classifier and the pointer-chasing history-appending read path of Section~7.1, returning $k = 6$ active entries plus up to 12 appended superseded entries without cross-encoder reranking. Without memory the system has no access to the user's interests, and almost none of its recommendations are relevant (3.7\%). Any memory fixes most of this: flat memory and DCM both reach about 97 to 99\% relevant recommendations with almost no recommendations from an abandoned interest (0.8--1.7\% stale-preference violations). The difference lies in history: with full DCM the previous interest is recalled in 98.3\% of conversations, against 88.3\% with flat memory (12 : 0, $p = 0.0005$) and 88.3\% with DCM without supersession, at about 6\% more input tokens (2{,}494 against 2{,}350). Because the pointer-chasing read path appends additional historical entries beyond the six-entry cap given to flat memory, this gain reflects the combined effect of write-time supersession and the larger retrieved-entry budget rather than supersession alone at matched context size. Pasting the full transcript into the prompt, a reference whose cost grows with the conversation, recovers it in every conversation.
+\endgroup
+
+\begingroup\color{blue}
+\par\noindent\begin{minipage}{\linewidth}
+\par\medskip\noindent\phantomsection\label{ex:tab_joint_task}\textbf{Table 22.} Joint task: 120 conversations over an OpenAlex graph of 1{,}172 papers in 12 research areas, in which the user's interests change (Qwen3.8-27B). Graph retrieval uses single-hop relation-guided traversal ($h=1$, $m=150$, $T=400$, 1{,}000-token budget, no decomposition). Flat memory and DCM without supersession retrieve $k=6$ entries; full DCM uses the fine-tuned pair classifier and the pointer-chasing read path ($k=6$ active plus up to 12 appended historical entries, no cross-encoder), so its history-recovery advantage (12 : 0 vs.\ flat memory, exact McNemar $p = 0.0005$) is confounded with retrieved-entry count. Relevant recommendations: share of five recommendations in the current area and preferred years. Stale-preference violations: share of conversations recommending an abandoned interest. Input tokens: mean per conversation.\par\smallskip
+\begin{center}\footnotesize
+\fit{\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}cccc@{}}
+\toprule
+System & \makecell{Relevant\\recommendations (\%)} & \makecell{Stale-preference\\violations (\%)} & \makecell{History\\recovered (\%)} & \makecell{Input\\tokens} \\
+\midrule
+HDQA, no memory & 3.7 & 10.8 & 0.0 & 1{,}607 \\
+HDQA + flat memory & 97.0 & 1.7 & 88.3 & 2{,}350 \\
+HDQA + DCM without supersession & 97.8 & \textbf{0.8} & 88.3 & 2{,}340 \\
+HDQA + DCM & 98.5 & \textbf{0.8} & \textbf{98.3} & 2{,}494 \\
+HDQA + full transcript (reference) & 99.3 & 0.0 & 100.0 & 2{,}448 \\
+HDQA with structure-preserving pruning + DCM & \textbf{99.0} & \textbf{0.8} & \textbf{98.3} & 2{,}504 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+\footnotesize Bold: best value in each quality column; the full-transcript row is a reference and is not ranked.
+\end{minipage}\par
+\endgroup
+
+%---------------------------------------------------------------------
+\item \textbf{Please correct repeated cross-reference text such as ``Appendix Appendix C'' and verify similar formatting and terminology throughout. Also maintain clear labels for containment, set exact match, token-F1, and model-judged accuracy in every cross-system comparison.}
+
+Every repeated ``Appendix Appendix'' prefix has been eliminated throughout the manuscript. Terminology is now unified everywhere (relation-guided entity-anchored retrieval, strict policy, complementary policy, strict-first cascade). Table~6 (p.~33) establishes an explicit metric contract (including the implemented bidirectional parsed-answer containment rule documented in Section~5.3, Table~6, and Appendix~A, which explains why answer containment can slightly exceed output containment on KGQAGen), every comparison table states its matching convention per panel, column or cell (in Table~7 the published results are marked cell by cell, H = Hits@1, E = EM and R = RHits@1, and unmarked cells use our containment convention), and in Table~19 (LoCoMo, p.~63) Mem0's temporal F1 score (48.9) has been removed from the LLM-judge ($J$) panel and documented in the footnote so that $J$ and token-F1 are never mixed.
+
+%---------------------------------------------------------------------
+\item \textbf{Table 7 reports the `No pruning' ablation with full statistical results, yet Section 6.2 only gives a very brief one-sentence summary of this negative effect. Further granular analysis (e.g. coverage, selective accuracy from Table 10) of why pruning hurts end-to-end accuracy should be presented within the results section rather than deferred entirely to Section 8.2 discussion. Readers looking at ablation results cannot easily grasp the failure mode only from effect-size numbers. It remains unclear why adaptive pruning degrades performance. Is it because valuable evidence gets discarded, or low-quality distracting triples are still retained under the budget-filling logic? Please add brief diagnostic analysis. In addition, please clarify whether the observed accuracy drop arises from valuable evidence being discarded, or from distracting low score triples filling the token budget.}
+
+Section~6.2 (p.~42) now reports the diagnostic breakdown directly alongside the ablation table, and Section~8.2 (p.~74) interprets the accuracy--context-size trade-off. Both mechanisms contribute: among questions answered correctly only without pruning (68 on WebQSP, 58 on CWQ), the pruner discarded the answer-bearing triple in 41.2\% (WebQSP) and 10.3\% (CWQ) of cases; simultaneously, 78\% (WebQSP) and 81\% (CWQ) of kept triples have negative cross-encoder logits, showing that greedy budget-filling packs the context with weakly related distractors. A structure-preserving selector favoring connected paths did not outperform cross-encoder ranking at equal budgets. Removing pruning raises both coverage and selective accuracy (Table~14, p.~50: 83.5\% / 88.5\% on WebQSP and 43.5\% / 74.3\% on CWQ), while Table~17 (p.~55) quantifies what pruning saves: 584 input tokens (30.4\%) on WebQSP and 1,224 input tokens (42.7\%) on CWQ.
+
+\textbf{6.2. Component Effects and Graph-vs-Dense Retrieval}\\
+\phantomsection\label{ex:r2_m5_prune_results}
+\begingroup\color{blue}
+Pruning is the one component with a negative effect. Removing it improves strict accuracy by 4.6 points on WebQSP and 3.2 on CWQ, both significant, and raises coverage and selective accuracy together (Table~14). Two mechanisms contribute. On the questions answered only without pruning (68 on WebQSP, 58 on CWQ), the pruner discarded the answer-bearing triple in 41.2\% and 10.3\% of cases; in the rest the answer remained in the pruned context but the reader abstained or answered wrongly. At the same time 78\% and 81\% of the triples the pruner keeps receive a negative cross-encoder score, so the budget is largely filled with weakly related triples. A structure-preserving selector that favours connected paths did not place the answer in context more often than cross-encoder ranking at equal budgets on CWQ (4 : 1, 4 : 4 and 2 : 0 at three budgets; none significant), and on MetaQA both were already at ceiling. The pruner is therefore not an accuracy mechanism in these experiments. What it buys is context size, which Section~6.6 quantifies, and Section~8.2 discusses whether that trade is worth making.
+\endgroup
+
+%---------------------------------------------------------------------
+\item \textbf{The row ordering of answer-source categories is inconsistent across datasets within Table 8. WebQSP and CWQ follow `Graph $\rightarrow$ Parametric $\rightarrow$ Mixed', while KGQAGen-SP and KGQAGen-retrieval use `Graph $\rightarrow$ Mixed $\rightarrow$ Parametric'. Please unify the source-row sequence for all datasets (suggested: `Graph, Parametric, Mixed') to facilitate cross-dataset visual comparison.}
+
+Corrected. Every dataset block in Table~13 (p.~48; Table~8 of the submitted manuscript) now follows the unified sequence Graph, Parametric, Mixed.
+
+\begingroup\color{blue}
+\par\noindent\begin{minipage}{\linewidth}
+\par\medskip\noindent\phantomsection\label{ex:tab_source_declaration}\textbf{Table 13.} Declared answer source under the complementary policy (gpt-5.4-nano). Share is the percentage of answers that declare each source (1{,}000 answers per Freebase dataset, 1{,}079 per KGQAGen regime); accuracy is conditional on the declared source.\par\smallskip
+\begin{center}\footnotesize
+\fit{\begin{tabular}{@{}llrr@{}}
+\toprule
+Dataset & Source & Share & Accuracy \\
+\midrule
+\multirow{3}{*}{WebQSP} & Graph & 76.6\% & \textbf{90.9\%} \\
+& Parametric & 19.9\% & 65.8\% \\
+& Mixed & 3.5\% & 80.0\% \\
+\addlinespace
+\multirow{3}{*}{CWQ} & Graph & 42.4\% & 62.3\% \\
+& Parametric & 34.7\% & 46.7\% \\
+& Mixed & 22.9\% & \textbf{71.2\%} \\
+\addlinespace
+\multirow{3}{*}{KGQAGen-SP} & Graph & 95.7\% & \textbf{86.2\%} \\
+& Parametric & 0.8\% & 11.1\% \\
+& Mixed & 3.4\% & 54.1\% \\
+\addlinespace
+\multirow{3}{*}{KGQAGen-ret.} & Graph & 95.7\% & \textbf{86.5\%} \\
+& Parametric & 0.5\% & 0.0\% \\
+& Mixed & 3.8\% & 53.7\% \\
+\bottomrule
+\end{tabular}}
+\end{center}
+\end{minipage}\par
+\endgroup
+
+%---------------------------------------------------------------------
+\item \textbf{The narrative flow between Table 9 and Table 8 can be strengthened. \\
+Table 9 presents sample-level loss/gain statistics first, followed by Table 8 for source-attribution results. This order is logically reasonable, yet an explicit transition sentence should be added to connect the observed knowledge-suppression phenomenon in Table 9 to the source-distribution evidence shown in Table 8. There is no need to swap table numbering. In addition, a short interpretive note for the Mixed source category in Table 8 should be added in the main text.}
+
+Tables~9 and 8 of the submitted manuscript are now Tables~10--12 and Table~13. Section~6.3 (p.~46) now includes a dedicated transition paragraph linking the knowledge-loss and recovery analysis directly to the declared-source breakdown in Table~13 (p.~48), and explicitly interprets the Mixed category: it is substantial only on CWQ (22.9\% of answers), where it attains the highest conditional accuracy (71.2\%), and the independent audit (Section~6.5, Table~16a) confirms 92.9\% label validity for Mixed answers, mostly partly entailed by the retrieved context.
+
+\textbf{6.3. Interaction Between Retrieved and Parametric Knowledge}\\
+\phantomsection\label{ex:r2_m7_transition}
+\begingroup\color{blue}
+The sources the model declares under the complementary policy are consistent with this reading (Table~13). On WebQSP the model attributes 76.6\% of its answers to the graph and is correct on 90.9\% of them, against 65.8\% for the 19.9\% it attributes to its own knowledge. CWQ shows the same ordering, with 62.3\% accuracy on graph-attributed answers against 46.7\% on parametric ones, and it is the only dataset with a substantial share of mixed declarations (22.9\%), which are answered correctly 71.2\% of the time. The declarations are self-reports. In an audited sample (Section~6.5) graph and mixed labels were mostly correct, whereas parametric labels were correct for only about a third of answers, so the ordering supports the reading that the graph is the more reliable source where it speaks without establishing it. On both KGQAGen regimes nearly all answers are attributed to the graph.
+\endgroup
+
+%---------------------------------------------------------------------
+\item \textbf{The manuscript would benefit from a thorough English language polish. There are occasional awkward phrasing, minor lexical choices, inconsistent sentence structure and density across sections. While the core ideas are understandable, improving clarity, flow and academic tone will help readers follow the technical arguments more easily. \\
+Grammar and Readability: The manuscript is generally understandable, but it requires thorough copy-editing. There are occasional awkward phrasing, inconsistent terminology, cross-reference glitches (e.g. ``Appendix Appendix C''), and uneven prose density across sections. In addition, table captions, row ordering within Table 8, and reference formatting should be double-checked for consistency. Figure captions are adequate.}
+
+The entire manuscript was copy-edited for academic register, conciseness, and consistent prose density, removing informal contractions and awkward phrasing throughout. Every table and figure caption was revised to state explicitly the sample, backbone, metric, and statistical test. The unified row order in Table~13 is shown under \hyperref[ex:tab_source_declaration]{Reviewer~2, minor comment~6 (p.~\pageref{ex:tab_source_declaration})}, and reference formatting is addressed under Reviewer~4, specific comment~7.
+
+\end{enumerate}
+
+%=====================================================================
+\section*{Reviewer 4}
+\subsection*{Major Weaknesses}
+\begin{enumerate}[leftmargin=*, itemsep=1.2em]
+
+\item \textbf{The overall research framework lacks sufficient logical coherence. The paper integrates two relatively independent modules, HDQA and DCM, into a unified external-state lifecycle framework. However, the authors have not sufficiently explained the intrinsic connection between these two modules, nor provided joint experiments to demonstrate the necessity and practical value of this unified framework. Consequently, the overall research narrative lacks clarity.}
+
+We clarified the unifying research objective in the Introduction, Section~1.1 (p.~4), Section~2 (p.~5), and Section~7 (p.~58): both components address the same underlying question---when an LLM should trust external state, when that state should be updated, and when the model should decline to answer---evaluated first within a single question (against a knowledge graph) and then across turns (against an accumulating conversational memory). Both components also share the same bi-encoder, cross-encoder, and LLM backbones (Section~7, p.~58).
+
+To evaluate the two subsystems together, we added a joint experiment (Section~7.4, Table~22, pp.~67--70; RQ8 in Table~1) across 120 multi-turn conversations over a 1,172-paper OpenAlex scholarly graph in which user interests change. We report this experiment conservatively as a demonstration: any memory eliminates nearly all stale-preference violations (0.8--1.7\%, near ceiling), while full DCM's history-recovery margin (98.3\% against 88.3\% for flat memory, 12 : 0, $p = 0.0005$) is explicitly disclosed as confounded with the pointer-chasing read path retrieving up to 12 additional superseded entries beyond flat memory's six-entry cap (and pasting the full transcript reaches 100\% at this conversation length).
+
+\textbf{1.1. Research Gap}\\
+\phantomsection\label{ex:r4_m1_gap}
+\begingroup\color{blue}
+Both gaps concern the same underlying question: when should a language model trust external state, when should that state be updated, and when should the model decline to answer? For a knowledge graph, the question takes the form of how strictly the model should be held to retrieved evidence and what that costs on questions it could have answered alone. For a conversational memory, it takes the form of which statements to keep as current, which to retire, and whether a retired statement can still be recovered when it is needed. The objective of this paper is to measure these trade-offs with controlled comparisons on both kinds of external state, rather than to propose a system that is optimal for either.
+\endgroup
+
+\par\noindent\textit{The shared-implementation statement of Section~7 and the joint experiment of Section~7.4 and Table~22 are reproduced under \hyperref[ex:r2_m3_shared]{Reviewer~2, minor comment~3 (p.~\pageref{ex:r2_m3_shared})}.}\par
+
+%---------------------------------------------------------------------
+\item \textbf{The methodological design lacks sufficient technical novelty and rigor. The technical novelty of Typed Retrieval is not sufficiently evident, and the explanations of the multi-hop retrieval mechanism, the formulation of the generation process, and the selection of budget parameters remain unclear.}
+
+We renamed the retrieval module \emph{relation-guided, entity-anchored retrieval} throughout the manuscript (including the title) and explicitly narrowed its claimed novelty in Section~4.4 (p.~20): its contribution is ordering incident edges by relation relevance under fixed caps rather than proposing a new traversal algorithm. We formalized every stage in Section~4: Section~4.1 (pp.~14--15) defines the end-to-end generation mapping $f_\pi(q, S)$ and the strict-first cascade $f_{\text{casc}}(q, S)$ in Eqs.~(1)--(2); Section~4.4 (pp.~19--20) specifies the relation-scoring rule, the multi-hop frontier recursion, and the exact candidate-set growth bound $|C_i| \le \min(T,\, \allowbreak |A|\sum_{j=1}^h m^j)$ in Eqs.~(3)--(5); and Section~4.6 (pp.~22--23) states the complexity-adaptive budget formula $B(k)$ (Eq.~6) together with the rationale for each constant and its calibration against the o200k tokenizer. Empirically, our equal-budget controls (Section~6.2, Fig.~3A, p.~41) isolate where the gain comes from: relation-guided retrieval places the gold answer in context more often than dense retrieval at every budget (without decomposition: 62.5 against 56.5\%, 59.5 against 51.5\%, and 63.0 against 55.5\% on CWQ; with decomposition: 65.5, 60.5, and 66.5\%), whereas decomposition has no detectable effect once budgets are matched.
+
+\textbf{4.1. Problem Formulation}\\
+\phantomsection\label{ex:r4_m2_formulation}
+\begingroup\color{blue}
+The system does not pass the whole graph to the language model. It first produces a candidate evidence set $C \subseteq E$ by retrieval, then selects a context $S \subseteq C$ that fits a token budget $B$, and finally generates an answer from $q$ and $S$ alone. Writing the generator as a function $f$, the output is:
+\begin{equation*}
+(Y, Z, s) = f(q, S), \qquad S \subseteq C \subseteq E, \qquad \tau(S) \le B , \tag{1}
+\end{equation*}
+where $Y$ is the predicted answer set, $Z \subseteq S$ is the set of triples the model cites in support of $Y$, $s$ is a declared knowledge source, and $\tau(\cdot)$ estimates the token length of a context. The budget $B$ is not a constant. It depends on how many reasoning steps the question needs, and Section~4.6 defines it.
+
+The generator receives $S$ as a numbered list of triples and answers under a source policy $\pi \in \{\text{strict}, \text{comp}\}$, so that $(Y, Z, s) = f_\pi(q, S)$. Its reply ends with an answer line that lists the predicted entities and a citation line that lists the numbers of the supporting triples. $Y$ is parsed from the answer line, and $Z$ consists of the cited numbers that resolve to triples in $S$. Under the complementary policy the reply also carries a source line, and $s \in \{\text{graph}, \text{parametric}, \text{mixed}\}$ is the model's own declaration. The strict policy requests no source; $s$ is then recorded as graph when the reply cites at least one triple and as unspecified otherwise. Section~4.7 states both instructions. The two policies can also be chained into a cascade that keeps the strict answer whenever there is one,
+\begin{equation*}
+f_{\text{casc}}(q, S) =
+\begin{cases}
+f_{\text{strict}}(q, S) & \text{if } Y_{\text{strict}} \neq \emptyset, \\
+f_{\text{fb}}(q, S) & \text{otherwise,}
+\end{cases} \tag{2}
+\end{equation*}
+where the fallback $f_{\text{fb}}$ is the complementary generator on the same context unless stated otherwise (Section~4.8).
+\endgroup
+
+\textbf{4.4. Relation-Guided Entity-Anchored Graph Retrieval}\\
+\phantomsection\label{ex:r4_m2_retrieval}
+\begingroup\color{blue}
+For sub-question $q_i$, each relation $r$ receives the score
+\begin{equation*}
+\sigma(r, q_i) = \cos\!\big(\phi(\tilde{r}),\, \phi(q_i)\big), \tag{3}
+\end{equation*}
+where $\phi$ is the all-MiniLM-L6-v2 bi-encoder and $\tilde{r}$ is the readable form of $r$ (Shang et al., 2024).
+
+Let $F_0 = A$ be the initial frontier and $U_0 = A$ the set of visited nodes. At hop $j = 1, \dots, h$, the edges incident to each frontier node $v \in F_{j-1}$, in either direction, are sorted by the score of their relation, and only the $m = 12$ highest-scoring edges $E_m(v)$ are kept (Di et al., 2021). These edges join the candidate set $C_i$ of the sub-question, and their endpoints that have not yet been visited form the next frontier,
+\begin{equation*}
+F_j = \Big(\bigcup_{v \in F_{j-1}} N_m(v)\Big) \setminus U_{j-1}, \qquad U_j = U_{j-1} \cup F_j , \tag{4}
+\end{equation*}
+where $N_m(v)$ is the set of neighbors of $v$ reached through $E_m(v)$. The traversal stops after $h$ hops, or after the first hop at which $C_i$ holds at least $T = 800$ triples, and $C_i$ is then truncated to $T$. Each frontier node contributes at most $m$ edges and at most $m$ new nodes, so the candidate set is bounded by
+\begin{equation*}
+|C_i| \le \min\!\Big(T,\; |A| \sum_{j=1}^{h} m^{j}\Big), \tag{5}
+\end{equation*}
+which for $h = 2$ and $m = 12$ is $\min(800, 156\,|A|)$ triples per sub-question.
+
+Relation ranking is what makes the traversal selective. A Freebase entity can carry hundreds of incident edges, and expanding all of them at the first hop would exhaust any reasonable budget before the second hop is reached, whereas Eq.~(5) keeps the candidate set linear in the number of anchors. The contribution of this stage is therefore not a new traversal algorithm but the ordering of edges by relation relevance under fixed caps. This also separates it from embedding-based triple retrieval. Scores are computed for the distinct relations of a subgraph rather than for its triples, one score per relation is shared by every frontier node of a traversal, and graph structure rather than embedding similarity decides which triples can be reached at all. Because a subgraph has far fewer distinct relations than edges, scoring relations is also cheaper than scoring triples.
+\endgroup
+
+\par\noindent\textit{The budget formulation of Section~4.6 (Eq.~6) is reproduced under \hyperref[ex:r4_s4_budget]{Reviewer~4, specific comment~4 (p.~\pageref{ex:r4_s4_budget})}, and the equal-budget retrieval controls of Section~6.2 and Figure~3 are reproduced under \hyperref[ex:r5_4_controls]{Reviewer~5, major point~4 (p.~\pageref{ex:r5_4_controls})}.}\par
+
+%---------------------------------------------------------------------
+\item \textbf{The experimental validation is insufficient. The effectiveness of Selective Forgetting has not been adequately validated, some modules fail to demonstrate their expected advantages, and the use of a single model with only one run limits the reliability of the experimental conclusions.}
+
+We addressed each aspect directly. First, selective forgetting is now evaluated directly on conflict-detection precision, recall, and false-forgetting rates across two labelled benchmarks, via an eight-way write-path component ablation, and through history-recovery accuracy without query-time flags (Section~7.3, Fig.~9, pp.~64--68; detailed under Specific Comment~2 below). Second, wherever a module did not demonstrate an accuracy advantage---specifically evidence pruning ($-4.6$ and $-3.2$ points), question decomposition at matched budget (null), DCM's cylinder/layer/link organization (null), and DCM on real conversations (matching flat memory)---we state the negative or null finding plainly in the Abstract, Results, Discussion, and Conclusion rather than over-claiming. Third, we replicated the KGQA policy comparison across three backbones (gpt-5.4-nano, gpt-6-luna, and Qwen3.8-27B, plus held-out splits) and replicated the memory evaluation on Qwen3.8-27B with an independent gpt-6-luna judge. We also bounded run-to-run variance via three repeat runs on 150 CWQ questions (SD 0.4--0.8 points for HDQA arms; Section~5.4) and explicitly state in Sections~7.5 and 8.5 that each memory configuration was run once under greedy decoding with paired McNemar and conversation-level bootstrap inference.
+
+\par\noindent\textit{The multi-backbone replication (Figure~6 and Section~8.5) is reproduced under \hyperref[ex:r2_1_policy_backbones]{Reviewer~2, major weakness~1 (p.~\pageref{ex:r2_1_policy_backbones})}, the repeat-run variability analysis under \hyperref[ex:r2_m1_variance]{Reviewer~2, minor comment~1 (p.~\pageref{ex:r2_m1_variance})}, and the memory write-path evaluation (Figure~9) under \hyperref[ex:fig_memory_write_path]{Reviewer~2, major weakness~9 (p.~\pageref{ex:fig_memory_write_path})}.}\par
+
+\end{enumerate}
+
+\subsection*{Specific Comments}
+\begin{enumerate}[leftmargin=*, itemsep=1.2em]
+
+\item \textbf{Regarding the proposed ``Typed Retrieval'', Section 4.4 describes a mechanism that computes the semantic similarity between textual representations of graph relations and the current sub-question. This is essentially a form of ``Semantic Relation Ranking''. The authors should clarify how this method differs from conventional embedding-based graph traversal or consider renaming ``Typed Retrieval'' to a more accurate term.}
+
+We agree and renamed the component \emph{relation-guided, entity-anchored retrieval} consistently throughout the manuscript, including the title, Abstract, Highlights, Keywords, Table~1, Table~2, Section~4.4, Section~8.1, and Section~9. As quoted in Section~4.4 (\hyperref[ex:r4_m2_retrieval]{Major Weakness~2, p.~\pageref{ex:r4_m2_retrieval}}), we also explain explicitly how it differs from embedding-based triple retrieval: similarity scores are computed once per distinct relation in the subgraph rather than per triple, each relation score is shared across all frontier nodes, and graph topology---not flat triple similarity---governs which edges can be reached.
+
+%---------------------------------------------------------------------
+\item \textbf{The authors mainly demonstrate the effectiveness of ``selective forgetting'' through reductions in memory size. However, compression alone does not establish that the system can correctly identify obsolete facts. The paper should also evaluate conflict detection accuracy, correct and incorrect update rates, and the ability to recover historical information when required.}
+
+Section~7.3 (pp.~64--68) and Fig.~9A--D (p.~68) now evaluate all three dimensions directly. First, on conflict detection, we measure precision, recall, and false-forgetting rate (true non-conflicting facts wrongly superseded) across two test sets: a 720-write blind consolidation benchmark and an independently authored conflict set. The default attribute rules achieve 24.2\% recall, 55.8\% precision, and 4.1\% false forgetting on the blind benchmark, and 0\% recall on the independent set whose phrasing falls outside the eight attribute patterns. The fine-tuned pair classifier reaches 89.2\% recall on the blind benchmark at a 25.9\% false-forgetting rate, and 87.5\% recall with 0\% false forgetting on the independent set. Accordingly, we withdrew any claim of zero false forgetting. Second, our component ablation (Fig.~9B) isolates update correctness: removing supersession reduces top-3 SubEM by 9.6 points (34 : 11, $p = 0.001$), whereas at top-12 Full DCM (85.0\%) scores below flat memory (87.9\%) and guarded deduplication (90.0\%) because of that 25.9\% false-forgetting rate. Third, we introduced and evaluated a fixed-$k$ history-preserving overlay read path (Section~7.1, p.~60; Section~7.3, Fig.~9D) that keeps superseded entries retrievable (capped at 25\% of returned entries and tagged as historical) without requiring any query-time history flag: it recovers historical facts in 92.5\% ($k=3$) and 85.0\% ($k=12$) of queries---below a reranked flat store (100\% and 97.5\%)---while gaining 5.0 to 12.5 points on current-state updates.
+
+\textbf{7.1. Memory Architecture and Benchmarks}\\
+\phantomsection\label{ex:r4_s2_readpath}
+\begingroup\color{blue}
+Three read paths are evaluated across the memory experiments. The stored read path embeds the query and returns the most similar active entries, optionally restricted to one cylinder or layer, with no reranking, so that results measure the store rather than a retrieval method. The history-preserving overlay read path also considers superseded entries at fixed $k$: it takes the 60 entries most similar to the query, active or not, reranks them with the cross-encoder of Section~4.6, and keeps at most a quarter of the returned entries from superseded ones (five of 20), which are marked as historical for the reader. No flag at query time tells the system whether a question concerns the current state or the history. Finally, in the joint task of Section~7.4, a pointer-chasing history-appending read path retrieves the top $k = 6$ active entries without cross-encoder reranking and appends transitively superseded ancestors of the top three active hits plus the three most similar inactive entries (up to 12 additional historical entries). Because conflict detection and read paths differ across experiments, each evaluation below names its exact configuration: Tables~18--20 use the default eight-pattern regex rules; Table~21 and Fig.~9C use the LLM slot extractor; Fig.~9B and~D use the fine-tuned pair classifier (with the fixed-$k$ reranked overlay in panel~D); and Table~22 uses the fine-tuned pair classifier with the pointer-chasing read path.
+\endgroup
+
+\textbf{7.3. Selective Forgetting and Fact Consolidation}\\
+\phantomsection\label{ex:r4_s2_detectors_history}
+\begingroup\color{blue}
+Compression alone does not show that the right facts were retired, so we measured conflict detection against labelled conflicts (Fig.~9A). The default attribute rules are conservative: on a blind consolidation benchmark they find 24.2\% of the conflicts at 55.8\% precision and wrongly retire 4.1\% of non-conflicting facts, and on an independently written conflict set, whose phrasing the eight attribute patterns do not match, they find none. The learned pair classifier finds 89.2\% of the conflicts on the blind benchmark but wrongly retires 25.9\% of non-conflicting facts there, whereas on the independent set it reaches 87.5\% recall with no false retirement. Its error rate therefore depends on how far a stream departs from the data it was trained on. LLM extractors and a zero-shot entailment model fall between these points, trading recall against false forgetting.
+
+The fixed-$k$ history-preserving overlay read path (again with the fine-tuned pair classifier) recovers a superseded fact without being told that the question concerns the past (Fig.~9D). It answers history questions correctly in 92.5\% and 85.0\% of cases at top-3 and top-12 retrieval, less often than a reranked flat store, which keeps every statement (100\% and 97.5\%), while it gains 5.0 to 12.5 points on current-state updates.
+\endgroup
+
+\par\noindent\textit{Figure~9 is reproduced under \hyperref[ex:fig_memory_write_path]{Reviewer~2, major weakness~9 (p.~\pageref{ex:fig_memory_write_path})}.}\par
+
+%---------------------------------------------------------------------
+\item \textbf{The write-time conflict resolution mechanism in DCM lacks sufficient methodological details. Algorithm 2 includes a conflict detection condition, but does not explain how semantic contradictions are identified. Furthermore, it remains unclear how the system distinguishes genuine updates from contextual preferences, supplementary information, or temporary statements. The authors should provide further details on the conflict detection mechanism and clarify how temporal and contextual information is taken into account during memory updates.}
+
+Section~7.1 and Algorithm~2 (pp.~58--60) now state the exact conflict-detection criteria---both the default rule (same-speaker same-attribute slot match across eight defined attributes, or opposite polarity with $\ge 60\%$ subject-token overlap) and the learned pair classifier (scoring the three most similar active same-speaker entries)---alongside the worked residence-update example. On temporal and contextual nuance, we state the limitation plainly in both Section~7.1 and Section~7.5 (p.~71): the rules do not distinguish lasting updates from temporary or contextual statements, any attribute-matching utterance supersedes the prior value regardless of intended duration, and the eight regex patterns mirror the phrasing of consolidation benchmarks.
+
+\par\noindent\textit{The write-path specification and Algorithm~2 are reproduced under \hyperref[ex:r2_7_write_path]{Reviewer~2, major weakness~7 (p.~\pageref{ex:r2_7_write_path})}.}\par
+
+\textbf{7.5. Memory Limitations}\\
+\phantomsection\label{ex:r4_s3_narrow_rules}
+\begingroup\color{blue}
+\emph{The write rules are narrow.} The eight attribute patterns mirror the phrasing of the consolidation benchmarks and detect no conflict in independently written text; the learned detector generalizes better but wrongly retires a quarter of non-conflicting facts on an unfamiliar stream. On real conversations, which contain few updates, write-time consolidation neither improves accuracy nor saves much storage, so its benefits are confined to streams in which facts change. Each memory configuration was run once.
+\endgroup
+
+%---------------------------------------------------------------------
+\item \textbf{The rationale behind the parameters used in the complexity-adaptive evidence budget should be explained more clearly. The authors should also discuss the limitations of estimating token consumption solely by multiplying the word count by 1.3.}
+
+Section~4.6 (pp.~22--23) and Table~C.25 (p.~86) now state the rationale for each parameter in Eq.~(6)---$B_0 = 600$ is the single-hop evidence budget, $\alpha = 0.6 < 1$ causes the budget to grow sublinearly with plan length $k$, and $B_{\max} = 2400$ caps context length at $k = 6$---and explicitly note that none was tuned on the evaluation benchmarks. We directly calibrated the $1.3 \times \text{word count}$ estimator against the o200k byte-pair tokenizer on 2,000 triples per Freebase dataset and 690 triples from KGQAGen: it recovers 91.4\% (WebQSP) and 93.0\% (CWQ) of true tokens, but only 55.5\% on KGQAGen because Wikidata identifiers split into many sub-word tokens, admitting roughly 7--9\% more true tokens than nominal on Freebase and about 80\% more on KGQAGen.
+
+\textbf{4.6. Complexity-Adaptive Evidence Pruning}\\
+\phantomsection\label{ex:r4_s4_budget}
+\begingroup\color{blue}
+A question whose plan has $k$ sub-questions needs roughly $k$ times the evidence of a single-hop lookup, so the budget grows with the plan,
+\begin{equation*}
+B(k) = \min\!\big(B_{\max},\; B_0 \left[1 + \alpha (k-1)\right]\big), \tag{6}
+\end{equation*}
+with base budget $B_0 = 600$ estimated tokens (Fang et al., 2026), increment $\alpha = 0.6$ per extra plan node, and ceiling $B_{\max} = 2400$ tokens. These values are implementation choices and were not tuned on the benchmarks: $B_0$ is the budget of a single-hop question, $\alpha < 1$ makes the budget grow more slowly than the plan, and the ceiling, reached at $k = 6$, prevents an unusually long plan from inflating the context. Table~C.25 lists the values and their treatment.
+
+Token length is estimated as word count multiplied by $1.3$. Measured against the o200k byte-pair tokenizer on 2{,}000 sampled triples from each Freebase dataset and 690 from KGQAGen, this estimate recovers 91.4\% (WebQSP) and 93.0\% (CWQ) of the true token count, but only 55.5\% on KGQAGen, where Wikidata identifiers split into many sub-word tokens. A nominal budget therefore admits 7--9\% more true tokens on the Freebase datasets and about 80\% more on KGQAGen.
+\endgroup
+
+%---------------------------------------------------------------------
+\item \textbf{Insufficient details on the latency measurement protocol. Some latency measurements in Table 12 vary substantially across different configurations. The authors should clearly describe the measurement protocol, including whether API overhead, caching, and parallel execution are consistently accounted for.}
+
+Auditing the execution logs revealed why latency varied dramatically across configurations: the serverless runner caches LLM completions on disk keyed by model and prompt so interrupted shards can resume without repeating calls, and the cache replays previously recorded latencies (so cache-hit configurations appeared far faster than uncached runs). Because this makes wall-clock latencies non-comparable across configurations, we removed the latency column from Table~17 (p.~55) and documented the parallel-shard and disk-cache protocol explicitly in Section~5.3 (p.~30) and Section~5.5 (p.~34). Token counts remain exact because the cache replays the true token usage of each call; Table~17 also adds the No-pruning rows (1,920 WebQSP, 2,864 CWQ), uses exact modal input-token counts for HDQA-complementary (1,398 WebQSP, 1,676 CWQ), and notes that KGQAGen input tokens meter answering calls only. Cost is now compared strictly via input tokens, LLM calls, and cost per correct answer (Table~17 and Fig.~8, pp.~55--57).
+
+\textbf{5.5. Implementation and Reproducibility}\\
+\phantomsection\label{ex:r4_s5_cache}
+\begingroup\color{blue}
+The main benchmark runs were executed on a serverless platform with questions divided into parallel shards, merged afterward. Model responses are cached on disk, keyed by model and prompt, so an interrupted run resumes without repeating work. The cache replays the recorded token counts, so the token figures in Table~17 report the cost the calls actually incurred, not zero for a resumed run. It also replays the recorded latency, which is why latency is not comparable across configurations and is not reported.
+\endgroup
+
+\begingroup\color{blue}
+\par\noindent\begin{minipage}{\linewidth}
+\par\medskip\noindent\phantomsection\label{ex:tab_efficiency}\textbf{Table 17.} Selected efficiency results (gpt-5.4-nano). Tokens are average input tokens per question across all calls shown. On WebQSP and CWQ, every two-call HDQA row includes the shared decomposition call (116 input tokens on WebQSP, 124 on CWQ); No pruning is not part of the KGQAGen configuration set. On KGQAGen-SP and KGQAGen-ret., input tokens meter the answering call only because the decomposition call was not recorded into per-question input tokens in those runs.\par\smallskip
+\begin{center}\footnotesize
+\fit{\begin{tabular}{@{}llrr@{}}
+\toprule
+Dataset & Configuration & Input tokens & LLM calls \\
+\midrule
+\multirow{5}{*}{WebQSP} & IO & 57 & 1.00 \\
+& Dense RAG & 1,027 & 1.00 \\
+& HDQA-strict & 1,336 & 2.00 \\
+& HDQA-complementary & 1,398 & 2.00 \\
+& No pruning (strict) & 1,920 & 2.00 \\
+\addlinespace
+\multirow{5}{*}{CWQ} & IO & 65 & 1.00 \\
+& Dense RAG & 1,036 & 1.00 \\
+& HDQA-strict & 1,640 & 2.00 \\
+& HDQA-complementary & 1,676 & 2.00 \\
+& No pruning (strict) & 2,864 & 2.00 \\
+\addlinespace
+\multirow{4}{*}{KGQAGen-SP} & IO & 82 & 1.00 \\
+& Dense RAG & 481 & 1.00 \\
+& HDQA-strict & 485 & 2.00 \\
+& HDQA-complementary & 452 & 2.00 \\
+\addlinespace
+\multirow{4}{*}{KGQAGen-ret.} & IO & 82 & 1.00 \\
+& Dense RAG & 1,413 & 1.00 \\
+& HDQA-strict & 714 & 2.00 \\
+& HDQA-complementary & 613 & 2.00 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+\end{minipage}\par
+\endgroup
+
+%---------------------------------------------------------------------
+\item \textbf{In Table 15, the spacing between the o4-mini and Store columns is insufficient, making the column boundaries less visually clear. The authors are encouraged to adjust the column spacing and alignment to improve the table's readability.}
+
+Corrected. Table~21 (p.~66; Table~15 of the submitted manuscript) has been reformatted with clear column separation and the explicit heading ``Store kept (\% of raw)''.
+
+\par\noindent\textit{Table~21 is reproduced under \hyperref[ex:tab_fact_consolidation]{Reviewer~2, major weakness~9 (p.~\pageref{ex:tab_fact_consolidation})}.}\par
+
+%---------------------------------------------------------------------
+\item \textbf{The reference list contains inconsistencies in formatting. For example, DOI links and page numbers are provided for some references but omitted for others. The authors should ensure that references of the same type follow a consistent formatting style.}
+
+We performed a full cleanup and standardization pass over \texttt{sn-bibliography.bib} under the Elsevier Harvard style (\texttt{elsarticle-harv}): removed 19 unused orphan, non-archival web, and tangential entries; replaced all web \texttt{@misc} citations with archival peer-reviewed papers (Nogueira et al., 2020; Craswell et al., 2021; Zhang et al., 2025b; Zheng et al., 2023); harmonized field formatting, page en-dashes and venues; and, since DOIs and URLs were available for only part of the list, omitted them uniformly across all 81 cited references (zero orphan entries and zero missing citations). We then checked every entry against its Crossref record: page ranges were added to the seven proceedings papers that lacked them, two page ranges were corrected (one of them an early-access range replaced by the published volume, issue and pages), one NeurIPS paper entered as a journal article was corrected to its proceedings record, and a truncated author list was completed. The references without page numbers are those whose venues assign none (ICLR proceedings and arXiv preprints) or whose Crossref record gives none.
+
+\end{enumerate}
+
+%=====================================================================
+\section*{Reviewer 5}
+\subsection*{Major Points}
+\begin{enumerate}[leftmargin=*, itemsep=1.2em]
+
+\item \textbf{I have concerns regarding how the research problem and its context have been introduced. Knowledge graph question answering (KGQA) is concerned with retrieving answers to questions from knowledge graphs rather than simply answering questions with the assistance of knowledge graphs. While open-domain question answering approaches can certainly answer questions that could also be addressed through knowledge graphs, an important motivation behind KGQA is to ensure that answers are derived from reliable, curated, and potentially human-verified sources rather than the internal knowledge of language models. Perhaps the context of this work would be better framed as open-domain question answering. In KGQA, unlike open-domain question answering, identifying the exact triples and understanding how they are connected to derive the answer are fundamental aspects of the problem.}
+
+We agree that strict KGQA and KG-assisted fallback must be distinguished clearly, and we aligned the framing consistently across the Introduction (p.~3), Keywords, Section~2, Section~4.7 (pp.~23--24), and Section~8.3 (p.~75). The manuscript defines the strict policy as KGQA in its standard sense---answers must be derived from and demonstrably depend on the retrieved triples (verified directly by our evidence-removal and counterfactual-editing interventions in Fig.~7)---while presenting the complementary and cascade policies explicitly as KG-first variants that keep the graph authoritative where it speaks and label any parametric fallback where the graph is silent. Rather than equating the two or conflating the task with open-domain QA, we treat source policy as an experimental variable and report both strict and complementary results throughout so readers can inspect both the pure-KGQA performance and the empirical cost of strict grounding.
+
+\textbf{1. Introduction}\\
+\phantomsection\label{ex:r5_1_framing}
+\begingroup\color{blue}
+Two answer policies follow from this tension. Under a strict policy the answer must be derived from the retrieved triples, which is knowledge graph question answering in its usual sense; whether the answers actually depend on the triples can be tested by removing or editing them. Under a complementary policy the graph decides whenever it supports an answer, and the model may answer from its own knowledge only where the graph is silent and must declare when it does. We treat the choice between them as an experimental variable and report both.
+\endgroup
+
+%---------------------------------------------------------------------
+\item \textbf{The related work section does not sufficiently clarify existing approaches. It primarily focuses on highlighting the contributions of the proposed approach without adequately discussing how existing methods address similar problems and what their limitations and challenges are. For example, in Section 3.2, I do not see a sufficient discussion of important existing multi-hop question decomposition approaches, their main contributions, and their potential shortcomings. Instead, in the paragraph starting with ``It helps to keep three steps separate, since,'' I see an unnecessary discussion of the proposed methodology. Similarly, several discussions related to evaluation and experimentation have been incorporated into the related work section, where they do not necessarily belong.}
+
+Section~3 (pp.~7--13) has been substantially rewritten so that it focuses strictly on existing approaches, their mechanisms, and their limitations across six subsections (KG-augmented generation and GraphRAG; query decomposition, planning, and structured retrieval; evidence selection, grounding, and selective answering; persistent memory architectures; memory consolidation and selective forgetting; and memory evaluation). In particular, Section~3.2 (p.~9) now reviews UniKGQA, Interactive-KBQA, KG-Agent, Unsupervised Decomposition, Self-Ask, Least-to-Most prompting, Plan-and-Solve prompting, and IRCoT, contrasting their free-text sub-questions and budget-confounded end-to-end evaluations against structured KG retrieval. Discussions of our own implementation and experimental results were moved out of Section~3 into Sections~4--6.
+
+\textbf{3.2. Query Decomposition, Planning, and Structured Retrieval}\\
+\phantomsection\label{ex:r5_2_related_decomp}
+\begingroup\color{blue}
+A complex question cannot be answered by one lookup; the survey on complex knowledge base question answering traces how the field moved from semantic parses and query graphs toward methods that combine retrieval with reasoning (Lan et al., 2023). UniKGQA joins the retrieval and reasoning stages into one model (Jiang et al., 2023), while later systems treat the graph as a space the model can act in. Interactive-KBQA answers through several turns of interaction with the knowledge base (Xiong et al., 2024), and KG-Agent gives an agent a toolbox for multi-hop reasoning (Jiang et al., 2025). Other work uses the graph as supervision instead, learning a retrieval plan from the graph before any query runs (Wang et al., 2024).
+
+Question decomposition has a longer history in text question answering. Unsupervised decomposition learns to map a multi-hop question to simpler sub-questions, answers each with a single-hop model, and combines the answers (Perez et al., 2020). With large language models, decomposition became a prompting strategy. Self-Ask has the model pose and answer explicit follow-up questions, optionally answering each with a search engine, and shows that the gap between answering the parts and answering the composition narrows when the parts are stated (Press et al., 2023). Least-to-most prompting solves a sequence of subproblems in which each answer feeds the next (Zhou et al., 2023), and plan-and-solve prompting asks the model to write a plan before carrying it out (Wang et al., 2023). IRCoT interleaves retrieval with the reasoning chain, using each reasoning step as the query for the next retrieval (Trivedi et al., 2023).
+
+These methods share two limitations for knowledge graph question answering. The sub-questions are free text, so nothing guarantees that a sub-question corresponds to a relation the graph contains, and the plan is rarely used for anything beyond prompting. Most of them are also evaluated end to end, which leaves open whether an accuracy gain comes from the decomposition or from the additional retrieval and reasoning tokens it brings. HDQA uses decomposition in a narrower role: each single-hop sub-question drives its own relation-guided retrieval, and the number of sub-questions sets the evidence budget and, on MetaQA, the traversal depth (Section~4.3). Section~6.2 separates the effect of decomposition from that of the larger budget, and compares it with chain-of-thought prompting over the same evidence.
+\endgroup
+
+%---------------------------------------------------------------------
+\item \textbf{The main contributions of the paper relative to existing methods are not sufficiently clear to me. It appears that the paper aims to make several smaller contributions, including question decomposition, evidence selection under budget constraints, memory tracking, memory formation, contradiction detection, and memory management. However, it is unclear how the proposed approach differs from existing work in each of these areas and, more importantly, what overarching research objective brings these contributions together. My suggestion is to clearly highlight the main contributions in the introduction, explain at a high level how they differ from existing contributions, and establish a central research objective that connects the individual methodological contributions.}
+
+Section~1.1 (p.~4; reproduced under \hyperref[ex:r4_m1_gap]{Reviewer~4, major weakness~1, p.~\pageref{ex:r4_m1_gap}}) now defines the central unifying research objective: measuring with controlled comparisons when an LLM should trust external state, when that state should be updated, and when the model should abstain, across both single-question KG retrieval and multi-turn conversational memory. Section~2 (pp.~5--7) then states four explicit, recalibrated contributions---each contrasted directly with prior work---and maps them to eight concrete research questions and their exact empirical evidence in Table~1.
+
+\textbf{2. Contributions and Research Questions}\\
+\phantomsection\label{ex:r5_3_contribs}
+\begingroup\color{blue}
+The paper makes four contributions, each defined by what it adds to prior work.
+\begin{enumerate}
+\item \emph{Relation-guided, entity-anchored retrieval without training.} Trained KG retrievers and planners such as RoG, GNN-RAG and SubgraphRAG must be fitted to a graph, and training-free agents such as Think-on-Graph pay for their search with many model calls. HDQA ranks relations from the anchor entities with off-the-shelf encoders, and the model is called only to decompose the question and to answer it, a few calls per question rather than one per search step. At equal evidence budgets it places the answer in the context more often than dense retrieval over the same subgraph, and it transfers to graphs outside the Freebase benchmarks. On WebQSP and CWQ it remains below the trained systems, which we report alongside its advantages (Section~6).
+\item \emph{A measured cost of strict grounding.} The knowledge-conflict literature shows that retrieved evidence can override correct parametric knowledge; we quantify this per question. Under a strict policy the pipeline loses a substantial share of the questions its backbone answers correctly without retrieval, and a complementary policy that declares when it used the model's own knowledge recovers most of that loss. A strict-first cascade keeps a strict answer wherever one exists. We test whether strict answers depend on the evidence by removing or editing it, and we audit the declared sources rather than trusting them.
+\item \emph{An empirical study of write-time supersession in conversational memory.} Write-time conflict handling and versioning are not new; the contribution is a component-level measurement of what they do. Of the design elements of DCM, only supersession has a measurable effect. It improves accuracy on streams in which facts change and keeps retired facts recoverable, but it does not improve answer accuracy on real conversations, which contain few conflicts. The organization into two cylinders and several layers is an engineering choice with no measured benefit.
+\item \emph{Two measurement findings for the field.} The answer-matching convention alone can change a grounded system's score by more than any component does, and benchmarks that supply only the minimal proof for each question cannot reveal a retrieval effect, because there is nothing to retrieve. We report every result under its convention and evaluate the same questions with and without a distractor pool.
+\end{enumerate}
+\endgroup
+
+\begingroup\color{blue}
+\par\noindent\begin{minipage}{\linewidth}
+\par\medskip\noindent\phantomsection\label{ex:tab_rqs}\textbf{Table 1.} Research questions and the evidence used to answer them.\par\smallskip
+\begin{center}\footnotesize
+\fit{\begin{tabular}{@{}P{0.07\textwidth}P{0.58\textwidth}P{0.27\textwidth}@{}}
+\toprule
+ID & Research question & Primary evidence \\
+\midrule
+RQ1 & Does relation-guided retrieval from anchor entities find the answer more often than flat dense retrieval at equal evidence budgets, and does this improve accuracy? & Table~8; Fig.~3; Table~9 \\
+RQ2 & Which HDQA components contribute to answer accuracy once the evidence budget is held fixed? & Table~8; Fig.~3 \\
+RQ3 & How does source policy affect the interaction between retrieved and parametric knowledge? & Tables~7 and 10; Figs.~4 and 6 \\
+RQ4 & What accuracy, coverage, grounding, and efficiency trade-offs result from the design? & Tables~14, 15, 17; Fig.~7 \\
+RQ5 & Do the findings persist across legacy Freebase benchmarks, a newer Wikidata benchmark, and three backbones? & Tables~7 and 8; Fig.~6 \\
+RQ6 & How does HDQA compare with trained and training-free KG-RAG systems on identical questions, and at what cost? & Figs.~2 and 8 \\
+RQ7 & Does write-time supersession improve persistent conversational memory over a flat store, on streams in which facts change and on real conversations? & Tables~18--21; Fig.~9 \\
+RQ8 & What does the memory store add when it is combined with HDQA in one task? & Table~22 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+\end{minipage}\par
+\endgroup
+
+%---------------------------------------------------------------------
+\item \textbf{How exactly does the Hierarchical Question Decomposition module work? Is it essentially prompting an LLM to decompose the question? If so, the methodological contribution of this component is unclear to me. A relatively straightforward chain-of-thought (CoT) prompting approach that asks the LLM to decompose the question and subsequently answer it might produce comparable results. Have the authors investigated this possibility?}
+
+Yes---Section~4.3 (p.~17) now states plainly that decomposition is an untrained single LLM prompt producing an ordered list of minimal single-hop sub-questions, used to drive per-sub-question retrieval, scale the evidence budget $B(k)$, and set MetaQA traversal depth ($h=3$ when $k \ge 3$). Crucially, we ran two direct controls with Qwen3.8-27B (Section~6.2, Fig.~3, pp.~40--41) that substantially refine our claims:
+(1) \emph{Matched-budget control} on 200 held-out CWQ questions (Fig.~3A): because removing decomposition in the original ablation also dropped the budget from $B(k)$ to $B_0$, holding the budget equal across arms shows that decomposition changes accuracy by only $+0.5$, $0.0$, and $+1.5$ points across adaptive, 600-token, and 1,000-token budgets (Holm $p = 1.0$ at each). We now explicitly attribute the apparent decomposition gain in Table~8 to the larger budget (and MetaQA depth) the plan unlocks rather than to the sub-questions themselves.
+(2) \emph{Chain-of-thought comparator} with up to 1,024 reasoning tokens over identical evidence (Fig.~3C): against CoT with relation-guided retrieval, HDQA-strict scores 72.0 against 67.0 on WebQSP ($p = 0.031$) and 34.0 against 27.5 on CWQ ($p = 0.035$); neither survives Holm correction ($p = 0.062$ and $0.070$), so we describe HDQA as comparable to CoT over the same relation-guided evidence. On WebQSP both remain ahead of CoT with dense retrieval (59.5), whereas on CWQ only HDQA-strict (34.0) exceeds CoT with dense retrieval (28.5) while CoT with relation-guided retrieval (27.5) is slightly below it.
+
+\textbf{6.2. Component Effects and Graph-vs-Dense Retrieval}\\
+\phantomsection\label{ex:r5_4_controls}
+\begingroup\color{blue}
+With Qwen3.8-27B as the backbone, a control on 200 held-out CWQ questions separates the two (Fig.~3A). When the arms with and without decomposition receive the same budget, decomposition changes accuracy by $+0.5$, $0.0$ and $+1.5$ points at the adaptive budget and at fixed budgets of 600 and 1{,}000 tokens (Holm $p = 1.0$ at each), and the comparison could have detected an effect of about six to seven points. The decomposition effect in Table~8 is therefore attributable to the larger budget the plan unlocks rather than to the sub-questions themselves. Relation-guided retrieval, by contrast, places the answer in the context more often than dense retrieval at every budget: without decomposition it reaches 62.5 against 56.5\%, 59.5 against 51.5\% and 63.0 against 55.5\%, and with decomposition (HDQA-strict) it reaches 65.5, 60.5 and 66.5\%, which is where its advantage comes from. The same holds on MetaQA, where the plan predicts the hop depth correctly for 94\% of 3-hop questions and both retrievers receive equal budgets (Fig.~3B). On 3-hop questions HDQA-strict reaches 62 against 42 for dense retrieval (26 : 6, $p = 0.0005$), with the answer in context for 95\% of questions against 80\%. Relation-guided retrieval without decomposition, given the same predicted depth, also reaches 62, so on MetaQA too the plan contributes through the depth and budget it sets. Against chain-of-thought prompting over the same relation-guided evidence (Fig.~3C), HDQA-strict scores 72.0 against 67.0 on WebQSP (14 : 4, $p = 0.031$) and 34.0 against 27.5 on CWQ (23 : 10, $p = 0.035$); neither difference survives Holm correction ($p = 0.062$ and $0.070$). On WebQSP both remain ahead of chain-of-thought with dense retrieval (59.5), whereas on CWQ only HDQA-strict (34.0) exceeds chain-of-thought with dense retrieval (28.5), while chain-of-thought with relation-guided retrieval (27.5) is slightly below it.
+\endgroup
+
+\begingroup\color{blue}
+\par\noindent\begin{minipage}{\linewidth}\par\medskip\noindent\phantomsection\label{ex:fig_decomposition_controls}\textbf{Figure 3.} Controls for decomposition and retrieval (Qwen3.8-27B). (A) CWQ accuracy (bars) and share of questions with the answer in context (diamonds) for HDQA-strict, relation-guided retrieval without decomposition, and dense retrieval at matched context budgets ($n = 200$); decomposition has no detectable effect (Holm $p = 1.0$ at every budget). (B) MetaQA 2-hop and 3-hop with hop depth predicted from the decomposition and equal budgets ($n = 100$ each); on 3-hop, HDQA-strict exceeds dense retrieval by 20 points (26 : 6, $p = 0.0005$). (C) HDQA-strict against chain-of-thought prompting with dense or relation-guided retrieval ($n = 200$ per dataset; versus CoT with relation-guided retrieval $p = 0.031$ and $0.035$, Holm 0.062 and 0.070).\par\smallskip
+\begin{center}
+\includegraphics[width=0.92\linewidth,height=0.58\textheight,keepaspectratio]{figures/fig_decomposition_controls.pdf}
+\end{center}
+\end{minipage}\par
+\endgroup
+
+%---------------------------------------------------------------------
+\item \textbf{Does the proposed Typed Entity-Anchored Graph Retrieval module offer any specific solution to the exponential growth in the number of nodes and triples that may occur during multi-hop graph traversal? My understanding is that the contribution here is largely limited to experimentally establishing caps on the number of relations and nodes. If there is a more substantive methodological contribution, it needs to be better clarified.}
+
+We state the mechanism and scope of the contribution transparently in Section~4.4 (p.~20): the frontier recursion (Eq.~4) enforces fixed per-node ($m = 12$) and per-sub-question ($T = 800$) caps, bounding candidate growth by $|C_i| \le \min(T, |A|\sum_{j=1}^h m^j)$ (Eq.~5), which evaluates to $\min(800, 156\,|A|)$ at $h = 2$---linear in the number of anchors. Relation-relevance scoring determines \emph{which} $m$ edges each frontier node expands rather than letting high-degree hub nodes exhaust the budget at hop~1. We explicitly acknowledge that the contribution is relation-guided edge ordering under fixed caps rather than a new traversal algorithm, and Appendix~C (Table~C.26, p.~88) quantifies the cost of relaxing the hop bound: increasing depth from two to four hops expands mean retrieved triples roughly 6-fold on WebQSP (76.4 to 466.7) and 4.5-fold on CWQ (103.6 to 467.3).
+
+\par\noindent\textit{The growth bound of Section~4.4 (Eqs.~4--5) is reproduced under \hyperref[ex:r4_m2_retrieval]{Reviewer~4, major weakness~2 (p.~\pageref{ex:r4_m2_retrieval})}, and the hop-depth growth measurements (Table~C.26) under \hyperref[ex:tab_retrieval_sweep]{Reviewer~2, major weakness~3 (p.~\pageref{ex:tab_retrieval_sweep})}.}\par
+
+%---------------------------------------------------------------------
+\item \textbf{Have the authors specifically trained the cross-encoder used for selecting the most relevant triples, or is an existing pretrained cross-encoder being used?}
+
+An existing pretrained cross-encoder (\texttt{ms-marco-MiniLM-L-6-v2}) is used off the shelf without any task-specific fine-tuning on every configuration and dataset. Table~2 (p.~18), Section~4.6 (p.~22), and Section~5.5 (p.~34) now state this explicitly.
+
+\textbf{5.5. Implementation and Reproducibility}\\
+\phantomsection\label{ex:r5_6_crossencoder}
+\begingroup\color{blue}
+The main runs use gpt-5.4-nano as backbone, with low reasoning effort for decomposition and medium effort for answering, together with the all-MiniLM-L6-v2 bi-encoder and the ms-marco-MiniLM-L-6-v2 cross-encoder, which is used as released without fine-tuning.
+\endgroup
+
+%---------------------------------------------------------------------
+\item \textbf{How does the proposed approach work with knowledge graphs such as Wikidata, where entities and relations are represented through identifiers rather than directly through semantically meaningful names? How are such identifiers handled by the proposed retrieval and evidence selection components?}
+
+Sections~4.4, 4.5, 4.6, 5.3, and 8.4 now document every way Wikidata identifiers enter and affect the pipeline. First, during relation scoring and triple assembly (Sections~4.4--4.5, pp.~19--21), Wikidata relations and entities are linearized as supplied---human-readable label paired with identifier (e.g., \texttt{Tsugaru Strait (Q271521) | country (P17) | Japan (Q17)})---so the encoders operate on the readable labels while the identifiers disambiguate homonymous entities. Second, during scoring (Section~5.3, p.~30; Section~8.4, Fig.~10D, pp.~76--78), grounded models copy trailing identifiers from context whereas ungrounded models do not; stripping trailing Wikidata identifiers identically from predictions and gold inside normalization moves HDQA-strict exact match from 18.2 to 85.8 (+67.6 points) while leaving IO unchanged. Third, during pruning (Section~4.6, p.~22; reproduced under \hyperref[ex:r4_s4_budget]{Reviewer~4, specific comment~4, p.~\pageref{ex:r4_s4_budget}}), sub-word tokenization of Wikidata Q/P identifiers lowers the $1.3\times$ word-count estimator's coverage to 55.5\% of true o200k tokens, admitting roughly 80\% more true tokens than the nominal budget.
+
+\textbf{4.5. Subgraph Assembly and Candidate Recall}\\
+\phantomsection\label{ex:r5_7_wikidata}
+\begingroup\color{blue}
+Wikidata entities and relations keep their identifiers, so a KGQAGen triple reads, for example, \texttt{Tsugaru Strait (Q271521) | country (P17) | Japan (Q17)}. The identifiers distinguish entities that share a label, and the generator may return them as part of an answer; answer matching removes a trailing identifier before comparison (Section~5.3). They also lengthen the context in tokens, which matters for the budget (Section~4.6).
+\endgroup
+
+\textbf{8.4. Benchmark and Metric Sensitivity}\\
+\phantomsection\label{ex:r5_7_metric_norm}
+\begingroup\color{blue}
+KGQAGen linearizes entities together with their Wikidata identifiers, so a system that grounds its answer in the supplied context copies the identifier along with the label, while a system answering from memory does not. Under strict set equality the identifier makes the answer wrong. Removing it raises HDQA-strict from 18.2 to 85.8, a difference of 67.6 points, and HDQA-complementary by 51.4 points, while the no-retrieval baseline does not move. Before normalization the grounded configuration scores below the parametric baseline, 18.2 against 35.3, so the artifact is large enough to reverse their order.
+\endgroup
+
+\begingroup\color{blue}
+\par\noindent\begin{minipage}{\linewidth}\par\medskip\noindent\phantomsection\label{ex:fig_metric_conventions}\textbf{Figure 10.} The same predictions scored under different answer-matching conventions (gpt-5.4-nano). (A--C) Output containment, answer containment, any-entity match and strict set EM (and LASM on KGQAGen) for the no-retrieval baseline, HDQA-strict and HDQA-complementary on WebQSP, CWQ and KGQAGen with the supplied proof. (D) Strict set EM on KGQAGen before and after the trailing Wikidata identifier is removed from answers. (E) Strict set EM and the semantic judge (LASM) on KGQAGen. Numbers give the change in points.\par\smallskip
+\begin{center}
+\includegraphics[width=0.92\linewidth,height=0.52\textheight,keepaspectratio]{figures/fig_metric_conventions.pdf}
+\end{center}
+\end{minipage}\par
+\endgroup
+
+%---------------------------------------------------------------------
+\item \textbf{The authors state that ``The model is also required to state, on a separate line, whether it answered using the graph, its own knowledge, or both.'' It appears that the proposed system relies on the assumption that the generating language model will accurately follow the prompt and reliably report the source of the knowledge used to generate its answer. This is a highly model-dependent and context-sensitive assumption that may not hold across different language models or input conditions. The reliability of such self-reported knowledge attribution requires further consideration.}
+
+We agree completely, and our new empirical checks confirm both concerns directly (Section~4.7, pp.~23--24; Section~6.5, Table~16, p.~53; Section~8.3, p.~75). First, across backbones, whether the \texttt{SOURCE} line is emitted at all is strongly model-dependent: both OpenAI models emit it in 100\% of replies, whereas Qwen3.8-27B omits it in 33.5\% of complementary CWQ replies and 78.0\% of MetaQA 3-hop replies (Table~16b). Second, in our independent gpt-6-luna audit of 88 complementary answers (Table~16a), Graph and Mixed declarations were mostly supported (75.7\% fully entailed and 92.9\% label-correct, respectively), but Parametric declarations were correct for only 34.8\% of answers. Accordingly, the manuscript explicitly labels the declared source an unverified self-report and emphasizes that our groundedness and citation-faithfulness metrics never depend on it.
+
+\textbf{4.7. Strict and Complementary Source Policies}\\
+\phantomsection\label{ex:r5_8_selfreport}
+\begingroup\color{blue}
+This declaration is a self-report, and its reliability depends on the backbone, since a model may omit the line or name the wrong source. Section~6.5 audits the declared sources against the evidence and reports how often each backbone produces the required lines (Table~16). The grounding measures of Section~4.8 are computed from the answer and the context and do not use the declaration, so a mislabeled source cannot inflate them.
+\endgroup
+
+\par\noindent\textit{Table~16 and the provenance audit of Section~6.5 are reproduced under \hyperref[ex:r2_6_audit_text]{Reviewer~2, major weakness~6 (p.~\pageref{ex:r2_6_audit_text})}.}\par
+
+%---------------------------------------------------------------------
+\item \textbf{Please separate the implementation details and experimental results from the methodological explanations. The current presentation makes it somewhat difficult to distinguish the proposed methodological contributions from their implementation and empirical evaluation.}
+
+We reorganized Section~4 (pp.~14--25) so that it presents the problem formulation, pipeline stages, equations, and source policies cleanly: all empirical outcome statements and experimental caveats that previously sat inside Section~4 were moved to Sections~5, 6, and 8, while model versions, encoder names, caching/sharding details, and untuned numeric constants are consolidated in Section~5.5 (p.~34) and Appendix~C (Table~C.25, p.~86). The sole empirical measurement retained in Section~4.6 is the o200k calibration of the $1.3\times$ token estimator, because it directly defines the effective unit of Eq.~(6).
+
+%---------------------------------------------------------------------
+\item \textbf{The proposed framework relies on the language model to determine whether the provided set of triples is sufficient to answer a question. However, reliably making such a determination may require the model to already know the answer and compare its internal knowledge with the information provided by the retrieved triples. Otherwise, the model may simply generate a plausible answer from the available triples without recognizing that the evidence is incomplete. This introduces what appears to be a potentially circular assumption in the proposed framework, which needs to be addressed.}
+
+We agree that a prompt instruction alone cannot exclude parametric knowledge or prevent circular sufficiency judgments, and Section~4.7 (p.~24) now states this explicitly. Rather than trusting the instruction, we tested evidence dependence directly through counterfactual interventions on 130 held-out CWQ questions whose pruned context contained the gold answer (Section~6.5, Fig.~7, p.~54): removing all answer-bearing triples drops strict accuracy from 50.8\% (after removing an equal number of unrelated triples) to 4.6\% (61 : 1, Holm $p < 10^{-15}$) with 60.0\% abstention, and replacing the answer inside supporting triples yields 0.0\% original-answer persistence inside formatted \texttt{ANSWER:} lines (2.3\% with unformatted fallback text matching) while inducing adoption of the planted entity on 36.9\% of questions. Strict answers therefore track the supplied evidence empirically rather than silently substituting parametric knowledge---which, as we note, also means strict answers fail whenever the graph is wrong.
+
+\textbf{4.7. Strict and Complementary Source Policies}\\
+\phantomsection\label{ex:r5_10_circular}
+\begingroup\color{blue}
+Under this policy the judgment that the triples are sufficient is made by the generator itself, the same model whose parametric knowledge the policy is meant to exclude. The instruction cannot stop the model from recognizing an answer it already knows in a thin context, or from citing triples that merely mention that answer. Whether strict answers depend on the evidence is therefore an empirical question, which Section~6.5 tests by removing or editing the answer-bearing triples (Fig.~7).
+\endgroup
+
+\par\noindent\textit{The counterfactual intervention results and Figure~7 are reproduced under \hyperref[ex:r2_6_counterfactual_text]{Reviewer~2, major weakness~6 (p.~\pageref{ex:r2_6_counterfactual_text})}.}\par
+
+%---------------------------------------------------------------------
+\item \textbf{If question decomposition, graph retrieval, or graph pruning are intended to be methodological contributions of this work, their effectiveness should be evaluated against existing approaches that perform similar functions, rather than solely against configurations in which these components are removed. While the latter can demonstrate the importance of individual components within the proposed framework, it does not necessarily establish their contributions relative to existing methods.}
+
+We added matched-question comparisons against four external approaches using Qwen3.8-27B (Section~6.1, Fig.~2, pp.~36--39; Section~6.2, Fig.~3C, p.~41; Section~6.6, Fig.~8, pp.~56--57):
+(1) \emph{Trained KG-RAG systems on identical questions} (400 WebQSP + 400 CWQ, Fig.~2A): scoring released per-question predictions of RoG and SubgraphRAG with our parser, HDQA-cascade (77.8 and 49.2) trails every trained comparator by 7.8 to 14.2 points (Holm $p \le 0.002$).
+(2) \emph{Component-level retriever swap} (Fig.~2B): feeding SubgraphRAG's trained retriever versus HDQA's retriever into the identical Qwen3.8-27B reader under the strict-first cascade at identical token budgets isolates the gap as retrieval recall (97\% against 79\% on WebQSP; 74\% against 64\% on CWQ $\rightarrow$ 94 against 75 and 59 against 45 accuracy; or 86 against 67 and 47 against 36 under the strict policy alone).
+(3) \emph{Out-of-distribution graph transfer} (Fig.~2C): on graphs outside its training schema, the released RoG checkpoint drops to 32 on MetaQA 3-hop and 11 on KGQAGen against 71 and 86 for HDQA (Holm $p < 10^{-7}$).
+(4) \emph{Training-free iterative search on the same backbone} (Think-on-Graph, Figs.~2D and 8): HDQA matches Think-on-Graph on WebQSP (75 vs.\ 80), CWQ (45 vs.\ 39), and KGQAGen (86 vs.\ 81), outperforms it on MetaQA 3-hop (71 vs.\ 51, Holm $p = 0.0013$), and requires only 0.21--0.35 times as many LLM calls and 0.07--0.29 times as many generated tokens per correct answer while producing significantly fewer wrong answers on CWQ (31 vs.\ 61) and MetaQA 3-hop (26 vs.\ 49).
+(5) \emph{Chain-of-thought prompting} over identical evidence (Fig.~3C; reported under Major Point~4). We accordingly position HDQA candidly as a training-free method that trades in-distribution accuracy for cross-graph transfer and low inference cost, not as state of the art on WebQSP or CWQ.
+
+\textbf{6.1. End-to-End Accuracy and External Comparisons}\\
+\phantomsection\label{ex:r5_11_external_text}
+\begingroup\color{blue}
+The published rows of Table~7 come from other splits and partly other metrics, so we also compare HDQA with external systems on identical questions (Fig.~2), with Qwen3.8-27B as the HDQA backbone. On 400 WebQSP and 400 CWQ test questions, scored with our parser from the per-question predictions released for RoG and SubgraphRAG, the HDQA cascade reaches 77.8 and 49.2 and is 7.8 to 14.2 points below every trained comparator (Holm-corrected exact McNemar, $p \le 0.002$). The gap follows retrieval recall. The trained retrievers place the gold answer in their evidence for 87.0--94.5\% of WebQSP and 71.2--75.5\% of CWQ questions, against 78.8\% and 64.0\% for HDQA. When SubgraphRAG's trained retriever and HDQA's retrieval feed the same reader under the strict-first cascade at HDQA's token budget (Fig.~2B), SubgraphRAG puts the answer in context more often (97\% against 79\% on WebQSP, 74\% against 64\% on CWQ) and is more accurate (94 against 75, 59 against 45; under the strict policy alone, 86 against 67 and 47 against 36). On the benchmarks they were trained for, trained retrievers are therefore more accurate than HDQA, because they retrieve the answer more often. Published graph-constrained and reasoning-alignment systems report higher numbers still, with a fine-tuned or substantially larger backbone (Luo et al., 2025; Shen et al., 2025).
+
+The advantage of training does not carry over to graphs outside the training data. The released RoG checkpoint reaches 32 on MetaQA 3-hop and 11 on KGQAGen, against 71 and 86 for HDQA (Fig.~2C; Holm $p < 10^{-7}$), because none of the relation paths it plans exist in either graph, and mapping its relations onto the graph does not recover the loss (32 and 33). Against a training-free method on the same backbone, Think-on-Graph (Fig.~2D), HDQA scores 75 against 80 on WebQSP, 45 against 39 on CWQ, 71 against 51 on MetaQA 3-hop and 86 against 81 on KGQAGen. Only the MetaQA difference is significant (Holm $p = 0.0013$), so HDQA is level with Think-on-Graph on three datasets and ahead on the one requiring three hops, at a fraction of its cost (Section~6.6).
+\endgroup
+
+\begingroup\color{blue}
+\par\noindent\begin{minipage}{\linewidth}\par\medskip\noindent\phantomsection\label{ex:fig_external_comparators}\textbf{Figure 2.} Comparison with external KG-RAG systems. (A) Accuracy on identical WebQSP and CWQ test questions ($n = 400$ per dataset), scoring the per-question predictions released for RoG and SubgraphRAG with the same answer parser as HDQA; HDQA-cascade is 7.8--14.2 points below every comparator (Holm-corrected exact McNemar, $p \le 0.002$). (B) HDQA retrieval and SubgraphRAG's trained retriever feeding the same Qwen3.8-27B reader under the strict-first cascade at HDQA's token budget ($n = 100$ per dataset); diamonds mark the share of questions whose answer is in the reader's context (Holm $p < 0.0001$ and $p = 0.001$). (C) The released RoG checkpoint on graphs outside its training data ($n = 100$ per dataset); RoG's planned relation paths exist in neither graph, and numbers above bars are HDQA's margin in points (Holm $p < 10^{-7}$). (D) Think-on-Graph with the same backbone ($n = 100$ per dataset); numbers above bars are HDQA minus Think-on-Graph in points (Holm $p = 0.57, 0.57, 0.0013, 0.54$); the shaded group is significant. Parsed-answer containment except KGQAGen (strict set EM).\par\smallskip
+\begin{center}
+\includegraphics[width=0.92\linewidth,height=0.58\textheight,keepaspectratio]{figures/fig_external_comparators.pdf}
+\end{center}
+\end{minipage}\par
+\endgroup
+
+\textbf{6.6. Accuracy--Efficiency Trade-offs}\\
+\phantomsection\label{ex:r5_11_tog_cost}
+\begingroup\color{blue}
+Against Think-on-Graph, the training-free comparator of Section~6.1, the difference in cost is large (Fig.~8). We computed it after the fact from the stored outputs of the HDQA-cascade comparison on the same Qwen3.8-27B backbone. HDQA-cascade makes 2.0 to 3.4 LLM calls per question on average and at most 3 to 5 (exceeding two calls when the strict reader abstains and triggers the complementary fallback or when Qwen3.8-27B requires a format-retry call), against 5.6 to 11.8 on average and up to 17 to 24 for Think-on-Graph. Per correct answer, HDQA-cascade needs 0.21 to 0.35 times Think-on-Graph's LLM calls and 0.07 to 0.29 times its generated tokens on every dataset, and 0.23 to 0.38 times its total tokens except on MetaQA 3-hop. There HDQA-cascade uses 20\% more total tokens per question, but because it answers 20 points more questions correctly, its total tokens per correct answer are 0.86 times Think-on-Graph's (95\% CI 0.69--1.06), which is not distinguishable from parity. Where single-step decomposition calls were not metered, their token cost is imputed at an upper bound (prompt characters divided by three plus 20 input tokens and 192 output tokens), and fallback items sum both passes' metered tokens; both choices are conservative against HDQA. HDQA-cascade also gives fewer wrong answers on CWQ (31 against 61) and MetaQA 3-hop (26 against 49; Holm $p < 0.0001$ and $p = 0.0002$), partly because it abstains where Think-on-Graph always answers.
+\endgroup
+
+\begingroup\color{blue}
+\par\noindent\begin{minipage}{\linewidth}\par\medskip\noindent\phantomsection\label{ex:fig_efficiency_tog}\textbf{Figure 8.} Cost of HDQA-cascade and Think-on-Graph with the same Qwen3.8-27B backbone ($n = 100$ per dataset), computed from the stored outputs of Fig.~2D. (A) Mean LLM calls per question; the maximum over questions is 3--5 for HDQA-cascade (including fallback and retry calls) and 17--24 for Think-on-Graph. (B) HDQA-cascade's cost per correct answer divided by Think-on-Graph's, for LLM calls, total tokens and generated tokens, with 95\% paired-bootstrap intervals; the dashed line marks equal cost. On MetaQA 3-hop HDQA-cascade uses 20\% more total tokens per question but 0.86 times Think-on-Graph's total tokens per correct answer, because it answers 20 points more questions correctly. (C) Questions answered incorrectly; HDQA-cascade gives fewer wrong answers on CWQ and MetaQA 3-hop (Holm-corrected exact McNemar, $p < 0.0001$ and $p = 0.0002$). Unmetered decomposition calls are imputed at an upper bound and fallback items sum both passes.\par\smallskip
+\begin{center}
+\includegraphics[width=0.92\linewidth,height=0.55\textheight,keepaspectratio]{figures/fig_efficiency.pdf}
+\end{center}
+\end{minipage}\par
+\endgroup
+
+%---------------------------------------------------------------------
+\item \textbf{The paper presents a number of comprehensive ablation studies and analyses, which I consider an important strength of the work.}
+
+We thank the reviewer for this encouraging assessment. We retained all original ablations and strengthened them with equal-budget controls (Fig.~3), stage-level failure logs (Tables~11--12, Fig.~5), and write-path memory ablations (Fig.~9B).
+
+\end{enumerate}
+
+\subsection*{Minor Points}
+\begin{enumerate}[leftmargin=*, itemsep=1.2em]
+
+\item \textbf{Introduction: The following statement requires appropriate references: ``Recent work integrates LLMs with KGs for reasoning, but expert-domain challenges such as ambiguous abbreviations and mixed-retrieval confusion remain underexplored.''}
+
+Appropriate references have been added in Section~1 (p.~2) supporting both KG--LLM integration (Yang et al., 2024; Peng et al., 2025; Lan et al., 2023) and expert-domain challenges (SLAG, Liu et al., 2026; MGPrompt, Gong et al., 2026), as well as long-context degradation (Liu et al., 2024).
+
+\textbf{1. Introduction}\\
+\phantomsection\label{ex:r5_m1_intro_refs}
+\begingroup\color{blue}
+A growing body of work combines large language models (LLMs) with knowledge graphs (KGs) so that explicit facts can support the model's reasoning (Yang et al., 2024; Peng et al., 2025; Lan et al., 2023), yet expert domains add problems that this work has rarely addressed, such as ambiguous abbreviations and confusion when a KG is mixed with other retrieval sources. SLAG (Synergizing large Language models And knowledge Graphs) targets these problems through mutual enhancement between the two: an LLM-enhanced retriever resolves ambiguity and extracts subgraphs, while a KG-enhanced reasoner distills them and generates answers or queries (Liu et al., 2026). MGPrompt similarly fuses multi-granularity KG knowledge into prefix vectors and fine-tunes with LoRA for reasoning paths (Gong et al., 2026). Both focus on retrieval and injection, not on whether the model can reliably combine the facts it is given.
+\endgroup
+
+%---------------------------------------------------------------------
+\item \textbf{Introduction: The abbreviation SLAG is used before it is defined.}
+
+Corrected: ``SLAG (Synergizing large Language models And knowledge Graphs)'' is now expanded at its first and only occurrence in Section~1 (p.~2; shown under \hyperref[ex:r5_m1_intro_refs]{Minor point~1, p.~\pageref{ex:r5_m1_intro_refs}}).
+
+%---------------------------------------------------------------------
+\item \textbf{The paper would benefit from a careful revision of its English, grammar, and overall fluency. One example is: ``Keeping the full transcript and re-reading it every turn is expensive, and past a certain length it is worse than that:''}
+
+The flagged sentence has been rewritten cleanly in Section~1 (p.~3), and the entire manuscript has been copy-edited for grammar, clarity, and formal academic tone.
+
+\textbf{1. Introduction}\\
+\phantomsection\label{ex:r5_m3_transcript}
+\begingroup\color{blue}
+Keeping the full transcript and re-reading it at every turn becomes more expensive as a conversation grows, and longer contexts are also used less reliably: models make less use of information placed in the middle of a long context, and performance can degrade as the context grows (Liu et al., 2024).
+\endgroup
+
+\end{enumerate}
+
+%=====================================================================
+\section*{Works added to the reference list in this revision}
+\begin{itemize}[leftmargin=*, itemsep=0.4em]
+\item Li, M., Miao, S., and Li, P. (2025). Simple is effective: The roles of graphs and large language models in knowledge-graph-based retrieval-augmented generation. In \emph{The Thirteenth International Conference on Learning Representations}.
+\item Trivedi, H., Balasubramanian, N., Khot, T., and Sabharwal, A. (2023). Interleaving retrieval with chain-of-thought reasoning for knowledge-intensive multi-step questions. In \emph{Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)}, pp.\ 10014--10037.
+\item Wang, L., Xu, W., Lan, Y., Hu, Z., Lan, Y., Lee, R. K.-W., and Lim, E.-P. (2023). Plan-and-solve prompting: Improving zero-shot chain-of-thought reasoning by large language models. In \emph{Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)}, pp.\ 2609--2634.
+\item Zhang, Y., Dai, H., Kozareva, Z., Smola, A. J., and Song, L. (2018). Variational reasoning for question answering with knowledge graph. In \emph{Proceedings of the Thirty-Second AAAI Conference on Artificial Intelligence}.
+\item Zheng, L., Chiang, W.-L., Sheng, Y., Zhuang, S., Wu, Z., Zhuang, Y., Lin, Z., Li, Z., Li, D., Xing, E. P., Zhang, H., Gonzalez, J. E., and Stoica, I. (2023). Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. In \emph{Advances in Neural Information Processing Systems}, vol.\ 36, pp.\ 46595--46623.
+\item Zhou, D., Sch{\"a}rli, N., Hou, L., Wei, J., Scales, N., Wang, X., Schuurmans, D., Cui, C., Bousquet, O., Le, Q. V., and Chi, E. H. (2023). Least-to-most prompting enables complex reasoning in large language models. In \emph{The Eleventh International Conference on Learning Representations}.
+\end{itemize}
+
+\end{document}
