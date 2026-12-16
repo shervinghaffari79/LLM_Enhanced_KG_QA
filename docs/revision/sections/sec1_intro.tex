@@ -1,0 +1,106 @@
+\section{Introduction}\label{sec:intro}
+
+Large language models are now deployed through prompt engineering across many
+applied domains, from product-description generation and review sentiment
+analysis in e-commerce \citep{ghaffari2024generative} to knowledge-graph
+question answering. A growing body of work combines LLMs with knowledge graphs
+(KGs) so that explicit facts can support the model's reasoning
+\citep{yang2024give,peng2025graphrag,lan2023complex}, yet expert domains add
+problems that this work has rarely addressed, such as ambiguous abbreviations and
+confusion when a KG is mixed with other retrieval sources. SLAG (Synergizing large
+Language models And knowledge Graphs) targets these problems through mutual
+enhancement between the two: an LLM-enhanced retriever resolves ambiguity and
+extracts subgraphs, while a KG-enhanced reasoner distills them and generates
+answers or queries \citep{liu2026enhancing}. MGPrompt similarly fuses
+multi-granularity KG knowledge into prefix vectors and fine-tunes with LoRA for
+reasoning paths \citep{gong2026enhancing}. Both focus on retrieval and injection,
+not on whether the model can reliably combine the facts it is given.
+
+This distinction matters because a related limitation concerns compositional
+reasoning. Although LLMs often answer individual sub-questions correctly, they
+struggle to combine multiple facts. \citet{press2023compositionality} show that
+a model can answer every sub-question of a multi-hop query correctly yet still
+fail the composed question; the largest GPT-3 variant tested answered
+approximately 80\% of single-hop sub-questions correctly but only 45.4\% of
+two-hop questions derived from them. This compositionality gap does not appear
+to diminish with model scale. Such failures reflect less a lack of knowledge
+than an unreliable ability to compose knowledge, contributing to the broader
+tendency of LLMs to produce fluent, plausible, and sometimes incorrect answers
+on knowledge-intensive queries \citep{huang2025hallucination}.
+
+Retrieving from a KG is one way to supply that missing mechanism, and the reason
+it should help more than retrieving from flat text is structural. An answer
+entity is often not similar in wording to the question at all; it is reachable
+only by following a specific chain of relations from an entity the question does
+name \citep{peng2025graphrag}. A retriever that scores candidates by similarity
+to the question is poorly placed to find such an answer among thousands of
+distractors, because the answer may share no surface or semantic form with the
+question until the intermediate relation is followed.
+
+Grounding has a cost as well as a benefit. Handing a model retrieved evidence can
+make it discard knowledge it already had and would have answered correctly on its
+own. The knowledge-conflict literature documents this directly: models trust
+external evidence unevenly, and can override a correct memorized answer with a
+weaker retrieved one \citep{xu2024knowledgeconflict,xie2024chameleon}. A system
+that grounds every answer strictly in retrieved evidence inherits this risk by
+construction, and how much it costs is an empirical question rather than a design
+assumption. Two answer policies follow from this tension. Under a strict policy the
+answer must be derived from the retrieved triples, which is knowledge graph
+question answering in its usual sense; whether the answers actually depend on the
+triples can be tested by removing or editing them. Under a complementary policy
+the graph decides whenever it supports an answer, and the model may answer from
+its own knowledge only where the graph is silent and must declare when it does.
+We treat the choice between them as an experimental variable and report both.
+
+The question of what to trust and when to update it returns once a system has to
+remember across turns rather than within one question. Keeping the full transcript
+and re-reading it at every turn becomes more expensive as a conversation grows,
+and longer contexts are also used less reliably: models make less use of
+information placed in the middle of a long context, and performance can degrade
+as the context grows \citep{liu2024lostmiddle}. A persistent memory therefore
+cannot only retrieve. It has to decide what to keep, what a new statement
+replaces, and what has gone stale, which are the same decisions a retriever makes
+about a knowledge graph, applied to an accumulating conversation instead. Recent
+work describes both settings as one lifecycle of external state, in which
+information is written, consolidated and retrieved \citep{du2025rethinking}. In
+our implementation the two components also share their parts: the memory store
+uses the same encoders, the same reranker and the same backbones as the retrieval
+pipeline. We evaluate each component on its own benchmarks and, in addition, the
+two together on a task in which a user's interests change during a conversation
+and
+the system must recommend papers from a scholarly knowledge graph
+(Section~\ref{subsec:memory-joint}).
+
+\subsection{Research Gap}\label{subsec:gap}
+
+Prior work has firmly established that LLMs, for all their emergent abilities,
+remain unreliable at recalling factual knowledge during generation, which has
+motivated a growing body of research on augmenting LLMs with KGs to inject
+explicit facts and improve fact-aware reasoning \citep{yang2024give}. Yet the
+evaluation practices surrounding these knowledge-grounded systems leave several
+gaps. Most existing Knowledge-Graph Question Answering (KGQA) evaluations
+emphasize retrieval performance; comparatively few report what a strict grounding
+policy costs a model on questions it already knew, and fewer still report both
+sides of that trade-off together. Benchmarking these systems is further
+complicated by the benchmarks themselves: the Freebase datasets most commonly
+used for this task carry known label noise, and this is not a problem specific to
+KGQA. Independent audits of unrelated benchmarks report label error rates between
+3\% and 20\%, large enough on their own to change which system appears best
+\citep{nahum2025labelerrors,northcutt2021pervasive}. Consequently, a result
+reported on a single aging, noisy benchmark is difficult to trust in isolation.
+
+A second gap concerns the memory side. The write path receives substantially less
+scrutiny than the read path: most evaluations ask whether the correct memory was
+retrieved, not whether it should have been written, merged, or retired in the
+first place, which is precisely the condition under which a system risks
+answering confidently from a fact that is no longer true.
+
+Both gaps concern the same underlying question: when should a language model
+trust external state, when should that state be updated, and when should the
+model decline to answer? For a knowledge graph, the question takes the form of
+how strictly the model should be held to retrieved evidence and what that costs
+on questions it could have answered alone. For a conversational memory, it takes
+the form of which statements to keep as current, which to retire, and whether a
+retired statement can still be recovered when it is needed. The objective of this
+paper is to measure these trade-offs with controlled comparisons on both kinds of
+external state, rather than to propose a system that is optimal for either.
