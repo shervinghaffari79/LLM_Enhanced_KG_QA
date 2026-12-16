@@ -1,0 +1,45 @@
+\section{Semantic Answer Matching}\label{app:lasm}
+
+Strict set equality penalizes a correct answer whose surface form differs from the
+reference. KGQAGen-10k therefore also reports LLM-assisted semantic matching
+(LASM), in which a judge model re-scores the exact-match failures
+\citep{zhang2025diagnosing}. Table~\ref{tab:lasm} reimplements that protocol with
+our own judge, gpt-5.4-nano, which is also the reader of these runs. Only
+exact-match failures are judged, since exact-match successes are semantic matches
+by definition, and every judged item received a verdict, so no cell is a lower
+bound.
+
+\begin{table}[h]
+\caption{Strict set EM and LASM on both KGQAGen regimes (gpt-5.4-nano reader and judge), in \%; $\Delta$ is LASM minus EM in points. The semantic-match credit is strongly asymmetric.}
+\label{tab:lasm}
+\centering
+\footnotesize
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Regime & Configuration & EM & LASM & $\Delta$ \\
+\midrule
+\multirow{4}{*}{KGQAGen-SP} & IO (no KG) & 35.3 & 51.6 & $+16.3$ \\
+& Dense RAG & \rvbest{85.9} & 86.6 & $+0.7$ \\
+& HDQA-strict & 85.8 & 86.5 & $+0.7$ \\
+& HDQA-complementary & 84.4 & \rvbest{86.7} & $+2.3$ \\
+\addlinespace
+\multirow{4}{*}{KGQAGen-ret.} & IO (no KG) & 35.3 & 51.6 & $+16.3$ \\
+& Dense RAG & 70.7 & 71.4 & $+0.7$ \\
+& HDQA-strict & \rvbest{86.1} & \rvbest{86.7} & $+0.6$ \\
+& HDQA-complementary & 84.9 & \rvbest{86.7} & $+1.8$ \\
+\bottomrule
+\end{tabular}
+\rvboldkey{Bold: best EM and LASM within each regime.}%
+\end{table}
+
+The no-retrieval baseline gains 16.3 points under semantic matching, while every
+grounded configuration gains at most 2.3. An answer copied from the retrieved
+subgraph already carries the canonical label, so the judge has little to forgive,
+whereas an answer produced from parametric memory is more often correct but
+differently worded. Exact match therefore overstates the advantage of retrieval
+over the backbone alone, and LASM is the more conservative convention on which to
+state it. The comparison between retrieval methods is unaffected: in the retrieval
+regime HDQA-strict reaches 86.7 against 71.4 for dense retrieval under LASM,
+compared with 86.1 against 70.7 under exact match. Because the judge is the same
+model that produced the answers, the semantic credit may be biased toward its own
+wording, and this has not been checked with an independent judge.

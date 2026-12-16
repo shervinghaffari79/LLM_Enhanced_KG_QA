@@ -1,0 +1,54 @@
+\section{Metric-Convention Sensitivity}\label{app:metrics}
+
+Table~\ref{tab:metric-sensitivity} scores the same stored predictions of the main
+gpt-5.4-nano runs under four answer-matching conventions, ordered from the most to
+the least permissive. Output containment counts an answer as correct when a gold
+entity appears anywhere in the model's reply, reasoning included. Answer
+containment, the convention used for WebQSP and CWQ in the main text, considers
+only the parsed answer entities and accepts a gold entity contained in one of
+them. Any-entity match requires one parsed entity to equal a gold entity after
+normalization, and strict set equality, the convention used for KGQAGen, requires
+the parsed and gold sets to be identical.
+
+\begin{table}[h]
+\caption{Identical predictions (gpt-5.4-nano) under different answer-matching conventions, in \%. The convention changes absolute results more than any measured component effect. All columns normalize trailing Wikidata identifiers before matching, since KGQAGen linearizes entities as label plus identifier and only grounded configurations copy the identifier into their answer; strict set equality is otherwise sensitive to that identifier alone.}
+\label{tab:metric-sensitivity}
+\centering
+\scriptsize
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Dataset & Configuration & Output cont. & Answer cont. & Any entity & Strict EM \\
+\midrule
+\multirow{3}{*}{WebQSP} & HDQA-strict & 69.3 & 69.3 & 68.4 & 47.4 \\
+& Complementary & \rvbest{86.2} & \rvbest{85.5} & \rvbest{80.0} & \rvbest{49.2} \\
+& IO & 74.2 & 71.4 & 50.2 & 14.8 \\
+\addlinespace
+\multirow{3}{*}{CWQ} & HDQA-strict & 29.1 & 29.1 & 28.6 & 20.8 \\
+& Complementary & \rvbest{59.8} & \rvbest{58.9} & \rvbest{51.5} & \rvbest{35.5} \\
+& IO & 47.4 & 45.5 & 32.6 & 21.0 \\
+\addlinespace
+\multirow{3}{*}{KGQAGen-SP} & HDQA-strict & 95.0 & 95.3 & 94.8 & \rvbest{85.8} \\
+& Complementary & \rvbest{97.4} & \rvbest{97.1} & \rvbest{96.0} & 84.4 \\
+& IO & 51.3 & 49.7 & 42.1 & 35.3 \\
+\addlinespace
+\multirow{3}{*}{KGQAGen-ret.} & HDQA-strict & 95.0 & 95.2 & 94.8 & \rvbest{86.1} \\
+& Complementary & \rvbest{97.3} & \rvbest{97.3} & \rvbest{96.5} & 84.9 \\
+& IO & 51.3 & 49.7 & 42.1 & 35.3 \\
+\bottomrule
+\end{tabular}
+\rvboldkey{Bold: best value in each column within a dataset.}%
+\end{table}
+
+The grounded configurations lose little as the convention tightens, because they
+copy entity labels from the retrieved triples. The no-retrieval baseline loses
+far more, because it answers in its own wording: on WebQSP it falls from 74.2 under output containment to 14.8 under
+strict set equality, against 69.3 and 47.4 for HDQA-strict. The convention
+therefore changes conclusions as well as levels. Under answer containment
+HDQA-strict is 2.1 points below the no-retrieval baseline on WebQSP and 16.4 points
+below it on CWQ; under strict set equality it is 32.6 points above it on WebQSP and
+level with it on CWQ (20.8 against 21.0). The advantage of the complementary policy
+over the no-retrieval baseline holds under every convention on every dataset, as
+does that of both grounded policies on KGQAGen. The difference between
+output and answer containment is at most 0.9 points for the grounded
+configurations but reaches 2.8 points for the baseline, one reason the main text scores
+the parsed answer only (Section~\ref{subsec:metrics}).

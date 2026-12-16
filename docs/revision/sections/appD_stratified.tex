@@ -1,0 +1,68 @@
+\section{Stratified Error Analysis}\label{app:stratified}
+
+This appendix breaks two results of the main text down further: the comparison
+with dense retrieval by the size of the supplied subgraph, and the sensitivity of
+the pipeline to the topic-entity anchors it starts from.
+
+Fig.~\ref{fig:strata-subgraph} divides the 1{,}000 sampled questions of each
+Freebase dataset into small (fewer than 2{,}000 triples), medium and large
+(5{,}000 or more) subgraphs and gives the paired accuracy difference to
+HDQA-strict in each group, and Table~\ref{tab:strata-levels} gives the accuracies
+and the share of questions answered. On WebQSP the gap between dense retrieval
+and HDQA-strict is largest on small subgraphs and closes as they grow, from 27.1
+to 16.2 and 2.8 points, and the last interval includes zero. The change comes
+from dense retrieval, which answers 67.8, 75.7 and 80.7\% of questions in the
+three groups, while HDQA-strict answers about 80\% throughout. On CWQ the gap
+widens slightly instead, from 3.3 to 5.9 and 7.1 points. The complementary policy
+is ahead of the strict one by 14.6 to 38.4 points in every group. The advantage
+of relation-guided retrieval is therefore not concentrated in the larger
+subgraphs (Section~\ref{subsec:discussion-retrieval}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_subgraph_strata.pdf}
+\caption{Paired accuracy difference to HDQA-strict by supplied subgraph size (gpt-5.4-nano, $n = 1{,}000$ per dataset): dense retrieval minus HDQA-strict and HDQA-complementary minus HDQA-strict on WebQSP (A) and CWQ (B), in points with 95\% paired-bootstrap intervals; the number of questions is given below each group. Parsed-answer containment.}
+\label{fig:strata-subgraph}
+\end{figure}
+
+\begin{table}[!htbp]
+\caption{Accuracy and share of questions answered (not abstained) by supplied subgraph size, the strata of Fig.~\ref{fig:strata-subgraph} (gpt-5.4-nano, $n = 1{,}000$ per dataset).}
+\label{tab:strata-levels}
+\centering
+\scriptsize
+\begin{tabular}{@{}llrccccc@{}}
+\toprule
+& & & \multicolumn{3}{c}{Accuracy (\%)} & \multicolumn{2}{c}{Answered (\%)} \\
+\cmidrule(lr){4-6}\cmidrule(lr){7-8}
+Dataset & Subgraph & $n$ & HDQA-strict & Dense retrieval & HDQA-compl. & HDQA-strict & Dense retrieval \\
+\midrule
+WebQSP & Small ($<$2k triples) & 199 & 68.3 & 41.2 & \textbf{82.9} & 79.4 & 67.8 \\
+ & Medium (2k--5k) & 407 & 72.2 & 56.0 & \textbf{87.5} & 82.3 & 75.7 \\
+ & Large ($\geq$5k) & 394 & 66.8 & 64.0 & \textbf{84.8} & 81.0 & 80.7 \\
+\midrule
+CWQ & Small ($<$2k triples) & 245 & 22.4 & 19.2 & \textbf{60.8} & 39.2 & 35.5 \\
+ & Medium (2k--5k) & 358 & 35.5 & 29.6 & \textbf{62.3} & 47.2 & 38.8 \\
+ & Large ($\geq$5k) & 397 & 27.5 & 20.4 & \textbf{54.7} & 34.5 & 28.7 \\
+\bottomrule
+\end{tabular}
+\par\raggedright\footnotesize Bold: best accuracy in each row.
+\end{table}
+
+The benchmark topic entities are gold information, so Fig.~\ref{fig:entity-linking}
+compares them with degraded and predicted anchors on 100 questions per dataset
+with Qwen3.8-27B. Removing 20\% or 40\% of the anchors at random, or replacing
+them with the anchors of the question-only linker of Section~\ref{subsec:formulation},
+changes HDQA-strict accuracy by between $-8$ and $+1$ points and complementary
+accuracy by between $-7$ and $+1$ points, and no difference is significant after
+Holm correction over the twelve comparisons. The predicted anchors include a gold
+anchor for 85\% of questions and leave accuracy within 4 points of the benchmark
+anchors (69 against 73 on WebQSP and 38 against 37 on CWQ under the strict
+policy). The linker matches the question against the labels of the supplied
+subgraph, so linking against an open knowledge base remains untested.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_entity_linking.pdf}
+\caption{Sensitivity to topic-entity anchors: benchmark topic entities, 20\% or 40\% of anchors removed at random, and anchors from a linker that sees only the question and finds a gold anchor for 85\% of questions (Qwen3.8-27B, $n = 100$ per dataset, 95\% Wilson intervals). No difference is significant after Holm correction over the 12 comparisons.}
+\label{fig:entity-linking}
+\end{figure}
