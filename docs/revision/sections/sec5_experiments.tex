@@ -1,0 +1,322 @@
+\section{Experimental Design}\label{sec:experiments}
+
+\subsection{Datasets and Evaluation Regimes}\label{subsec:datasets}
+
+Table~\ref{tab:datasets} lists the four question-answering settings of the main
+evaluation. WebQSP and CWQ are the standard Freebase benchmarks and are taken
+from the preprocessed test splits released with RoG, so each question arrives
+with its own subgraph and topic entities \footnote{LINHAO LUO: Datasets: rmanluo/RoG-WebQSP \\ \url{https://huggingface.co/datasets/rmanluo/RoG-webqsp}}.
+From each split we draw a random sample of 1,000 questions with a fixed seed. The
+sampling also requires a non-empty subgraph, a non-empty gold answer and at least
+one topic entity, but no question in either split fails these conditions, so the
+samples are random samples of the full, unfiltered test splits of 1,628 (WebQSP)
+and 3,531 (CWQ) questions.
+
+KGQAGen-10k is a newer benchmark built on Wikidata. We use it because the two
+Freebase benchmarks are old enough that a modern backbone has likely seen them
+during pretraining, and because their gold answers are known to be noisy. It
+also differs from WebQSP and CWQ in an important way. Instead of a large
+subgraph, it ships the minimal proof for each question, with a median of five
+triples where every triple is relevant \citep{zhang2025diagnosing}. Its topic
+entities are the subjects of the proof triples.
+
+This creates a problem for the comparison we want to make. Handing the model
+exactly the gold evidence measures reasoning under perfect retrieval, and a
+retriever has nothing to select when only five triples are present. We therefore
+evaluate the same 1,079 questions in two regimes. In KGQAGen-SP the model receives
+the proof alone, which reproduces the setting the benchmark authors call LLM-SP
+\citep{zhang2025diagnosing}. In KGQAGen-retrieval the proof is embedded in a pool
+of about 4,000 triples drawn from the proofs of other questions in the same
+dataset, so retrieval must find roughly five relevant triples among four thousand.
+The pool is sampled with a deterministic per-question seed, so the graph a
+question receives is the same in every run and every configuration. The two
+regimes are not two datasets. They are the same questions and the same answers
+under different retrieval difficulty, which is what makes the comparison between
+them informative about retrieval rather than about the data.
+
+The pool construction keeps the gold proof complete and draws its distractors
+from unrelated questions, which makes retrieval easier than it would be on a
+natural corpus. A stress test on 200 KGQAGen questions therefore varies both
+properties. The proof is either complete or reduced to 75\% or 50\% of its edges,
+and the distractors are either drawn at random or chosen as hard distractors,
+triples from other questions that are disconnected from the anchors. Anchors in
+the stress test are predicted from the question rather than taken from the proof.
+Neither kind of distractor contradicts a fact about the same entity, so the test
+does not measure robustness to conflicting evidence.
+
+The memory subsystem is evaluated on LoCoMo and LongMemEval-S
+\citep{maharana2024evaluating,wu2025longmemeval}, which are conversational rather
+than graph benchmarks. They are listed in Table~\ref{tab:datasets} for
+completeness and described in Section~\ref{subsec:memory-setup}.
+
+\begin{table}[!htbp]
+\caption{Evaluation datasets of the main runs. KGQAGen-SP supplies the minimal gold proof; KGQAGen-retrieval embeds the proof in a deterministic in-dataset distractor pool.}
+\label{tab:datasets}
+\centering
+\scriptsize
+\begin{tabular}{@{}P{0.25\textwidth}P{0.1\textwidth}R{0.09\textwidth}P{0.2\textwidth}R{0.1\textwidth}P{0.2\textwidth}@{}}
+\toprule
+Dataset or regime & KB & $n$ & Median triples (IQR) & Multi-ans. & Primary metric \\
+\midrule
+WebQSP & Freebase & 1,000 & 4,402 (2,268--5,871) & 49.0\% & Parsed-answer containment \\
+CWQ & Freebase & 1,000 & 3,900 (2,030--6,145) & 25.0\% & Parsed-answer containment \\
+KGQAGen-10k (LLM-SP) & Wikidata & 1,079 & 5 (3--6) & 13.6\% & Strict set EM \\
+KGQAGen-10k (retrieval) & Wikidata & 1,079 & 4,001 (4,000--4,002) & 13.6\% & Strict set EM \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Memory subsystem (Section~\ref{sec:memory})}} \\
+LoCoMo & Conversation & 1,540 & n/a & n/a & Token-F1, LLM-judge \\
+LoCoMo (adversarial) & Conversation & 446 & n/a & n/a & Correct abstention \\
+LongMemEval-S & Conversation & 500 & n/a & n/a & Token-F1, LLM-judge \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Beyond the main runs, a set of smaller evaluations replicates the main results on
+other backbones, controls for confounds in the main ablations, and compares HDQA
+with external systems (Table~\ref{tab:eval-sets}). The replications use the first
+200 questions of the WebQSP and CWQ samples, and the held-out evaluations use the
+next 200, which no analysis or parameter choice had seen before. MetaQA adds 2-hop and 3-hop questions over a movie knowledge
+graph outside Freebase.
+
+\begin{table}[!htbp]
+\caption{Replication, control and comparison sets. Items are positions in the seed-13 samples of Table~\ref{tab:datasets}; held-out items were not used by any other analysis or for any parameter choice.}
+\label{tab:eval-sets}
+\centering
+\scriptsize
+\begin{tabular}{@{}P{0.3\textwidth}P{0.15\textwidth}R{0.1\textwidth}P{0.37\textwidth}@{}}
+\toprule
+Set & Backbone & $n$ & Purpose \\
+\midrule
+WebQSP, CWQ (items 0--149) & gpt-6-luna & 150 each & Policy replication \\
+WebQSP, CWQ (items 0--199) & Qwen3.8-27B & 200 each & Policy replication, stage logs, chain-of-thought comparison \\
+WebQSP, CWQ (items 200--399) & Qwen3.8-27B & 200 each & Held-out replication; equal-budget control (CWQ) \\
+WebQSP, CWQ (items 0--399) & Qwen3.8-27B & 400 each & External systems on identical questions \\
+CWQ, held out & Qwen3.8-27B & 130 & Evidence interventions \\
+MetaQA 2-hop, 3-hop & Qwen3.8-27B & 100 each & Retrieval on a non-Freebase graph \\
+KGQAGen stress regimes & Qwen3.8-27B & 200 & Incomplete proofs, hard distractors \\
+WebQSP, CWQ, MetaQA 3-hop, KGQAGen & Qwen3.8-27B & 100 each & Retriever exchange, transfer, Think-on-Graph, cost \\
+WebQSP, CWQ & Qwen3.8-27B & 100 each & Anchor sensitivity \\
+WebQSP, CWQ & Qwen3.8-27B & 60 each & Retrieval bounds end to end \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Memory subsystem}} \\
+LoCoMo, LongMemEval-S subsets & Qwen3.8-27B & 307, 144 & DCM against flat memory; independent judge \\
+Blind consolidation benchmark & Qwen3.8-27B & 720 writes & Conflict detection, component ablation, history \\
+FactConsolidation & Qwen3.8-27B & 100 per cell & Consolidation with the benchmark's reader prompt \\
+Joint task (OpenAlex graph) & Qwen3.8-27B & 120 dialogues & HDQA with memory \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Systems, Baselines, and Ablations}\label{subsec:systems}
+
+Table~\ref{tab:systems} lists the measured configurations. Within one backbone,
+every configuration uses the same encoders, the same sampled questions and the
+same per-question subgraph. The configurations differ in the components shown in
+the table, and in one further respect noted below, the evidence budget.
+
+Two baselines frame the results. The IO baseline answers from the backbone alone
+with no retrieval, and it is necessary because a knowledge graph system that does
+not beat its own backbone has not demonstrated anything. It also gives the
+reference point for measuring whether retrieval suppresses knowledge the model
+already has, which Section~\ref{subsec:knowledge-interaction} reports. The Dense
+RAG baseline takes the same subgraph, ranks its triples by similarity to the
+question, and passes the top 600 to the same pruner and generator; it uses no
+decomposition, anchors or traversal (Section~\ref{subsec:retrieval}). It therefore
+differs from HDQA-strict in decomposition and in relation-guided traversal. The No
+decomposition arm keeps relation-guided traversal but retrieves once for the
+original question, so comparing it with Dense RAG isolates the traversal. Because
+the budget of Eq.~\eqref{eq:budget} grows with the plan, both of these arms receive
+the single-step budget $B_0$, whereas HDQA-strict receives $B(k)$; they are
+budget-matched to each other but not to the full system, and
+Section~\ref{subsec:ablation} adds a control in which all three receive the same
+budget. The No pruning arm passes the recall-ordered candidates to the generator up
+to a cap of 6,000 tokens. The structural ablations remove one component at a time
+under the strict policy. The prompt-policy comparison is treated the same way, as a
+single change to the generator instruction with everything else held fixed, and
+the strict-first cascade of Eq.~\eqref{eq:cascade} is derived from the stored
+outputs of the two policies.
+
+A dense-retrieval variant with decomposition enabled produced evidence identical to
+the flat dense baseline, since flat retrieval scores triples against the original
+question and ignores the sub-questions; once the recall filter trims both to the
+same 600 triples, predictions matched on 1,000 of 1,000 WebQSP questions and 999 of
+1,000 CWQ questions. We therefore report a single Dense RAG system.
+
+Two further groups of comparators were run with Qwen3.8-27B. Chain-of-thought
+comparators ask the reader to decompose the question in its own reasoning,
+with up to 1,024 output tokens, over dense or relation-guided evidence under the
+strict instruction. External systems are compared in four ways. The per-question
+predictions released for RoG \citep{luo2024reasoning} and SubgraphRAG are scored
+with our parser on identical questions. SubgraphRAG's trained retriever feeds the
+same reader and prompts as HDQA at HDQA's token budget. The released RoG checkpoint
+runs on graphs outside its training data. Think-on-Graph \citep{sun2024think} runs with the
+same backbone as HDQA.
+
+\begin{table}
+\caption{Measured systems and ablations. Dense RAG and No decomposition receive the single-step budget $B_0$; HDQA receives the plan-dependent budget $B(k)$ (Section~\ref{subsec:pruner}). Comparators below the line were run with Qwen3.8-27B.}
+\label{tab:systems}
+\centering
+\scriptsize
+\begin{tabular}{@{}P{0.2\textwidth}cccP{0.11\textwidth}P{0.27\textwidth}@{}}
+\toprule
+System & Decompose & \makecell{Relation-guided\\traversal} & CE prune & Policy & Role \\
+\midrule
+IO & No & No & No & Param. & Same-backbone no-retrieval baseline \\
+Dense RAG & No & No & Yes & Strict & Flat evidence baseline, shared candidate pool \\
+HDQA-strict & Yes & Yes & Yes & Strict & Fully grounded reference pipeline \\
+HDQA-complementary & Yes & Yes & Yes & Comp. & Graph-first with declared fallback \\
+HDQA-cascade & Yes & Yes & Yes & Strict, then comp. & Strict answer, complementary on abstention \\
+No decomposition & No & Yes & Yes & Strict & Decomposition ablation; traversal control \\
+No pruning & Yes & Yes & No & Strict & Pruning ablation \\
+\midrule
+CoT + dense / relation-guided & In reasoning & No / Yes & Yes & Strict & Chain-of-thought comparator \\
+RoG, SubgraphRAG (released) & --- & --- & --- & --- & Trained systems on identical questions \\
+SubgraphRAG retriever & --- & Trained & --- & Strict & Trained retriever with HDQA's reader \\
+RoG checkpoint & --- & --- & --- & --- & Transfer to unseen graphs \\
+Think-on-Graph & --- & Iterative & --- & --- & Training-free search, same backbone \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Metrics and Answer-Matching Conventions}\label{subsec:metrics}
+
+Answer matching is usually treated as a detail, but on these datasets it is not.
+The two literatures we compare against score answers differently, and both call
+their rule exact match. Applying one convention to our numbers and reading them
+against a table produced under the other gives a difference larger than any
+effect measured in this paper. Table~\ref{tab:metrics} therefore fixes one
+convention per setting, and every reported number states the convention it was
+computed under.
+
+For WebQSP, CWQ and MetaQA the rule is containment. A prediction is correct when a
+normalized gold entity is contained in one of the parsed answer entities
+\citep{yih2016value}. The free-form reasoning text is excluded from this check.
+Scoring against the whole model output is more permissive, and it rewards a model
+that lists several candidates, so we score the parsed answer only.
+
+For KGQAGen-10k the rule is strict set equality, because that is what the
+benchmark reports. The predicted and gold answer sets must be equal after
+normalization, which punishes both a missing entity and an extra one. This
+convention needs one preprocessing step that is easy to overlook. KGQAGen
+linearizes entities with their Wikidata identifier, so a triple in the context
+reads as a label followed by an identifier in parentheses. A grounded system
+copies the identifier along with the label, while a system answering from
+parametric memory never produces one \citep{steinmetz2021kgqa}. Left in place,
+this is scored as a wrong answer for exactly the configurations that used the
+graph. Removing the trailing identifier before matching moves strict exact match
+for the grounded system from 18.2 to 85.8 and leaves the parametric baseline
+unchanged (Table~\ref{tab:metric-sensitivity}). The step is applied inside
+normalization, so it is applied identically to predictions and gold and to every
+configuration, and it cannot turn a wrong entity into a right one.
+
+Accuracy is not the only quantity of interest. Coverage is the share of questions
+that receive a non-empty answer, and selective accuracy is accuracy on that
+subset, so that abstention and error are not confused with each other
+\citep{kamath2020selective}. Provenance is measured as described in
+Section~\ref{subsec:provenance-method}. Efficiency is reported as average input
+tokens and generator calls, since a system that buys accuracy with a much larger
+context should be seen to do so. We do not report latency: most calls in the main
+runs were replayed from a response cache (Section~\ref{subsec:implementation}), so
+measured latencies are not comparable across configurations. The comparison with
+Think-on-Graph adds the cost per correct answer, computed from the stored outputs
+of that comparison.
+
+The appendix reports every configuration under all four conventions
+(Table~\ref{tab:metric-sensitivity}) and adds the semantic-match convention used
+by KGQAGen (Table~\ref{tab:lasm}), so a reader who prefers a different rule can
+read our results under it.
+
+\begin{table}[h]
+\caption{Metric contract. Every accuracy result names its answer-matching convention; values obtained under different conventions are not mixed.}
+\label{tab:metrics}
+\centering
+\footnotesize
+\begin{tabular}{@{}P{0.18\textwidth}P{0.45\textwidth}P{0.29\textwidth}@{}}
+\toprule
+Setting & Primary rule or measurement & Secondary measurements \\
+\midrule
+WebQSP, CWQ, MetaQA & A normalized gold entity is contained in a parsed answer entity; free-form reasoning text is excluded. & Entity F1, coverage, selective accuracy \\
+KGQAGen-10k & The normalized predicted and gold answer sets are exactly equal, after removal of trailing Wikidata identifiers. & Token F1; LLM-assisted semantic match (LASM) with a reimplemented judge \\
+Paired comparisons & The same dataset-specific convention is applied to both arms. & Paired-difference confidence interval, McNemar test, Holm–Bonferroni correction \\
+Provenance & Emitted citation indices resolve to supplied context; predicted entity strings are checked against context. & Citation rate, groundedness, average citations; model-audited entailment on a sample \\
+Efficiency & Average input tokens and LLM calls. & Context tokens; cost per correct answer against Think-on-Graph \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Statistical Analysis}\label{subsec:statistics}
+
+Every accuracy is reported with a 95\% Wilson score interval. The Wilson interval
+is preferred to the normal approximation because several configurations sit near
+the ends of the scale, where the normal interval is inaccurate and can extend past
+zero or one hundred \citep{brown2001interval}.
+
+Comparisons between configurations are paired. All configurations are evaluated
+on the same questions, so the comparison of interest is not between two
+independent proportions but between two outcomes on each question. The main runs
+use the continuity-corrected McNemar test on the discordant pairs, which counts the
+questions one configuration answers correctly and the other does not
+\citep{pemburysmith2020mcnemar}. The replication, control and comparison sets of
+Table~\ref{tab:eval-sets} are smaller, so there we use the exact McNemar test, and
+intervals for differences of means, such as cost ratios, come from a paired
+bootstrap. This matters because reading two overlapping Wilson intervals as
+evidence of no difference is not valid for paired data, and several effects in
+Table~\ref{tab:ablation} are significant even though the Wilson intervals of the
+two configurations overlap. Effect sizes are reported as the paired difference in
+percentage points with its own confidence interval, since a significant difference
+can still be small.
+
+Each family of comparisons is corrected with the Holm--Bonferroni step-down
+procedure at $\alpha = 0.05$. In the main runs the family is the set of variants
+compared against the reference system within one dataset; in the other
+evaluations it is the primary family of each experiment. Only the effects that
+survive correction are called significant. The evaluations with Qwen3.8-27B
+followed a written analysis plan fixed before their results existed, with
+parameters fitted on development items that never appear in the test items; null
+results are reported as such, together with the smallest effect each test could have detected at the planned sample size. The cost comparison with Think-on-Graph was not part of that plan
+and is computed after the fact from stored outputs.
+
+Sampling uncertainty, which the intervals and paired tests describe, is distinct
+from run-to-run variation of the generator, which they do not. The main result for
+each dataset comes from a single run of each configuration. Three repeat runs of
+the main configurations on 150 CWQ questions put the run-to-run standard deviation
+at 0.4 to 0.8 points for the HDQA arms and 1.9 points for the no-retrieval
+baseline, with 8.7 to 14.7\% of individual answers changing between runs, so
+effects of one or two points should not be interpreted \citep{huang2020runtorun}.
+The effects the paper relies on are several times larger, but this limit on
+what the numbers can support is repeated in Section~\ref{subsec:limitations}.
+
+\subsection{Implementation and Reproducibility}\label{subsec:implementation}
+
+The main runs use gpt-5.4-nano as backbone, with low reasoning effort for
+decomposition and medium effort for answering, together with the all-MiniLM-L6-v2
+bi-encoder and the ms-marco-MiniLM-L-6-v2 cross-encoder, which is used as released
+without fine-tuning. The same encoders are used for every configuration and every
+dataset, and the numeric settings and how each was validated are listed in
+Table~\ref{tab:hyperparameters}. Two further backbones replicate the main results:
+gpt-6-luna through the same interface, and Qwen3.8-27B, run locally as a 4-bit
+quantized model (Q4\_K\_M) under llama.cpp with its thinking mode disabled and
+greedy decoding. The retrieval components are the same modules used by the
+deployed scholarly system rather than a reimplementation written for the
+benchmark, so what is measured here is the system as it runs.
+
+Randomness is controlled where it can be. Question sampling uses a fixed seed, and
+the KGQAGen distractor pool uses a deterministic per-question seed, so every
+configuration sees the same questions with the same graphs. The gpt-5.4-nano
+generator is not deterministic, which is the reason for the variance statement in
+Section~\ref{subsec:statistics}.
+
+The main benchmark runs were executed on a serverless platform with questions
+divided into parallel shards, merged afterward. Model responses are cached on disk,
+keyed by model and prompt, so an interrupted run resumes without repeating work.
+The cache replays the recorded token counts, so the token figures in
+Table~\ref{tab:efficiency} report the cost the calls actually incurred, not zero
+for a resumed run. It also replays the recorded latency, which is why latency is
+not comparable across configurations and is not reported.
+
+A call that exhausts its retries returns an empty completion, which parses into an
+empty answer and could be mistaken for a genuine abstention. Later runs record the
+number of failed calls per question, and the KGQAGen runs contain none. The WebQSP
+and CWQ runs pre-date that counter, but their logs bound the problem: no empty
+answer in any run came from a call that returned no output tokens, so the
+abstentions reported for these datasets are genuine.
